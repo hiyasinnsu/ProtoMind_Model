@@ -1,0 +1,616 @@
+{
+  "all_gates_pass": true,
+  "wall_sec": 458.80672955513,
+  "calibrated_params": {
+    "tau_ctx": 0.55,
+    "theta_H": 0.85,
+    "N_cand": 2,
+    "N_word": 3,
+    "k_ev": 2,
+    "p_ev": 0.75,
+    "w_mix": 2.0,
+    "lambda_block": 1.0,
+    "tau_block_min": 2,
+    "alpha_new": 1.4,
+    "beta_compat": 2.8,
+    "gamma_conf": 5.2,
+    "tau_confirm": 0.65,
+    "tau_split": 0.5,
+    "tau_indep": 0.55,
+    "theta_ctx": 0.28
+  },
+  "max_sensitivity_abs_delta": 0.03704974271012007,
+  "12A": {
+    "ours_precision": {
+      "mean": 0.85344706797505,
+      "sd_ddof1": 0.02188083459552593,
+      "ci95_half": 0.05435500638536141,
+      "values": [
+        0.8517241379310345,
+        0.8761384335154827,
+        0.8324786324786325
+      ]
+    },
+    "ours_recall": {
+      "mean": 0.8122222222222222,
+      "sd_ddof1": 0.010844011831079548,
+      "ci95_half": 0.026938018737264532,
+      "values": [
+        0.8233333333333334,
+        0.8016666666666666,
+        0.8116666666666666
+      ]
+    },
+    "ours_f1": {
+      "mean": 0.832159615427586,
+      "sd_ddof1": 0.008849663448928199,
+      "ci95_half": 0.02198378271060779,
+      "values": [
+        0.8372881355932204,
+        0.8372497824194952,
+        0.8219409282700422
+      ]
+    },
+    "baseline_ngram_f1": {
+      "mean": 0.1913129919068747,
+      "sd_ddof1": 0.0073388002212808855,
+      "ci95_half": 0.018230590389371127,
+      "values": [
+        0.1933404940923738,
+        0.19742489270386265,
+        0.18317358892438765
+      ]
+    },
+    "baseline_rbe_f1": {
+      "mean": 0.33792949483221246,
+      "sd_ddof1": 0.029773592677494326,
+      "ci95_half": 0.07396170438723867,
+      "values": [
+        0.33031358885017426,
+        0.3127035830618893,
+        0.37077131258457374
+      ]
+    },
+    "turn1_non_lexicalization_ok": true,
+    "gate_pass": true
+  },
+  "12B": {
+    "slot_precision": {
+      "mean": 0.9285714285714285,
+      "sd_ddof1": 1.3597399555105182e-16,
+      "ci95_half": 3.377781301784425e-16,
+      "values": [
+        0.9285714285714286,
+        0.9285714285714286,
+        0.9285714285714286
+      ]
+    },
+    "slot_recall": {
+      "mean": 1.0,
+      "sd_ddof1": 0.0,
+      "ci95_half": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "slot_f1": {
+      "mean": 0.9629629629629631,
+      "sd_ddof1": 1.3597399555105182e-16,
+      "ci95_half": 3.377781301784425e-16,
+      "values": [
+        0.962962962962963,
+        0.962962962962963,
+        0.962962962962963
+      ]
+    },
+    "baseline_exact_memory_acc": {
+      "mean": 0.0,
+      "sd_ddof1": 0.0,
+      "ci95_half": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "mode_b_polarity": "REMOVED_2026-11-26 (trained on conflict_signal labels; see runs/p12_negation_summary.json)",
+    "mode_b_polarity_precision": {
+      "mean": null
+    },
+    "mode_b_polarity_recall": {
+      "mean": null
+    },
+    "independent_phrasing": {
+      "n_utterances": 75,
+      "precision": 0.5925925925925926,
+      "recall": 0.5333333333333333,
+      "f1": 0.5614035087719299,
+      "per_style": {
+        "colloquial_tte": {
+          "precision": 0.3181818181818182,
+          "recall": 0.4666666666666667,
+          "f1": 0.3783783783783784
+        },
+        "inverted_cleft": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "possessive_noun": {
+          "precision": 0.4827586206896552,
+          "recall": 0.3111111111111111,
+          "f1": 0.37837837837837834
+        },
+        "relative_clause": {
+          "precision": 0.8333333333333334,
+          "recall": 0.4444444444444444,
+          "f1": 0.5797101449275363
+        },
+        "topic_ga": {
+          "precision": 0.9,
+          "recall": 0.6,
+          "f1": 0.7200000000000001
+        }
+      }
+    },
+    "gate_pass": true
+  },
+  "12C": {
+    "abc_trace_12turn_exact": true,
+    "num_true_blocks": 10,
+    "mode_b": {
+      "block_precision": {
+        "mean": 1.0,
+        "sd_ddof1": 0.0,
+        "ci95_half": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "block_recall": {
+        "mean": 1.0,
+        "sd_ddof1": 0.0,
+        "ci95_half": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "block_f1": {
+        "mean": 1.0,
+        "sd_ddof1": 0.0,
+        "ci95_half": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "v_measure": {
+        "mean": 1.0,
+        "sd_ddof1": 0.0,
+        "ci95_half": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "concept_cluster_ari": {
+        "mean": 1.0,
+        "sd_ddof1": 0.0,
+        "ci95_half": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "block_count_ratio": {
+        "mean": 1.0,
+        "sd_ddof1": 0.0,
+        "ci95_half": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "mode_a_text_only": {
+      "concept_cluster_ari": {
+        "mean": 1.0,
+        "sd_ddof1": 0.0,
+        "ci95_half": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "block_count_ratio": {
+        "mean": 1.0,
+        "sd_ddof1": 0.0,
+        "ci95_half": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "baselines": {
+      "static_cooccurrence_ari": {
+        "mean": 0.4753579539383717,
+        "sd_ddof1": 0.140170690700344,
+        "ci95_half": 0.34820329886391094,
+        "values": [
+          0.4888888888888889,
+          0.6082725060827251,
+          0.32891246684350134
+        ]
+      },
+      "naive_instant_split_block_ratio": {
+        "mean": 1.6000000000000003,
+        "sd_ddof1": 2.7194799110210365e-16,
+        "ci95_half": 6.75556260356885e-16,
+        "values": [
+          1.6,
+          1.6,
+          1.6
+        ]
+      }
+    },
+    "gate_pass": true
+  },
+  "12D": {
+    "alias_f1": {
+      "mean": 0.9243009243009244,
+      "sd_ddof1": 0.009321906768242424,
+      "ci95_half": 0.02315690014928253,
+      "values": [
+        0.918918918918919,
+        0.918918918918919,
+        0.935064935064935
+      ]
+    },
+    "alias_exact_id_f1": {
+      "mean": 0.43336843336843334,
+      "sd_ddof1": 0.1635681721395306,
+      "ci95_half": 0.4063258648691586,
+      "values": [
+        0.2702702702702703,
+        0.43243243243243246,
+        0.5974025974025974
+      ]
+    },
+    "twin_signature_disclosure": "Locked test_12c_lattice.json concepts_24 contains 12 exact-signature twin pairs across 24 concepts (12 unique 16-bit signatures); equivalence-class alias F1 checks membership in the exact-signature tied set while alias_exact_id_f1 is reported alongside.",
+    "novel_split_f1": {
+      "mean": 1.0,
+      "sd_ddof1": 0.0,
+      "ci95_half": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "dynamic_register_f1": {
+      "mean": 1.0,
+      "sd_ddof1": 0.0,
+      "ci95_half": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "baseline_register_exact_f1": {
+      "mean": 0.34,
+      "sd_ddof1": 0.0,
+      "ci95_half": 0.0,
+      "values": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    },
+    "unified_contra_note": "POLARITY_GIVEN: events carry gold polarity and gold slots from the data (2026-11-26 audit). This measures context-scope judgement only, not understanding of negation; see runs/p12_negation_summary.json.",
+    "unified_contra_precision": {
+      "mean": 1.0,
+      "sd_ddof1": 0.0,
+      "ci95_half": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "unified_contra_recall": {
+      "mean": 1.0,
+      "sd_ddof1": 0.0,
+      "ci95_half": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "unified_contra_f1": {
+      "mean": 1.0,
+      "sd_ddof1": 0.0,
+      "ci95_half": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "unified_noncontra_fpr": {
+      "mean": 0.0,
+      "sd_ddof1": 0.0,
+      "ci95_half": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_contra_exact_f1": {
+      "mean": 0.0,
+      "sd_ddof1": 0.0,
+      "ci95_half": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "phase11_shared_80_comparison": {
+      "babymind_by_kind_acc": {
+        "HARD_NONCONTRA_ACTOR": 1.0,
+        "HARD_NONCONTRA_TIME": 1.0,
+        "CROSS_SCRIPT_EPISODIC_CONTRA": 0.0,
+        "CONCEPT_PROPERTY_CONTRA": 0.0,
+        "novel_turn1_caution": 1.0
+      },
+      "babymind_turn1_overconf_rate": 0.0,
+      "frozen_phase11_reference": {
+        "standalone_deepseek_overall": 0.48888888888888893,
+        "protomind_concept_overall": 0.5788888888888889,
+        "protomind_concept_noncontra_fpr": 0.0,
+        "protomind_concept_contra_recall": 0.5083333333333333,
+        "memo_3state_deepseek_overall": 0.81
+      },
+      "honest_note": "Zero-domain-knowledge BabyMind matches Phase 11's 0.0% non-contra FPR and 0.0% Turn-1 overconfidence without dictionaries, while cross-script synonyms ('りんご'/'apple') and complex lexical negation without an external LLM ear naturally remain out-of-scope for pure text-only BabyMind."
+    },
+    "gate_pass": true
+  },
+  "12E": {
+    "milestone_curve": {
+      "5": {
+        "12A_seg_f1": {
+          "mean": 0.1271945342631292,
+          "sd_ddof1": 0.01183302625930947,
+          "ci95_half": 0.029394866775988064,
+          "values": [
+            0.13947696139476962,
+            0.12623762376237624,
+            0.1158690176322418
+          ]
+        },
+        "12B_grammar_f1": {
+          "mean": 0.65,
+          "sd_ddof1": 0.0,
+          "ci95_half": 0.0,
+          "values": [
+            0.65,
+            0.65,
+            0.65
+          ]
+        },
+        "12B_e2e_seg_grammar_f1": {
+          "mean": 0.1715194564196567,
+          "sd_ddof1": 0.04097335705678908,
+          "ci95_half": 0.10178346144560911,
+          "values": [
+            0.202247191011236,
+            0.18731117824773413,
+            0.125
+          ]
+        },
+        "12C_lattice_v_measure": {
+          "mean": 0.5503870783498928,
+          "sd_ddof1": 0.04832043072167025,
+          "ci95_half": 0.12003460420823452,
+          "values": [
+            0.598707509071563,
+            0.5020666476282225,
+            0.5503870783498928
+          ]
+        }
+      },
+      "50": {
+        "12A_seg_f1": {
+          "mean": 0.6275702034263763,
+          "sd_ddof1": 0.04624167668849461,
+          "ci95_half": 0.1148706929207756,
+          "values": [
+            0.6633906633906633,
+            0.6439522998296423,
+            0.5753676470588234
+          ]
+        },
+        "12B_grammar_f1": {
+          "mean": 0.9629629629629631,
+          "sd_ddof1": 1.3597399555105182e-16,
+          "ci95_half": 3.377781301784425e-16,
+          "values": [
+            0.962962962962963,
+            0.962962962962963,
+            0.962962962962963
+          ]
+        },
+        "12B_e2e_seg_grammar_f1": {
+          "mean": 0.5891175326883006,
+          "sd_ddof1": 0.0707518001433547,
+          "ci95_half": 0.17575721491693966,
+          "values": [
+            0.5106382978723405,
+            0.6480186480186481,
+            0.6086956521739131
+          ]
+        },
+        "12C_lattice_v_measure": {
+          "mean": 0.0,
+          "sd_ddof1": 0.0,
+          "ci95_half": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "150": {
+        "12A_seg_f1": {
+          "mean": 0.7918049602456697,
+          "sd_ddof1": 0.0313095098444253,
+          "ci95_half": 0.07777713414388011,
+          "values": [
+            0.7944078947368421,
+            0.7592752372735118,
+            0.8217317487266553
+          ]
+        },
+        "12B_grammar_f1": {
+          "mean": 0.9629629629629631,
+          "sd_ddof1": 1.3597399555105182e-16,
+          "ci95_half": 3.377781301784425e-16,
+          "values": [
+            0.962962962962963,
+            0.962962962962963,
+            0.962962962962963
+          ]
+        },
+        "12B_e2e_seg_grammar_f1": {
+          "mean": 0.6821777780317549,
+          "sd_ddof1": 0.034901685928311,
+          "ci95_half": 0.08670059422144379,
+          "values": [
+            0.6420323325635104,
+            0.6991869918699186,
+            0.7053140096618358
+          ]
+        },
+        "12C_lattice_v_measure": {
+          "mean": 0.0,
+          "sd_ddof1": 0.0,
+          "ci95_half": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "300": {
+        "12A_seg_f1": {
+          "mean": 0.826775719568846,
+          "sd_ddof1": 0.01559102309973998,
+          "ci95_half": 0.03873024844829116,
+          "values": [
+            0.8126064735945485,
+            0.8242424242424242,
+            0.8434782608695653
+          ]
+        },
+        "12B_grammar_f1": {
+          "mean": 0.9629629629629631,
+          "sd_ddof1": 1.3597399555105182e-16,
+          "ci95_half": 3.377781301784425e-16,
+          "values": [
+            0.962962962962963,
+            0.962962962962963,
+            0.962962962962963
+          ]
+        },
+        "12B_e2e_seg_grammar_f1": {
+          "mean": 0.6982282558674644,
+          "sd_ddof1": 0.03882961769025266,
+          "ci95_half": 0.09645811764083194,
+          "values": [
+            0.6556603773584906,
+            0.7317073170731708,
+            0.7073170731707318
+          ]
+        },
+        "12C_lattice_v_measure": {
+          "mean": 1.0,
+          "sd_ddof1": 0.0,
+          "ci95_half": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "500": {
+        "12A_seg_f1": {
+          "mean": 0.8482417164475137,
+          "sd_ddof1": 0.04476666375776851,
+          "ci95_half": 0.11120655767410172,
+          "values": [
+            0.8236301369863013,
+            0.8211805555555556,
+            0.8999144568006844
+          ]
+        },
+        "12B_grammar_f1": {
+          "mean": 0.9629629629629631,
+          "sd_ddof1": 1.3597399555105182e-16,
+          "ci95_half": 3.377781301784425e-16,
+          "values": [
+            0.962962962962963,
+            0.962962962962963,
+            0.962962962962963
+          ]
+        },
+        "12B_e2e_seg_grammar_f1": {
+          "mean": 0.7643891963826634,
+          "sd_ddof1": 0.05580435376822889,
+          "ci95_half": 0.1386256996807274,
+          "values": [
+            0.7009345794392524,
+            0.8058252427184466,
+            0.7864077669902912
+          ]
+        },
+        "12C_lattice_v_measure": {
+          "mean": 1.0,
+          "sd_ddof1": 0.0,
+          "ci95_half": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "live_caregiver_demo_non_gate": {
+      "is_gate": false,
+      "model": "deepseek-v4.1-flash",
+      "max_cost_cap_usd": 0.2,
+      "status": "SKIPPED_NO_API_KEY",
+      "episodes": []
+    },
+    "gate_pass": true
+  }
+}

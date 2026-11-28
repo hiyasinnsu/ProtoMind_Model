@@ -1,0 +1,157 @@
+{
+  "seed": 42,
+  "phase8": {
+    "tau_contra": {
+      "0.144": {
+        "ambig_ac_b2": 0.9854166666666667,
+        "contra_br_reject": 1.0
+      },
+      "0.18": {
+        "ambig_ac_b2": 0.9854166666666667,
+        "contra_br_reject": 1.0
+      },
+      "0.216": {
+        "ambig_ac_b2": 0.9895833333333334,
+        "contra_br_reject": 1.0
+      }
+    },
+    "max_hyps": {
+      "19": {
+        "ambig_br_b2": 0.96875,
+        "certain_br_stop": 0.9666666666666667
+      },
+      "24": {
+        "ambig_br_b2": 0.9708333333333333,
+        "certain_br_stop": 0.9666666666666667
+      },
+      "29": {
+        "ambig_br_b2": 0.9604166666666667,
+        "certain_br_stop": 0.9666666666666667
+      }
+    }
+  },
+  "phase9": {
+    "pair_budget": {
+      "51": {
+        "chain_on_exact": 0.9104166666666667
+      },
+      "64": {
+        "chain_on_exact": 0.91875
+      },
+      "77": {
+        "chain_on_exact": 0.91875
+      }
+    },
+    "tau_verify": {
+      "0.128": {
+        "id_exact": 0.9541666666666667,
+        "absent_reject_rate": 1.0
+      },
+      "0.16": {
+        "id_exact": 0.9541666666666667,
+        "absent_reject_rate": 1.0
+      },
+      "0.192": {
+        "id_exact": 0.9541666666666667,
+        "absent_reject_rate": 1.0
+      }
+    },
+    "fuzzy_vis_scale": {
+      "0.8": {
+        "lang_fuzzy_exact": 0.9873737373737373
+      },
+      "1.0": {
+        "lang_fuzzy_exact": 0.9873737373737373
+      },
+      "1.2": {
+        "lang_fuzzy_exact": 0.9873737373737373
+      }
+    }
+  },
+  "phase10": {
+    "baseline": {
+      "raw_ood_exact": 0.8166666666666667,
+      "occ_topdown_exact": 0.8275,
+      "contra_rule_reject": 0.8666666666666667
+    },
+    "temp": {
+      "1.44": {
+        "raw_ood_exact": 0.8166666666666667,
+        "occ_topdown_exact": 0.8275,
+        "contra_rule_reject": 0.8666666666666667
+      },
+      "1.8": {
+        "raw_ood_exact": 0.8166666666666667,
+        "occ_topdown_exact": 0.8275,
+        "contra_rule_reject": 0.8666666666666667
+      },
+      "2.16": {
+        "raw_ood_exact": 0.8208333333333333,
+        "occ_topdown_exact": 0.8275,
+        "contra_rule_reject": 0.8666666666666667
+      }
+    },
+    "tau_conf": {
+      "0.95": {
+        "raw_ood_exact": 0.7958333333333333,
+        "occ_topdown_exact": 0.7475,
+        "contra_rule_reject": 0.9333333333333333
+      },
+      "0.976": {
+        "raw_ood_exact": 0.8104166666666667,
+        "occ_topdown_exact": 0.8175,
+        "contra_rule_reject": 0.8666666666666667
+      },
+      "0.98": {
+        "raw_ood_exact": 0.8166666666666667,
+        "occ_topdown_exact": 0.8275,
+        "contra_rule_reject": 0.8666666666666667
+      },
+      "0.984": {
+        "raw_ood_exact": 0.8083333333333333,
+        "occ_topdown_exact": 0.83,
+        "contra_rule_reject": 0.9
+      },
+      "0.99": {
+        "raw_ood_exact": 0.8041666666666667,
+        "occ_topdown_exact": 0.8575,
+        "contra_rule_reject": 0.7666666666666667
+      }
+    },
+    "tau_lpc": {
+      "0.288": {
+        "raw_ood_exact": 0.8166666666666667,
+        "occ_topdown_exact": 0.8275,
+        "contra_rule_reject": 0.8666666666666667
+      },
+      "0.36": {
+        "raw_ood_exact": 0.8166666666666667,
+        "occ_topdown_exact": 0.8275,
+        "contra_rule_reject": 0.8666666666666667
+      },
+      "0.432": {
+        "raw_ood_exact": 0.8166666666666667,
+        "occ_topdown_exact": 0.8275,
+        "contra_rule_reject": 0.8666666666666667
+      }
+    },
+    "tau_contra": {
+      "0.2": {
+        "raw_ood_exact": 0.8166666666666667,
+        "occ_topdown_exact": 0.8275,
+        "contra_rule_reject": 0.9333333333333333
+      },
+      "0.25": {
+        "raw_ood_exact": 0.8166666666666667,
+        "occ_topdown_exact": 0.8275,
+        "contra_rule_reject": 0.8666666666666667
+      },
+      "0.3": {
+        "raw_ood_exact": 0.8166666666666667,
+        "occ_topdown_exact": 0.8275,
+        "contra_rule_reject": 0.8666666666666667
+      }
+    }
+  },
+  "elapsed_sec": 1316.1946368217468
+}

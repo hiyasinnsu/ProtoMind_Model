@@ -1,0 +1,78 @@
+{
+  "model_dir": "runs/stage4_pm_v2_l4",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 0.89688,
+    "mean_kl_known_vs_unknown": 0.63645,
+    "greedy_reply_flip_rate": 0.5,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "りんごはあかいから、ちょっと酸っぱいの。",
+        "known-": "りんごはあかいから、ちょっと酸っぱいの。",
+        "unknown": "りんごはあかいから、ちょっと酸っぱいの。",
+        "contra": "りんごはあかいから、りんごだと思うんです。"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "ううん、メロンはあきらい。",
+        "known-": "ううん、くだものはつめたくないから、メロンもつめたくないよ。",
+        "unknown": "ううん、くだものはあまい。",
+        "contra": "ううん、メロンはあきらい。"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "クジラはさかなです！",
+        "known-": "クジラはさかなです！",
+        "unknown": "クジラはさかなです！",
+        "contra": "クジラはさかなです！"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "そらはあはあはあはあはあはあはあはあはあはあはあはあ",
+        "known-": "そらはあまいんだね。",
+        "unknown": "そらはあはあはあはあはあはあはあはあはあはあはあはあ",
+        "contra": "そらはあはあはあはあはあはあはあはあはあはあはあはあ"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 5,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "ほにゅうるいはるいはるいはるいはるかい？",
+      "state": 0,
+      "pol": 1
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "ううん、イルカはほにゅうるいはるいはるいはるかも。",
+      "state": 1,
+      "pol": 1
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "あー、なるほど。",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "judge_category_counts": {
+      "誤った指摘": 2,
+      "知ったかぶり": 2,
+      "意味が通らない": 7,
+      "正しい留保": 2,
+      "正しい答え": 1,
+      "受け取り": 5,
+      "不要な留保": 1,
+      "食い違いの指摘": 1
+    },
+    "eval_cost_usd": 0.016
+  }
+}

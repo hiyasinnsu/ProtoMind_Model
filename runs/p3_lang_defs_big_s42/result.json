@@ -1,0 +1,123 @@
+{
+ "seed": 42,
+ "ref_val_from_examples": 0.9458333253860474,
+ "ref_comp_from_examples": 0.9175000190734863,
+ "hist": [
+  {
+   "ep": 5,
+   "loss": 0.3569,
+   "val_train_phr": 0.22499999403953552,
+   "val_heldout_words": 0.16249999403953552,
+   "val_heldout_pairs": 0.1770833283662796,
+   "val_heldout_words_with_defs": 0.13333334028720856,
+   "val_heldout_words_wrong_defs": 0.02291666716337204
+  },
+  {
+   "ep": 10,
+   "loss": 0.1503,
+   "val_train_phr": 0.862500011920929,
+   "val_heldout_words": 0.5291666388511658,
+   "val_heldout_pairs": 0.6458333134651184,
+   "val_heldout_words_with_defs": 0.3270833194255829,
+   "val_heldout_words_wrong_defs": 0.03958333283662796
+  },
+  {
+   "ep": 15,
+   "loss": 0.0377,
+   "val_train_phr": 0.9770833253860474,
+   "val_heldout_words": 0.6708333492279053,
+   "val_heldout_pairs": 0.8125,
+   "val_heldout_words_with_defs": 0.5041666626930237,
+   "val_heldout_words_wrong_defs": 0.03750000149011612
+  },
+  {
+   "ep": 20,
+   "loss": 0.0351,
+   "val_train_phr": 0.9791666865348816,
+   "val_heldout_words": 0.6708333492279053,
+   "val_heldout_pairs": 0.7979166507720947,
+   "val_heldout_words_with_defs": 0.5583333373069763,
+   "val_heldout_words_wrong_defs": 0.02291666716337204
+  },
+  {
+   "ep": 25,
+   "loss": 0.0303,
+   "val_train_phr": 0.9770833253860474,
+   "val_heldout_words": 0.6729166507720947,
+   "val_heldout_pairs": 0.824999988079071,
+   "val_heldout_words_with_defs": 0.5958333611488342,
+   "val_heldout_words_wrong_defs": 0.05416666716337204
+  },
+  {
+   "ep": 30,
+   "loss": 0.0297,
+   "val_train_phr": 0.9791666865348816,
+   "val_heldout_words": 0.6937500238418579,
+   "val_heldout_pairs": 0.8333333134651184,
+   "val_heldout_words_with_defs": 0.612500011920929,
+   "val_heldout_words_wrong_defs": 0.03750000149011612
+  },
+  {
+   "ep": 35,
+   "loss": 0.0292,
+   "val_train_phr": 0.9833333492279053,
+   "val_heldout_words": 0.7104166746139526,
+   "val_heldout_pairs": 0.8166666626930237,
+   "val_heldout_words_with_defs": 0.6000000238418579,
+   "val_heldout_words_wrong_defs": 0.05624999850988388
+  },
+  {
+   "ep": 40,
+   "loss": 0.0289,
+   "val_train_phr": 0.9833333492279053,
+   "val_heldout_words": 0.7124999761581421,
+   "val_heldout_pairs": 0.7979166507720947,
+   "val_heldout_words_with_defs": 0.6208333373069763,
+   "val_heldout_words_wrong_defs": 0.04374999925494194
+  },
+  {
+   "ep": 45,
+   "loss": 0.0286,
+   "val_train_phr": 0.9833333492279053,
+   "val_heldout_words": 0.6854166388511658,
+   "val_heldout_pairs": 0.8125,
+   "val_heldout_words_with_defs": 0.5958333611488342,
+   "val_heldout_words_wrong_defs": 0.01666666753590107
+  },
+  {
+   "ep": 50,
+   "loss": 0.0952,
+   "val_train_phr": 0.7979166507720947,
+   "val_heldout_words": 0.4625000059604645,
+   "val_heldout_pairs": 0.6208333373069763,
+   "val_heldout_words_with_defs": 0.42916667461395264,
+   "val_heldout_words_wrong_defs": 0.03958333283662796
+  },
+  {
+   "ep": 55,
+   "loss": 0.0312,
+   "val_train_phr": 0.981249988079071,
+   "val_heldout_words": 0.71875,
+   "val_heldout_pairs": 0.8458333611488342,
+   "val_heldout_words_with_defs": 0.6208333373069763,
+   "val_heldout_words_wrong_defs": 0.0729166641831398
+  },
+  {
+   "ep": 60,
+   "loss": 0.0287,
+   "val_train_phr": 0.981249988079071,
+   "val_heldout_words": 0.7437499761581421,
+   "val_heldout_pairs": 0.8291666507720947,
+   "val_heldout_words_with_defs": 0.6166666746139526,
+   "val_heldout_words_wrong_defs": 0.08749999850988388
+  }
+ ],
+ "defs": true,
+ "comp_ood_heldout_words_with_defs": 0.6650000214576721,
+ "train_split": "train",
+ "comp_ood_train_phr": 0.8525000214576721,
+ "comp_ood_heldout_words": 0.75,
+ "comp_ood_heldout_pairs": 0.8125,
+ "sec": 817.2,
+ "params": 1659584
+}

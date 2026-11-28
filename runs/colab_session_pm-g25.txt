@@ -1,0 +1,4 @@
+START 2026-11-21 09:28 balance 185.35
+09:32:25 drivers launched
+10:06:53 relaunched PM stage A (noise-attr-start-epoch 14)
+11:02:14 switched to g25c (clean first half, noise+gate from ep14), stage A only

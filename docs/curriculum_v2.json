@@ -1,0 +1,97 @@
+{
+ "note": "7-stage developmental -> general reading -> rich everyday adult dialogue curriculum for ProtoMind v2 (Rule 16 & Supreme Principle 3: explicit stage weights, never raw-byte proportional).",
+ "stages": [
+  {
+   "name": "s1_childes",
+   "note": "幼児初期：親子会話（月齢順）",
+   "steps_frac": 0.06,
+   "lr_mult": 1.0,
+   "weights": {
+    "childes_early": 0.65,
+    "childes_late": 0.35
+   }
+  },
+  {
+   "name": "b56",
+   "note": "5〜6歳：会話45% + 読み物35% + 復習20%",
+   "steps_frac": 0.08,
+   "lr_mult": 1.0,
+   "weights": {
+    "synth_dialogue": 0.25,
+    "childes_late": 0.20,
+    "tinystories": 0.35,
+    "childes_early": 0.20
+   }
+  },
+  {
+   "name": "g1",
+   "note": "小1：会話35% + 読み物40% + 復習25%",
+   "steps_frac": 0.08,
+   "lr_mult": 0.95,
+   "weights": {
+    "school_g1": 0.22,
+    "synth_dialogue": 0.13,
+    "aozora_g1": 0.28,
+    "tinystories": 0.12,
+    "childes_late": 0.25
+   }
+  },
+  {
+   "name": "g2",
+   "note": "小2：会話35% + 読み物40% + 復習25%",
+   "steps_frac": 0.08,
+   "lr_mult": 0.90,
+   "weights": {
+    "school_g2": 0.22,
+    "school_g1": 0.13,
+    "aozora_g2": 0.28,
+    "aozora_g1": 0.12,
+    "childes_late": 0.15,
+    "tinystories": 0.10
+   }
+  },
+  {
+   "name": "g3",
+   "note": "小3：会話40% + 読み物35% + 復習25%",
+   "steps_frac": 0.10,
+   "lr_mult": 0.85,
+   "weights": {
+    "school_g3": 0.25,
+    "school_g2": 0.15,
+    "aozora_g3": 0.25,
+    "aozora_g2": 0.10,
+    "childes_late": 0.15,
+    "tinystories": 0.10
+   }
+  },
+  {
+   "name": "general_reading",
+   "note": "一般知識・読書段階：Wikipedia + 一般文学 + 物語拡張 + 会話復習",
+   "steps_frac": 0.25,
+   "lr_mult": 0.70,
+   "weights": {
+    "jawiki": 0.35,
+    "aozora_adult": 0.25,
+    "tinystories_ext": 0.20,
+    "real_persona_chat": 0.12,
+    "school_g3": 0.08
+   }
+  },
+  {
+   "name": "adult_dialogue",
+   "note": "成熟段階：多様な日常対話72%(雑談+実用+名大+学校) + 思考連動13% + 一般読み物復習15%",
+   "steps_frac": 0.35,
+   "lr_mult": 0.50,
+   "weights": {
+    "real_persona_chat": 0.42,
+    "jmultiwoz": 0.14,
+    "nucc": 0.11,
+    "school_g3": 0.05,
+    "natural_epistemic": 0.10,
+    "epistemic_synth": 0.03,
+    "jawiki": 0.10,
+    "aozora_adult": 0.05
+   }
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "mode": "curriculum",
+ "model_type": "protomind",
+ "tokenizer": "unit",
+ "data_dir": "runs/smoke_v2_data",
+ "curriculum": "docs/curriculum_v2.json",
+ "reverse": false,
+ "vocab": 8192,
+ "params": 1462272,
+ "config": {
+  "d_model": 128,
+  "n_layers": 2,
+  "n_heads": 4,
+  "ctx": 128,
+  "dropout": 0.1,
+  "n_prefix": 4,
+  "model_type": "protomind",
+  "tokenizer": "unit"
+ },
+ "steps": 35,
+ "batch": 8,
+ "grad_accum": 1,
+ "device": "NVIDIA GeForce GTX 1660 SUPER",
+ "bf16": false,
+ "stages": [
+  {
+   "name": "s1_childes",
+   "steps": 2,
+   "target_weights": {
+    "childes_early": 0.65,
+    "childes_late": 0.35
+   },
+   "empirical_shares": {
+    "childes_early": 0.75,
+    "childes_late": 0.25
+   },
+   "log": [
+    {
+     "global_step": 2,
+     "train": 9.035,
+     "stage_val": 9.0332,
+     "val_by_source": {
+      "aozora_adult": 9.0327,
+      "aozora_g1": 9.0289,
+      "aozora_g2": 9.0287,
+      "aozora_g3": 9.0294,
+      "childes": 9.0332,
+      "epistemic_synth": 9.0373,
+      "grounded_epistemic": 9.0331,
+      "jawiki": 9.0324,
+      "jmultiwoz": 9.0382,
+      "natural_epistemic": 9.0346,
+      "nucc": 9.0384,
+      "real_persona_chat": 9.0424,
+      "school_g1": 9.0325,
+      "school_g2": 9.0333,
+      "school_g3": 9.0382,
+      "synth_dialogue": 9.0399,
+      "tinystories": 9.03,
+      "tinystories_ext": 9.0351
+     }
+    }
+   ]
+  },
+  {
+   "name": "b56",
+   "steps": 3,
+   "target_weights": {
+    "synth_dialogue": 0.25,
+    "childes_late": 0.2,
+    "tinystories": 0.35,
+    "childes_early": 0.2
+   },
+   "empirical_shares": {
+    "childes_early": 0.125,
+    "childes_late": 0.2917,
+    "synth_dialogue": 0.1667,
+    "tinystories": 0.4167
+   },
+   "log": [
+    {
+     "global_step": 5,
+     "train": 9.0331,
+     "stage_val": 9.0332,
+     "val_by_source": {
+      "aozora_adult": 9.0325,
+      "aozora_g1": 9.0286,
+      "aozora_g2": 9.0284,
+      "aozora_g3": 9.029,
+      "childes": 9.0325,
+      "epistemic_synth": 9.0367,
+      "grounded_epistemic": 9.0322,
+      "jawiki": 9.0323,
+      "jmultiwoz": 9.0376,
+      "natural_epistemic": 9.0342,
+      "nucc": 9.0378,
+      "real_persona_chat": 9.0419,
+      "school_g1": 9.0319,
+      "school_g2": 9.0327,
+      "school_g3": 9.0377,
+      "synth_dialogue": 9.0392,
+      "tinystories": 9.0297,
+      "tinystories_ext": 9.0347
+     }
+    }
+   ]
+  },
+  {
+   "name": "g1",
+   "steps": 3,
+   "target_weights": {
+    "school_g1": 0.22,
+    "synth_dialogue": 0.13,
+    "aozora_g1": 0.28,
+    "tinystories": 0.12,
+    "childes_late": 0.25
+   },
+   "empirical_shares": {
+    "aozora_g1": 0.2083,
+    "childes_late": 0.1667,
+    "school_g1": 0.3333,
+    "synth_dialogue": 0.0833,
+    "tinystories": 0.2083
+   },
+   "log": [
+    {
+     "global_step": 8,
+     "train": 9.0255,
+     "stage_val": 9.0309,
+     "val_by_source": {
+      "aozora_adult": 9.0321,
+      "aozora_g1": 9.0281,
+      "aozora_g2": 9.0278,
+      "aozora_g3": 9.0284,
+      "childes": 9.0314,
+      "epistemic_synth": 9.0357,
+      "grounded_epistemic": 9.0308,
+      "jawiki": 9.032,
+      "jmultiwoz": 9.0366,
+      "natural_epistemic": 9.0335,
+      "nucc": 9.0367,
+      "real_persona_chat": 9.041,
+      "school_g1": 9.0307,
+      "school_g2": 9.0314,
+      "school_g3": 9.0366,
+      "synth_dialogue": 9.0379,
+      "tinystories": 9.029,
+      "tinystories_ext": 9.0341
+     }
+    }
+   ]
+  },
+  {
+   "name": "g2",
+   "steps": 3,
+   "target_weights": {
+    "school_g2": 0.22,
+    "school_g1": 0.13,
+    "aozora_g2": 0.28,
+    "aozora_g1": 0.12,
+    "childes_late": 0.15,
+    "tinystories": 0.1
+   },
+   "empirical_shares": {
+    "aozora_g1": 0.0417,
+    "aozora_g2": 0.375,
+    "childes_late": 0.125,
+    "school_g1": 0.0833,
+    "school_g2": 0.2083,
+    "tinystories": 0.1667
+   },
+   "log": [
+    {
+     "global_step": 11,
+     "train": 9.0297,
+     "stage_val": 9.0284,
+     "val_by_source": {
+      "aozora_adult": 9.0315,
+      "aozora_g1": 9.0272,
+      "aozora_g2": 9.0269,
+      "aozora_g3": 9.0274,
+      "childes": 9.03,
+      "epistemic_synth": 9.0342,
+      "grounded_epistemic": 9.0287,
+      "jawiki": 9.0315,
+      "jmultiwoz": 9.0353,
+      "natural_epistemic": 9.0324,
+      "nucc": 9.035,
+      "real_persona_chat": 9.0398,
+      "school_g1": 9.029,
+      "school_g2": 9.0297,
+      "school_g3": 9.035,
+      "synth_dialogue": 9.0361,
+      "tinystories": 9.028,
+      "tinystories_ext": 9.0331
+     }
+    }
+   ]
+  },
+  {
+   "name": "g3",
+   "steps": 4,
+   "target_weights": {
+    "school_g3": 0.25,
+    "school_g2": 0.15,
+    "aozora_g3": 0.25,
+    "aozora_g2": 0.1,
+    "childes_late": 0.15,
+    "tinystories": 0.1
+   },
+   "empirical_shares": {
+    "aozora_g3": 0.2812,
+    "childes_late": 0.1562,
+    "school_g2": 0.125,
+    "school_g3": 0.3438,
+    "tinystories": 0.0938
+   },
+   "log": [
+    {
+     "global_step": 15,
+     "train": 9.032,
+     "stage_val": 9.0279,
+     "val_by_source": {
+      "aozora_adult": 9.0305,
+      "aozora_g1": 9.0257,
+      "aozora_g2": 9.0255,
+      "aozora_g3": 9.0257,
+      "childes": 9.0278,
+      "epistemic_synth": 9.0318,
+      "grounded_epistemic": 9.0255,
+      "jawiki": 9.0307,
+      "jmultiwoz": 9.033,
+      "natural_epistemic": 9.0305,
+      "nucc": 9.0324,
+      "real_persona_chat": 9.0379,
+      "school_g1": 9.0262,
+      "school_g2": 9.0268,
+      "school_g3": 9.0324,
+      "synth_dialogue": 9.0331,
+      "tinystories": 9.0263,
+      "tinystories_ext": 9.0315
+     }
+    }
+   ]
+  },
+  {
+   "name": "general_reading",
+   "steps": 9,
+   "target_weights": {
+    "jawiki": 0.35,
+    "aozora_adult": 0.25,
+    "tinystories_ext": 0.2,
+    "real_persona_chat": 0.12,
+    "school_g3": 0.08
+   },
+   "empirical_shares": {
+    "aozora_adult": 0.2222,
+    "jawiki": 0.3333,
+    "real_persona_chat": 0.1389,
+    "school_g3": 0.0972,
+    "tinystories_ext": 0.2083
+   },
+   "log": [
+    {
+     "global_step": 24,
+     "train": 9.0255,
+     "stage_val": 9.0285,
+     "val_by_source": {
+      "aozora_adult": 9.0276,
+      "aozora_g1": 9.0219,
+      "aozora_g2": 9.0219,
+      "aozora_g3": 9.0216,
+      "childes": 9.0235,
+      "epistemic_synth": 9.0264,
+      "grounded_epistemic": 9.0186,
+      "jawiki": 9.0284,
+      "jmultiwoz": 9.0279,
+      "natural_epistemic": 9.0262,
+      "nucc": 9.0262,
+      "real_persona_chat": 9.0335,
+      "school_g1": 9.0202,
+      "school_g2": 9.0205,
+      "school_g3": 9.0268,
+      "synth_dialogue": 9.0267,
+      "tinystories": 9.0221,
+      "tinystories_ext": 9.0275
+     }
+    }
+   ]
+  },
+  {
+   "name": "adult_dialogue",
+   "steps": 11,
+   "target_weights": {
+    "real_persona_chat": 0.42,
+    "jmultiwoz": 0.14,
+    "nucc": 0.11,
+    "school_g3": 0.05,
+    "natural_epistemic": 0.1,
+    "epistemic_synth": 0.03,
+    "jawiki": 0.1,
+    "aozora_adult": 0.05
+   },
+   "empirical_shares": {
+    "aozora_adult": 0.0568,
+    "epistemic_synth": 0.0568,
+    "jawiki": 0.1023,
+    "jmultiwoz": 0.1818,
+    "natural_epistemic": 0.1477,
+    "nucc": 0.1136,
+    "real_persona_chat": 0.2727,
+    "school_g3": 0.0682
+   },
+   "log": [
+    {
+     "global_step": 35,
+     "train": 9.0253,
+     "stage_val": 9.0235,
+     "val_by_source": {
+      "aozora_adult": 9.0236,
+      "aozora_g1": 9.017,
+      "aozora_g2": 9.0171,
+      "aozora_g3": 9.0161,
+      "childes": 9.0179,
+      "epistemic_synth": 9.0188,
+      "grounded_epistemic": 9.0094,
+      "jawiki": 9.025,
+      "jmultiwoz": 9.0206,
+      "natural_epistemic": 9.0201,
+      "nucc": 9.018,
+      "real_persona_chat": 9.0273,
+      "school_g1": 9.0127,
+      "school_g2": 9.0123,
+      "school_g3": 9.0193,
+      "synth_dialogue": 9.0187,
+      "tinystories": 9.0166,
+      "tinystories_ext": 9.0221
+     }
+    }
+   ]
+  }
+ ],
+ "sec": 12.9
+}

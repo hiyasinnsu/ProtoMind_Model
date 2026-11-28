@@ -1,0 +1,38 @@
+{
+ "version": "p6_retriever_v1",
+ "seed": 42,
+ "params": 673993,
+ "sec": 174.2,
+ "hist": [
+  {
+   "ep": 4,
+   "loss": 2.8053,
+   "score": 0.8383,
+   "peak_vram_gb": 0.117,
+   "macro_top3": 0.9453,
+   "pred_top3": 0.6328,
+   "relay_acc": 0.9453,
+   "relay_val_top2": 0.9688
+  },
+  {
+   "ep": 8,
+   "loss": 2.359,
+   "score": 0.8731,
+   "peak_vram_gb": 0.117,
+   "macro_top3": 0.9844,
+   "pred_top3": 0.6797,
+   "relay_acc": 0.9609,
+   "relay_val_top2": 0.9844
+  },
+  {
+   "ep": 12,
+   "loss": 2.2341,
+   "score": 0.8828,
+   "peak_vram_gb": 0.117,
+   "macro_top3": 0.9922,
+   "pred_top3": 0.6953,
+   "relay_acc": 0.9688,
+   "relay_val_top2": 0.9844
+  }
+ ]
+}

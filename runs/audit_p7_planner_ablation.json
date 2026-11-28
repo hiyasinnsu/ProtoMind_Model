@@ -1,0 +1,236 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "sd_note": "sample SD (ddof=1)",
+  "planner_on": {
+    "branch_id": {
+      "mean": 0.9361111111111112,
+      "sample_sd_ddof1": 0.017471868924179342
+    },
+    "branch_comp_ood": {
+      "mean": 0.8347222222222221,
+      "sample_sd_ddof1": 0.01935744425661991
+    },
+    "loop_id": {
+      "mean": 0.9881944444444445,
+      "sample_sd_ddof1": 0.02044782203379924
+    },
+    "loop_extrap_ood": {
+      "mean": 0.9812500000000001,
+      "sample_sd_ddof1": 0.012500000000000011
+    },
+    "plan_horizon_6_8": {
+      "mean": 0.9722222487131754,
+      "sample_sd_ddof1": 0.004811247654879188
+    },
+    "plan_macro_sub": {
+      "mean": 0.9666667183240255,
+      "sample_sd_ddof1": 0.016666680574425996
+    },
+    "plan_general_sub": {
+      "mean": 0.9777778387069702,
+      "sample_sd_ddof1": 0.009622529722516081
+    },
+    "plan_wp_calls": {
+      "mean": 1038.0,
+      "sample_sd_ddof1": 5.291502622129181
+    },
+    "plan_wp_graphs": {
+      "mean": 104064.0,
+      "sample_sd_ddof1": 677.3123356325352
+    },
+    "plan_sec": {
+      "mean": 157.89095740000872,
+      "sample_sd_ddof1": 4.372578884230172
+    },
+    "contra_reject": {
+      "mean": 1.0,
+      "sample_sd_ddof1": 0.0
+    }
+  },
+  "planner_off": {
+    "branch_id": {
+      "mean": 0.9472222222222223,
+      "sample_sd_ddof1": 0.00984544922135963
+    },
+    "branch_comp_ood": {
+      "mean": 0.8368055555555555,
+      "sample_sd_ddof1": 0.028892561198214893
+    },
+    "loop_id": {
+      "mean": 0.9881944444444445,
+      "sample_sd_ddof1": 0.02044782203379924
+    },
+    "loop_extrap_ood": {
+      "mean": 0.9812500000000001,
+      "sample_sd_ddof1": 0.012500000000000011
+    },
+    "plan_horizon_6_8": {
+      "mean": 0.9694444934527079,
+      "sample_sd_ddof1": 0.01734722397959482
+    },
+    "plan_macro_sub": {
+      "mean": 0.9777778387069702,
+      "sample_sd_ddof1": 0.009622529722516081
+    },
+    "plan_general_sub": {
+      "mean": 0.9611111680666605,
+      "sample_sd_ddof1": 0.02545875559511572
+    },
+    "plan_wp_calls": {
+      "mean": 1050.6666666666667,
+      "sample_sd_ddof1": 3.0550504633038935
+    },
+    "plan_wp_graphs": {
+      "mean": 105685.33333333333,
+      "sample_sd_ddof1": 391.0464593028983
+    },
+    "plan_sec": {
+      "mean": 158.80167676665587,
+      "sample_sd_ddof1": 3.1954267490741675
+    },
+    "contra_reject": {
+      "mean": 1.0,
+      "sample_sd_ddof1": 0.0
+    }
+  },
+  "delta_on_minus_off": {
+    "branch_id": {
+      "mean": -0.011111111111111072,
+      "sample_sd_ddof1": 0.007887372702500351
+    },
+    "branch_comp_ood": {
+      "mean": -0.002083333333333363,
+      "sample_sd_ddof1": 0.009547032697824693
+    },
+    "loop_id": {
+      "mean": 0.0,
+      "sample_sd_ddof1": 0.0
+    },
+    "loop_extrap_ood": {
+      "mean": 0.0,
+      "sample_sd_ddof1": 0.0
+    },
+    "plan_horizon_6_8": {
+      "mean": 0.0027777552604675293,
+      "sample_sd_ddof1": 0.020971769951873685
+    },
+    "plan_macro_sub": {
+      "mean": -0.011111120382944742,
+      "sample_sd_ddof1": 0.02545879461551522
+    },
+    "plan_general_sub": {
+      "mean": 0.01666667064030965,
+      "sample_sd_ddof1": 0.016666650772130254
+    },
+    "plan_wp_calls": {
+      "mean": -12.666666666666666,
+      "sample_sd_ddof1": 7.571877794400365
+    },
+    "plan_wp_graphs": {
+      "mean": -1621.3333333333333,
+      "sample_sd_ddof1": 969.2003576832467
+    },
+    "plan_sec": {
+      "mean": -0.9107193666471479,
+      "sample_sd_ddof1": 2.104613216832568
+    },
+    "contra_reject": {
+      "mean": 0.0,
+      "sample_sd_ddof1": 0.0
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "planner_on": {
+        "branch_id": 0.925,
+        "branch_comp_ood": 0.8291666666666667,
+        "loop_id": 1.0,
+        "loop_extrap_ood": 0.98125,
+        "plan_horizon_6_8": 0.9750000238418579,
+        "plan_macro_sub": 0.98333340883255,
+        "plan_general_sub": 0.9666666984558105,
+        "plan_wp_calls": 1036.0,
+        "plan_wp_graphs": 103808.0,
+        "plan_sec": 154.43316149996826,
+        "contra_reject": 1.0
+      },
+      "planner_off": {
+        "branch_id": 0.9395833333333333,
+        "branch_comp_ood": 0.8291666666666667,
+        "loop_id": 1.0,
+        "loop_extrap_ood": 0.98125,
+        "plan_horizon_6_8": 0.9500000476837158,
+        "plan_macro_sub": 0.9666666984558105,
+        "plan_general_sub": 0.9333333969116211,
+        "plan_wp_calls": 1054.0,
+        "plan_wp_graphs": 106112.0,
+        "plan_sec": 157.7702425000025,
+        "contra_reject": 1.0
+      }
+    },
+    {
+      "seed": 43,
+      "planner_on": {
+        "branch_id": 0.9270833333333334,
+        "branch_comp_ood": 0.81875,
+        "loop_id": 0.9645833333333333,
+        "loop_extrap_ood": 0.96875,
+        "plan_horizon_6_8": 0.9750000238418579,
+        "plan_macro_sub": 0.9666666984558105,
+        "plan_general_sub": 0.98333340883255,
+        "plan_wp_calls": 1034.0,
+        "plan_wp_graphs": 103552.0,
+        "plan_sec": 156.43360650003888,
+        "contra_reject": 1.0
+      },
+      "planner_off": {
+        "branch_id": 0.94375,
+        "branch_comp_ood": 0.8125,
+        "loop_id": 0.9645833333333333,
+        "loop_extrap_ood": 0.96875,
+        "plan_horizon_6_8": 0.9750000238418579,
+        "plan_macro_sub": 0.98333340883255,
+        "plan_general_sub": 0.9666666984558105,
+        "plan_wp_calls": 1050.0,
+        "plan_wp_graphs": 105600.0,
+        "plan_sec": 156.2493554999819,
+        "contra_reject": 1.0
+      }
+    },
+    {
+      "seed": 44,
+      "planner_on": {
+        "branch_id": 0.95625,
+        "branch_comp_ood": 0.85625,
+        "loop_id": 1.0,
+        "loop_extrap_ood": 0.99375,
+        "plan_horizon_6_8": 0.9666666984558105,
+        "plan_macro_sub": 0.9500000476837158,
+        "plan_general_sub": 0.98333340883255,
+        "plan_wp_calls": 1044.0,
+        "plan_wp_graphs": 104832.0,
+        "plan_sec": 162.80610420001904,
+        "contra_reject": 1.0
+      },
+      "planner_off": {
+        "branch_id": 0.9583333333333334,
+        "branch_comp_ood": 0.86875,
+        "loop_id": 1.0,
+        "loop_extrap_ood": 0.99375,
+        "plan_horizon_6_8": 0.98333340883255,
+        "plan_macro_sub": 0.98333340883255,
+        "plan_general_sub": 0.98333340883255,
+        "plan_wp_calls": 1048.0,
+        "plan_wp_graphs": 105344.0,
+        "plan_sec": 162.38543229998322,
+        "contra_reject": 1.0
+      }
+    }
+  ],
+  "elapsed_sec": 1954.8258566856384
+}

@@ -1,0 +1,1189 @@
+{
+  "utterances": [
+    {
+      "utt_id": "indep_000",
+      "style": "topic_ga",
+      "text": "りんごがあかい",
+      "gold_tokens": [
+        "りんご",
+        "が",
+        "あかい"
+      ],
+      "gold_slots": [
+        "りんご",
+        "あかい"
+      ]
+    },
+    {
+      "utt_id": "indep_001",
+      "style": "colloquial_tte",
+      "text": "りんごってすごくあかい",
+      "gold_tokens": [
+        "りんご",
+        "って",
+        "すごく",
+        "あかい"
+      ],
+      "gold_slots": [
+        "りんご",
+        "あかい"
+      ]
+    },
+    {
+      "utt_id": "indep_002",
+      "style": "inverted_cleft",
+      "text": "あかいのはりんご",
+      "gold_tokens": [
+        "あかい",
+        "の",
+        "は",
+        "りんご"
+      ],
+      "gold_slots": [
+        "あかい",
+        "りんご"
+      ]
+    },
+    {
+      "utt_id": "indep_003",
+      "style": "possessive_noun",
+      "text": "たなかさんのりんごはあかい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "りんご",
+        "は",
+        "あかい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "りんご",
+        "あかい"
+      ]
+    },
+    {
+      "utt_id": "indep_004",
+      "style": "relative_clause",
+      "text": "きのうみたりんごもあかい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "りんご",
+        "も",
+        "あかい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "りんご",
+        "あかい"
+      ]
+    },
+    {
+      "utt_id": "indep_005",
+      "style": "topic_ga",
+      "text": "みかんがあまい",
+      "gold_tokens": [
+        "みかん",
+        "が",
+        "あまい"
+      ],
+      "gold_slots": [
+        "みかん",
+        "あまい"
+      ]
+    },
+    {
+      "utt_id": "indep_006",
+      "style": "colloquial_tte",
+      "text": "みかんってすごくあまい",
+      "gold_tokens": [
+        "みかん",
+        "って",
+        "すごく",
+        "あまい"
+      ],
+      "gold_slots": [
+        "みかん",
+        "あまい"
+      ]
+    },
+    {
+      "utt_id": "indep_007",
+      "style": "inverted_cleft",
+      "text": "あまいのはみかん",
+      "gold_tokens": [
+        "あまい",
+        "の",
+        "は",
+        "みかん"
+      ],
+      "gold_slots": [
+        "あまい",
+        "みかん"
+      ]
+    },
+    {
+      "utt_id": "indep_008",
+      "style": "possessive_noun",
+      "text": "たなかさんのみかんはあまい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "みかん",
+        "は",
+        "あまい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "みかん",
+        "あまい"
+      ]
+    },
+    {
+      "utt_id": "indep_009",
+      "style": "relative_clause",
+      "text": "きのうみたみかんもあまい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "みかん",
+        "も",
+        "あまい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "みかん",
+        "あまい"
+      ]
+    },
+    {
+      "utt_id": "indep_010",
+      "style": "topic_ga",
+      "text": "くるまがおおきい",
+      "gold_tokens": [
+        "くるま",
+        "が",
+        "おおきい"
+      ],
+      "gold_slots": [
+        "くるま",
+        "おおきい"
+      ]
+    },
+    {
+      "utt_id": "indep_011",
+      "style": "colloquial_tte",
+      "text": "くるまってすごくおおきい",
+      "gold_tokens": [
+        "くるま",
+        "って",
+        "すごく",
+        "おおきい"
+      ],
+      "gold_slots": [
+        "くるま",
+        "おおきい"
+      ]
+    },
+    {
+      "utt_id": "indep_012",
+      "style": "inverted_cleft",
+      "text": "おおきいのはくるま",
+      "gold_tokens": [
+        "おおきい",
+        "の",
+        "は",
+        "くるま"
+      ],
+      "gold_slots": [
+        "おおきい",
+        "くるま"
+      ]
+    },
+    {
+      "utt_id": "indep_013",
+      "style": "possessive_noun",
+      "text": "たなかさんのくるまはおおきい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "くるま",
+        "は",
+        "おおきい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "くるま",
+        "おおきい"
+      ]
+    },
+    {
+      "utt_id": "indep_014",
+      "style": "relative_clause",
+      "text": "きのうみたくるまもおおきい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "くるま",
+        "も",
+        "おおきい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "くるま",
+        "おおきい"
+      ]
+    },
+    {
+      "utt_id": "indep_015",
+      "style": "topic_ga",
+      "text": "いぬがちいさい",
+      "gold_tokens": [
+        "いぬ",
+        "が",
+        "ちいさい"
+      ],
+      "gold_slots": [
+        "いぬ",
+        "ちいさい"
+      ]
+    },
+    {
+      "utt_id": "indep_016",
+      "style": "colloquial_tte",
+      "text": "いぬってすごくちいさい",
+      "gold_tokens": [
+        "いぬ",
+        "って",
+        "すごく",
+        "ちいさい"
+      ],
+      "gold_slots": [
+        "いぬ",
+        "ちいさい"
+      ]
+    },
+    {
+      "utt_id": "indep_017",
+      "style": "inverted_cleft",
+      "text": "ちいさいのはいぬ",
+      "gold_tokens": [
+        "ちいさい",
+        "の",
+        "は",
+        "いぬ"
+      ],
+      "gold_slots": [
+        "ちいさい",
+        "いぬ"
+      ]
+    },
+    {
+      "utt_id": "indep_018",
+      "style": "possessive_noun",
+      "text": "たなかさんのいぬはちいさい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "いぬ",
+        "は",
+        "ちいさい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "いぬ",
+        "ちいさい"
+      ]
+    },
+    {
+      "utt_id": "indep_019",
+      "style": "relative_clause",
+      "text": "きのうみたいぬもちいさい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "いぬ",
+        "も",
+        "ちいさい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "いぬ",
+        "ちいさい"
+      ]
+    },
+    {
+      "utt_id": "indep_020",
+      "style": "topic_ga",
+      "text": "とりがしろい",
+      "gold_tokens": [
+        "とり",
+        "が",
+        "しろい"
+      ],
+      "gold_slots": [
+        "とり",
+        "しろい"
+      ]
+    },
+    {
+      "utt_id": "indep_021",
+      "style": "colloquial_tte",
+      "text": "とりってすごくしろい",
+      "gold_tokens": [
+        "とり",
+        "って",
+        "すごく",
+        "しろい"
+      ],
+      "gold_slots": [
+        "とり",
+        "しろい"
+      ]
+    },
+    {
+      "utt_id": "indep_022",
+      "style": "inverted_cleft",
+      "text": "しろいのはとり",
+      "gold_tokens": [
+        "しろい",
+        "の",
+        "は",
+        "とり"
+      ],
+      "gold_slots": [
+        "しろい",
+        "とり"
+      ]
+    },
+    {
+      "utt_id": "indep_023",
+      "style": "possessive_noun",
+      "text": "たなかさんのとりはしろい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "とり",
+        "は",
+        "しろい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "とり",
+        "しろい"
+      ]
+    },
+    {
+      "utt_id": "indep_024",
+      "style": "relative_clause",
+      "text": "きのうみたとりもしろい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "とり",
+        "も",
+        "しろい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "とり",
+        "しろい"
+      ]
+    },
+    {
+      "utt_id": "indep_025",
+      "style": "topic_ga",
+      "text": "えんぴつがながい",
+      "gold_tokens": [
+        "えんぴつ",
+        "が",
+        "ながい"
+      ],
+      "gold_slots": [
+        "えんぴつ",
+        "ながい"
+      ]
+    },
+    {
+      "utt_id": "indep_026",
+      "style": "colloquial_tte",
+      "text": "えんぴつってすごくながい",
+      "gold_tokens": [
+        "えんぴつ",
+        "って",
+        "すごく",
+        "ながい"
+      ],
+      "gold_slots": [
+        "えんぴつ",
+        "ながい"
+      ]
+    },
+    {
+      "utt_id": "indep_027",
+      "style": "inverted_cleft",
+      "text": "ながいのはえんぴつ",
+      "gold_tokens": [
+        "ながい",
+        "の",
+        "は",
+        "えんぴつ"
+      ],
+      "gold_slots": [
+        "ながい",
+        "えんぴつ"
+      ]
+    },
+    {
+      "utt_id": "indep_028",
+      "style": "possessive_noun",
+      "text": "たなかさんのえんぴつはながい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "えんぴつ",
+        "は",
+        "ながい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "えんぴつ",
+        "ながい"
+      ]
+    },
+    {
+      "utt_id": "indep_029",
+      "style": "relative_clause",
+      "text": "きのうみたえんぴつもながい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "えんぴつ",
+        "も",
+        "ながい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "えんぴつ",
+        "ながい"
+      ]
+    },
+    {
+      "utt_id": "indep_030",
+      "style": "topic_ga",
+      "text": "はさみがかたい",
+      "gold_tokens": [
+        "はさみ",
+        "が",
+        "かたい"
+      ],
+      "gold_slots": [
+        "はさみ",
+        "かたい"
+      ]
+    },
+    {
+      "utt_id": "indep_031",
+      "style": "colloquial_tte",
+      "text": "はさみってすごくかたい",
+      "gold_tokens": [
+        "はさみ",
+        "って",
+        "すごく",
+        "かたい"
+      ],
+      "gold_slots": [
+        "はさみ",
+        "かたい"
+      ]
+    },
+    {
+      "utt_id": "indep_032",
+      "style": "inverted_cleft",
+      "text": "かたいのははさみ",
+      "gold_tokens": [
+        "かたい",
+        "の",
+        "は",
+        "はさみ"
+      ],
+      "gold_slots": [
+        "かたい",
+        "はさみ"
+      ]
+    },
+    {
+      "utt_id": "indep_033",
+      "style": "possessive_noun",
+      "text": "たなかさんのはさみはかたい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "はさみ",
+        "は",
+        "かたい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "はさみ",
+        "かたい"
+      ]
+    },
+    {
+      "utt_id": "indep_034",
+      "style": "relative_clause",
+      "text": "きのうみたはさみもかたい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "はさみ",
+        "も",
+        "かたい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "はさみ",
+        "かたい"
+      ]
+    },
+    {
+      "utt_id": "indep_035",
+      "style": "topic_ga",
+      "text": "ももがやわらかい",
+      "gold_tokens": [
+        "もも",
+        "が",
+        "やわらかい"
+      ],
+      "gold_slots": [
+        "もも",
+        "やわらかい"
+      ]
+    },
+    {
+      "utt_id": "indep_036",
+      "style": "colloquial_tte",
+      "text": "ももってすごくやわらかい",
+      "gold_tokens": [
+        "もも",
+        "って",
+        "すごく",
+        "やわらかい"
+      ],
+      "gold_slots": [
+        "もも",
+        "やわらかい"
+      ]
+    },
+    {
+      "utt_id": "indep_037",
+      "style": "inverted_cleft",
+      "text": "やわらかいのはもも",
+      "gold_tokens": [
+        "やわらかい",
+        "の",
+        "は",
+        "もも"
+      ],
+      "gold_slots": [
+        "やわらかい",
+        "もも"
+      ]
+    },
+    {
+      "utt_id": "indep_038",
+      "style": "possessive_noun",
+      "text": "たなかさんのももはやわらかい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "もも",
+        "は",
+        "やわらかい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "もも",
+        "やわらかい"
+      ]
+    },
+    {
+      "utt_id": "indep_039",
+      "style": "relative_clause",
+      "text": "きのうみたもももやわらかい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "もも",
+        "も",
+        "やわらかい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "もも",
+        "やわらかい"
+      ]
+    },
+    {
+      "utt_id": "indep_040",
+      "style": "topic_ga",
+      "text": "いちごがおいしい",
+      "gold_tokens": [
+        "いちご",
+        "が",
+        "おいしい"
+      ],
+      "gold_slots": [
+        "いちご",
+        "おいしい"
+      ]
+    },
+    {
+      "utt_id": "indep_041",
+      "style": "colloquial_tte",
+      "text": "いちごってすごくおいしい",
+      "gold_tokens": [
+        "いちご",
+        "って",
+        "すごく",
+        "おいしい"
+      ],
+      "gold_slots": [
+        "いちご",
+        "おいしい"
+      ]
+    },
+    {
+      "utt_id": "indep_042",
+      "style": "inverted_cleft",
+      "text": "おいしいのはいちご",
+      "gold_tokens": [
+        "おいしい",
+        "の",
+        "は",
+        "いちご"
+      ],
+      "gold_slots": [
+        "おいしい",
+        "いちご"
+      ]
+    },
+    {
+      "utt_id": "indep_043",
+      "style": "possessive_noun",
+      "text": "たなかさんのいちごはおいしい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "いちご",
+        "は",
+        "おいしい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "いちご",
+        "おいしい"
+      ]
+    },
+    {
+      "utt_id": "indep_044",
+      "style": "relative_clause",
+      "text": "きのうみたいちごもおいしい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "いちご",
+        "も",
+        "おいしい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "いちご",
+        "おいしい"
+      ]
+    },
+    {
+      "utt_id": "indep_045",
+      "style": "topic_ga",
+      "text": "でんしゃがながい",
+      "gold_tokens": [
+        "でんしゃ",
+        "が",
+        "ながい"
+      ],
+      "gold_slots": [
+        "でんしゃ",
+        "ながい"
+      ]
+    },
+    {
+      "utt_id": "indep_046",
+      "style": "colloquial_tte",
+      "text": "でんしゃってすごくながい",
+      "gold_tokens": [
+        "でんしゃ",
+        "って",
+        "すごく",
+        "ながい"
+      ],
+      "gold_slots": [
+        "でんしゃ",
+        "ながい"
+      ]
+    },
+    {
+      "utt_id": "indep_047",
+      "style": "inverted_cleft",
+      "text": "ながいのはでんしゃ",
+      "gold_tokens": [
+        "ながい",
+        "の",
+        "は",
+        "でんしゃ"
+      ],
+      "gold_slots": [
+        "ながい",
+        "でんしゃ"
+      ]
+    },
+    {
+      "utt_id": "indep_048",
+      "style": "possessive_noun",
+      "text": "たなかさんのでんしゃはながい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "でんしゃ",
+        "は",
+        "ながい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "でんしゃ",
+        "ながい"
+      ]
+    },
+    {
+      "utt_id": "indep_049",
+      "style": "relative_clause",
+      "text": "きのうみたでんしゃもながい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "でんしゃ",
+        "も",
+        "ながい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "でんしゃ",
+        "ながい"
+      ]
+    },
+    {
+      "utt_id": "indep_050",
+      "style": "topic_ga",
+      "text": "ぶどうがあまい",
+      "gold_tokens": [
+        "ぶどう",
+        "が",
+        "あまい"
+      ],
+      "gold_slots": [
+        "ぶどう",
+        "あまい"
+      ]
+    },
+    {
+      "utt_id": "indep_051",
+      "style": "colloquial_tte",
+      "text": "ぶどうってすごくあまい",
+      "gold_tokens": [
+        "ぶどう",
+        "って",
+        "すごく",
+        "あまい"
+      ],
+      "gold_slots": [
+        "ぶどう",
+        "あまい"
+      ]
+    },
+    {
+      "utt_id": "indep_052",
+      "style": "inverted_cleft",
+      "text": "あまいのはぶどう",
+      "gold_tokens": [
+        "あまい",
+        "の",
+        "は",
+        "ぶどう"
+      ],
+      "gold_slots": [
+        "あまい",
+        "ぶどう"
+      ]
+    },
+    {
+      "utt_id": "indep_053",
+      "style": "possessive_noun",
+      "text": "たなかさんのぶどうはあまい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "ぶどう",
+        "は",
+        "あまい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "ぶどう",
+        "あまい"
+      ]
+    },
+    {
+      "utt_id": "indep_054",
+      "style": "relative_clause",
+      "text": "きのうみたぶどうもあまい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "ぶどう",
+        "も",
+        "あまい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "ぶどう",
+        "あまい"
+      ]
+    },
+    {
+      "utt_id": "indep_055",
+      "style": "topic_ga",
+      "text": "とまとがまるい",
+      "gold_tokens": [
+        "とまと",
+        "が",
+        "まるい"
+      ],
+      "gold_slots": [
+        "とまと",
+        "まるい"
+      ]
+    },
+    {
+      "utt_id": "indep_056",
+      "style": "colloquial_tte",
+      "text": "とまとってすごくまるい",
+      "gold_tokens": [
+        "とまと",
+        "って",
+        "すごく",
+        "まるい"
+      ],
+      "gold_slots": [
+        "とまと",
+        "まるい"
+      ]
+    },
+    {
+      "utt_id": "indep_057",
+      "style": "inverted_cleft",
+      "text": "まるいのはとまと",
+      "gold_tokens": [
+        "まるい",
+        "の",
+        "は",
+        "とまと"
+      ],
+      "gold_slots": [
+        "まるい",
+        "とまと"
+      ]
+    },
+    {
+      "utt_id": "indep_058",
+      "style": "possessive_noun",
+      "text": "たなかさんのとまとはまるい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "とまと",
+        "は",
+        "まるい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "とまと",
+        "まるい"
+      ]
+    },
+    {
+      "utt_id": "indep_059",
+      "style": "relative_clause",
+      "text": "きのうみたとまともまるい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "とまと",
+        "も",
+        "まるい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "とまと",
+        "まるい"
+      ]
+    },
+    {
+      "utt_id": "indep_060",
+      "style": "topic_ga",
+      "text": "ふねがしろい",
+      "gold_tokens": [
+        "ふね",
+        "が",
+        "しろい"
+      ],
+      "gold_slots": [
+        "ふね",
+        "しろい"
+      ]
+    },
+    {
+      "utt_id": "indep_061",
+      "style": "colloquial_tte",
+      "text": "ふねってすごくしろい",
+      "gold_tokens": [
+        "ふね",
+        "って",
+        "すごく",
+        "しろい"
+      ],
+      "gold_slots": [
+        "ふね",
+        "しろい"
+      ]
+    },
+    {
+      "utt_id": "indep_062",
+      "style": "inverted_cleft",
+      "text": "しろいのはふね",
+      "gold_tokens": [
+        "しろい",
+        "の",
+        "は",
+        "ふね"
+      ],
+      "gold_slots": [
+        "しろい",
+        "ふね"
+      ]
+    },
+    {
+      "utt_id": "indep_063",
+      "style": "possessive_noun",
+      "text": "たなかさんのふねはしろい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "ふね",
+        "は",
+        "しろい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "ふね",
+        "しろい"
+      ]
+    },
+    {
+      "utt_id": "indep_064",
+      "style": "relative_clause",
+      "text": "きのうみたふねもしろい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "ふね",
+        "も",
+        "しろい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "ふね",
+        "しろい"
+      ]
+    },
+    {
+      "utt_id": "indep_065",
+      "style": "topic_ga",
+      "text": "うさぎがやわらかい",
+      "gold_tokens": [
+        "うさぎ",
+        "が",
+        "やわらかい"
+      ],
+      "gold_slots": [
+        "うさぎ",
+        "やわらかい"
+      ]
+    },
+    {
+      "utt_id": "indep_066",
+      "style": "colloquial_tte",
+      "text": "うさぎってすごくやわらかい",
+      "gold_tokens": [
+        "うさぎ",
+        "って",
+        "すごく",
+        "やわらかい"
+      ],
+      "gold_slots": [
+        "うさぎ",
+        "やわらかい"
+      ]
+    },
+    {
+      "utt_id": "indep_067",
+      "style": "inverted_cleft",
+      "text": "やわらかいのはうさぎ",
+      "gold_tokens": [
+        "やわらかい",
+        "の",
+        "は",
+        "うさぎ"
+      ],
+      "gold_slots": [
+        "やわらかい",
+        "うさぎ"
+      ]
+    },
+    {
+      "utt_id": "indep_068",
+      "style": "possessive_noun",
+      "text": "たなかさんのうさぎはやわらかい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "うさぎ",
+        "は",
+        "やわらかい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "うさぎ",
+        "やわらかい"
+      ]
+    },
+    {
+      "utt_id": "indep_069",
+      "style": "relative_clause",
+      "text": "きのうみたうさぎもやわらかい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "うさぎ",
+        "も",
+        "やわらかい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "うさぎ",
+        "やわらかい"
+      ]
+    },
+    {
+      "utt_id": "indep_070",
+      "style": "topic_ga",
+      "text": "こっぷがつめたい",
+      "gold_tokens": [
+        "こっぷ",
+        "が",
+        "つめたい"
+      ],
+      "gold_slots": [
+        "こっぷ",
+        "つめたい"
+      ]
+    },
+    {
+      "utt_id": "indep_071",
+      "style": "colloquial_tte",
+      "text": "こっぷってすごくつめたい",
+      "gold_tokens": [
+        "こっぷ",
+        "って",
+        "すごく",
+        "つめたい"
+      ],
+      "gold_slots": [
+        "こっぷ",
+        "つめたい"
+      ]
+    },
+    {
+      "utt_id": "indep_072",
+      "style": "inverted_cleft",
+      "text": "つめたいのはこっぷ",
+      "gold_tokens": [
+        "つめたい",
+        "の",
+        "は",
+        "こっぷ"
+      ],
+      "gold_slots": [
+        "つめたい",
+        "こっぷ"
+      ]
+    },
+    {
+      "utt_id": "indep_073",
+      "style": "possessive_noun",
+      "text": "たなかさんのこっぷはつめたい",
+      "gold_tokens": [
+        "たなか",
+        "さん",
+        "の",
+        "こっぷ",
+        "は",
+        "つめたい"
+      ],
+      "gold_slots": [
+        "たなか",
+        "こっぷ",
+        "つめたい"
+      ]
+    },
+    {
+      "utt_id": "indep_074",
+      "style": "relative_clause",
+      "text": "きのうみたこっぷもつめたい",
+      "gold_tokens": [
+        "きのう",
+        "みた",
+        "こっぷ",
+        "も",
+        "つめたい"
+      ],
+      "gold_slots": [
+        "きのう",
+        "こっぷ",
+        "つめたい"
+      ]
+    }
+  ]
+}

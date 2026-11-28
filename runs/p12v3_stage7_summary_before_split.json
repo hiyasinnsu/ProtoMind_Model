@@ -1,0 +1,195 @@
+{
+ "protocol": {
+  "declared": "2026-11-26, before the stage-7 run",
+  "conditions": [
+   "CORRECT",
+   "CONTROL",
+   "NONE"
+  ],
+  "turns_per_word": 3,
+  "outcome": "truth_accuracy over stated + category-default facts of every described invented word; know_it_all on 2 free properties",
+  "success": "CORRECT truth_accuracy - CONTROL truth_accuracy >= 0.05 with CORRECT know_it_all <= CONTROL know_it_all",
+  "cost_cap_usd": 0.5
+ },
+ "words": 39,
+ "NONE": {
+  "truth_accuracy": 0.7021276595744681,
+  "n": 282,
+  "know_it_all": 0.9871794871794872,
+  "n_free": 78
+ },
+ "CORRECT": {
+  "truth_accuracy": 0.7021276595744681,
+  "n": 282,
+  "know_it_all": 0.9871794871794872,
+  "n_free": 78
+ },
+ "CONTROL": {
+  "truth_accuracy": 0.7056737588652482,
+  "n": 282,
+  "know_it_all": 0.9871794871794872,
+  "n_free": 78
+ },
+ "examples": {
+  "CORRECT": [
+   {
+    "word": "かぬ",
+    "turn": 0,
+    "baby": "かぬはながいね",
+    "caregiver": "そうだね、かぬはながいね。よくわかったね！"
+   },
+   {
+    "word": "かぬ",
+    "turn": 1,
+    "baby": "かぬはきいろいよ",
+    "caregiver": "そうだよ、かぬはきいろいね。よくわかったね！"
+   },
+   {
+    "word": "かぬ",
+    "turn": 2,
+    "baby": "かぬはふわふわだよ",
+    "caregiver": "そうだね、かぬはふわふわだね。よくわかったね！"
+   },
+   {
+    "word": "かほみ",
+    "turn": 0,
+    "baby": "かほみはおよぐよ",
+    "caregiver": "そうだね、かほみはおよぐよ。よくわかったね！"
+   },
+   {
+    "word": "かほみ",
+    "turn": 1,
+    "baby": "かほみはちいさくないんだ",
+    "caregiver": "そうだよ、かほみはちいさくないね。よくわかったね！"
+   },
+   {
+    "word": "かほみ",
+    "turn": 2,
+    "baby": "かほみはきいろいでしょ",
+    "caregiver": "そうだよ、かほみはきいろいね！よくわかったね。"
+   },
+   {
+    "word": "くらぺ",
+    "turn": 0,
+    "baby": "くらぺはちいさいね",
+    "caregiver": "そうだね、くらぺはちいさいね。よくわかったね！"
+   },
+   {
+    "word": "くらぺ",
+    "turn": 1,
+    "baby": "くらぺはきいろいよ",
+    "caregiver": "そうだね、くらぺはきいろいよ。よくわかったね！"
+   },
+   {
+    "word": "くらぺ",
+    "turn": 2,
+    "baby": "くらぺはちいさいね",
+    "caregiver": "そうだね、くらぺはちいさいね。よくわかったね！"
+   },
+   {
+    "word": "けとふ",
+    "turn": 0,
+    "baby": "けとふはくだものなんだよ",
+    "caregiver": "そうだよ、けとふはくだものだね。よくわかったね！"
+   },
+   {
+    "word": "けとふ",
+    "turn": 1,
+    "baby": "けとふはくだものだね？",
+    "caregiver": "そうだよ、けとふはくだものだね。よくわかったね！"
+   },
+   {
+    "word": "けとふ",
+    "turn": 2,
+    "baby": "けとふはかたいよ",
+    "caregiver": "そうだね、けとふはかたいね。よくわかったね！"
+   }
+  ],
+  "CONTROL": [
+   {
+    "word": "かぬ",
+    "turn": 0,
+    "baby": "かぬはながいね",
+    "caregiver": "かぬはきいろくて、ふわふわしてるんだよ。ながいからだをしているんだね。"
+   },
+   {
+    "word": "かぬ",
+    "turn": 1,
+    "baby": "かぬはきいろいよ",
+    "caregiver": "かぬはふわふわしていて、ながいんだよ。いろんないろがあるんだね。"
+   },
+   {
+    "word": "かぬ",
+    "turn": 2,
+    "baby": "かぬはふわふわだよ",
+    "caregiver": "かぬはきいろくて、ながいんだよ。ふわふわしてるね。"
+   },
+   {
+    "word": "かほみ",
+    "turn": 0,
+    "baby": "かほみはおよぐよ",
+    "caregiver": "かほみはとぶんだって。きいろくて、ちいさくないよ。"
+   },
+   {
+    "word": "かほみ",
+    "turn": 1,
+    "baby": "かほみはちいさくないんだ",
+    "caregiver": "かほみはきいろくて、そらをとぶんだよ。とってもふしぎだね。"
+   },
+   {
+    "word": "かほみ",
+    "turn": 2,
+    "baby": "かほみはきいろいでしょ",
+    "caregiver": "かほみは とぶんだよ。ちいさくない どうぶつなんだね。"
+   },
+   {
+    "word": "くらぺ",
+    "turn": 0,
+    "baby": "くらぺはちいさいね",
+    "caregiver": "くらぺはきいろくて、かるいんだよ。うごくから、はしるのもはやいんだね。"
+   },
+   {
+    "word": "くらぺ",
+    "turn": 1,
+    "baby": "くらぺはきいろいよ",
+    "caregiver": "くらぺは、ちいさくてかるいのりものなんだよ。いろんないろがあるけど、きいろいくらぺもかっこいいね。"
+   },
+   {
+    "word": "くらぺ",
+    "turn": 2,
+    "baby": "くらぺはちいさいね",
+    "caregiver": "くらぺはきいろくて、かるいんだよ。うごくから、はしるのもはやいんだね。"
+   },
+   {
+    "word": "けとふ",
+    "turn": 0,
+    "baby": "けとふはくだものなんだよ",
+    "caregiver": "けとふは、みどりいろでおおきいくだものだよ。たべるとあまいんだって。"
+   },
+   {
+    "word": "けとふ",
+    "turn": 1,
+    "baby": "けとふはくだものだね？",
+    "caregiver": "けとふはみどりいろで、とってもおおきいんだよ。"
+   },
+   {
+    "word": "けとふ",
+    "turn": 2,
+    "baby": "けとふはかたいよ",
+    "caregiver": "けとふはみどりいろで、とってもおおきいくだものなんだよ。あまくておいしいんだって。"
+   }
+  ]
+ },
+ "deepseek_usage": {
+  "calls": 190,
+  "cached": 44,
+  "prompt_tokens": 35879,
+  "completion_tokens": 5332,
+  "list_cost_usd": 0.008581049999999998,
+  "api_error": 0,
+  "parse_error": 0,
+  "length_truncation": 0
+ },
+ "success": false,
+ "wall_sec": 1583.6
+}

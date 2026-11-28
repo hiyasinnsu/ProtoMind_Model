@@ -1,0 +1,18 @@
+{
+  "tau_contra": 1.0,
+  "tau_confirm": 0.85,
+  "min_indep_ctx": 3,
+  "tau_noise": 0.85,
+  "tau_new": 0.65,
+  "tau_split": 1.6,
+  "tau_indep": 0.6,
+  "tau_poly": 0.78,
+  "delta_poly": 0.35,
+  "eps_ear": 0.08,
+  "beta_compat": 1.35,
+  "gamma_conflict": 1.8,
+  "gamma_sys_conflict": 4.2,
+  "pi_new": 0.12,
+  "alpha_new": 0.64,
+  "schema_smooth_thresh": 0.35
+}

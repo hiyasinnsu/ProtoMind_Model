@@ -1,0 +1,70 @@
+{
+ "mode": "stage4_dialogue",
+ "init_from": "runs/smoke_v2_s2",
+ "data_dir": "runs/smoke_v2_data",
+ "steps": 20,
+ "batch": 8,
+ "grad_accum": 1,
+ "lr": 0.0002,
+ "mix_weights": {
+  "real_persona_chat": 0.35,
+  "jmultiwoz": 0.15,
+  "nucc": 0.13,
+  "school_g3": 0.05,
+  "school_g2": 0.03,
+  "school_g1": 0.02,
+  "synth_dialogue": 0.02,
+  "natural_epistemic": 0.17,
+  "epistemic_synth": 0.05,
+  "grounded_epistemic": 0.03
+ },
+ "device": "NVIDIA GeForce GTX 1660 SUPER",
+ "bf16": false,
+ "sec": 33.9,
+ "train_counts": {
+  "epistemic_synth": 120,
+  "grounded_epistemic": 69,
+  "jmultiwoz": 213,
+  "natural_epistemic": 155,
+  "nucc": 132,
+  "real_persona_chat": 216,
+  "school_g1": 142,
+  "school_g2": 152,
+  "school_g3": 146,
+  "synth_dialogue": 140
+ },
+ "val_counts": {
+  "epistemic_synth": 121,
+  "grounded_epistemic": 66,
+  "jmultiwoz": 213,
+  "natural_epistemic": 154,
+  "nucc": 157,
+  "real_persona_chat": 216,
+  "school_g1": 146,
+  "school_g2": 146,
+  "school_g3": 152,
+  "synth_dialogue": 149
+ },
+ "log": [
+  {
+   "step": 20,
+   "train_lm": 9.0248,
+   "train_ws": 3.1286,
+   "val_with_history": 9.0101,
+   "val_thought_only": 9.0092,
+   "counterfactual_logit_diff": 0.00676,
+   "val_by_source": {
+    "epistemic_synth": 8.9989,
+    "grounded_epistemic": 8.9897,
+    "jmultiwoz": 9.0229,
+    "natural_epistemic": 9.0306,
+    "nucc": 8.9868,
+    "real_persona_chat": 9.0296,
+    "school_g1": 8.9938,
+    "school_g2": 8.9775,
+    "school_g3": 9.0117,
+    "synth_dialogue": 9.0073
+   }
+  }
+ ]
+}

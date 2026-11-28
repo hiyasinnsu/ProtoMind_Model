@@ -1,0 +1,165 @@
+{
+  "tau_contra": {
+    "0.8": {
+      "alias_convergence_rate": 1.0,
+      "contradiction_recall": 1.0,
+      "noncontra_fpr": 0.0,
+      "surface_selection_acc": 0.95
+    },
+    "1.0": {
+      "alias_convergence_rate": 1.0,
+      "contradiction_recall": 1.0,
+      "noncontra_fpr": 0.0,
+      "surface_selection_acc": 0.95
+    },
+    "1.2": {
+      "alias_convergence_rate": 1.0,
+      "contradiction_recall": 1.0,
+      "noncontra_fpr": 0.0,
+      "surface_selection_acc": 0.95
+    }
+  },
+  "tau_confirm": {
+    "0.765": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    },
+    "0.85": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    },
+    "0.935": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 0.8888888888888888,
+      "novel_split_acc": 0.8958333333333334
+    }
+  },
+  "tau_new": {
+    "0.52": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    },
+    "0.65": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    },
+    "0.78": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    }
+  },
+  "tau_split": {
+    "0.98": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.22916666666666666
+    },
+    "1.6": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    },
+    "1.92": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    }
+  },
+  "tau_noise": {
+    "0.68": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    },
+    "0.85": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    },
+    "1.02": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    }
+  },
+  "tau_poly": {
+    "0.663": {
+      "fruit_resolved": 1.0,
+      "neutral_ambig": 1.0
+    },
+    "0.78": {
+      "fruit_resolved": 1.0,
+      "neutral_ambig": 1.0
+    },
+    "0.897": {
+      "fruit_resolved": 1.0,
+      "neutral_ambig": 1.0
+    }
+  },
+  "delta_poly": {
+    "0.28": {
+      "fruit_resolved": 1.0,
+      "neutral_ambig": 1.0
+    },
+    "0.35": {
+      "fruit_resolved": 1.0,
+      "neutral_ambig": 1.0
+    },
+    "0.42": {
+      "fruit_resolved": 1.0,
+      "neutral_ambig": 1.0
+    }
+  },
+  "eps_ear": {
+    "0.064": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    },
+    "0.08": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    },
+    "0.096": {
+      "smooth_vs_clarify_acc": 0.95,
+      "eig_question_acc": 1.0,
+      "turn1_overconf_rate": 0.0,
+      "alias_promotion_acc": 1.0,
+      "novel_split_acc": 0.8958333333333334
+    }
+  }
+}

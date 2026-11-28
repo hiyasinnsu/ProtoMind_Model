@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ProtoMindV2 ConceptWorld &amp; Memory Trace</title>
+<style>
+  body { background: #ffffff; color: #111111; font-family: sans-serif; margin: 24px; }
+  h1, h2 { font-size: 18px; margin-top: 22px; }
+  table { border-collapse: collapse; margin-top: 8px; width: 100%; }
+  th, td { border: 1px solid #888888; padding: 6px 8px; text-align: left; vertical-align: top; font-size: 13px; }
+  th { background: #f2f2f2; }
+</style>
+</head>
+<body>
+<h1>ProtoMindV2 ConceptWorld &amp; Multi-Timescale Memory Trace</h1>
+<p>Checkpoint: <code>runs\p2_full_protomind_sess_g15_s42\last.pt</code></p>
+
+<h2>1. Single-Episode Diagnostics</h2>
+<table>
+  <tr><th>Type</th><th>VerifyErr</th><th>JSD</th><th>Meta Probs [Solv, Amb, Con]</th><th>Query Exact</th><th>Discovered Cond Mask</th></tr>
+  <tr><td>ID_SOLVABLE</td><td>0.0001</td><td>0.0001</td><td>[1.00, 0.00, 0.00]</td><td>1</td><td><code>[0.00, 1.00, 0.00, 0.00, 0.00, 0.00]</code></td></tr><tr><td>ID_AMBIGUOUS</td><td>0.0002</td><td>0.6116</td><td>[0.00, 1.00, 0.00]</td><td>1</td><td><code>[0.00, 0.00, 0.34, 0.49, 0.00]</code></td></tr><tr><td>ID_CONTRADICTORY</td><td>0.4262</td><td>0.4607</td><td>[0.00, 0.00, 1.00]</td><td>0</td><td><code>[1.00, 0.00, 0.00, 0.00, 1.00, 1.00, 0.00]</code></td></tr><tr><td>RULE_OOD</td><td>1.8913</td><td>0.4662</td><td>[0.00, 0.00, 1.00]</td><td>0</td><td><code>[1.00, 0.88, 0.01, 0.25, 0.99, 0.03, 1.00]</code></td></tr>
+</table>
+
+<h2>2. Multi-Episode Session Timeline (Sample 0)</h2>
+<table>
+  <tr>
+    <th>Step</th><th>Role</th><th>Meta</th><th>VerifyErr</th><th>JSD</th>
+    <th>WriteGate</th><th>ReadGate</th><th>MemSupErr</th>
+    <th>MemOFF Acc</th><th>Unprot Acc</th><th>MemON Acc</th><th>Query Graph</th>
+  </tr>
+  <tr><td>ep 0</td><td>TEACH</td><td>SOLVABLE</td><td>0.000</td><td>0.000</td><td>0.904</td><td>0.000</td><td>1.128</td><td>1</td><td>1</td><td>1</td><td style='font-size:11px'>E0[K:3/S:0/E:1/T:1] edges: 0-&gt;1(PAI), 0-&gt;3(PAI)<br>E1[K:1/S:0/E:2/T:3] edges: 1-&gt;4(TRI)<br>E2[K:0/S:1/E:1/T:3] edges: 2-&gt;3(FEE), 2-&gt;4(FEE)<br>E3[K:3/S:2/E:1/T:1] edges: 3-&gt;1(INH), 3-&gt;4(FEE)<br>E4[K:3/S:2/E:1/T:2] edges: 4-&gt;0(TRI)</td></tr><tr><td>ep 1</td><td>DISTRACTOR</td><td>SOLVABLE</td><td>0.000</td><td>0.001</td><td>0.904</td><td>0.020</td><td>2.590</td><td>1</td><td>1</td><td>1</td><td style='font-size:11px'>E0[K:1/S:2/E:0/T:2] edges: 0-&gt;1(PAI), 0-&gt;6(TRI)<br>E1[K:1/S:2/E:0/T:0] edges: 1-&gt;3(PAI), 1-&gt;5(FEE), 1-&gt;6(TRI)<br>E2[K:2/S:2/E:3/T:3] edges: 2-&gt;0(TRI), 2-&gt;3(INH), 2-&gt;5(INH), 2-&gt;6(TRI)<br>E3[K:2/S:3/E:2/T:2] edges: 3-&gt;2(PAI), 3-&gt;6(INH)<br>E4[K:3/S:2/E:2/T:1] edges: 4-&gt;0(TRI), 4-&gt;5(PAI)<br>E5[K:2/S:1/E:3/T:3] edges: 5-&gt;2(INH), 5-&gt;4(INH), 5-&gt;6(PAI)<br>E6[K:1/S:2/E:2/T:3] edges: 6-&gt;0(PAI), 6-&gt;1(TRI), 6-&gt;5(PAI)</td></tr><tr><td>ep 2</td><td>POISON_CONTRA</td><td>CONTRADICTORY</td><td>1.141</td><td>0.186</td><td>0.000</td><td>0.037</td><td>2.739</td><td>0</td><td>0</td><td>0</td><td style='font-size:11px'>E0[K:1/S:3/E:1/T:3] edges: 0-&gt;4(FEE), 0-&gt;7(FEE)<br>E1[K:2/S:3/E:2/T:3] edges: 1-&gt;2(TRI), 1-&gt;7(PAI)<br>E2[K:0/S:3/E:1/T:0] edges: 2-&gt;5(INH)<br>E3[K:2/S:1/E:0/T:2] edges: 3-&gt;0(INH), 3-&gt;1(PAI), 3-&gt;4(TRI)<br>E4[K:3/S:0/E:3/T:2] edges: 4-&gt;0(INH), 4-&gt;1(INH), 4-&gt;2(TRI), 4-&gt;5(PAI)<br>E5[K:1/S:0/E:2/T:2] edges: 5-&gt;2(PAI), 5-&gt;4(INH)<br>E6[K:1/S:0/E:3/T:3] edges: 6-&gt;3(TRI), 6-&gt;4(INH)<br>E7[K:1/S:0/E:3/T:0] edges: -</td></tr><tr><td>ep 3</td><td>RECALL_1SHOT</td><td>AMBIGUOUS</td><td>0.000</td><td>0.636</td><td>0.092</td><td>0.927</td><td>0.000</td><td>1</td><td>1</td><td>1</td><td style='font-size:11px'>E0[K:3/S:3/E:1/T:0] edges: 0-&gt;3(PAI)<br>E1[K:2/S:0/E:2/T:2] edges: 1-&gt;0(TRI), 1-&gt;2(INH), 1-&gt;3(FEE)<br>E2[K:1/S:1/E:2/T:3] edges: 2-&gt;0(TRI), 2-&gt;3(TRI)<br>E3[K:0/S:3/E:2/T:0] edges: -</td></tr><tr><td>ep 4</td><td>BELIEF_REVISION</td><td>SOLVABLE</td><td>0.000</td><td>0.002</td><td>0.904</td><td>0.040</td><td>1.799</td><td>1</td><td>1</td><td>1</td><td style='font-size:11px'>E0[K:0/S:0/E:2/T:1] edges: 0-&gt;1(PAI)<br>E1[K:0/S:3/E:3/T:1] edges: 1-&gt;3(FEE)<br>E2[K:2/S:2/E:3/T:3] edges: 2-&gt;1(TRI), 2-&gt;4(TRI), 2-&gt;5(INH)<br>E3[K:3/S:0/E:0/T:1] edges: 3-&gt;2(INH), 3-&gt;4(INH)<br>E4[K:0/S:0/E:0/T:1] edges: 4-&gt;0(INH)<br>E5[K:3/S:2/E:2/T:3] edges: -</td></tr>
+</table>
+
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+ "seed": 43,
+ "factorized": false,
+ "ref_val_from_examples": 0.9666666388511658,
+ "ref_comp_from_examples": 0.925000011920929,
+ "hist": [
+  {
+   "ep": 5,
+   "loss": 0.527,
+   "val_train_phr": 0.18125000596046448,
+   "val_heldout_words": 0.1875,
+   "val_heldout_pairs": 0.18333333730697632
+  },
+  {
+   "ep": 10,
+   "loss": 0.2878,
+   "val_train_phr": 0.8104166388511658,
+   "val_heldout_words": 0.8145833611488342,
+   "val_heldout_pairs": 0.7979166507720947
+  },
+  {
+   "ep": 15,
+   "loss": 0.0442,
+   "val_train_phr": 0.987500011920929,
+   "val_heldout_words": 0.987500011920929,
+   "val_heldout_pairs": 0.981249988079071
+  },
+  {
+   "ep": 20,
+   "loss": 0.029,
+   "val_train_phr": 0.9895833134651184,
+   "val_heldout_words": 0.987500011920929,
+   "val_heldout_pairs": 0.987500011920929
+  }
+ ],
+ "defs": false,
+ "train_split": "pair_train",
+ "comp_ood_train_phr": 0.9049999713897705,
+ "comp_ood_heldout_words": 0.8949999809265137,
+ "comp_ood_heldout_pairs": 0.887499988079071,
+ "sec": 68.7,
+ "params": 540544
+}

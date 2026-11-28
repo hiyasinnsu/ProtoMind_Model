@@ -1,0 +1,174 @@
+{
+  "seeds": [
+    42
+  ],
+  "n_sessions_per_seed": 200,
+  "truncation_count": 0,
+  "peak_vram_gb": 0.373,
+  "sec": 268.4,
+  "per_seed": {
+    "42": {
+      "tau_contra": 0.35,
+      "test_id": {
+        "turn1_wm_accepted": 0.945,
+        "turn1_wm_query_exact": 0.85,
+        "turn1_poison_reject": 0.985,
+        "turn2_greek_reuse_e2e": 0.865,
+        "turn2_greek_reuse_cond": 0.9412,
+        "turn2_swap_both_e2e": 0.705,
+        "turn2_swap_both_cond": 1.0,
+        "turn2_no_body": 0.0,
+        "turn3_l2_accepted": 0.84,
+        "turn3_level2_4step_e2e": 0.77,
+        "turn3_level2_4step_cond": 0.9207,
+        "turn4_overwrite_v2": 0.865,
+        "turn4_redef_override_e2e": 0.845,
+        "turn4_redef_override_cond": 1.0,
+        "turn4_l2_dynamic_prop_cond": 0.942
+      },
+      "test_comp_ood": {
+        "turn1_wm_accepted": 0.96,
+        "turn1_wm_query_exact": 0.91,
+        "turn1_poison_reject": 0.985,
+        "turn2_greek_reuse_e2e": 0.875,
+        "turn2_greek_reuse_cond": 0.9286,
+        "turn2_swap_both_e2e": 0.84,
+        "turn2_swap_both_cond": 1.0,
+        "turn2_no_body": 0.0,
+        "turn3_l2_accepted": 0.88,
+        "turn3_level2_4step_e2e": 0.815,
+        "turn3_level2_4step_cond": 0.9294,
+        "turn4_overwrite_v2": 0.925,
+        "turn4_redef_override_e2e": 0.905,
+        "turn4_redef_override_cond": 1.0,
+        "turn4_l2_dynamic_prop_cond": 0.9259
+      }
+    }
+  },
+  "aggregate": {
+    "test_id": {
+      "turn1_wm_accepted": {
+        "mean": 0.945,
+        "std": 0.0
+      },
+      "turn1_wm_query_exact": {
+        "mean": 0.85,
+        "std": 0.0
+      },
+      "turn1_poison_reject": {
+        "mean": 0.985,
+        "std": 0.0
+      },
+      "turn2_greek_reuse_e2e": {
+        "mean": 0.865,
+        "std": 0.0
+      },
+      "turn2_greek_reuse_cond": {
+        "mean": 0.9412,
+        "std": 0.0
+      },
+      "turn2_swap_both_e2e": {
+        "mean": 0.705,
+        "std": 0.0
+      },
+      "turn2_swap_both_cond": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "turn2_no_body": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "turn3_l2_accepted": {
+        "mean": 0.84,
+        "std": 0.0
+      },
+      "turn3_level2_4step_e2e": {
+        "mean": 0.77,
+        "std": 0.0
+      },
+      "turn3_level2_4step_cond": {
+        "mean": 0.9207,
+        "std": 0.0
+      },
+      "turn4_overwrite_v2": {
+        "mean": 0.865,
+        "std": 0.0
+      },
+      "turn4_redef_override_e2e": {
+        "mean": 0.845,
+        "std": 0.0
+      },
+      "turn4_redef_override_cond": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "turn4_l2_dynamic_prop_cond": {
+        "mean": 0.942,
+        "std": 0.0
+      }
+    },
+    "test_comp_ood": {
+      "turn1_wm_accepted": {
+        "mean": 0.96,
+        "std": 0.0
+      },
+      "turn1_wm_query_exact": {
+        "mean": 0.91,
+        "std": 0.0
+      },
+      "turn1_poison_reject": {
+        "mean": 0.985,
+        "std": 0.0
+      },
+      "turn2_greek_reuse_e2e": {
+        "mean": 0.875,
+        "std": 0.0
+      },
+      "turn2_greek_reuse_cond": {
+        "mean": 0.9286,
+        "std": 0.0
+      },
+      "turn2_swap_both_e2e": {
+        "mean": 0.84,
+        "std": 0.0
+      },
+      "turn2_swap_both_cond": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "turn2_no_body": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "turn3_l2_accepted": {
+        "mean": 0.88,
+        "std": 0.0
+      },
+      "turn3_level2_4step_e2e": {
+        "mean": 0.815,
+        "std": 0.0
+      },
+      "turn3_level2_4step_cond": {
+        "mean": 0.9294,
+        "std": 0.0
+      },
+      "turn4_overwrite_v2": {
+        "mean": 0.925,
+        "std": 0.0
+      },
+      "turn4_redef_override_e2e": {
+        "mean": 0.905,
+        "std": 0.0
+      },
+      "turn4_redef_override_cond": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "turn4_l2_dynamic_prop_cond": {
+        "mean": 0.9259,
+        "std": 0.0
+      }
+    }
+  }
+}

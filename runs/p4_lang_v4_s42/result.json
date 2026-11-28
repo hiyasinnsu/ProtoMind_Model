@@ -1,0 +1,97 @@
+{
+ "version": "p4_lang_v4",
+ "seed": 42,
+ "teacher": "runs/p2_full_protomind_sess_g15_s42/last.pt",
+ "params": 1159704,
+ "best_epoch": 30,
+ "truncation_count": 0,
+ "sec": 784.6,
+ "hist": [
+  {
+   "ep": 5,
+   "loss": 3.0649,
+   "score": 0.3185,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.313,
+   "lang_seq_23": 0.005,
+   "chunk_reuse_greek": 0.12,
+   "chunk_level2_4step": 0.09,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 10,
+   "loss": 2.0543,
+   "score": 0.3435,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.219,
+   "lang_seq_23": 0.01,
+   "chunk_reuse_greek": 0.115,
+   "chunk_level2_4step": 0.215,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 15,
+   "loss": 1.5924,
+   "score": 0.3788,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.287,
+   "lang_seq_23": 0.04,
+   "chunk_reuse_greek": 0.21,
+   "chunk_level2_4step": 0.235,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 20,
+   "loss": 1.4089,
+   "score": 0.4175,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.322,
+   "lang_seq_23": 0.04,
+   "chunk_reuse_greek": 0.285,
+   "chunk_level2_4step": 0.335,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 25,
+   "loss": 1.3063,
+   "score": 0.4627,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.402,
+   "lang_seq_23": 0.025,
+   "chunk_reuse_greek": 0.405,
+   "chunk_level2_4step": 0.43,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 30,
+   "loss": 1.3045,
+   "score": 0.4898,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.307,
+   "lang_seq_23": 0.06,
+   "chunk_reuse_greek": 0.43,
+   "chunk_level2_4step": 0.49,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  }
+ ],
+ "val_best": {
+  "lang_seq_23": 0.06,
+  "chunk_reuse_greek": 0.43,
+  "chunk_level2_4step": 0.49,
+  "swap_both": 0.855,
+  "redef_override": 0.94,
+  "no_body": 0.0
+ }
+}

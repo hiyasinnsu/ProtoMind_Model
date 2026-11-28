@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "n_params": 2185724,
+  "best_val": 0.9453,
+  "truncation_count": 0,
+  "peak_vram_gb": 1.799,
+  "elapsed_s": 241.4
+}

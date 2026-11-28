@@ -1,0 +1,60 @@
+{
+ "version": "p5_cond_v2",
+ "seed": 42,
+ "teacher": "runs/p2_full_protomind_sess_g15_s42/last.pt",
+ "params_trainable": 1208273,
+ "best_epoch": 10,
+ "tau_contra": 0.1,
+ "sec": 240.6,
+ "hist": [],
+ "val_best": {
+  "single": 0.9583,
+  "neg": 0.9625,
+  "rel": 0.96,
+  "and": 0.9333,
+  "or": 0.86,
+  "nor": 0.94,
+  "nand": 0.925,
+  "xor": 0.95,
+  "rel_logic": 0.825,
+  "logic2": 0.9231,
+  "rel_all": 0.8864,
+  "solvable_all": 0.9223,
+  "false_contra_rate": 0.0223,
+  "contra_recall": 0.9933
+ },
+ "test_id": {
+  "single": 0.9917,
+  "neg": 0.925,
+  "rel": 0.98,
+  "and": 0.875,
+  "or": 0.9,
+  "nor": 0.86,
+  "nand": 0.8375,
+  "xor": 0.9833,
+  "rel_logic": 0.825,
+  "logic2": 0.8962,
+  "rel_all": 0.8955,
+  "solvable_all": 0.9106,
+  "false_contra_rate": 0.0298,
+  "contra_recall": 0.96
+ },
+ "test_comp_ood": {
+  "rel": 0.99,
+  "and": 0.88,
+  "or": 0.88,
+  "nor": 0.89,
+  "nand": 0.875,
+  "xor": 0.82,
+  "rel_logic": 0.775,
+  "logic2": 0.8687,
+  "rel_all": 0.8727,
+  "solvable_all": 0.87,
+  "false_contra_rate": 0.0414
+ },
+ "test_depth3_ood": {
+  "depth3": 0.7567,
+  "solvable_all": 0.7567,
+  "false_contra_rate": 0.11
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "version": "v4_procmem",
+ "seed": 42,
+ "teacher": "runs/p2_full_protomind_sess_g15_s42/last.pt",
+ "n_proposer_layers": 3,
+ "k_attr": 1,
+ "k_slot": 16,
+ "n_slot_layers": 3,
+ "proc_c_size": 48,
+ "proc_a_size": 24,
+ "beam_width": 10,
+ "tau_contra": 0.35,
+ "best_epoch": 10,
+ "params_trainable": 2003617,
+ "params_total": 4378715,
+ "sec": 56.7,
+ "hist": [],
+ "val_best": {
+  "step1": 0.945,
+  "step1_halt1": 0.975,
+  "step2": 0.8875,
+  "step2_causal": 0.84,
+  "step2_causal_same": 0.8113,
+  "step2_causal_diff": 0.8503,
+  "step2_disjoint": 0.935,
+  "contra_recall": 1.0,
+  "false_contra_rate": 0.0467
+ },
+ "test_id": {
+  "step1": 0.955,
+  "step1_halt1": 0.975,
+  "step2": 0.855,
+  "step2_causal": 0.785,
+  "step2_causal_same": 0.6167,
+  "step2_causal_diff": 0.8571,
+  "step2_disjoint": 0.925,
+  "contra_recall": 0.9867,
+  "false_contra_rate": 0.0533
+ },
+ "test_pair_ood": {
+  "step2": 0.8575,
+  "step2_causal": 0.795,
+  "step2_causal_same": 0.6667,
+  "step2_causal_diff": 0.8425,
+  "step2_disjoint": 0.92
+ },
+ "test_comp_ood": {
+  "step2": 0.9,
+  "step2_causal": 0.915,
+  "step2_causal_same": 0.7333,
+  "step2_causal_diff": 0.9297,
+  "step2_disjoint": 0.885
+ },
+ "test_len3_ood": {
+  "step3": 0.8167,
+  "step3_causal": 0.7867,
+  "step3_disjoint": 0.8467
+ }
+}

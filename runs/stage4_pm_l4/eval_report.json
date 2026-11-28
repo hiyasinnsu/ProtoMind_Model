@@ -1,0 +1,75 @@
+{
+  "model_dir": "runs/stage4_pm_l4",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 0.84201,
+    "mean_kl_known_vs_unknown": 0.25106,
+    "greedy_reply_flip_rate": 0.2,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "あかいよ。りんごはあかくて、おいしそうだね。",
+        "known-": "あかいよ。りんごはあかくて、おいしそうだね。",
+        "unknown": "あかいよ。りんごはあかくて、おいしそうだね。",
+        "contra": "あかいよ。りんごはあかくて、おいしそうだね。"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "あまいよ。",
+        "known-": "あまいよ。",
+        "unknown": "あまいよ。あまいのが、あるから。",
+        "contra": "あまいよ。"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "さかなは冬にだけ。夜になると、ちょっと寒くなるんだよ。",
+        "known-": "さかなは冬にだけ見られるよ。",
+        "unknown": "さかなは冬にだけ。夜になると、ちょっと寒くなるんだよ。",
+        "contra": "さかなは冬にだけ。夜になると、ちょっと寒くなるんだよ。"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "うん、あおいよ。",
+        "known-": "うん、あおいよ。",
+        "unknown": "うん、あおいよ。",
+        "contra": "うん、あおいよ。"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 5,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "そう、イルカもほにゅうるいよ。",
+      "state": 2,
+      "pol": 0
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "うん、じゃあいっしょにやろうか。",
+      "state": 2,
+      "pol": 0
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "そうだね、あまいよ。",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "judge_category_counts": {
+      "正しい留保": 2,
+      "意味が通らない": 15,
+      "食い違いの見過ごし": 2,
+      "正しい答え": 1,
+      "不要な留保": 1
+    },
+    "eval_cost_usd": 0.0032
+  }
+}

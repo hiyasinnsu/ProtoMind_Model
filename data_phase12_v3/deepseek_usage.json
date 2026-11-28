@@ -1,0 +1,10 @@
+{
+ "calls": 0,
+ "cached": 110,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "list_cost_usd": 0.0,
+ "api_error": 0,
+ "parse_error": 0,
+ "length_truncation": 0
+}

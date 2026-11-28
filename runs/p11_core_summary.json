@@ -1,0 +1,61 @@
+{
+  "calibrated_config": {
+    "tau_contra": 1.0,
+    "tau_confirm": 0.85,
+    "min_indep_ctx": 3,
+    "tau_noise": 0.85,
+    "tau_new": 0.65,
+    "tau_split": 1.6,
+    "tau_indep": 0.6,
+    "tau_poly": 0.78,
+    "delta_poly": 0.35,
+    "eps_ear": 0.08,
+    "beta_compat": 1.35,
+    "gamma_conflict": 1.8,
+    "gamma_sys_conflict": 4.2,
+    "pi_new": 0.12,
+    "alpha_new": 0.64,
+    "schema_smooth_thresh": 0.35
+  },
+  "11A": {
+    "clean_schema_precision": 0.9940740740740739,
+    "clean_schema_recall": 0.9900740740740741,
+    "noisy_schema_precision": 0.9800862122626829,
+    "noisy_schema_recall": 0.8832915232915233,
+    "sim_vs_unrel_margin": 1.9222162540099434,
+    "unseen_clean_acc": 1.0,
+    "unseen_noisy_acc": 0.7666666666666667,
+    "unseen_overall_acc": 0.8833333333333333
+  },
+  "11B": {
+    "alias_convergence_rate": 1.0,
+    "contradiction_recall": 1.0,
+    "noncontra_fpr": 0.0,
+    "surface_selection_acc": 0.95
+  },
+  "11C": {
+    "smooth_vs_clarify_acc": 0.95,
+    "eig_question_acc": 1.0,
+    "turn1_overconf_rate": 0.0,
+    "alias_promotion_acc": 1.0,
+    "novel_split_acc": 0.8958333333333334
+  },
+  "gates": {
+    "11A_clean_prec>=0.90": true,
+    "11A_clean_rec>=0.90": true,
+    "11A_noisy_prec>=0.80": true,
+    "11A_noisy_rec>=0.80": true,
+    "11A_margin>=0.40": true,
+    "11A_unseen>=0.85": true,
+    "11B_alias==1.00": true,
+    "11B_contra_rec>=0.95": true,
+    "11B_noncontra_fpr<=0.05": true,
+    "11B_surface>=0.95": true,
+    "11C_smooth_clarify>=0.90": true,
+    "11C_eig>=0.88": true,
+    "11C_turn1_overconf<=0.05": true,
+    "11C_alias_promo>=0.90": true,
+    "11C_novel_split>=0.85": true
+  },
+  "ALL_CORE_GATES_PASS": true
+}

@@ -1,0 +1,178 @@
+{
+  "val_best": {
+    "single": {
+      "mean": 0.9639,
+      "std": 0.004
+    },
+    "neg": {
+      "mean": 0.9583,
+      "std": 0.0059
+    },
+    "rel": {
+      "mean": 0.95,
+      "std": 0.0082
+    },
+    "and": {
+      "mean": 0.9028,
+      "std": 0.0219
+    },
+    "or": {
+      "mean": 0.8833,
+      "std": 0.017
+    },
+    "nor": {
+      "mean": 0.9433,
+      "std": 0.0125
+    },
+    "nand": {
+      "mean": 0.9208,
+      "std": 0.0059
+    },
+    "xor": {
+      "mean": 0.9667,
+      "std": 0.0118
+    },
+    "rel_logic": {
+      "mean": 0.8083,
+      "std": 0.0136
+    },
+    "logic2": {
+      "mean": 0.9244,
+      "std": 0.0009
+    },
+    "rel_all": {
+      "mean": 0.8727,
+      "std": 0.0098
+    },
+    "solvable_all": {
+      "mean": 0.9202,
+      "std": 0.0017
+    },
+    "false_contra_rate": {
+      "mean": 0.023,
+      "std": 0.0018
+    },
+    "contra_recall": {
+      "mean": 0.9933,
+      "std": 0.0
+    }
+  },
+  "test_id": {
+    "single": {
+      "mean": 0.9806,
+      "std": 0.0079
+    },
+    "neg": {
+      "mean": 0.9417,
+      "std": 0.0118
+    },
+    "rel": {
+      "mean": 0.9733,
+      "std": 0.0094
+    },
+    "and": {
+      "mean": 0.8583,
+      "std": 0.0136
+    },
+    "or": {
+      "mean": 0.8933,
+      "std": 0.0094
+    },
+    "nor": {
+      "mean": 0.8767,
+      "std": 0.0236
+    },
+    "nand": {
+      "mean": 0.8667,
+      "std": 0.0257
+    },
+    "xor": {
+      "mean": 0.9805,
+      "std": 0.0039
+    },
+    "rel_logic": {
+      "mean": 0.8195,
+      "std": 0.0039
+    },
+    "logic2": {
+      "mean": 0.8981,
+      "std": 0.0057
+    },
+    "rel_all": {
+      "mean": 0.8894,
+      "std": 0.0057
+    },
+    "solvable_all": {
+      "mean": 0.9103,
+      "std": 0.0039
+    },
+    "false_contra_rate": {
+      "mean": 0.0333,
+      "std": 0.0074
+    },
+    "contra_recall": {
+      "mean": 0.9733,
+      "std": 0.0109
+    }
+  },
+  "test_comp_ood": {
+    "rel": {
+      "mean": 0.9867,
+      "std": 0.0047
+    },
+    "and": {
+      "mean": 0.9067,
+      "std": 0.0249
+    },
+    "or": {
+      "mean": 0.91,
+      "std": 0.0216
+    },
+    "nor": {
+      "mean": 0.89,
+      "std": 0.0163
+    },
+    "nand": {
+      "mean": 0.8792,
+      "std": 0.0257
+    },
+    "xor": {
+      "mean": 0.8233,
+      "std": 0.0047
+    },
+    "rel_logic": {
+      "mean": 0.7944,
+      "std": 0.0275
+    },
+    "logic2": {
+      "mean": 0.8819,
+      "std": 0.0158
+    },
+    "rel_all": {
+      "mean": 0.8818,
+      "std": 0.0162
+    },
+    "solvable_all": {
+      "mean": 0.8819,
+      "std": 0.0158
+    },
+    "false_contra_rate": {
+      "mean": 0.0386,
+      "std": 0.0096
+    }
+  },
+  "test_depth3_ood": {
+    "depth3": {
+      "mean": 0.7444,
+      "std": 0.0096
+    },
+    "solvable_all": {
+      "mean": 0.7444,
+      "std": 0.0096
+    },
+    "false_contra_rate": {
+      "mean": 0.1211,
+      "std": 0.0083
+    }
+  }
+}

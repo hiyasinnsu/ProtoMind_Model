@@ -1,0 +1,683 @@
+{
+ "manifest_ok": true,
+ "gates": {
+  "declared": "2026-11-26, before the learner code existed",
+  "main_condition": "tokens given (gold segmentation), learner trained on test_negation.json train only",
+  "contra_kinds": [
+   "CONTRA_SEEN_PROP",
+   "CONTRA_UNSEEN_PROP"
+  ],
+  "control_kinds": [
+   "CTRL_DIFF_SUBJ",
+   "CTRL_DIFF_PROP",
+   "CTRL_DIFF_SUBJ_SAME_POL",
+   "CTRL_DIFF_PROP_SAME_POL",
+   "CTRL_SAME_POL_VARIANT"
+  ],
+  "gate_contra_recall_min": 0.85,
+  "gate_control_fpr_max": 0.05,
+  "report_only": [
+   "raw-text condition (segmenter in the loop)",
+   "UNSEEN_NEG_FORM_VERB recall",
+   "user 4-sentence demo"
+  ],
+  "baselines": [
+   "ONE_SPAN_DIFF: any one-span difference is a contradiction",
+   "EXACT: never (no polarity knowledge)"
+  ]
+ },
+ "A_tokens_given": {
+  "per_kind": {
+   "CONTRA_SEEN_PROP": {
+    "pred_contra": 60,
+    "n": 60,
+    "rate": 1.0
+   },
+   "CONTRA_UNSEEN_PROP": {
+    "pred_contra": 60,
+    "n": 60,
+    "rate": 1.0
+   },
+   "CTRL_DIFF_PROP": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_PROP_SAME_POL": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_SUBJ": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_SUBJ_SAME_POL": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_SAME_POL_VARIANT": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "UNSEEN_NEG_FORM_VERB": {
+    "pred_contra": 0,
+    "n": 40,
+    "rate": 0.0
+   }
+  },
+  "recall": 1.0,
+  "recall_ci95": [
+   1.0,
+   1.0
+  ],
+  "fpr": 0.0,
+  "precision": 1.0,
+  "n_contra": 120,
+  "n_control": 300,
+  "learner": {
+   "utterances": 600,
+   "opposed_pairs": 2,
+   "negative_marker": "ない",
+   "negative_clusters": [
+    [
+     "くないね",
+     "くないよ"
+    ],
+    [
+     "じゃないね",
+     "じゃないよ"
+    ]
+   ],
+   "examples": [
+    [
+     [
+      "じゃないね",
+      "じゃないよ"
+     ],
+     [
+      "だね",
+      "だよ"
+     ],
+     197
+    ],
+    [
+     [
+      "いね",
+      "いよ"
+     ],
+     [
+      "くないね",
+      "くないよ"
+     ],
+     385
+    ]
+   ]
+  }
+ },
+ "A2_supplement_seen_vocab": {
+  "per_kind": {
+   "SUP_CONTRA_SEEN_SUBJ": {
+    "pred_contra": 60,
+    "n": 60,
+    "rate": 1.0
+   },
+   "SUP_CTRL_DIFF_PROP_SAME_POL": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "SUP_CTRL_DIFF_SUBJ_SAME_POL": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   }
+  },
+  "note": "added after the first run; seen vocabulary; not gated"
+ },
+ "C_baseline_one_span_diff": {
+  "per_kind": {
+   "CONTRA_SEEN_PROP": {
+    "pred_contra": 60,
+    "n": 60,
+    "rate": 1.0
+   },
+   "CONTRA_UNSEEN_PROP": {
+    "pred_contra": 60,
+    "n": 60,
+    "rate": 1.0
+   },
+   "CTRL_DIFF_PROP": {
+    "pred_contra": 60,
+    "n": 60,
+    "rate": 1.0
+   },
+   "CTRL_DIFF_PROP_SAME_POL": {
+    "pred_contra": 60,
+    "n": 60,
+    "rate": 1.0
+   },
+   "CTRL_DIFF_SUBJ": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_SUBJ_SAME_POL": {
+    "pred_contra": 34,
+    "n": 60,
+    "rate": 0.5666666666666667
+   },
+   "CTRL_SAME_POL_VARIANT": {
+    "pred_contra": 60,
+    "n": 60,
+    "rate": 1.0
+   },
+   "UNSEEN_NEG_FORM_VERB": {
+    "pred_contra": 40,
+    "n": 40,
+    "rate": 1.0
+   }
+  },
+  "recall": 1.0,
+  "recall_ci95": [
+   1.0,
+   1.0
+  ],
+  "fpr": 0.7133333333333334,
+  "precision": 0.3592814371257485,
+  "n_contra": 120,
+  "n_control": 300
+ },
+ "C_baseline_exact": {
+  "per_kind": {
+   "CONTRA_SEEN_PROP": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CONTRA_UNSEEN_PROP": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_PROP": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_PROP_SAME_POL": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_SUBJ": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_SUBJ_SAME_POL": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_SAME_POL_VARIANT": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "UNSEEN_NEG_FORM_VERB": {
+    "pred_contra": 0,
+    "n": 40,
+    "rate": 0.0
+   }
+  },
+  "recall": 0.0,
+  "recall_ci95": [
+   0.0,
+   0.0
+  ],
+  "fpr": 0.0,
+  "precision": 0.0,
+  "n_contra": 120,
+  "n_control": 300
+ },
+ "B_raw_text": {
+  "per_kind": {
+   "CONTRA_SEEN_PROP": {
+    "pred_contra": 60,
+    "n": 60,
+    "rate": 1.0
+   },
+   "CONTRA_UNSEEN_PROP": {
+    "pred_contra": 52,
+    "n": 60,
+    "rate": 0.8666666666666667
+   },
+   "CTRL_DIFF_PROP": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_PROP_SAME_POL": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_SUBJ": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_SUBJ_SAME_POL": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_SAME_POL_VARIANT": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "UNSEEN_NEG_FORM_VERB": {
+    "pred_contra": 0,
+    "n": 40,
+    "rate": 0.0
+   }
+  },
+  "recall": 0.9333333333333333,
+  "recall_ci95": [
+   0.8887021699971538,
+   0.9779644966695129
+  ],
+  "fpr": 0.0,
+  "precision": 1.0,
+  "n_contra": 120,
+  "n_control": 300,
+  "learner": {
+   "utterances": 600,
+   "opposed_pairs": 8,
+   "negative_marker": "な",
+   "negative_clusters": [
+    [
+     "くないね",
+     "くないよ"
+    ],
+    [
+     "じゃないね",
+     "じゃないよ"
+    ],
+    [
+     "だものじゃないね"
+    ],
+    [
+     "だものじゃないよ"
+    ],
+    [
+     "ばな"
+    ],
+    [
+     "るくないよ"
+    ]
+   ],
+   "examples": [
+    [
+     [
+      "いね",
+      "いよ"
+     ],
+     [
+      "くないね",
+      "くないよ"
+     ],
+     239
+    ],
+    [
+     [
+      "じゃないね",
+      "じゃないよ"
+     ],
+     [
+      "だね",
+      "だよ"
+     ],
+     126
+    ],
+    [
+     [
+      "さか"
+     ],
+     [
+      "ばな"
+     ],
+     3
+    ],
+    [
+     [
+      "だものじゃないよ"
+     ],
+     [
+      "だものだね"
+     ],
+     2
+    ],
+    [
+     [
+      "だものじゃないね"
+     ],
+     [
+      "だものだね"
+     ],
+     2
+    ],
+    [
+     [
+      "だものじゃないね"
+     ],
+     [
+      "だものじゃないよ"
+     ],
+     2
+    ],
+    [
+     [
+      "つ"
+     ],
+     [
+      "るま"
+     ],
+     3
+    ],
+    [
+     [
+      "るいね"
+     ],
+     [
+      "るくないよ"
+     ],
+     3
+    ]
+   ]
+  },
+  "segmentation_examples": [
+   [
+    "かさ",
+    "は",
+    "かる",
+    "く",
+    "ないよ"
+   ],
+   [
+    "かさ",
+    "は",
+    "かる",
+    "いよ"
+   ],
+   [
+    "うま",
+    "は",
+    "あお",
+    "いよ"
+   ],
+   [
+    "うま",
+    "は",
+    "あお",
+    "く",
+    "ないね"
+   ],
+   [
+    "とまと",
+    "は",
+    "のりもの",
+    "だね"
+   ],
+   [
+    "とまと",
+    "は",
+    "のりもの",
+    "じゃ",
+    "ないよ"
+   ]
+  ]
+ },
+ "D_demo": {
+  "four_sentences": {
+   "utterances": 4,
+   "opposed_pairs": 1,
+   "negative_marker": null,
+   "negative_clusters": [],
+   "examples": [
+    [
+     [
+      "ばなな"
+     ],
+     [
+      "りんご"
+     ],
+     2
+    ]
+   ]
+  },
+  "dialogue_brain_false_alarm_learner_only": {
+   "n": 40,
+   "flagged": 0
+  },
+  "dialogue_brain": {
+   "learner": {
+    "utterances": 1566,
+    "opposed_pairs": 12,
+    "negative_marker": "た",
+    "negative_clusters": [
+     [
+      "じょうずにもてたね"
+     ],
+     [
+      "たい"
+     ],
+     [
+      "たすかるよ"
+     ],
+     [
+      "ったね"
+     ],
+     [
+      "まるいかたち"
+     ]
+    ],
+    "examples": [
+     [
+      [
+       "が",
+       "って",
+       "は"
+      ],
+      [
+       "ったね"
+      ],
+      0
+     ],
+     [
+      [
+       "が",
+       "って",
+       "は"
+      ],
+      [
+       "ろう"
+      ],
+      0
+     ],
+     [
+      [
+       "った"
+      ],
+      [
+       "ったよ"
+      ],
+      2
+     ],
+     [
+      [
+       "たい"
+      ],
+      [
+       "ようか"
+      ],
+      2
+     ],
+     [
+      [
+       "たすかるよ"
+      ],
+      [
+       "ます"
+      ],
+      2
+     ],
+     [
+      [
+       "じょうずにもてたね"
+      ],
+      [
+       "ます"
+      ],
+      2
+     ],
+     [
+      [
+       "これ"
+      ],
+      [
+       "はい"
+      ],
+      3
+     ],
+     [
+      [
+       "これは"
+      ],
+      [
+       "みて"
+      ],
+      2
+     ],
+     [
+      [
+       "はいじゃ"
+      ],
+      [
+       "ばななは"
+      ],
+      2
+     ],
+     [
+      [
+       "ここにもあるよ"
+      ],
+      [
+       "だめ"
+      ],
+      2
+     ],
+     [
+      [
+       "いっ"
+      ],
+      [
+       "じゃあいっ"
+      ],
+      2
+     ],
+     [
+      [
+       "ふさふさ"
+      ],
+      [
+       "まるいかたち"
+      ],
+      2
+     ]
+    ]
+   },
+   "probes": [
+    {
+     "text": "りんごはあかいよ",
+     "tokens": [
+      "りんご",
+      "は",
+      "あか",
+      "いよ"
+     ],
+     "polarity": 1,
+     "reply": "りんご は あか いよ",
+     "contradicts": []
+    },
+    {
+     "text": "りんごはあかくないよ",
+     "tokens": [
+      "りんごはあ",
+      "かく",
+      "ないよ"
+     ],
+     "polarity": 1,
+     "reply": "かく ないよ",
+     "contradicts": []
+    },
+    {
+     "text": "ばななはきいろだよ",
+     "tokens": [
+      "ばなな",
+      "は",
+      "きいろ",
+      "だよ"
+     ],
+     "polarity": 1,
+     "reply": "ばなな は きいろ だよ",
+     "contradicts": []
+    },
+    {
+     "text": "ばななはきいろじゃないよ",
+     "tokens": [
+      "ばなな",
+      "は",
+      "きいろ",
+      "じゃ",
+      "ないよ"
+     ],
+     "polarity": 1,
+     "reply": "ばなな は きいろ じゃ ないよ",
+     "contradicts": []
+    },
+    {
+     "text": "さかなはおよぐよ",
+     "tokens": [
+      "さかな",
+      "は",
+      "およぐよ"
+     ],
+     "polarity": 1,
+     "reply": "さかな は およぐよ",
+     "contradicts": []
+    },
+    {
+     "text": "いぬはかわいいね",
+     "tokens": [
+      "いぬ",
+      "は",
+      "かわ",
+      "いいね"
+     ],
+     "polarity": 1,
+     "reply": "いぬ は いいね",
+     "contradicts": []
+    }
+   ],
+   "negative_event_count": 64
+  }
+ },
+ "gate_pass": true,
+ "wall_sec": 41.6
+}

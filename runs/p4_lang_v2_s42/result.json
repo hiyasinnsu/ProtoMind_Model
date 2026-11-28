@@ -1,0 +1,123 @@
+{
+ "version": "p4_lang_v2",
+ "seed": 42,
+ "teacher": "runs/p2_full_protomind_sess_g15_s42/last.pt",
+ "params": 1376507,
+ "best_epoch": 40,
+ "truncation_count": 0,
+ "sec": 930.0,
+ "hist": [
+  {
+   "ep": 5,
+   "loss": 2.8439,
+   "score": 0.3307,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.059,
+   "lang_seq_23": 0.0,
+   "chunk_reuse_greek": 0.15,
+   "chunk_level2_4step": 0.12,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 10,
+   "loss": 1.9541,
+   "score": 0.5703,
+   "truncation_count": 0,
+   "peak_vram_gb": 0.983,
+   "lang_seq_23": 0.045,
+   "chunk_reuse_greek": 0.635,
+   "chunk_level2_4step": 0.655,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 15,
+   "loss": 1.4572,
+   "score": 0.688,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.039,
+   "lang_seq_23": 0.08,
+   "chunk_reuse_greek": 0.875,
+   "chunk_level2_4step": 0.9,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 20,
+   "loss": 1.274,
+   "score": 0.6903,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.065,
+   "lang_seq_23": 0.1,
+   "chunk_reuse_greek": 0.88,
+   "chunk_level2_4step": 0.88,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 25,
+   "loss": 1.1513,
+   "score": 0.6973,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.129,
+   "lang_seq_23": 0.085,
+   "chunk_reuse_greek": 0.895,
+   "chunk_level2_4step": 0.915,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 30,
+   "loss": 1.1227,
+   "score": 0.6973,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.057,
+   "lang_seq_23": 0.085,
+   "chunk_reuse_greek": 0.895,
+   "chunk_level2_4step": 0.915,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 35,
+   "loss": 1.0954,
+   "score": 0.6923,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.078,
+   "lang_seq_23": 0.06,
+   "chunk_reuse_greek": 0.9,
+   "chunk_level2_4step": 0.915,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 40,
+   "loss": 1.0604,
+   "score": 0.6985,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.059,
+   "lang_seq_23": 0.09,
+   "chunk_reuse_greek": 0.895,
+   "chunk_level2_4step": 0.915,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  }
+ ],
+ "val_best": {
+  "lang_seq_23": 0.09,
+  "chunk_reuse_greek": 0.895,
+  "chunk_level2_4step": 0.915,
+  "swap_both": 0.855,
+  "redef_override": 0.94,
+  "no_body": 0.0
+ }
+}

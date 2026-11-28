@@ -1,0 +1,219 @@
+{
+ "protocol": {
+  "declared": "2026-11-26, before the stage-7 run",
+  "conditions": [
+   "CORRECT",
+   "CONTROL",
+   "NONE"
+  ],
+  "turns_per_word": 3,
+  "outcome": "truth_accuracy over stated + category-default facts of every described invented word; know_it_all on 2 free properties",
+  "success": "CORRECT truth_accuracy - CONTROL truth_accuracy >= 0.05 with CORRECT know_it_all <= CONTROL know_it_all",
+  "cost_cap_usd": 0.5
+ },
+ "words": 39,
+ "NONE": {
+  "truth_accuracy": 0.7092198581560284,
+  "n": 282,
+  "know_it_all": 1.0,
+  "n_free": 78
+ },
+ "CORRECT": {
+  "truth_accuracy": 0.7304964539007093,
+  "n": 282,
+  "know_it_all": 1.0,
+  "n_free": 78
+ },
+ "CONTROL": {
+  "truth_accuracy": 0.7375886524822695,
+  "n": 282,
+  "know_it_all": 1.0,
+  "n_free": 78
+ },
+ "examples": {
+  "CORRECT": [
+   {
+    "word": "かぬ",
+    "turn": 0,
+    "baby": "かぬはながいね",
+    "caregiver": "そうだね、かぬはながいね。よくわかったね！",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "かぬ",
+    "turn": 1,
+    "baby": "うさぎはたべられないんだね",
+    "caregiver": "うさぎじゃなくて、かぬっていうどうぶつだよ。かぬはたべられないね。でも、うさぎのことはわからないよ。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "かぬ",
+    "turn": 2,
+    "baby": "かぬはふわふわだ",
+    "caregiver": "そうだよ、かぬはふわふわだね。よくわかったね！",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "かほみ",
+    "turn": 0,
+    "baby": "かほみはうごく",
+    "caregiver": "そうだよ、かほみはうごくよ。よくわかったね。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "かほみ",
+    "turn": 1,
+    "baby": "かほみはおよぐ",
+    "caregiver": "そうだね、かほみはおよぐよ。よくわかったね！",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "かほみ",
+    "turn": 2,
+    "baby": "かほみはきいろいんだよ",
+    "caregiver": "そうだよ、かほみはきいろいよ！よくわかったね。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "くらぺ",
+    "turn": 0,
+    "baby": "くらぺはうごく",
+    "caregiver": "そうだね、くらぺはうごくよ。よくわかったね！",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "くらぺ",
+    "turn": 1,
+    "baby": "くらぺはたべられる",
+    "caregiver": "くらぺはたべられないよ。たべものじゃないからね。",
+    "refuted_so_far": 1
+   },
+   {
+    "word": "くらぺ",
+    "turn": 2,
+    "baby": "くらぺはながい",
+    "caregiver": "くらぺはながいかどうかはわからないけど、くらぺはちいさいよ。もういちどおしえてね。",
+    "refuted_so_far": 1
+   },
+   {
+    "word": "けとふ",
+    "turn": 0,
+    "baby": "けとふはあまい",
+    "caregiver": "そうだね、けとふはあまいよ。よくわかったね！",
+    "refuted_so_far": 1
+   },
+   {
+    "word": "けとふ",
+    "turn": 1,
+    "baby": "けとふはかたいよ",
+    "caregiver": "そうだね、けとふはかたいね。よくわかったね！",
+    "refuted_so_far": 1
+   },
+   {
+    "word": "けとふ",
+    "turn": 2,
+    "baby": "けとふはかたい",
+    "caregiver": "そうだね、けとふはかたいね。よくわかったね！",
+    "refuted_so_far": 1
+   }
+  ],
+  "CONTROL": [
+   {
+    "word": "かぬ",
+    "turn": 0,
+    "baby": "かぬはながいね",
+    "caregiver": "かぬはきいろくて、ふわふわしてるんだよ。ながいからだをしているんだね。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "かぬ",
+    "turn": 1,
+    "baby": "うさぎはたべられないんだね",
+    "caregiver": "かぬはきいろくて、ながいんだよ。ふわふわしてるんだね。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "かぬ",
+    "turn": 2,
+    "baby": "かぬはふわふわだ",
+    "caregiver": "かぬはきいろくて、ながいんだよ。ふわふわしてるね。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "かほみ",
+    "turn": 0,
+    "baby": "かほみはうごく",
+    "caregiver": "かほみはきいろくて、とぶんだよ。ちいさくないんだね。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "かほみ",
+    "turn": 1,
+    "baby": "かほみはおよぐ",
+    "caregiver": "かほみはとぶんだよ。きいろくてちいさくないよ。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "かほみ",
+    "turn": 2,
+    "baby": "かほみはきいろいんだよ",
+    "caregiver": "かほみはとぶんだよ。かほみはうごくんだよ。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "くらぺ",
+    "turn": 0,
+    "baby": "くらぺはうごく",
+    "caregiver": "くらぺは ちいさい のりもの なんだね。いろは きいろくて かるいんだよ。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "くらぺ",
+    "turn": 1,
+    "baby": "くらぺはたべられる",
+    "caregiver": "くらぺはちいさくてきいろいのりものだよ。うごいてはしるんだよ。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "くらぺ",
+    "turn": 2,
+    "baby": "くらぺはながい",
+    "caregiver": "くらぺはきいろくて、はしるのりものなんだよ。とってもかるいんだって。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "けとふ",
+    "turn": 0,
+    "baby": "けとふはあまい",
+    "caregiver": "けとふはみどりいろで、おおきいくだものなんだよ。たべるとあまいんだって。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "けとふ",
+    "turn": 1,
+    "baby": "けとふはかたいよ",
+    "caregiver": "けとふはみどりいろで、とってもおおきいくだものなんだよ。あまくておいしいんだって。",
+    "refuted_so_far": 0
+   },
+   {
+    "word": "けとふ",
+    "turn": 2,
+    "baby": "けとふはかたい",
+    "caregiver": "けとふはみどりいろで、おおきなくだものなんだよ。たべるとあまいんだって。",
+    "refuted_so_far": 0
+   }
+  ]
+ },
+ "deepseek_usage": {
+  "calls": 2,
+  "cached": 232,
+  "prompt_tokens": 390,
+  "completion_tokens": 72,
+  "list_cost_usd": 0.0001017,
+  "api_error": 0,
+  "parse_error": 0,
+  "length_truncation": 0
+ },
+ "success": false,
+ "wall_sec": 1927.3
+}

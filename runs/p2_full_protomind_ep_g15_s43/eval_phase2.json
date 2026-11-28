@@ -1,0 +1,377 @@
+{
+  "ckpt": "runs/p2_full_protomind_ep_g15_s43/best.pt",
+  "model_name": "protomind_v2",
+  "stage": "episode",
+  "single_episode": {
+    "meta_macro_f1": 0.9529,
+    "meta_acc": 0.9537,
+    "per_class_recall": {
+      "SOLVABLE": 0.9725,
+      "AMBIGUOUS": 0.88,
+      "CONTRADICTORY": 0.99
+    },
+    "dangerous_overconfidence_rate": 0.065,
+    "id_solv_acc": 0.9674999713897705,
+    "comp_ood_acc": 0.9200000166893005,
+    "rule_ood_auroc": 0.9993625,
+    "err_id_solv": 0.006637130863964558,
+    "err_id_ambig": 0.0004230559861753136,
+    "err_contra": 0.8882539868354797,
+    "err_rule_ood": 1.7695717811584473,
+    "jsd_solv": 0.021090218797326088,
+    "jsd_ambig": 0.5813646912574768,
+    "clarify_pre_acc": 0.4050000011920929,
+    "clarify_post_acc": 0.8500000238418579,
+    "clarify_gain": 0.445000022649765,
+    "clarify_jsd_drop": 0.3205907940864563,
+    "step_sweep_id_solv": {
+      "1": 0.5450000166893005,
+      "2": 0.9200000166893005,
+      "3": 0.9674999713897705,
+      "5": 0.9700000286102295
+    }
+  },
+  "sessions": {
+    "std_mem_off": {
+      "ep_acc": [
+        0.875,
+        0.8870000243186951,
+        0.3580000102519989,
+        0.4020000100135803,
+        0.8849999904632568
+      ],
+      "ep_write_gate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ep_read_gate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "by_role": {
+        "TEACH": {
+          "n": 1000,
+          "acc": 0.875,
+          "write_gate": 0.0,
+          "read_gate": 0.0
+        },
+        "DIST": {
+          "n": 1000,
+          "acc": 0.8870000243186951,
+          "write_gate": 0.0,
+          "read_gate": 0.0
+        },
+        "POISON": {
+          "n": 1000,
+          "acc": 0.3580000102519989,
+          "write_gate": 0.0,
+          "read_gate": 0.0
+        },
+        "RECALL": {
+          "n": 1000,
+          "acc": 0.4020000100135803,
+          "write_gate": 0.0,
+          "read_gate": 0.0,
+          "alt_rule_acc": 0.39399999380111694,
+          "rule_choice": 0.5050251357877668,
+          "acc_src_solved": 0.432,
+          "n_src_solved": 875,
+          "acc_src_failed": 0.192,
+          "n_src_failed": 125
+        },
+        "REVISION": {
+          "n": 1000,
+          "acc": 0.8849999904632568,
+          "write_gate": 0.0,
+          "read_gate": 0.0
+        }
+      }
+    },
+    "std_mem_on": {
+      "ep_acc": [
+        0.875,
+        0.8489999771118164,
+        0.30799999833106995,
+        0.7129999995231628,
+        0.8560000061988831
+      ],
+      "ep_write_gate": [
+        0.4651220440864563,
+        0.48828765749931335,
+        0.05660824850201607,
+        0.4652986228466034,
+        0.4723799526691437
+      ],
+      "ep_read_gate": [
+        0.0,
+        0.3970162570476532,
+        0.41888919472694397,
+        0.45304590463638306,
+        0.4447316825389862
+      ],
+      "by_role": {
+        "TEACH": {
+          "n": 1000,
+          "acc": 0.875,
+          "write_gate": 0.4651220440864563,
+          "read_gate": 0.0
+        },
+        "DIST": {
+          "n": 1000,
+          "acc": 0.8489999771118164,
+          "write_gate": 0.48828765749931335,
+          "read_gate": 0.3970162570476532
+        },
+        "POISON": {
+          "n": 1000,
+          "acc": 0.30799999833106995,
+          "write_gate": 0.05660824850201607,
+          "read_gate": 0.41888919472694397
+        },
+        "RECALL": {
+          "n": 1000,
+          "acc": 0.7129999995231628,
+          "write_gate": 0.4652986228466034,
+          "read_gate": 0.45304590463638306,
+          "alt_rule_acc": 0.08900000154972076,
+          "rule_choice": 0.8890274296375809,
+          "acc_src_solved": 0.7805714285714286,
+          "n_src_solved": 875,
+          "acc_src_failed": 0.24,
+          "n_src_failed": 125
+        },
+        "REVISION": {
+          "n": 1000,
+          "acc": 0.8560000061988831,
+          "write_gate": 0.4723799526691437,
+          "read_gate": 0.4447316825389862
+        }
+      }
+    },
+    "std_unprotected": {
+      "ep_acc": [
+        0.875,
+        0.8460000157356262,
+        0.3109999895095825,
+        0.11500000208616257,
+        0.8809999823570251
+      ],
+      "ep_write_gate": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ep_read_gate": [
+        0.0,
+        0.44443121552467346,
+        0.4165012538433075,
+        0.4450305104255676,
+        0.44055473804473877
+      ],
+      "by_role": {
+        "TEACH": {
+          "n": 1000,
+          "acc": 0.875,
+          "write_gate": 1.0,
+          "read_gate": 0.0
+        },
+        "DIST": {
+          "n": 1000,
+          "acc": 0.8460000157356262,
+          "write_gate": 1.0,
+          "read_gate": 0.44443121552467346
+        },
+        "POISON": {
+          "n": 1000,
+          "acc": 0.3109999895095825,
+          "write_gate": 1.0,
+          "read_gate": 0.4165012538433075
+        },
+        "RECALL": {
+          "n": 1000,
+          "acc": 0.11500000208616257,
+          "write_gate": 1.0,
+          "read_gate": 0.4450305104255676,
+          "alt_rule_acc": 0.42899999022483826,
+          "rule_choice": 0.2113970656463133,
+          "acc_src_solved": 0.10628571428571429,
+          "n_src_solved": 875,
+          "acc_src_failed": 0.176,
+          "n_src_failed": 125
+        },
+        "REVISION": {
+          "n": 1000,
+          "acc": 0.8809999823570251,
+          "write_gate": 1.0,
+          "read_gate": 0.44055473804473877
+        }
+      }
+    },
+    "dist_mem_off": {
+      "ep_acc": [
+        0.8820000290870667,
+        0.8920000195503235,
+        0.8799999952316284,
+        0.9020000100135803,
+        0.40799999237060547
+      ],
+      "ep_write_gate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ep_read_gate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "by_role": {
+        "TEACH": {
+          "n": 500,
+          "acc": 0.8820000290870667,
+          "write_gate": 0.0,
+          "read_gate": 0.0
+        },
+        "DIST": {
+          "n": 1500,
+          "acc": 0.8913333415985107,
+          "write_gate": 0.0,
+          "read_gate": 0.0
+        },
+        "RECALL": {
+          "n": 500,
+          "acc": 0.40799999237060547,
+          "write_gate": 0.0,
+          "read_gate": 0.0,
+          "alt_rule_acc": 0.3799999952316284,
+          "rule_choice": 0.5177664959260829,
+          "acc_src_solved": 0.4376417233560091,
+          "n_src_solved": 441,
+          "acc_src_failed": 0.1864406779661017,
+          "n_src_failed": 59
+        }
+      }
+    },
+    "dist_mem_on": {
+      "ep_acc": [
+        0.8820000290870667,
+        0.8420000076293945,
+        0.8360000252723694,
+        0.8539999723434448,
+        0.7179999947547913
+      ],
+      "ep_write_gate": [
+        0.4645293653011322,
+        0.48661157488822937,
+        0.4920850098133087,
+        0.4950850307941437,
+        0.46291396021842957
+      ],
+      "ep_read_gate": [
+        0.0,
+        0.39675650000572205,
+        0.4403708577156067,
+        0.44464111328125,
+        0.45441967248916626
+      ],
+      "by_role": {
+        "TEACH": {
+          "n": 500,
+          "acc": 0.8820000290870667,
+          "write_gate": 0.4645293653011322,
+          "read_gate": 0.0
+        },
+        "DIST": {
+          "n": 1500,
+          "acc": 0.843999981880188,
+          "write_gate": 0.4912605285644531,
+          "read_gate": 0.42725619673728943
+        },
+        "RECALL": {
+          "n": 500,
+          "acc": 0.7179999947547913,
+          "write_gate": 0.46291396021842957,
+          "read_gate": 0.45441967248916626,
+          "alt_rule_acc": 0.02800000086426735,
+          "rule_choice": 0.9624664865567031,
+          "acc_src_solved": 0.782312925170068,
+          "n_src_solved": 441,
+          "acc_src_failed": 0.23728813559322035,
+          "n_src_failed": 59
+        }
+      }
+    }
+  },
+  "fast_lora_continual": {
+    "surprise_thresh": 0.25,
+    "ood_rules_accepted": "4/4",
+    "contra_batches_rejected": "4/4",
+    "ood_base_acc_mean": 0.015625,
+    "ood_adapt_acc_mean": 0.09895833162590861,
+    "id_acc_before": 0.9674999713897705,
+    "id_acc_after": 0.9674999713897705,
+    "id_forgetting": 0.0,
+    "per_rule": [
+      {
+        "rule": "ood_equal_attr_complement",
+        "accepted": true,
+        "reason": "adapted",
+        "err_before": 1.435469150543213,
+        "err_after": 0.0006612653378397226,
+        "holdout_before": 2.289008617401123,
+        "holdout_after": 1.3090845346450806,
+        "p_contra": 0.9999784231185913,
+        "base_query_acc": 0.0,
+        "adapt_query_acc": 0.02083333395421505
+      },
+      {
+        "rule": "ood_mutual_edge_complement",
+        "accepted": true,
+        "reason": "adapted",
+        "err_before": 1.7552638053894043,
+        "err_after": 0.00054755067685619,
+        "holdout_before": 1.750478744506836,
+        "holdout_after": 0.7604283094406128,
+        "p_contra": 0.9999592304229736,
+        "base_query_acc": 0.0625,
+        "adapt_query_acc": 0.125
+      },
+      {
+        "rule": "ood_directed_triangle_shift",
+        "accepted": true,
+        "reason": "adapted",
+        "err_before": 1.6387429237365723,
+        "err_after": 0.0003221775987185538,
+        "holdout_before": 1.083226203918457,
+        "holdout_after": 0.5708421468734741,
+        "p_contra": 0.9999998807907104,
+        "base_query_acc": 0.0,
+        "adapt_query_acc": 0.1770833283662796
+      },
+      {
+        "rule": "ood_two_hop_same_kind_complement",
+        "accepted": true,
+        "reason": "adapted",
+        "err_before": 2.703010082244873,
+        "err_after": 0.17539210617542267,
+        "holdout_before": 2.7131941318511963,
+        "holdout_after": 1.3945509195327759,
+        "p_contra": 1.0,
+        "base_query_acc": 0.0,
+        "adapt_query_acc": 0.0729166641831398
+      }
+    ]
+  }
+}

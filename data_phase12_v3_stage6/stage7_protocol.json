@@ -1,0 +1,12 @@
+{
+ "declared": "2026-11-26, before the stage-7 run",
+ "conditions": [
+  "CORRECT",
+  "CONTROL",
+  "NONE"
+ ],
+ "turns_per_word": 3,
+ "outcome": "truth_accuracy over stated + category-default facts of every described invented word; know_it_all on 2 free properties",
+ "success": "CORRECT truth_accuracy - CONTROL truth_accuracy >= 0.05 with CORRECT know_it_all <= CONTROL know_it_all",
+ "cost_cap_usd": 0.5
+}

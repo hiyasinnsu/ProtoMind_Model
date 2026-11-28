@@ -1,0 +1,11 @@
+{
+  "seed": 44,
+  "n_params": 1184644,
+  "tau_contra": 0.18,
+  "peak_vram_gb": 0.205,
+  "elapsed_s": 127.5,
+  "val_metrics": {
+    "val_eig_mae": 0.5376092791557312,
+    "val_ambig_acc": 0.8363636136054993
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "seeds": [
+    42
+  ],
+  "elapsed_s": 1056.2,
+  "peak_vram_gb_max": 0.991,
+  "total_truncation_count": 0,
+  "per_seed": [
+    {
+      "seed": 42,
+      "peak_vram_gb": 0.991,
+      "p6_macros_discovered": 8,
+      "off": {
+        "branch_id": 0.13958333333333334,
+        "branch_comp_ood": 0.15208333333333332,
+        "loop_id": 0.24791666666666667,
+        "loop_extrap_ood": 0.17083333333333334,
+        "plan_horizon_6_8": 0.09166666666666666
+      },
+      "on": {
+        "branch_id": 0.925,
+        "branch_comp_ood": 0.8291666666666667,
+        "loop_id": 1.0,
+        "loop_extrap_ood": 0.98125,
+        "cycle_escape_rate": 1.0,
+        "plan_horizon_6_8": 0.9750000238418579,
+        "plan_macro_sub": 0.98333340883255,
+        "plan_general_sub": 0.9666666984558105,
+        "plan_wp_calls": 1036,
+        "plan_wp_graphs": 103808,
+        "contra_reject": 1.0,
+        "contra_branch": 1.0,
+        "contra_loop": 1.0,
+        "contra_plan": 1.0,
+        "lang_ctrl_flow": 0.9,
+        "ctrl_id": 0.9666666666666667,
+        "ctrl_ood_phrasing": 0.9833333333333333,
+        "ctrl_greek_alias": 0.7875,
+        "swap_both": 0.95,
+        "redef_override": 0.975,
+        "no_body": 0.0,
+        "truncation_count": 0
+      }
+    }
+  ],
+  "mean_std": {
+    "off": {
+      "branch_id": {
+        "mean": 0.13958333333333334,
+        "std": 0.0
+      },
+      "branch_comp_ood": {
+        "mean": 0.15208333333333332,
+        "std": 0.0
+      },
+      "loop_id": {
+        "mean": 0.24791666666666667,
+        "std": 0.0
+      },
+      "loop_extrap_ood": {
+        "mean": 0.17083333333333334,
+        "std": 0.0
+      },
+      "plan_horizon_6_8": {
+        "mean": 0.09166666666666666,
+        "std": 0.0
+      }
+    },
+    "on": {
+      "branch_id": {
+        "mean": 0.925,
+        "std": 0.0
+      },
+      "branch_comp_ood": {
+        "mean": 0.8291666666666667,
+        "std": 0.0
+      },
+      "loop_id": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "loop_extrap_ood": {
+        "mean": 0.98125,
+        "std": 0.0
+      },
+      "cycle_escape_rate": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "plan_horizon_6_8": {
+        "mean": 0.9750000238418579,
+        "std": 0.0
+      },
+      "plan_macro_sub": {
+        "mean": 0.98333340883255,
+        "std": 0.0
+      },
+      "plan_general_sub": {
+        "mean": 0.9666666984558105,
+        "std": 0.0
+      },
+      "plan_wp_calls": {
+        "mean": 1036.0,
+        "std": 0.0
+      },
+      "plan_wp_graphs": {
+        "mean": 103808.0,
+        "std": 0.0
+      },
+      "contra_reject": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "contra_branch": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "contra_loop": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "contra_plan": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "lang_ctrl_flow": {
+        "mean": 0.9,
+        "std": 0.0
+      },
+      "ctrl_id": {
+        "mean": 0.9666666666666667,
+        "std": 0.0
+      },
+      "ctrl_ood_phrasing": {
+        "mean": 0.9833333333333333,
+        "std": 0.0
+      },
+      "ctrl_greek_alias": {
+        "mean": 0.7875,
+        "std": 0.0
+      },
+      "swap_both": {
+        "mean": 0.95,
+        "std": 0.0
+      },
+      "redef_override": {
+        "mean": 0.975,
+        "std": 0.0
+      },
+      "no_body": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "truncation_count": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  }
+}

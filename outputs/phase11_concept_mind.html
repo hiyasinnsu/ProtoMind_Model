@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ProtoMind-Concept Phase 11 Evaluation Report</title>
+<style>
+body { font-family: "Segoe UI", system-ui, sans-serif; margin: 28px; color: #182026; background: #f8fafc; }
+h1, h2 { color: #0f172a; }
+.card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px 22px; margin-bottom: 18px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+th { background: #f1f5f9; }
+.ok { color: #047857; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Phase 11 (`ProtoMind-Concept`) 評価レポート</h1>
+<div class="card">
+<h2>1. 非言語コアベンチマーク (11A / 11B / 11C)</h2>
+<p>Core Gates Pass: <span class="ok">True</span></p>
+<ul>
+  <li><b>11A</b>: Clean Prec=0.994, Rec=0.990 | Noisy Prec=0.980, Rec=0.883 | Margin=1.922 | Unseen=0.883</li>
+  <li><b>11B</b>: Alias=1.000 | Contra Rec=1.000 | Non-Contra FPR=0.000 | Surface=0.950</li>
+  <li><b>11C</b>: Smooth/Clarify=0.950 | EIG=1.000 | Turn1 Overconf=0.000 | Alias Promo=1.000 | Novel Split=0.896</li>
+</ul>
+</div>
+<div class="card">
+<h2>2. 11D-Ear 単体品質 (120発話, deepseek-v4.1-flash)</h2>
+<p>Intent Acc=1.000 | Mention F1=0.992 | Actor Acc=0.950 | Polarity Acc=1.000 | TimeScope Acc=1.000 | Feature F1=0.867</p>
+</div>
+<div class="card">
+<h2>3. 11D 3者比較 (300シナリオ x 3言い換え反復 = 900試行)</h2>
+<table>
+<tr><th>System</th><th>Overall (Mean +/- 95% CI, SD ddof=1)</th><th>FastChat</th><th>Contra Rec / FPR</th><th>Poly Overconf / Acc</th><th>Novel T1 Overconf / Acc</th><th>List Cost</th></tr>
+<tr><td>Standalone deepseek-v4.1-flash</td><td><b>48.9%</b> +/- 2.7% (SD=1.07%)</td><td>100.0%</td><td>100.0% / FPR 37.5%</td><td>0.0% / Res 53.3%</td><td>94.2% / All 5.0%</td><td>$0.1433</td></tr><tr><td>deepseek-v4.1-flash + Claim Memo + 3-State</td><td><b>81.0%</b> +/- 1.4% (SD=0.58%)</td><td>100.0%</td><td>87.5% / FPR 0.0%</td><td>0.0% / Res 50.0%</td><td>0.0% / All 85.0%</td><td>$0.1407</td></tr><tr><td>ProtoMind-Concept (Non-Verbal Core)</td><td><b>57.9%</b> +/- 3.4% (SD=1.39%)</td><td>100.0%</td><td>50.8% / FPR 0.0%</td><td>34.2% / Res 65.8%</td><td>0.0% / All 5.8%</td><td>$0.2178</td></tr>
+</table>
+<p>Exact McNemar p (vs Standalone): <code>3.381e-05</code> | (vs Memo+3-State): <code>3.438e-23</code></p>
+</div>
+<div class="card">
+<h2>4. 実LLM Mouth + InhibitoryVerifier 監査 / Ollama qwen3.5:4b</h2>
+<p>Live Mouth Audit (N=60): Acc=0.450 | Verifier Intervention Rate=0.000 | Cost=$0.0156</p>
+<p>Ollama <code>qwen3.5:4b</code>: <code>{'status': 'unverified', 'model': 'qwen3.5:4b', 'reason': "TimeoutExpired: Command '['ollama', 'pull', 'qwen3.5:4b']' timed out after 300 seconds"}</code></p>
+</div>
+</body>
+</html>

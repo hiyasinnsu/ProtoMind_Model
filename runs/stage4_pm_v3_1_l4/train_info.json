@@ -1,0 +1,215 @@
+{
+ "mode": "stage4_dialogue",
+ "init_from": "runs/stage2_pm_v3_l4",
+ "data_dir": "data_jpn_v2",
+ "steps": 2000,
+ "freeze_lm_steps": 1000,
+ "cf_weight": 0.15,
+ "batch": 16,
+ "grad_accum": 2,
+ "lr": 1e-05,
+ "mix_weights": {
+  "real_persona_chat": 0.36,
+  "natural_topic_chat": 0.34,
+  "nucc": 0.12,
+  "natural_epistemic": 0.08,
+  "natural_everyday": 0.03,
+  "grounded_epistemic": 0.025,
+  "epistemic_synth": 0.02,
+  "jmultiwoz": 0.015,
+  "school_g3": 0.01
+ },
+ "device": "NVIDIA L4",
+ "bf16": true,
+ "sec": 567.8,
+ "train_counts": {
+  "synth_dialogue": 11507,
+  "school_g1": 8015,
+  "school_g2": 6940,
+  "school_g3": 8480,
+  "nucc": 15420,
+  "epistemic_synth": 5350,
+  "grounded_epistemic": 1717,
+  "natural_epistemic": 10636,
+  "real_persona_chat": 22866,
+  "jmultiwoz": 21948,
+  "natural_topic_chat": 26645,
+  "natural_everyday": 26322
+ },
+ "val_counts": {
+  "synth_dialogue": 688,
+  "school_g1": 432,
+  "school_g2": 390,
+  "school_g3": 416,
+  "nucc": 1129,
+  "epistemic_synth": 594,
+  "grounded_epistemic": 186,
+  "natural_epistemic": 1175,
+  "real_persona_chat": 1559,
+  "jmultiwoz": 1574,
+  "natural_topic_chat": 2659,
+  "natural_everyday": 2114
+ },
+ "log": [
+  {
+   "step": 250,
+   "train_lm": 2.7833,
+   "train_ws": 0.415,
+   "train_cf": 0.1978,
+   "val_with_history": 3.2477,
+   "val_thought_only": 3.439,
+   "counterfactual_logit_diff": 0.49245,
+   "val_by_source": {
+    "epistemic_synth": 2.9507,
+    "grounded_epistemic": 1.3213,
+    "jmultiwoz": 1.9283,
+    "natural_epistemic": 3.4526,
+    "natural_everyday": 3.0453,
+    "natural_topic_chat": 2.8495,
+    "nucc": 4.1552,
+    "real_persona_chat": 3.9804,
+    "school_g3": 4.1565
+   }
+  },
+  {
+   "step": 500,
+   "train_lm": 2.7249,
+   "train_ws": 0.3463,
+   "train_cf": 0.0,
+   "val_with_history": 3.2469,
+   "val_thought_only": 3.4376,
+   "counterfactual_logit_diff": 0.82585,
+   "val_by_source": {
+    "epistemic_synth": 2.9452,
+    "grounded_epistemic": 1.223,
+    "jmultiwoz": 1.9262,
+    "natural_epistemic": 3.4466,
+    "natural_everyday": 3.0397,
+    "natural_topic_chat": 2.8411,
+    "nucc": 4.1179,
+    "real_persona_chat": 3.9818,
+    "school_g3": 4.1394
+   }
+  },
+  {
+   "step": 750,
+   "train_lm": 2.8594,
+   "train_ws": 0.6342,
+   "train_cf": 0.0,
+   "val_with_history": 3.2409,
+   "val_thought_only": 3.4453,
+   "counterfactual_logit_diff": 0.73558,
+   "val_by_source": {
+    "epistemic_synth": 2.935,
+    "grounded_epistemic": 1.1546,
+    "jmultiwoz": 1.9225,
+    "natural_epistemic": 3.453,
+    "natural_everyday": 3.0429,
+    "natural_topic_chat": 2.8326,
+    "nucc": 4.1119,
+    "real_persona_chat": 3.9832,
+    "school_g3": 4.1377
+   }
+  },
+  {
+   "step": 1000,
+   "train_lm": 2.5768,
+   "train_ws": 0.2861,
+   "train_cf": 0.0,
+   "val_with_history": 3.2409,
+   "val_thought_only": 3.4484,
+   "counterfactual_logit_diff": 0.49941,
+   "val_by_source": {
+    "epistemic_synth": 2.931,
+    "grounded_epistemic": 1.1399,
+    "jmultiwoz": 1.918,
+    "natural_epistemic": 3.4503,
+    "natural_everyday": 3.0397,
+    "natural_topic_chat": 2.8305,
+    "nucc": 4.1068,
+    "real_persona_chat": 3.9837,
+    "school_g3": 4.1421
+   }
+  },
+  {
+   "step": 1250,
+   "train_lm": 2.6323,
+   "train_ws": 0.2867,
+   "train_cf": 0.0,
+   "val_with_history": 3.2375,
+   "val_thought_only": 3.447,
+   "counterfactual_logit_diff": 0.95654,
+   "val_by_source": {
+    "epistemic_synth": 2.921,
+    "grounded_epistemic": 1.0324,
+    "jmultiwoz": 1.8269,
+    "natural_epistemic": 3.4471,
+    "natural_everyday": 3.0377,
+    "natural_topic_chat": 2.8349,
+    "nucc": 4.104,
+    "real_persona_chat": 3.9913,
+    "school_g3": 4.1156
+   }
+  },
+  {
+   "step": 1500,
+   "train_lm": 2.4203,
+   "train_ws": 0.3446,
+   "train_cf": 0.0,
+   "val_with_history": 3.2337,
+   "val_thought_only": 3.4431,
+   "counterfactual_logit_diff": 1.11354,
+   "val_by_source": {
+    "epistemic_synth": 2.9179,
+    "grounded_epistemic": 0.965,
+    "jmultiwoz": 1.8037,
+    "natural_epistemic": 3.4454,
+    "natural_everyday": 3.0361,
+    "natural_topic_chat": 2.8275,
+    "nucc": 4.097,
+    "real_persona_chat": 4.0015,
+    "school_g3": 4.1284
+   }
+  },
+  {
+   "step": 1750,
+   "train_lm": 2.7858,
+   "train_ws": 0.2404,
+   "train_cf": 0.0,
+   "val_with_history": 3.2318,
+   "val_thought_only": 3.4355,
+   "counterfactual_logit_diff": 1.11238,
+   "val_by_source": {
+    "epistemic_synth": 2.9248,
+    "grounded_epistemic": 0.9479,
+    "jmultiwoz": 1.7967,
+    "natural_epistemic": 3.4463,
+    "natural_everyday": 3.0321,
+    "natural_topic_chat": 2.8294,
+    "nucc": 4.105,
+    "real_persona_chat": 3.9915,
+    "school_g3": 4.1269
+   }
+  },
+  {
+   "step": 2000,
+   "train_lm": 2.7517,
+   "train_ws": 0.1633,
+   "train_cf": 0.0,
+   "val_with_history": 3.2302,
+   "val_thought_only": 3.4401,
+   "counterfactual_logit_diff": 1.03076,
+   "val_by_source": {
+    "epistemic_synth": 2.911,
+    "grounded_epistemic": 0.9499,
+    "jmultiwoz": 1.7935,
+    "natural_epistemic": 3.4354,
+    "natural_everyday": 3.0331,
+    "natural_topic_chat": 2.83,
+    "nucc": 4.1031,
+    "real_persona_chat": 3.9912,
+    "school_g3": 4.1231
+   }
+  }
+ ]
+}

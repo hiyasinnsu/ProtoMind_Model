@@ -1,0 +1,23 @@
+{
+ "note": "Stage 2.1 epoch-safe dialogue continuation for ProtoMindLM v3 (32k vocab, 3,500 steps = 57.34M toks, every bucket <= 15.65 total cumulative epochs).",
+ "stages": [
+  {
+   "name": "adult_dialogue_v31",
+   "note": "自然対話・雑談強化(50%: RPC+topic_chat+everyday+NUCC+jmultiwoz+epistemic) + 一般知識・読み物保持(50%: jawiki+aozora_adult+tinystories_ext)",
+   "steps_frac": 1.0,
+   "lr_mult": 1.0,
+   "weights": {
+    "jawiki": 0.25,
+    "real_persona_chat": 0.235,
+    "aozora_adult": 0.14,
+    "tinystories_ext": 0.12,
+    "natural_topic_chat": 0.085,
+    "natural_everyday": 0.06,
+    "nucc": 0.06,
+    "natural_epistemic": 0.02,
+    "diverse_epistemic": 0.015,
+    "jmultiwoz": 0.015
+   }
+  }
+ ]
+}

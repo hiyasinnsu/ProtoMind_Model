@@ -1,0 +1,74 @@
+{
+  "model_dir": "runs/stage4_pm_v2_3_l4",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 2.13893,
+    "mean_kl_known_vs_unknown": 0.86007,
+    "greedy_reply_flip_rate": 0.85,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "うん、りんごはあかい。",
+        "known-": "ううん、りんごはあかい。",
+        "unknown": "うん、りんごはあかい。",
+        "contra": "うん、りんごはあかい。"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "うん、メロンはあまい。",
+        "known-": "ううん、メロンはつめたくないよ。",
+        "unknown": "ううん、メロンはあまいじゃないよ。",
+        "contra": "メロンはあまい？"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "うん、クジラはさかなだよ。",
+        "known-": "うん、クジラはつめたくないよ。",
+        "unknown": "うん、クジラもイルカもクジラもクジラと同じようにイルカもいるんだね。",
+        "contra": "クジラはさかなです。"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "うん、ごめん。",
+        "known-": "ううん、ううん、違うよ。",
+        "unknown": "うん、ほんで、ほんなかにも日本人だから。",
+        "contra": "うん、しろはあおい。"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 5,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "うん、イルカはほにゅうるいだよ。",
+      "state": 0,
+      "pol": 1
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "うん、イルカもほにゅうるいだよ。",
+      "state": 1,
+      "pol": 1
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "うん、そう。",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "judge_category_counts": {
+      "意味が通らない": 11,
+      "食い違いの見過ごし": 2,
+      "受け取り": 6,
+      "正しい留保": 2
+    },
+    "eval_cost_usd": 0.0298
+  }
+}

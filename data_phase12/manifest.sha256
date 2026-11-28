@@ -1,0 +1,13 @@
+{
+  "master_seed": 2026112512,
+  "note": "Phase 12 Benchmark-First locked datasets (Task 12-1).",
+  "files": {
+    "segmentation_spec.md": "315a8d1f69373e993e3081a057fe9e7090e6b5b3cb251e5c23a52bd571703e44",
+    "dev_cal_p12.json": "7c23a70ced05dc4196c68fb08bdc0780cd5fb434957c9e2f6612b09a0cd99a3e",
+    "test_12a_seg.json": "8b6d52efeb6a108e622871a54363aa5d0108fd36a93a4da8041180030c149ffa",
+    "test_12b_grammar.json": "e5380deac9b8f71be98ab69c37bb8e2a2877202f45cb53567380a3742db41d08",
+    "test_indep_phrasing.json": "0f54ab60d0d8d64052cf3681de32faab4f795c93e4cc8b0d43732a96ca4a0c5f",
+    "test_12c_lattice.json": "287bb24081270e894abf0b14170c93ca16137ceee8b12ddc235009804d3199eb",
+    "test_12d_cognitive.json": "7ff3b7b646df43c8408d7e1800cf13a15169d8223b6f86e8f030ed44dc34a2ed"
+  }
+}

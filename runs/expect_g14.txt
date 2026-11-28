@@ -1,0 +1,12 @@
+runs/p2_full_baseline_g14_s42/eval_phase2.json
+runs/p2_full_protomind_ep_g14_s42/eval_phase2.json
+runs/p2_full_protomind_sess_g14_s42/eval_last.json
+runs/p2_full_protomind_sess_g14_s42/eval_best.json
+runs/p2_full_baseline_g14_s43/eval_phase2.json
+runs/p2_full_protomind_ep_g14_s43/eval_phase2.json
+runs/p2_full_protomind_sess_g14_s43/eval_last.json
+runs/p2_full_protomind_sess_g14_s43/eval_best.json
+runs/p2_full_baseline_g14_s44/eval_phase2.json
+runs/p2_full_protomind_ep_g14_s44/eval_phase2.json
+runs/p2_full_protomind_sess_g14_s44/eval_last.json
+runs/p2_full_protomind_sess_g14_s44/eval_best.json

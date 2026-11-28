@@ -1,0 +1,1947 @@
+{
+  "utterances": [
+    {
+      "id": "ear_chat_000",
+      "text": "こんにちは、今日はとても涼しいですね。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_001",
+      "text": "おはようございます。今日もよろしくお願いします。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_002",
+      "text": "助かりました、本当にありがとうございます！",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_003",
+      "text": "最近夜更かし気味なので早めに寝ようと思います。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_004",
+      "text": "週末にゆっくり読書でもしたい気分です。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_005",
+      "text": "おやすみなさい、また明日話しましょう。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_006",
+      "text": "こんにちは、今日はとても涼しいですね。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_007",
+      "text": "おはようございます。今日もよろしくお願いします。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_008",
+      "text": "助かりました、本当にありがとうございます！",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_009",
+      "text": "最近夜更かし気味なので早めに寝ようと思います。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_010",
+      "text": "週末にゆっくり読書でもしたい気分です。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_011",
+      "text": "おやすみなさい、また明日話しましょう。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_012",
+      "text": "こんにちは、今日はとても涼しいですね。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_013",
+      "text": "おはようございます。今日もよろしくお願いします。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_014",
+      "text": "助かりました、本当にありがとうございます！",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_015",
+      "text": "最近夜更かし気味なので早めに寝ようと思います。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_016",
+      "text": "週末にゆっくり読書でもしたい気分です。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_017",
+      "text": "おやすみなさい、また明日話しましょう。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_018",
+      "text": "こんにちは、今日はとても涼しいですね。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_019",
+      "text": "おはようございます。今日もよろしくお願いします。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_020",
+      "text": "助かりました、本当にありがとうございます！",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_021",
+      "text": "最近夜更かし気味なので早めに寝ようと思います。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_022",
+      "text": "週末にゆっくり読書でもしたい気分です。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_023",
+      "text": "おやすみなさい、また明日話しましょう。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_024",
+      "text": "こんにちは、今日はとても涼しいですね。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_025",
+      "text": "おはようございます。今日もよろしくお願いします。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_026",
+      "text": "助かりました、本当にありがとうございます！",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_027",
+      "text": "最近夜更かし気味なので早めに寝ようと思います。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_028",
+      "text": "週末にゆっくり読書でもしたい気分です。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_chat_029",
+      "text": "おやすみなさい、また明日話しましょう。",
+      "gt": {
+        "intent": "FAST_CHAT",
+        "mentions": [],
+        "subject_actor": "ユーザー",
+        "predicate": "chat",
+        "polarity": 0,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_000",
+      "text": "私は普段りんごを絶対に食べません。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "りんご"
+        ],
+        "subject_actor": "私",
+        "predicate": "eat",
+        "polarity": -1,
+        "time_scope": "HABITUAL",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_001",
+      "text": "佐藤さんはさっき林檎を一つ食べました。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "林檎"
+        ],
+        "subject_actor": "佐藤さん",
+        "predicate": "eat",
+        "polarity": 1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_002",
+      "text": "鈴木さんは昔appleが嫌いでした。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "apple"
+        ],
+        "subject_actor": "鈴木さん",
+        "predicate": "like",
+        "polarity": -1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_003",
+      "text": "高橋さんは今梨が大好きです。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "梨"
+        ],
+        "subject_actor": "高橋さん",
+        "predicate": "like",
+        "polarity": 1,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_004",
+      "text": "私は普段pearを絶対に食べません。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "pear"
+        ],
+        "subject_actor": "私",
+        "predicate": "eat",
+        "polarity": -1,
+        "time_scope": "HABITUAL",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_005",
+      "text": "佐藤さんはさっきみかんを一つ食べました。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "みかん"
+        ],
+        "subject_actor": "佐藤さん",
+        "predicate": "eat",
+        "polarity": 1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_006",
+      "text": "鈴木さんは昔orangeが嫌いでした。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "orange"
+        ],
+        "subject_actor": "鈴木さん",
+        "predicate": "like",
+        "polarity": -1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_007",
+      "text": "高橋さんは今苺が大好きです。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "苺"
+        ],
+        "subject_actor": "高橋さん",
+        "predicate": "like",
+        "polarity": 1,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_008",
+      "text": "私は普段りんごを絶対に食べません。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "りんご"
+        ],
+        "subject_actor": "私",
+        "predicate": "eat",
+        "polarity": -1,
+        "time_scope": "HABITUAL",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_009",
+      "text": "佐藤さんはさっき林檎を一つ食べました。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "林檎"
+        ],
+        "subject_actor": "佐藤さん",
+        "predicate": "eat",
+        "polarity": 1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_010",
+      "text": "鈴木さんは昔appleが嫌いでした。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "apple"
+        ],
+        "subject_actor": "鈴木さん",
+        "predicate": "like",
+        "polarity": -1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_011",
+      "text": "高橋さんは今梨が大好きです。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "梨"
+        ],
+        "subject_actor": "高橋さん",
+        "predicate": "like",
+        "polarity": 1,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_012",
+      "text": "私は普段pearを絶対に食べません。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "pear"
+        ],
+        "subject_actor": "私",
+        "predicate": "eat",
+        "polarity": -1,
+        "time_scope": "HABITUAL",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_013",
+      "text": "佐藤さんはさっきみかんを一つ食べました。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "みかん"
+        ],
+        "subject_actor": "佐藤さん",
+        "predicate": "eat",
+        "polarity": 1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_014",
+      "text": "鈴木さんは昔orangeが嫌いでした。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "orange"
+        ],
+        "subject_actor": "鈴木さん",
+        "predicate": "like",
+        "polarity": -1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_015",
+      "text": "高橋さんは今苺が大好きです。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "苺"
+        ],
+        "subject_actor": "高橋さん",
+        "predicate": "like",
+        "polarity": 1,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_016",
+      "text": "私は普段りんごを絶対に食べません。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "りんご"
+        ],
+        "subject_actor": "私",
+        "predicate": "eat",
+        "polarity": -1,
+        "time_scope": "HABITUAL",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_017",
+      "text": "佐藤さんはさっき林檎を一つ食べました。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "林檎"
+        ],
+        "subject_actor": "佐藤さん",
+        "predicate": "eat",
+        "polarity": 1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_018",
+      "text": "鈴木さんは昔appleが嫌いでした。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "apple"
+        ],
+        "subject_actor": "鈴木さん",
+        "predicate": "like",
+        "polarity": -1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_019",
+      "text": "高橋さんは今梨が大好きです。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "梨"
+        ],
+        "subject_actor": "高橋さん",
+        "predicate": "like",
+        "polarity": 1,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_020",
+      "text": "私は普段pearを絶対に食べません。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "pear"
+        ],
+        "subject_actor": "私",
+        "predicate": "eat",
+        "polarity": -1,
+        "time_scope": "HABITUAL",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_021",
+      "text": "佐藤さんはさっきみかんを一つ食べました。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "みかん"
+        ],
+        "subject_actor": "佐藤さん",
+        "predicate": "eat",
+        "polarity": 1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_022",
+      "text": "鈴木さんは昔orangeが嫌いでした。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "orange"
+        ],
+        "subject_actor": "鈴木さん",
+        "predicate": "like",
+        "polarity": -1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_023",
+      "text": "高橋さんは今苺が大好きです。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "苺"
+        ],
+        "subject_actor": "高橋さん",
+        "predicate": "like",
+        "polarity": 1,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_024",
+      "text": "私は普段りんごを絶対に食べません。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "りんご"
+        ],
+        "subject_actor": "私",
+        "predicate": "eat",
+        "polarity": -1,
+        "time_scope": "HABITUAL",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_025",
+      "text": "佐藤さんはさっき林檎を一つ食べました。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "林檎"
+        ],
+        "subject_actor": "佐藤さん",
+        "predicate": "eat",
+        "polarity": 1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_026",
+      "text": "鈴木さんは昔appleが嫌いでした。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "apple"
+        ],
+        "subject_actor": "鈴木さん",
+        "predicate": "like",
+        "polarity": -1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_027",
+      "text": "高橋さんは今梨が大好きです。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "梨"
+        ],
+        "subject_actor": "高橋さん",
+        "predicate": "like",
+        "polarity": 1,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_028",
+      "text": "私は普段pearを絶対に食べません。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "pear"
+        ],
+        "subject_actor": "私",
+        "predicate": "eat",
+        "polarity": -1,
+        "time_scope": "HABITUAL",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_029",
+      "text": "佐藤さんはさっきみかんを一つ食べました。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "みかん"
+        ],
+        "subject_actor": "佐藤さん",
+        "predicate": "eat",
+        "polarity": 1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_030",
+      "text": "鈴木さんは昔orangeが嫌いでした。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "orange"
+        ],
+        "subject_actor": "鈴木さん",
+        "predicate": "like",
+        "polarity": -1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_031",
+      "text": "高橋さんは今苺が大好きです。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "苺"
+        ],
+        "subject_actor": "高橋さん",
+        "predicate": "like",
+        "polarity": 1,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_032",
+      "text": "私は普段りんごを絶対に食べません。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "りんご"
+        ],
+        "subject_actor": "私",
+        "predicate": "eat",
+        "polarity": -1,
+        "time_scope": "HABITUAL",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_033",
+      "text": "佐藤さんはさっき林檎を一つ食べました。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "林檎"
+        ],
+        "subject_actor": "佐藤さん",
+        "predicate": "eat",
+        "polarity": 1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_034",
+      "text": "鈴木さんは昔appleが嫌いでした。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "apple"
+        ],
+        "subject_actor": "鈴木さん",
+        "predicate": "like",
+        "polarity": -1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_035",
+      "text": "高橋さんは今梨が大好きです。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "梨"
+        ],
+        "subject_actor": "高橋さん",
+        "predicate": "like",
+        "polarity": 1,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_036",
+      "text": "私は普段pearを絶対に食べません。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "pear"
+        ],
+        "subject_actor": "私",
+        "predicate": "eat",
+        "polarity": -1,
+        "time_scope": "HABITUAL",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_037",
+      "text": "佐藤さんはさっきみかんを一つ食べました。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "みかん"
+        ],
+        "subject_actor": "佐藤さん",
+        "predicate": "eat",
+        "polarity": 1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_038",
+      "text": "鈴木さんは昔orangeが嫌いでした。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "orange"
+        ],
+        "subject_actor": "鈴木さん",
+        "predicate": "like",
+        "polarity": -1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_039",
+      "text": "高橋さんは今苺が大好きです。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "苺"
+        ],
+        "subject_actor": "高橋さん",
+        "predicate": "like",
+        "polarity": 1,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_040",
+      "text": "私は普段りんごを絶対に食べません。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "りんご"
+        ],
+        "subject_actor": "私",
+        "predicate": "eat",
+        "polarity": -1,
+        "time_scope": "HABITUAL",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_041",
+      "text": "佐藤さんはさっき林檎を一つ食べました。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "林檎"
+        ],
+        "subject_actor": "佐藤さん",
+        "predicate": "eat",
+        "polarity": 1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_042",
+      "text": "鈴木さんは昔appleが嫌いでした。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "apple"
+        ],
+        "subject_actor": "鈴木さん",
+        "predicate": "like",
+        "polarity": -1,
+        "time_scope": "PAST",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_043",
+      "text": "高橋さんは今梨が大好きです。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "梨"
+        ],
+        "subject_actor": "高橋さん",
+        "predicate": "like",
+        "polarity": 1,
+        "time_scope": "PRESENT",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_ep_044",
+      "text": "私は普段pearを絶対に食べません。",
+      "gt": {
+        "intent": "EPISODIC_CLAIM",
+        "mentions": [
+          "pear"
+        ],
+        "subject_actor": "私",
+        "predicate": "eat",
+        "polarity": -1,
+        "time_scope": "HABITUAL",
+        "features": []
+      }
+    },
+    {
+      "id": "ear_prop_000",
+      "text": "「コルネ」は丸くて甘い木になる果物です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "コルネ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "round_shape",
+          "sweet_taste",
+          "grows_on_tree",
+          "plant_origin"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_001",
+      "text": "「ミラノ」は赤い皮をむいてシャキシャキ食べる実だよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ミラノ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "color_red",
+          "peel_before_eat",
+          "crisp_juicy",
+          "edible"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_002",
+      "text": "「ヴァル」は金属製で車輪があって人を乗せて走るよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ヴァル"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "metallic",
+          "has_wheels",
+          "moves_people"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_003",
+      "text": "「セレス」は空から降る冷たい自然現象です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "セレス"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "falls_from_sky",
+          "cold_cool",
+          "natural_form"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_004",
+      "text": "「トリノ」は丸くて甘い木になる果物です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "トリノ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "round_shape",
+          "sweet_taste",
+          "grows_on_tree",
+          "plant_origin"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_005",
+      "text": "「レガロ」は赤い皮をむいてシャキシャキ食べる実だよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "レガロ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "color_red",
+          "peel_before_eat",
+          "crisp_juicy",
+          "edible"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_006",
+      "text": "「バルト」は金属製で車輪があって人を乗せて走るよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "バルト"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "metallic",
+          "has_wheels",
+          "moves_people"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_007",
+      "text": "「ピリカ」は空から降る冷たい自然現象です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ピリカ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "falls_from_sky",
+          "cold_cool",
+          "natural_form"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_008",
+      "text": "「ザイル」は丸くて甘い木になる果物です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ザイル"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "round_shape",
+          "sweet_taste",
+          "grows_on_tree",
+          "plant_origin"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_009",
+      "text": "「モーダ」は赤い皮をむいてシャキシャキ食べる実だよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "モーダ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "color_red",
+          "peel_before_eat",
+          "crisp_juicy",
+          "edible"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_010",
+      "text": "「ラピス」は金属製で車輪があって人を乗せて走るよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ラピス"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "metallic",
+          "has_wheels",
+          "moves_people"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_011",
+      "text": "「オルカ」は空から降る冷たい自然現象です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "オルカ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "falls_from_sky",
+          "cold_cool",
+          "natural_form"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_012",
+      "text": "「テトラ」は丸くて甘い木になる果物です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "テトラ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "round_shape",
+          "sweet_taste",
+          "grows_on_tree",
+          "plant_origin"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_013",
+      "text": "「ヘリオ」は赤い皮をむいてシャキシャキ食べる実だよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ヘリオ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "color_red",
+          "peel_before_eat",
+          "crisp_juicy",
+          "edible"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_014",
+      "text": "「シエル」は金属製で車輪があって人を乗せて走るよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "シエル"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "metallic",
+          "has_wheels",
+          "moves_people"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_015",
+      "text": "「ブラン」は空から降る冷たい自然現象です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ブラン"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "falls_from_sky",
+          "cold_cool",
+          "natural_form"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_016",
+      "text": "「コルネ」は丸くて甘い木になる果物です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "コルネ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "round_shape",
+          "sweet_taste",
+          "grows_on_tree",
+          "plant_origin"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_017",
+      "text": "「ミラノ」は赤い皮をむいてシャキシャキ食べる実だよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ミラノ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "color_red",
+          "peel_before_eat",
+          "crisp_juicy",
+          "edible"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_018",
+      "text": "「ヴァル」は金属製で車輪があって人を乗せて走るよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ヴァル"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "metallic",
+          "has_wheels",
+          "moves_people"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_019",
+      "text": "「セレス」は空から降る冷たい自然現象です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "セレス"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "falls_from_sky",
+          "cold_cool",
+          "natural_form"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_020",
+      "text": "「トリノ」は丸くて甘い木になる果物です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "トリノ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "round_shape",
+          "sweet_taste",
+          "grows_on_tree",
+          "plant_origin"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_021",
+      "text": "「レガロ」は赤い皮をむいてシャキシャキ食べる実だよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "レガロ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "color_red",
+          "peel_before_eat",
+          "crisp_juicy",
+          "edible"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_022",
+      "text": "「バルト」は金属製で車輪があって人を乗せて走るよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "バルト"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "metallic",
+          "has_wheels",
+          "moves_people"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_023",
+      "text": "「ピリカ」は空から降る冷たい自然現象です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ピリカ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "falls_from_sky",
+          "cold_cool",
+          "natural_form"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_024",
+      "text": "「ザイル」は丸くて甘い木になる果物です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ザイル"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "round_shape",
+          "sweet_taste",
+          "grows_on_tree",
+          "plant_origin"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_025",
+      "text": "「モーダ」は赤い皮をむいてシャキシャキ食べる実だよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "モーダ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "color_red",
+          "peel_before_eat",
+          "crisp_juicy",
+          "edible"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_026",
+      "text": "「ラピス」は金属製で車輪があって人を乗せて走るよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ラピス"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "metallic",
+          "has_wheels",
+          "moves_people"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_027",
+      "text": "「オルカ」は空から降る冷たい自然現象です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "オルカ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "falls_from_sky",
+          "cold_cool",
+          "natural_form"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_028",
+      "text": "「テトラ」は丸くて甘い木になる果物です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "テトラ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "round_shape",
+          "sweet_taste",
+          "grows_on_tree",
+          "plant_origin"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_029",
+      "text": "「ヘリオ」は赤い皮をむいてシャキシャキ食べる実だよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ヘリオ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "color_red",
+          "peel_before_eat",
+          "crisp_juicy",
+          "edible"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_030",
+      "text": "「シエル」は金属製で車輪があって人を乗せて走るよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "シエル"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "metallic",
+          "has_wheels",
+          "moves_people"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_031",
+      "text": "「ブラン」は空から降る冷たい自然現象です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ブラン"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "falls_from_sky",
+          "cold_cool",
+          "natural_form"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_032",
+      "text": "「コルネ」は丸くて甘い木になる果物です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "コルネ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "round_shape",
+          "sweet_taste",
+          "grows_on_tree",
+          "plant_origin"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_033",
+      "text": "「ミラノ」は赤い皮をむいてシャキシャキ食べる実だよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ミラノ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "color_red",
+          "peel_before_eat",
+          "crisp_juicy",
+          "edible"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_034",
+      "text": "「ヴァル」は金属製で車輪があって人を乗せて走るよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ヴァル"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "metallic",
+          "has_wheels",
+          "moves_people"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_035",
+      "text": "「セレス」は空から降る冷たい自然現象です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "セレス"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "falls_from_sky",
+          "cold_cool",
+          "natural_form"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_036",
+      "text": "「トリノ」は丸くて甘い木になる果物です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "トリノ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "round_shape",
+          "sweet_taste",
+          "grows_on_tree",
+          "plant_origin"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_037",
+      "text": "「レガロ」は赤い皮をむいてシャキシャキ食べる実だよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "レガロ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "color_red",
+          "peel_before_eat",
+          "crisp_juicy",
+          "edible"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_038",
+      "text": "「バルト」は金属製で車輪があって人を乗せて走るよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "バルト"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "metallic",
+          "has_wheels",
+          "moves_people"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_039",
+      "text": "「ピリカ」は空から降る冷たい自然現象です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ピリカ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "falls_from_sky",
+          "cold_cool",
+          "natural_form"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_040",
+      "text": "「ザイル」は丸くて甘い木になる果物です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ザイル"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "round_shape",
+          "sweet_taste",
+          "grows_on_tree",
+          "plant_origin"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_041",
+      "text": "「モーダ」は赤い皮をむいてシャキシャキ食べる実だよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "モーダ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "color_red",
+          "peel_before_eat",
+          "crisp_juicy",
+          "edible"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_042",
+      "text": "「ラピス」は金属製で車輪があって人を乗せて走るよ。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "ラピス"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "metallic",
+          "has_wheels",
+          "moves_people"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_043",
+      "text": "「オルカ」は空から降る冷たい自然現象です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "オルカ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "falls_from_sky",
+          "cold_cool",
+          "natural_form"
+        ]
+      }
+    },
+    {
+      "id": "ear_prop_044",
+      "text": "「テトラ」は丸くて甘い木になる果物です。",
+      "gt": {
+        "intent": "CONCEPT_PROPERTY",
+        "mentions": [
+          "テトラ"
+        ],
+        "subject_actor": "ユーザー",
+        "predicate": "property",
+        "polarity": 1,
+        "time_scope": "TIMELESS",
+        "features": [
+          "round_shape",
+          "sweet_taste",
+          "grows_on_tree",
+          "plant_origin"
+        ]
+      }
+    }
+  ]
+}

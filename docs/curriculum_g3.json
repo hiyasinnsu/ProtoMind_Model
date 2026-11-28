@@ -1,0 +1,81 @@
+{
+ "note": "6-stage developmental curriculum modeled after JPN_LLM bands_plan.json (conversation/reading/replay weights per stage, never raw-byte proportional). CHILDES child turns stay in context with loss_mask=0; DeepSeek child turns and all adult/reading tokens have loss_mask=1.",
+ "stages": [
+  {
+   "name": "s1_childes",
+   "note": "乳幼児〜幼児初期：親子の会話（月齢順・前半厚め）",
+   "steps_frac": 0.14,
+   "lr_mult": 1.0,
+   "weights": {
+    "childes_early": 0.65,
+    "childes_late": 0.35
+   }
+  },
+  {
+   "name": "b56",
+   "note": "5〜6歳：会話45%(synth_dialogue+childes_late) + 読み物35%(tinystories) + 復習20%(childes_early)",
+   "steps_frac": 0.18,
+   "lr_mult": 1.0,
+   "weights": {
+    "synth_dialogue": 0.25,
+    "childes_late": 0.20,
+    "tinystories": 0.35,
+    "childes_early": 0.20
+   }
+  },
+  {
+   "name": "g1",
+   "note": "小1：会話35%(school_g1+synth_dialogue) + 読み物40%(aozora_g1+tinystories) + 復習25%(childes_late)",
+   "steps_frac": 0.16,
+   "lr_mult": 0.9,
+   "weights": {
+    "school_g1": 0.22,
+    "synth_dialogue": 0.13,
+    "aozora_g1": 0.28,
+    "tinystories": 0.12,
+    "childes_late": 0.25
+   }
+  },
+  {
+   "name": "g2",
+   "note": "小2：会話35%(school_g2+school_g1) + 読み物40%(aozora_g2+aozora_g1) + 復習25%(childes_late+tinystories)",
+   "steps_frac": 0.16,
+   "lr_mult": 0.8,
+   "weights": {
+    "school_g2": 0.22,
+    "school_g1": 0.13,
+    "aozora_g2": 0.28,
+    "aozora_g1": 0.12,
+    "childes_late": 0.15,
+    "tinystories": 0.10
+   }
+  },
+  {
+   "name": "g3",
+   "note": "小3：会話40%(school_g3+school_g2) + 読み物35%(aozora_g3+aozora_g2) + 復習25%(childes_late+tinystories)",
+   "steps_frac": 0.20,
+   "lr_mult": 0.7,
+   "weights": {
+    "school_g3": 0.25,
+    "school_g2": 0.15,
+    "aozora_g3": 0.25,
+    "aozora_g2": 0.10,
+    "childes_late": 0.15,
+    "tinystories": 0.10
+   }
+  },
+  {
+   "name": "adult",
+   "note": "大人の日常会話：名大会話55% + 小3以前復習45%(会話25%+読み物20%)",
+   "steps_frac": 0.16,
+   "lr_mult": 0.5,
+   "weights": {
+    "nucc": 0.55,
+    "school_g3": 0.15,
+    "childes_late": 0.10,
+    "aozora_g3": 0.10,
+    "tinystories": 0.10
+   }
+  }
+ ]
+}

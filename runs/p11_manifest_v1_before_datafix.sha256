@@ -1,0 +1,12 @@
+{
+  "master_seed": 20261125,
+  "note": "Phase 11 Benchmark-First locked datasets (Task 11-1). Any modification invalidates manifest.",
+  "files": {
+    "dev_cal.json": "01fb8e2db92e29c0b1e634497d10295466202aaebf4a087610735d1f2ad7e890",
+    "test_11a.json": "b9c2deee753fdc2e6aef5cda42404cc3712ca24495605a01983af148dc2ba1e3",
+    "test_11b.json": "83fc15a699888795f0c598a480ff5e53a2c9f80b301a273c7d13ccf1e608e8ed",
+    "test_11c.json": "f5f12ba08f0172da4ae652ca78e91417184aa67fa91fde237a2f8a1434945145",
+    "test_11d_ear.json": "dc2b30b468f1e93e96742cb0d7c2ccd444a99d174332f9ed6ad3eaad97579cb6",
+    "test_11d.json": "9baca27d27e7707ba7077dd267d3f9e4985f2a55ecbe13b1e756351e785ab9d5"
+  }
+}

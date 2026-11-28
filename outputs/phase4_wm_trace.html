@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>PROTO_MIND Phase 4 End-to-End Trace</title>
+<style>
+  body { font-family: sans-serif; margin: 24px; background: #fff; color: #111; line-height: 1.5; }
+  h1, h2, h3 { margin: 16px 0 8px; }
+  table { border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+  th, td { border: 1px solid #bbb; padding: 4px 8px; text-align: left; }
+  th { background: #f3f3f3; }
+  pre { background: #f7f7f7; border: 1px solid #ddd; padding: 8px; overflow-x: auto; font-size: 12px; }
+  .card { border: 1px solid #ccc; padding: 12px 16px; margin: 14px 0; }
+  .board-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
+  .tbl-box { min-width: 170px; }
+  .tbl-cap { font-weight: bold; font-size: 12px; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<h1>PROTO_MIND Phase 4 End-to-End 4-Turn Session Report</h1>
+<p>Seeds: [42, 43, 44] | Truncation count: 0 | Peak VRAM: 0.373 GB</p>
+<h2>3-Seed Aggregate (N=200 sessions/seed/split)</h2>
+<table>
+<tr><th>Metric</th><th>test_id (mean &plusmn; SD)</th><th>test_comp_ood (mean &plusmn; SD)</th></tr>
+<tr><td><code>turn1_wm_accepted</code></td><td>0.9450 &plusmn; 0.0041</td><td>0.9700 &plusmn; 0.0071</td></tr><tr><td><code>turn1_wm_query_exact</code></td><td>0.8617 &plusmn; 0.0165</td><td>0.9183 &plusmn; 0.0062</td></tr><tr><td><code>turn1_poison_reject</code></td><td>0.9900 &plusmn; 0.0041</td><td>0.9900 &plusmn; 0.0041</td></tr><tr><td><code>turn2_greek_reuse_e2e</code></td><td>0.8617 &plusmn; 0.0165</td><td>0.8750 &plusmn; 0.0245</td></tr><tr><td><code>turn2_greek_reuse_cond</code></td><td>0.9380 &plusmn; 0.0062</td><td>0.9256 &plusmn; 0.0224</td></tr><tr><td><code>turn2_swap_both_e2e</code></td><td>0.7300 &plusmn; 0.0187</td><td>0.8400 &plusmn; 0.0082</td></tr><tr><td><code>turn2_swap_both_cond</code></td><td>1.0000 &plusmn; 0.0000</td><td>1.0000 &plusmn; 0.0000</td></tr><tr><td><code>turn2_no_body</code></td><td>0.0000 &plusmn; 0.0000</td><td>0.0000 &plusmn; 0.0000</td></tr><tr><td><code>turn3_l2_accepted</code></td><td>0.8183 &plusmn; 0.0342</td><td>0.8767 &plusmn; 0.0409</td></tr><tr><td><code>turn3_level2_4step_e2e</code></td><td>0.7467 &plusmn; 0.0556</td><td>0.7983 &plusmn; 0.0744</td></tr><tr><td><code>turn3_level2_4step_cond</code></td><td>0.9136 &plusmn; 0.0297</td><td>0.9125 &plusmn; 0.0388</td></tr><tr><td><code>turn4_overwrite_v2</code></td><td>0.8867 &plusmn; 0.0155</td><td>0.9350 &plusmn; 0.0082</td></tr><tr><td><code>turn4_redef_override_e2e</code></td><td>0.8733 &plusmn; 0.0301</td><td>0.9067 &plusmn; 0.0024</td></tr><tr><td><code>turn4_redef_override_cond</code></td><td>1.0000 &plusmn; 0.0000</td><td>1.0000 &plusmn; 0.0000</td></tr><tr><td><code>turn4_l2_dynamic_prop_cond</code></td><td>0.9450 &plusmn; 0.0269</td><td>0.9391 &plusmn; 0.0177</td></tr>
+</table>
+<h2>Representative 4-Turn Transcripts (Seed 42)</h2>
+<section class='card'>
+<h3>Session #2 (test_id)</h3>
+<ul>
+  <li><b>Turn 1</b>: Learned 2-step chunk <code>ηξπιδ</code> for rules [276, 50] (c=struct(isolated) -&gt; a=shift_kind(1); c=kind(2) -&gt; a=inc_energy(1)).</li>
+  <li><b>Poison Rejection</b>: Candidate <code>γγπφι</code> (CONTRADICTORY, err=1.42) rejected = <b>True</b>.</li>
+  <li><b>Turn 2</b>: Prompt <code>状態が3の物体は、タグが3になる。次に、ηξπιδを実行する。</code> &rarr; 3-step exact = <b>True</b>.</li>
+  <li><b>Turn 3 (Level-2)</b>: Taught <code>ςοφ</code> = <code>ηξπιδをしてから、状態が3の物体は、タグが3になる。</code>; invoked <code>ςοφをしてから、種類2の物体は状態を0に変える。</code> &rarr; 4-step exact = <b>True</b>.</li>
+  <li><b>Turn 4 (Belief Update)</b>: Overwrote <code>ηξπιδ</code> to rules [175, 13] (version = <b>2</b>); re-invoke exact = <b>True</b>; dynamic <code>ςοφ</code> propagation exact = <b>True</b>.</li>
+</ul>
+<div class='board-row'><div class='tbl-box'><div class='tbl-cap'>Turn 3 Before</div><table><tr><th>node</th><th>KIND</th><th>STATE</th><th>ENERGY</th><th>TAG</th></tr><tr><td>0</td><td>1</td><td>0</td><td>3</td><td>1</td></tr><tr><td>1</td><td>3</td><td>3</td><td>2</td><td>0</td></tr><tr><td>2</td><td>3</td><td>0</td><td>3</td><td>0</td></tr><tr><td>3</td><td>3</td><td>0</td><td>3</td><td>1</td></tr></table></div><div class='tbl-box'><div class='tbl-cap'>Turn 3 Mid (Step 2)</div><table><tr><th>node</th><th>KIND</th><th>STATE</th><th>ENERGY</th><th>TAG</th></tr><tr><td>0</td><td>2</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>3</td><td>2</td><td>0</td></tr><tr><td>2</td><td>3</td><td>0</td><td>3</td><td>0</td></tr><tr><td>3</td><td>3</td><td>0</td><td>3</td><td>1</td></tr></table></div><div class='tbl-box'><div class='tbl-cap'>Turn 3 Pred (Step 4)</div><table><tr><th>node</th><th>KIND</th><th>STATE</th><th>ENERGY</th><th>TAG</th></tr><tr><td>0</td><td>2</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>3</td><td>2</td><td>3</td></tr><tr><td>2</td><td>3</td><td>0</td><td>3</td><td>0</td></tr><tr><td>3</td><td>3</td><td>0</td><td>3</td><td>1</td></tr></table></div><div class='tbl-box'><div class='tbl-cap'>Turn 3 GT (Step 4)</div><table><tr><th>node</th><th>KIND</th><th>STATE</th><th>ENERGY</th><th>TAG</th></tr><tr><td>0</td><td>2</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>3</td><td>2</td><td>3</td></tr><tr><td>2</td><td>3</td><td>0</td><td>3</td><td>0</td></tr><tr><td>3</td><td>3</td><td>0</td><td>3</td><td>1</td></tr></table></div></div>
+<details><summary>Turn 3 concretize_trace &amp; Turn 4 dynamic propagation trace (JSON)</summary>
+<pre>[
+  {
+    &quot;kind&quot;: &quot;chunk&quot;,
+    &quot;slot_id&quot;: 14,
+    &quot;name&quot;: &quot;ςοφ&quot;,
+    &quot;version&quot;: 1,
+    &quot;children&quot;: [
+      {
+        &quot;kind&quot;: &quot;chunk&quot;,
+        &quot;slot_id&quot;: 5,
+        &quot;name&quot;: &quot;ηξπιδ&quot;,
+        &quot;version&quot;: 1,
+        &quot;children&quot;: [
+          {
+            &quot;kind&quot;: &quot;leaf&quot;,
+            &quot;step_index&quot;: 0,
+            &quot;norm&quot;: 38.236
+          },
+          {
+            &quot;kind&quot;: &quot;leaf&quot;,
+            &quot;step_index&quot;: 1,
+            &quot;norm&quot;: 41.294
+          }
+        ]
+      },
+      {
+        &quot;kind&quot;: &quot;leaf&quot;,
+        &quot;step_index&quot;: 1,
+        &quot;norm&quot;: 25.088
+      }
+    ]
+  },
+  {
+    &quot;kind&quot;: &quot;leaf&quot;,
+    &quot;norm&quot;: 10.612
+  }
+]</pre>
+<pre>[
+  {
+    &quot;kind&quot;: &quot;chunk&quot;,
+    &quot;slot_id&quot;: 14,
+    &quot;name&quot;: &quot;ςοφ&quot;,
+    &quot;version&quot;: 1,
+    &quot;children&quot;: [
+      {
+        &quot;kind&quot;: &quot;chunk&quot;,
+        &quot;slot_id&quot;: 5,
+        &quot;name&quot;: &quot;ηξπιδ&quot;,
+        &quot;version&quot;: 2,
+        &quot;children&quot;: [
+          {
+            &quot;kind&quot;: &quot;leaf&quot;,
+            &quot;step_index&quot;: 0,
+            &quot;norm&quot;: 50.151
+          },
+          {
+            &quot;kind&quot;: &quot;leaf&quot;,
+            &quot;step_index&quot;: 1,
+            &quot;norm&quot;: 21.946
+          }
+        ]
+      },
+      {
+        &quot;kind&quot;: &quot;leaf&quot;,
+        &quot;step_index&quot;: 1,
+        &quot;norm&quot;: 25.088
+      }
+    ]
+  }
+]</pre>
+</details>
+</section><section class='card'>
+<h3>Session #4 (test_id)</h3>
+<ul>
+  <li><b>Turn 1</b>: Learned 2-step chunk <code>ψζχαυς</code> for rules [103, 93] (c=state(2) -&gt; a=set_tag(1); c=state(1) -&gt; a=inc_energy(2)).</li>
+  <li><b>Poison Rejection</b>: Candidate <code>διχδψς</code> (CONTRADICTORY, err=0.3935) rejected = <b>True</b>.</li>
+  <li><b>Turn 2</b>: Prompt <code>種類が3の物体は状態が1になる。次に、ψζχαυςを実行する。</code> &rarr; 3-step exact = <b>True</b>.</li>
+  <li><b>Turn 3 (Level-2)</b>: Taught <code>χθζγογ</code> = <code>ψζχαυςをしてから、種類が3の物体は状態が1になる。</code>; invoked <code>χθζγογをしてから、供給のつながりを受けている物体はタグが2になる。</code> &rarr; 4-step exact = <b>True</b>.</li>
+  <li><b>Turn 4 (Belief Update)</b>: Overwrote <code>ψζχαυς</code> to rules [50, 69] (version = <b>2</b>); re-invoke exact = <b>True</b>; dynamic <code>χθζγογ</code> propagation exact = <b>True</b>.</li>
+</ul>
+<div class='board-row'><div class='tbl-box'><div class='tbl-cap'>Turn 3 Before</div><table><tr><th>node</th><th>KIND</th><th>STATE</th><th>ENERGY</th><th>TAG</th></tr><tr><td>0</td><td>3</td><td>3</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>2</td><td>3</td><td>3</td></tr><tr><td>2</td><td>2</td><td>0</td><td>0</td><td>3</td></tr><tr><td>3</td><td>3</td><td>3</td><td>0</td><td>3</td></tr><tr><td>4</td><td>3</td><td>1</td><td>3</td><td>3</td></tr></table></div><div class='tbl-box'><div class='tbl-cap'>Turn 3 Mid (Step 2)</div><table><tr><th>node</th><th>KIND</th><th>STATE</th><th>ENERGY</th><th>TAG</th></tr><tr><td>0</td><td>3</td><td>3</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>2</td><td>3</td><td>1</td></tr><tr><td>2</td><td>2</td><td>0</td><td>0</td><td>3</td></tr><tr><td>3</td><td>3</td><td>3</td><td>0</td><td>3</td></tr><tr><td>4</td><td>3</td><td>1</td><td>1</td><td>3</td></tr></table></div><div class='tbl-box'><div class='tbl-cap'>Turn 3 Pred (Step 4)</div><table><tr><th>node</th><th>KIND</th><th>STATE</th><th>ENERGY</th><th>TAG</th></tr><tr><td>0</td><td>3</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>2</td><td>3</td><td>1</td></tr><tr><td>2</td><td>2</td><td>0</td><td>0</td><td>2</td></tr><tr><td>3</td><td>3</td><td>1</td><td>0</td><td>2</td></tr><tr><td>4</td><td>3</td><td>1</td><td>1</td><td>3</td></tr></table></div><div class='tbl-box'><div class='tbl-cap'>Turn 3 GT (Step 4)</div><table><tr><th>node</th><th>KIND</th><th>STATE</th><th>ENERGY</th><th>TAG</th></tr><tr><td>0</td><td>3</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>2</td><td>3</td><td>1</td></tr><tr><td>2</td><td>2</td><td>0</td><td>0</td><td>2</td></tr><tr><td>3</td><td>3</td><td>1</td><td>0</td><td>2</td></tr><tr><td>4</td><td>3</td><td>1</td><td>1</td><td>3</td></tr></table></div></div>
+<details><summary>Turn 3 concretize_trace &amp; Turn 4 dynamic propagation trace (JSON)</summary>
+<pre>[
+  {
+    &quot;kind&quot;: &quot;chunk&quot;,
+    &quot;slot_id&quot;: 14,
+    &quot;name&quot;: &quot;χθζγογ&quot;,
+    &quot;version&quot;: 1,
+    &quot;children&quot;: [
+      {
+        &quot;kind&quot;: &quot;chunk&quot;,
+        &quot;slot_id&quot;: 9,
+        &quot;name&quot;: &quot;ψζχαυς&quot;,
+        &quot;version&quot;: 1,
+        &quot;children&quot;: [
+          {
+            &quot;kind&quot;: &quot;leaf&quot;,
+            &quot;step_index&quot;: 0,
+            &quot;norm&quot;: 44.357
+          },
+          {
+            &quot;kind&quot;: &quot;leaf&quot;,
+            &quot;step_index&quot;: 1,
+            &quot;norm&quot;: 48.915
+          }
+        ]
+      },
+      {
+        &quot;kind&quot;: &quot;leaf&quot;,
+        &quot;step_index&quot;: 1,
+        &quot;norm&quot;: 16.924
+      }
+    ]
+  },
+  {
+    &quot;kind&quot;: &quot;leaf&quot;,
+    &quot;norm&quot;: 13.519
+  }
+]</pre>
+<pre>[
+  {
+    &quot;kind&quot;: &quot;chunk&quot;,
+    &quot;slot_id&quot;: 14,
+    &quot;name&quot;: &quot;χθζγογ&quot;,
+    &quot;version&quot;: 1,
+    &quot;children&quot;: [
+      {
+        &quot;kind&quot;: &quot;chunk&quot;,
+        &quot;slot_id&quot;: 9,
+        &quot;name&quot;: &quot;ψζχαυς&quot;,
+        &quot;version&quot;: 2,
+        &quot;children&quot;: [
+          {
+            &quot;kind&quot;: &quot;leaf&quot;,
+            &quot;step_index&quot;: 0,
+            &quot;norm&quot;: 26.093
+          },
+          {
+            &quot;kind&quot;: &quot;leaf&quot;,
+            &quot;step_index&quot;: 1,
+            &quot;norm&quot;: 44.528
+          }
+        ]
+      },
+      {
+        &quot;kind&quot;: &quot;leaf&quot;,
+        &quot;step_index&quot;: 1,
+        &quot;norm&quot;: 16.924
+      }
+    ]
+  }
+]</pre>
+</details>
+</section><section class='card'>
+<h3>Session #0 (test_comp_ood)</h3>
+<ul>
+  <li><b>Turn 1</b>: Learned 2-step chunk <code>φρνοκτ</code> for rules [155, 46] (c=in_edge(3) -&gt; a=set_state(1); c=kind(2) -&gt; a=set_tag(0)).</li>
+  <li><b>Poison Rejection</b>: Candidate <code>χυλψ</code> (CONTRADICTORY, err=1.8005) rejected = <b>True</b>.</li>
+  <li><b>Turn 2</b>: Prompt <code>抑制のつながりが入ってくる物体は、自分がつながりを向ける物体の中で最大の状態をもらう（いなければ状態を1進める）。次に、φρνοκτを実行する。</code> &rarr; 3-step exact = <b>True</b>.</li>
+  <li><b>Turn 3 (Level-2)</b>: Taught <code>πμξα</code> = <code>φρνοκτをしてから、抑制のつながりが入ってくる物体は、自分がつながりを向ける物体の中で最大の状態をもらう（いなければ状態を1進める）。</code>; invoked <code>πμξαをしてから、状態0の物体は種類を2つ進める（3を超えたら0から数え直す）。</code> &rarr; 4-step exact = <b>True</b>.</li>
+  <li><b>Turn 4 (Belief Update)</b>: Overwrote <code>φρνοκτ</code> to rules [45, 176] (version = <b>2</b>); re-invoke exact = <b>True</b>; dynamic <code>πμξα</code> propagation exact = <b>True</b>.</li>
+</ul>
+<div class='board-row'><div class='tbl-box'><div class='tbl-cap'>Turn 3 Before</div><table><tr><th>node</th><th>KIND</th><th>STATE</th><th>ENERGY</th><th>TAG</th></tr><tr><td>0</td><td>2</td><td>2</td><td>2</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>3</td></tr><tr><td>2</td><td>2</td><td>1</td><td>2</td><td>3</td></tr><tr><td>3</td><td>1</td><td>2</td><td>2</td><td>1</td></tr><tr><td>4</td><td>3</td><td>0</td><td>3</td><td>0</td></tr><tr><td>5</td><td>2</td><td>2</td><td>3</td><td>0</td></tr></table></div><div class='tbl-box'><div class='tbl-cap'>Turn 3 Mid (Step 2)</div><table><tr><th>node</th><th>KIND</th><th>STATE</th><th>ENERGY</th><th>TAG</th></tr><tr><td>0</td><td>2</td><td>2</td><td>2</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>3</td></tr><tr><td>2</td><td>2</td><td>1</td><td>2</td><td>0</td></tr><tr><td>3</td><td>1</td><td>2</td><td>2</td><td>1</td></tr><tr><td>4</td><td>3</td><td>1</td><td>3</td><td>0</td></tr><tr><td>5</td><td>2</td><td>2</td><td>3</td><td>0</td></tr></table></div><div class='tbl-box'><div class='tbl-cap'>Turn 3 Pred (Step 4)</div><table><tr><th>node</th><th>KIND</th><th>STATE</th><th>ENERGY</th><th>TAG</th></tr><tr><td>0</td><td>2</td><td>2</td><td>2</td><td>0</td></tr><tr><td>1</td><td>0</td><td>2</td><td>1</td><td>3</td></tr><tr><td>2</td><td>2</td><td>1</td><td>2</td><td>0</td></tr><tr><td>3</td><td>1</td><td>2</td><td>2</td><td>1</td></tr><tr><td>4</td><td>3</td><td>1</td><td>3</td><td>0</td></tr><tr><td>5</td><td>2</td><td>2</td><td>3</td><td>0</td></tr></table></div><div class='tbl-box'><div class='tbl-cap'>Turn 3 GT (Step 4)</div><table><tr><th>node</th><th>KIND</th><th>STATE</th><th>ENERGY</th><th>TAG</th></tr><tr><td>0</td><td>2</td><td>2</td><td>2</td><td>0</td></tr><tr><td>1</td><td>0</td><td>2</td><td>1</td><td>3</td></tr><tr><td>2</td><td>2</td><td>1</td><td>2</td><td>0</td></tr><tr><td>3</td><td>1</td><td>2</td><td>2</td><td>1</td></tr><tr><td>4</td><td>3</td><td>1</td><td>3</td><td>0</td></tr><tr><td>5</td><td>2</td><td>2</td><td>3</td><td>0</td></tr></table></div></div>
+<details><summary>Turn 3 concretize_trace &amp; Turn 4 dynamic propagation trace (JSON)</summary>
+<pre>[
+  {
+    &quot;kind&quot;: &quot;chunk&quot;,
+    &quot;slot_id&quot;: 14,
+    &quot;name&quot;: &quot;πμξα&quot;,
+    &quot;version&quot;: 1,
+    &quot;children&quot;: [
+      {
+        &quot;kind&quot;: &quot;chunk&quot;,
+        &quot;slot_id&quot;: 8,
+        &quot;name&quot;: &quot;φρνοκτ&quot;,
+        &quot;version&quot;: 1,
+        &quot;children&quot;: [
+          {
+            &quot;kind&quot;: &quot;leaf&quot;,
+            &quot;step_index&quot;: 0,
+            &quot;norm&quot;: 39.844
+          },
+          {
+            &quot;kind&quot;: &quot;leaf&quot;,
+            &quot;step_index&quot;: 1,
+            &quot;norm&quot;: 24.847
+          }
+        ]
+      },
+      {
+        &quot;kind&quot;: &quot;leaf&quot;,
+        &quot;step_index&quot;: 1,
+        &quot;norm&quot;: 19.538
+      }
+    ]
+  },
+  {
+    &quot;kind&quot;: &quot;leaf&quot;,
+    &quot;norm&quot;: 14.218
+  }
+]</pre>
+<pre>[
+  {
+    &quot;kind&quot;: &quot;chunk&quot;,
+    &quot;slot_id&quot;: 14,
+    &quot;name&quot;: &quot;πμξα&quot;,
+    &quot;version&quot;: 1,
+    &quot;children&quot;: [
+      {
+        &quot;kind&quot;: &quot;chunk&quot;,
+        &quot;slot_id&quot;: 8,
+        &quot;name&quot;: &quot;φρνοκτ&quot;,
+        &quot;version&quot;: 2,
+        &quot;children&quot;: [
+          {
+            &quot;kind&quot;: &quot;leaf&quot;,
+            &quot;step_index&quot;: 0,
+            &quot;norm&quot;: 45.596
+          },
+          {
+            &quot;kind&quot;: &quot;leaf&quot;,
+            &quot;step_index&quot;: 1,
+            &quot;norm&quot;: 52.81
+          }
+        ]
+      },
+      {
+        &quot;kind&quot;: &quot;leaf&quot;,
+        &quot;step_index&quot;: 1,
+        &quot;norm&quot;: 19.538
+      }
+    ]
+  }
+]</pre>
+</details>
+</section>
+</body>
+</html>

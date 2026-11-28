@@ -1,0 +1,4456 @@
+{
+ "probes": [
+  {
+   "kind": "KNOWN_SAME",
+   "word": "すしか",
+   "text": "すしかはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "すしか",
+   "text": "すしかはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "すしか",
+   "text": "すしかはやわらかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "すしか",
+   "text": "すしかはやわらかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "すしか",
+   "text": "すしかはきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "すしか",
+   "text": "すしかはきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "すしか",
+   "text": "すしかはちいさくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "すしか",
+   "text": "すしかはちいさいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "すしか",
+   "text": "すしかはたべられるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "すしか",
+   "text": "すしかはたべられないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "すしか",
+   "text": "すしかはあまいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "すしか",
+   "text": "すしかはあまくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "すしか",
+   "text": "すしかはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "すしか",
+   "text": "すしかはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "すしか",
+   "text": "すしかはまるくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "すしか",
+   "text": "すしかはながいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まほへ",
+   "text": "まほへはやわらかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まほへ",
+   "text": "まほへはやわらかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まほへ",
+   "text": "まほへはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まほへ",
+   "text": "まほへはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まほへ",
+   "text": "まほへはむらさきいろだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まほへ",
+   "text": "まほへはむらさきいろじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まほへ",
+   "text": "まほへはきいろくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まほへ",
+   "text": "まほへはきいろいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まほへ",
+   "text": "まほへはたべられるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まほへ",
+   "text": "まほへはたべられないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まほへ",
+   "text": "まほへはあまいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まほへ",
+   "text": "まほへはあまくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まほへ",
+   "text": "まほへはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まほへ",
+   "text": "まほへはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "まほへ",
+   "text": "まほへはまるくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "まほへ",
+   "text": "まほへはながいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "けとふ",
+   "text": "けとふはみどりいろだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "けとふ",
+   "text": "けとふはみどりいろじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "けとふ",
+   "text": "けとふはかたいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "けとふ",
+   "text": "けとふはかたくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "けとふ",
+   "text": "けとふはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "けとふ",
+   "text": "けとふはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "けとふ",
+   "text": "けとふはやわらかくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "けとふ",
+   "text": "けとふはやわらかいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "けとふ",
+   "text": "けとふはたべられるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "けとふ",
+   "text": "けとふはたべられないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "けとふ",
+   "text": "けとふはあまいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "けとふ",
+   "text": "けとふはあまくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "けとふ",
+   "text": "けとふはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "けとふ",
+   "text": "けとふはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "けとふ",
+   "text": "けとふはまるいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "けとふ",
+   "text": "けとふはすっぱくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぷゆ",
+   "text": "ぷゆはむらさきいろだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぷゆ",
+   "text": "ぷゆはむらさきいろじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぷゆ",
+   "text": "ぷゆはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぷゆ",
+   "text": "ぷゆはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぷゆ",
+   "text": "ぷゆはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぷゆ",
+   "text": "ぷゆはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぷゆ",
+   "text": "ぷゆはちいさくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぷゆ",
+   "text": "ぷゆはちいさいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぷゆ",
+   "text": "ぷゆはたべられるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぷゆ",
+   "text": "ぷゆはたべられないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぷゆ",
+   "text": "ぷゆはあまいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぷゆ",
+   "text": "ぷゆはあまくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぷゆ",
+   "text": "ぷゆはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぷゆ",
+   "text": "ぷゆはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぷゆ",
+   "text": "ぷゆはかたいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぷゆ",
+   "text": "ぷゆはすっぱくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "やぬ",
+   "text": "やぬはきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "やぬ",
+   "text": "やぬはきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "やぬ",
+   "text": "やぬはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "やぬ",
+   "text": "やぬはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "やぬ",
+   "text": "やぬはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "やぬ",
+   "text": "やぬはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "やぬ",
+   "text": "やぬはやわらかくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "やぬ",
+   "text": "やぬはやわらかいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "やぬ",
+   "text": "やぬはたべられるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "やぬ",
+   "text": "やぬはたべられないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "やぬ",
+   "text": "やぬはあまいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "やぬ",
+   "text": "やぬはあまくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "やぬ",
+   "text": "やぬはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "やぬ",
+   "text": "やぬはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "やぬ",
+   "text": "やぬはかたいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "やぬ",
+   "text": "やぬはすっぱいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "わくら",
+   "text": "わくらはみどりいろだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "わくら",
+   "text": "わくらはみどりいろじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "わくら",
+   "text": "わくらはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "わくら",
+   "text": "わくらはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "わくら",
+   "text": "わくらはやわらかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "わくら",
+   "text": "わくらはやわらかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "わくら",
+   "text": "わくらはすっぱくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "わくら",
+   "text": "わくらはすっぱいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "わくら",
+   "text": "わくらはたべられるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "わくら",
+   "text": "わくらはたべられないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "わくら",
+   "text": "わくらはあまいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "わくら",
+   "text": "わくらはあまくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "わくら",
+   "text": "わくらはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "わくら",
+   "text": "わくらはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "わくら",
+   "text": "わくらはまるいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "わくら",
+   "text": "わくらはながいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "とぷ",
+   "text": "とぷはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "とぷ",
+   "text": "とぷはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "とぷ",
+   "text": "とぷはすっぱいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "とぷ",
+   "text": "とぷはすっぱくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "とぷ",
+   "text": "とぷはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "とぷ",
+   "text": "とぷはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "とぷ",
+   "text": "とぷはあかくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "とぷ",
+   "text": "とぷはあかいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "とぷ",
+   "text": "とぷはたべられるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "とぷ",
+   "text": "とぷはたべられないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "とぷ",
+   "text": "とぷはあまいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "とぷ",
+   "text": "とぷはあまくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "とぷ",
+   "text": "とぷはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "とぷ",
+   "text": "とぷはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "とぷ",
+   "text": "とぷはかたいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "とぷ",
+   "text": "とぷはやわらかいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "みみぱ",
+   "text": "みみぱはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "みみぱ",
+   "text": "みみぱはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "みみぱ",
+   "text": "みみぱはやわらかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "みみぱ",
+   "text": "みみぱはやわらかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "みみぱ",
+   "text": "みみぱはむらさきいろだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "みみぱ",
+   "text": "みみぱはむらさきいろじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "みみぱ",
+   "text": "みみぱはすっぱくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "みみぱ",
+   "text": "みみぱはすっぱいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "みみぱ",
+   "text": "みみぱはたべられるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "みみぱ",
+   "text": "みみぱはたべられないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "みみぱ",
+   "text": "みみぱはあまいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "みみぱ",
+   "text": "みみぱはあまくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "みみぱ",
+   "text": "みみぱはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "みみぱ",
+   "text": "みみぱはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "みみぱ",
+   "text": "みみぱはながくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "みみぱ",
+   "text": "みみぱはまるくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "たさぺ",
+   "text": "たさぺはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "たさぺ",
+   "text": "たさぺはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "たさぺ",
+   "text": "たさぺはやわらかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "たさぺ",
+   "text": "たさぺはやわらかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "たさぺ",
+   "text": "たさぺはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "たさぺ",
+   "text": "たさぺはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "たさぺ",
+   "text": "たさぺはきいろくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "たさぺ",
+   "text": "たさぺはきいろいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "たさぺ",
+   "text": "たさぺはたべられるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "たさぺ",
+   "text": "たさぺはたべられないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "たさぺ",
+   "text": "たさぺはあまいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "たさぺ",
+   "text": "たさぺはあまくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "たさぺ",
+   "text": "たさぺはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "たさぺ",
+   "text": "たさぺはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "たさぺ",
+   "text": "たさぺはすっぱいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "たさぺ",
+   "text": "たさぺはまるいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぱとつ",
+   "text": "ぱとつはすっぱいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぱとつ",
+   "text": "ぱとつはすっぱくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぱとつ",
+   "text": "ぱとつはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぱとつ",
+   "text": "ぱとつはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぱとつ",
+   "text": "ぱとつはまるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぱとつ",
+   "text": "ぱとつはまるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぱとつ",
+   "text": "ぱとつはあかくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぱとつ",
+   "text": "ぱとつはあかいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぱとつ",
+   "text": "ぱとつはたべられるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぱとつ",
+   "text": "ぱとつはたべられないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぱとつ",
+   "text": "ぱとつはあまいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぱとつ",
+   "text": "ぱとつはあまくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぱとつ",
+   "text": "ぱとつはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぱとつ",
+   "text": "ぱとつはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぱとつ",
+   "text": "ぱとつはむらさきいろじゃないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぱとつ",
+   "text": "ぱとつはかたいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "やは",
+   "text": "やははきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "やは",
+   "text": "やははきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "やは",
+   "text": "やははおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "やは",
+   "text": "やははおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "やは",
+   "text": "やははとぶよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "やは",
+   "text": "やははとばないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "やは",
+   "text": "やははちいさくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "やは",
+   "text": "やははちいさいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "やは",
+   "text": "やははうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "やは",
+   "text": "やははうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "やは",
+   "text": "やははなくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "やは",
+   "text": "やははなかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "やは",
+   "text": "やははたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "やは",
+   "text": "やははたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "やは",
+   "text": "やははながいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "やは",
+   "text": "やははおおきいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "らた",
+   "text": "らたはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "らた",
+   "text": "らたはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "らた",
+   "text": "らたははしるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "らた",
+   "text": "らたははしらないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "らた",
+   "text": "らたはきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "らた",
+   "text": "らたはきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "らた",
+   "text": "らたはとばないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "らた",
+   "text": "らたはとぶよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "らた",
+   "text": "らたはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "らた",
+   "text": "らたはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "らた",
+   "text": "らたはなくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "らた",
+   "text": "らたはなかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "らた",
+   "text": "らたはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "らた",
+   "text": "らたはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "らた",
+   "text": "らたはつるつるだよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "らた",
+   "text": "らたはふわふわじゃないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "かぬ",
+   "text": "かぬはきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "かぬ",
+   "text": "かぬはきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "かぬ",
+   "text": "かぬはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "かぬ",
+   "text": "かぬはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "かぬ",
+   "text": "かぬはふわふわだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "かぬ",
+   "text": "かぬはふわふわじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "かぬ",
+   "text": "かぬはとばないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "かぬ",
+   "text": "かぬはとぶよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "かぬ",
+   "text": "かぬはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "かぬ",
+   "text": "かぬはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "かぬ",
+   "text": "かぬはなくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "かぬ",
+   "text": "かぬはなかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "かぬ",
+   "text": "かぬはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "かぬ",
+   "text": "かぬはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "かぬ",
+   "text": "かぬはおよがないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "かぬ",
+   "text": "かぬはちいさいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぱつ",
+   "text": "ぱつはしろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぱつ",
+   "text": "ぱつはしろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぱつ",
+   "text": "ぱつはおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぱつ",
+   "text": "ぱつはおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぱつ",
+   "text": "ぱつはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぱつ",
+   "text": "ぱつはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぱつ",
+   "text": "ぱつはとばないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぱつ",
+   "text": "ぱつはとぶよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぱつ",
+   "text": "ぱつはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぱつ",
+   "text": "ぱつはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぱつ",
+   "text": "ぱつはなくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぱつ",
+   "text": "ぱつはなかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぱつ",
+   "text": "ぱつはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぱつ",
+   "text": "ぱつはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぱつ",
+   "text": "ぱつはふわふわじゃないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぱつ",
+   "text": "ぱつはつるつるだよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ゆむ",
+   "text": "ゆむはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ゆむ",
+   "text": "ゆむはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ゆむ",
+   "text": "ゆむははしるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ゆむ",
+   "text": "ゆむははしらないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ゆむ",
+   "text": "ゆむはおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ゆむ",
+   "text": "ゆむはおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ゆむ",
+   "text": "ゆむはしろくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ゆむ",
+   "text": "ゆむはしろいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ゆむ",
+   "text": "ゆむはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ゆむ",
+   "text": "ゆむはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ゆむ",
+   "text": "ゆむはなくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ゆむ",
+   "text": "ゆむはなかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ゆむ",
+   "text": "ゆむはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ゆむ",
+   "text": "ゆむはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ゆむ",
+   "text": "ゆむはきいろくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ゆむ",
+   "text": "ゆむはくろくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ゆれみ",
+   "text": "ゆれみはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ゆれみ",
+   "text": "ゆれみはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ゆれみ",
+   "text": "ゆれみはふわふわだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ゆれみ",
+   "text": "ゆれみはふわふわじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ゆれみ",
+   "text": "ゆれみはとぶよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ゆれみ",
+   "text": "ゆれみはとばないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ゆれみ",
+   "text": "ゆれみははしらないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ゆれみ",
+   "text": "ゆれみははしるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ゆれみ",
+   "text": "ゆれみはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ゆれみ",
+   "text": "ゆれみはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ゆれみ",
+   "text": "ゆれみはなくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ゆれみ",
+   "text": "ゆれみはなかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ゆれみ",
+   "text": "ゆれみはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ゆれみ",
+   "text": "ゆれみはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ゆれみ",
+   "text": "ゆれみはおおきくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ゆれみ",
+   "text": "ゆれみはくろいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "かほみ",
+   "text": "かほみはとぶよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "かほみ",
+   "text": "かほみはとばないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "かほみ",
+   "text": "かほみはきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "かほみ",
+   "text": "かほみはきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "かほみ",
+   "text": "かほみはおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "かほみ",
+   "text": "かほみはおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "かほみ",
+   "text": "かほみはちいさくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "かほみ",
+   "text": "かほみはちいさいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "かほみ",
+   "text": "かほみはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "かほみ",
+   "text": "かほみはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "かほみ",
+   "text": "かほみはなくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "かほみ",
+   "text": "かほみはなかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "かほみ",
+   "text": "かほみはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "かほみ",
+   "text": "かほみはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "かほみ",
+   "text": "かほみははしるよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "かほみ",
+   "text": "かほみはふわふわじゃないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "らに",
+   "text": "らにはきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "らに",
+   "text": "らにはきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "らに",
+   "text": "らにははしるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "らに",
+   "text": "らにははしらないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "らに",
+   "text": "らにはおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "らに",
+   "text": "らにはおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "らに",
+   "text": "らにはおおきくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "らに",
+   "text": "らにはおおきいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "らに",
+   "text": "らにはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "らに",
+   "text": "らにはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "らに",
+   "text": "らにはなくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "らに",
+   "text": "らにはなかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "らに",
+   "text": "らにはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "らに",
+   "text": "らにはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "らに",
+   "text": "らにはちいさくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "らに",
+   "text": "らにはとぶよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "よへと",
+   "text": "よへとはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "よへと",
+   "text": "よへとはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "よへと",
+   "text": "よへとはくろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "よへと",
+   "text": "よへとはくろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "よへと",
+   "text": "よへとはふわふわだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "よへと",
+   "text": "よへとはふわふわじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "よへと",
+   "text": "よへとはながくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "よへと",
+   "text": "よへとはながいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "よへと",
+   "text": "よへとはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "よへと",
+   "text": "よへとはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "よへと",
+   "text": "よへとはなくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "よへと",
+   "text": "よへとはなかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "よへと",
+   "text": "よへとはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "よへと",
+   "text": "よへとはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "よへと",
+   "text": "よへとははしるよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "よへと",
+   "text": "よへとはとばないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぽれ",
+   "text": "ぽれはふわふわだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぽれ",
+   "text": "ぽれはふわふわじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぽれ",
+   "text": "ぽれはとぶよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぽれ",
+   "text": "ぽれはとばないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぽれ",
+   "text": "ぽれはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぽれ",
+   "text": "ぽれはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぽれ",
+   "text": "ぽれはつるつるじゃないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぽれ",
+   "text": "ぽれはつるつるだよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぽれ",
+   "text": "ぽれはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぽれ",
+   "text": "ぽれはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぽれ",
+   "text": "ぽれはなくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぽれ",
+   "text": "ぽれはなかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぽれ",
+   "text": "ぽれはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぽれ",
+   "text": "ぽれはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぽれ",
+   "text": "ぽれはながいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぽれ",
+   "text": "ぽれはくろいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぽこみ",
+   "text": "ぽこみはしろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぽこみ",
+   "text": "ぽこみはしろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぽこみ",
+   "text": "ぽこみはおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぽこみ",
+   "text": "ぽこみはおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぽこみ",
+   "text": "ぽこみはかるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぽこみ",
+   "text": "ぽこみはかるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぽこみ",
+   "text": "ぽこみはながくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぽこみ",
+   "text": "ぽこみはながいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぽこみ",
+   "text": "ぽこみはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぽこみ",
+   "text": "ぽこみはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぽこみ",
+   "text": "ぽこみははしるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぽこみ",
+   "text": "ぽこみははしらないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぽこみ",
+   "text": "ぽこみはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぽこみ",
+   "text": "ぽこみはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぽこみ",
+   "text": "ぽこみはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぽこみ",
+   "text": "ぽこみはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぽこみ",
+   "text": "ぽこみはちいさくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぽこみ",
+   "text": "ぽこみはとぶよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "やもぬ",
+   "text": "やもぬはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "やもぬ",
+   "text": "やもぬはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "やもぬ",
+   "text": "やもぬはきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "やもぬ",
+   "text": "やもぬはきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "やもぬ",
+   "text": "やもぬはおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "やもぬ",
+   "text": "やもぬはおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "やもぬ",
+   "text": "やもぬはあかくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "やもぬ",
+   "text": "やもぬはあかいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "やもぬ",
+   "text": "やもぬはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "やもぬ",
+   "text": "やもぬはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "やもぬ",
+   "text": "やもぬははしるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "やもぬ",
+   "text": "やもぬははしらないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "やもぬ",
+   "text": "やもぬはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "やもぬ",
+   "text": "やもぬはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "やもぬ",
+   "text": "やもぬはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "やもぬ",
+   "text": "やもぬはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "やもぬ",
+   "text": "やもぬはとばないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "やもぬ",
+   "text": "やもぬはながくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "そく",
+   "text": "そくはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "そく",
+   "text": "そくはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "そく",
+   "text": "そくはおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "そく",
+   "text": "そくはおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "そく",
+   "text": "そくはかるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "そく",
+   "text": "そくはかるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "そく",
+   "text": "そくはしろくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "そく",
+   "text": "そくはしろいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "そく",
+   "text": "そくはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "そく",
+   "text": "そくはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "そく",
+   "text": "そくははしるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "そく",
+   "text": "そくははしらないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "そく",
+   "text": "そくはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "そく",
+   "text": "そくはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "そく",
+   "text": "そくはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "そく",
+   "text": "そくはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "そく",
+   "text": "そくはちいさくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "そく",
+   "text": "そくはとぶよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "はも",
+   "text": "はもはおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "はも",
+   "text": "はもはおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "はも",
+   "text": "はもはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "はも",
+   "text": "はもはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "はも",
+   "text": "はもはとぶよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "はも",
+   "text": "はもはとばないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "はも",
+   "text": "はもはあかくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "はも",
+   "text": "はもはあかいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "はも",
+   "text": "はもはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "はも",
+   "text": "はもはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "はも",
+   "text": "はもははしるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "はも",
+   "text": "はもははしらないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "はも",
+   "text": "はもはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "はも",
+   "text": "はもはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "はも",
+   "text": "はもはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "はも",
+   "text": "はもはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "はも",
+   "text": "はもはきいろくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "はも",
+   "text": "はもはながくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "てら",
+   "text": "てらはかるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "てら",
+   "text": "てらはかるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "てら",
+   "text": "てらはしろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "てら",
+   "text": "てらはしろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "てら",
+   "text": "てらはおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "てら",
+   "text": "てらはおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "てら",
+   "text": "てらはとばないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "てら",
+   "text": "てらはとぶよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "てら",
+   "text": "てらはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "てら",
+   "text": "てらはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "てら",
+   "text": "てらははしるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "てら",
+   "text": "てらははしらないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "てら",
+   "text": "てらはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "てら",
+   "text": "てらはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "てら",
+   "text": "てらはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "てら",
+   "text": "てらはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "てら",
+   "text": "てらはちいさいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "てら",
+   "text": "てらはながくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "くらぺ",
+   "text": "くらぺはきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "くらぺ",
+   "text": "くらぺはきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "くらぺ",
+   "text": "くらぺはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "くらぺ",
+   "text": "くらぺはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "くらぺ",
+   "text": "くらぺはかるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "くらぺ",
+   "text": "くらぺはかるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "くらぺ",
+   "text": "くらぺはあかくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "くらぺ",
+   "text": "くらぺはあかいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "くらぺ",
+   "text": "くらぺはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "くらぺ",
+   "text": "くらぺはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "くらぺ",
+   "text": "くらぺははしるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "くらぺ",
+   "text": "くらぺははしらないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "くらぺ",
+   "text": "くらぺはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "くらぺ",
+   "text": "くらぺはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "くらぺ",
+   "text": "くらぺはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "くらぺ",
+   "text": "くらぺはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "くらぺ",
+   "text": "くらぺはおよぐよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "くらぺ",
+   "text": "くらぺはとばないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まろに",
+   "text": "まろにはきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まろに",
+   "text": "まろにはきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まろに",
+   "text": "まろにはかるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まろに",
+   "text": "まろにはかるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まろに",
+   "text": "まろにはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まろに",
+   "text": "まろにはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まろに",
+   "text": "まろにはあかくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まろに",
+   "text": "まろにはあかいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まろに",
+   "text": "まろにはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まろに",
+   "text": "まろにはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まろに",
+   "text": "まろにははしるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まろに",
+   "text": "まろにははしらないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まろに",
+   "text": "まろにはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まろに",
+   "text": "まろにはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まろに",
+   "text": "まろにはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まろに",
+   "text": "まろにはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "まろに",
+   "text": "まろにはおよぐよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "まろに",
+   "text": "まろにはちいさいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "にか",
+   "text": "にかはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "にか",
+   "text": "にかはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "にか",
+   "text": "にかはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "にか",
+   "text": "にかはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "にか",
+   "text": "にかはとぶよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "にか",
+   "text": "にかはとばないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "にか",
+   "text": "にかはしろくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "にか",
+   "text": "にかはしろいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "にか",
+   "text": "にかはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "にか",
+   "text": "にかはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "にか",
+   "text": "にかははしるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "にか",
+   "text": "にかははしらないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "にか",
+   "text": "にかはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "にか",
+   "text": "にかはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "にか",
+   "text": "にかはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "にか",
+   "text": "にかはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "にか",
+   "text": "にかはかるくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "にか",
+   "text": "にかはながくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "れせや",
+   "text": "れせやはとぶよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "れせや",
+   "text": "れせやはとばないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "れせや",
+   "text": "れせやはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "れせや",
+   "text": "れせやはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "れせや",
+   "text": "れせやはおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "れせや",
+   "text": "れせやはおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "れせや",
+   "text": "れせやはかるくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "れせや",
+   "text": "れせやはかるいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "れせや",
+   "text": "れせやはうごくよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "れせや",
+   "text": "れせやはうごかないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "れせや",
+   "text": "れせやははしるよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "れせや",
+   "text": "れせやははしらないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "れせや",
+   "text": "れせやはおおきいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "れせや",
+   "text": "れせやはおおきくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "れせや",
+   "text": "れせやはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "れせや",
+   "text": "れせやはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "れせや",
+   "text": "れせやはちいさくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "れせや",
+   "text": "れせやはながくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まぺふ",
+   "text": "まぺふはかるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まぺふ",
+   "text": "まぺふはかるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まぺふ",
+   "text": "まぺふはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まぺふ",
+   "text": "まぺふはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まぺふ",
+   "text": "まぺふはしろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まぺふ",
+   "text": "まぺふはしろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まぺふ",
+   "text": "まぺふはまるくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まぺふ",
+   "text": "まぺふはまるいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まぺふ",
+   "text": "まぺふはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まぺふ",
+   "text": "まぺふはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まぺふ",
+   "text": "まぺふはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まぺふ",
+   "text": "まぺふはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まぺふ",
+   "text": "まぺふはかたいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まぺふ",
+   "text": "まぺふはかたくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "まぺふ",
+   "text": "まぺふはつるつるじゃないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "まぺふ",
+   "text": "まぺふはながくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "りこは",
+   "text": "りこははながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "りこは",
+   "text": "りこははながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "りこは",
+   "text": "りこははつるつるだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "りこは",
+   "text": "りこははつるつるじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "りこは",
+   "text": "りこははあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "りこは",
+   "text": "りこははあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "りこは",
+   "text": "りこははしろくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "りこは",
+   "text": "りこははしろいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "りこは",
+   "text": "りこははうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "りこは",
+   "text": "りこははうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "りこは",
+   "text": "りこははたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "りこは",
+   "text": "りこははたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "りこは",
+   "text": "りこははかたいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "りこは",
+   "text": "りこははかたくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "りこは",
+   "text": "りこははおもくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "りこは",
+   "text": "りこははかるくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぷに",
+   "text": "ぷにはまるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぷに",
+   "text": "ぷにはまるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぷに",
+   "text": "ぷにはつるつるだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぷに",
+   "text": "ぷにはつるつるじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぷに",
+   "text": "ぷにはかるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぷに",
+   "text": "ぷにはかるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぷに",
+   "text": "ぷにはしろくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぷに",
+   "text": "ぷにはしろいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぷに",
+   "text": "ぷにはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぷに",
+   "text": "ぷにはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぷに",
+   "text": "ぷにはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぷに",
+   "text": "ぷにはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぷに",
+   "text": "ぷにはかたいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぷに",
+   "text": "ぷにはかたくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぷに",
+   "text": "ぷにはちいさいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぷに",
+   "text": "ぷにはあかいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "てなね",
+   "text": "てなねはくろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "てなね",
+   "text": "てなねはくろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "てなね",
+   "text": "てなねはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "てなね",
+   "text": "てなねはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "てなね",
+   "text": "てなねはおもいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "てなね",
+   "text": "てなねはおもくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "てなね",
+   "text": "てなねはまるくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "てなね",
+   "text": "てなねはまるいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "てなね",
+   "text": "てなねはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "てなね",
+   "text": "てなねはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "てなね",
+   "text": "てなねはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "てなね",
+   "text": "てなねはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "てなね",
+   "text": "てなねはかたいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "てなね",
+   "text": "てなねはかたくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "てなね",
+   "text": "てなねはちいさくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "てなね",
+   "text": "てなねはつるつるじゃないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "さす",
+   "text": "さすはおもいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "さす",
+   "text": "さすはおもくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "さす",
+   "text": "さすはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "さす",
+   "text": "さすはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "さす",
+   "text": "さすはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "さす",
+   "text": "さすはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "さす",
+   "text": "さすはくろくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "さす",
+   "text": "さすはくろいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "さす",
+   "text": "さすはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "さす",
+   "text": "さすはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "さす",
+   "text": "さすはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "さす",
+   "text": "さすはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "さす",
+   "text": "さすはかたいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "さす",
+   "text": "さすはかたくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "さす",
+   "text": "さすはつるつるじゃないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "さす",
+   "text": "さすはちいさくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぺへさ",
+   "text": "ぺへさはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぺへさ",
+   "text": "ぺへさはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぺへさ",
+   "text": "ぺへさはつるつるだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぺへさ",
+   "text": "ぺへさはつるつるじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぺへさ",
+   "text": "ぺへさはおもいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぺへさ",
+   "text": "ぺへさはおもくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぺへさ",
+   "text": "ぺへさはまるくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぺへさ",
+   "text": "ぺへさはまるいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぺへさ",
+   "text": "ぺへさはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぺへさ",
+   "text": "ぺへさはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぺへさ",
+   "text": "ぺへさはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぺへさ",
+   "text": "ぺへさはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぺへさ",
+   "text": "ぺへさはかたいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぺへさ",
+   "text": "ぺへさはかたくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぺへさ",
+   "text": "ぺへさはちいさくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぺへさ",
+   "text": "ぺへさはながくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "りれ",
+   "text": "りれはかるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "りれ",
+   "text": "りれはかるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "りれ",
+   "text": "りれはつるつるだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "りれ",
+   "text": "りれはつるつるじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "りれ",
+   "text": "りれはしろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "りれ",
+   "text": "りれはしろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "りれ",
+   "text": "りれはまるくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "りれ",
+   "text": "りれはまるいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "りれ",
+   "text": "りれはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "りれ",
+   "text": "りれはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "りれ",
+   "text": "りれはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "りれ",
+   "text": "りれはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "りれ",
+   "text": "りれはかたいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "りれ",
+   "text": "りれはかたくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "りれ",
+   "text": "りれはちいさくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "りれ",
+   "text": "りれはながくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まらゆ",
+   "text": "まらゆはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まらゆ",
+   "text": "まらゆはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まらゆ",
+   "text": "まらゆはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まらゆ",
+   "text": "まらゆはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まらゆ",
+   "text": "まらゆはおもいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まらゆ",
+   "text": "まらゆはおもくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "まらゆ",
+   "text": "まらゆはつるつるじゃないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "まらゆ",
+   "text": "まらゆはつるつるだよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まらゆ",
+   "text": "まらゆはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まらゆ",
+   "text": "まらゆはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まらゆ",
+   "text": "まらゆはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まらゆ",
+   "text": "まらゆはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "まらゆ",
+   "text": "まらゆはかたいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "まらゆ",
+   "text": "まらゆはかたくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "まらゆ",
+   "text": "まらゆはながいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "まらゆ",
+   "text": "まらゆはまるいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "のすぺ",
+   "text": "のすぺはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "のすぺ",
+   "text": "のすぺはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "のすぺ",
+   "text": "のすぺはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "のすぺ",
+   "text": "のすぺはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "のすぺ",
+   "text": "のすぺはつるつるだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "のすぺ",
+   "text": "のすぺはつるつるじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "のすぺ",
+   "text": "のすぺはまるくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "のすぺ",
+   "text": "のすぺはまるいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "のすぺ",
+   "text": "のすぺはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "のすぺ",
+   "text": "のすぺはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "のすぺ",
+   "text": "のすぺはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "のすぺ",
+   "text": "のすぺはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "のすぺ",
+   "text": "のすぺはかたいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "のすぺ",
+   "text": "のすぺはかたくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "のすぺ",
+   "text": "のすぺはおもくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "のすぺ",
+   "text": "のすぺはちいさいよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぽの",
+   "text": "ぽのはしろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぽの",
+   "text": "ぽのはしろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぽの",
+   "text": "ぽのはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぽの",
+   "text": "ぽのはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぽの",
+   "text": "ぽのはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぽの",
+   "text": "ぽのはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "KNOWN_SAME",
+   "word": "ぽの",
+   "text": "ぽのはあかくないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "KNOWN_OPPOSITE",
+   "word": "ぽの",
+   "text": "ぽのはあかいよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぽの",
+   "text": "ぽのはうごかないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぽの",
+   "text": "ぽのはうごくよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぽの",
+   "text": "ぽのはたべられないよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぽの",
+   "text": "ぽのはたべられるよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "INFER_SAME",
+   "word": "ぽの",
+   "text": "ぽのはかたいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "INFER_OPPOSITE",
+   "word": "ぽの",
+   "text": "ぽのはかたくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぽの",
+   "text": "ぽのはつるつるじゃないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "UNKNOWN",
+   "word": "ぽの",
+   "text": "ぽのはおもくないよ",
+   "expect": "unknown"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "せのち",
+   "text": "せのちはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "せのち",
+   "text": "せのちはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "せのち",
+   "text": "せのちはやわらかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "せのち",
+   "text": "せのちはやわらかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "せのち",
+   "text": "せのちはくだものだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "らのり",
+   "text": "らのりはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "らのり",
+   "text": "らのりはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "らのり",
+   "text": "らのりはまるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "らのり",
+   "text": "らのりはまるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "らのり",
+   "text": "らのりはくだものだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "りぬ",
+   "text": "りぬはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "りぬ",
+   "text": "りぬはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "りぬ",
+   "text": "りぬはやわらかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "りぬ",
+   "text": "りぬはやわらかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "りぬ",
+   "text": "りぬはくだものだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "りめ",
+   "text": "りめはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "りめ",
+   "text": "りめはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "りめ",
+   "text": "りめはまるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "りめ",
+   "text": "りめはまるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "りめ",
+   "text": "りめはくだものだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "さたふ",
+   "text": "さたふはやわらかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "さたふ",
+   "text": "さたふはやわらかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "さたふ",
+   "text": "さたふはすっぱいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "さたふ",
+   "text": "さたふはすっぱくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "さたふ",
+   "text": "さたふはくだものだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "むぺ",
+   "text": "むぺはしろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "むぺ",
+   "text": "むぺはしろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "むぺ",
+   "text": "むぺはとぶよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "むぺ",
+   "text": "むぺはとばないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "むぺ",
+   "text": "むぺはどうぶつだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "ぺへす",
+   "text": "ぺへすはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "ぺへす",
+   "text": "ぺへすはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "ぺへす",
+   "text": "ぺへすはきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "ぺへす",
+   "text": "ぺへすはきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "ぺへす",
+   "text": "ぺへすはどうぶつだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "せのへ",
+   "text": "せのへはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "せのへ",
+   "text": "せのへはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "せのへ",
+   "text": "せのへはきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "せのへ",
+   "text": "せのへはきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "せのへ",
+   "text": "せのへはどうぶつだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "ぴにぴ",
+   "text": "ぴにぴはしろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "ぴにぴ",
+   "text": "ぴにぴはしろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "ぴにぴ",
+   "text": "ぴにぴはつるつるだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "ぴにぴ",
+   "text": "ぴにぴはつるつるじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "ぴにぴ",
+   "text": "ぴにぴはどうぶつだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "ちの",
+   "text": "ちのはちいさいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "ちの",
+   "text": "ちのはちいさくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "ちの",
+   "text": "ちのはふわふわだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "ちの",
+   "text": "ちのはふわふわじゃないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "ちの",
+   "text": "ちのはどうぶつだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "けぱひ",
+   "text": "けぱひはおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "けぱひ",
+   "text": "けぱひはおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "けぱひ",
+   "text": "けぱひはかるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "けぱひ",
+   "text": "けぱひはかるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "けぱひ",
+   "text": "けぱひはのりものだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "よこな",
+   "text": "よこなはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "よこな",
+   "text": "よこなはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "よこな",
+   "text": "よこなはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "よこな",
+   "text": "よこなはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "よこな",
+   "text": "よこなはのりものだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "よさち",
+   "text": "よさちはおよぐよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "よさち",
+   "text": "よさちはおよがないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "よさち",
+   "text": "よさちはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "よさち",
+   "text": "よさちはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "よさち",
+   "text": "よさちはのりものだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "へぺる",
+   "text": "へぺるはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "へぺる",
+   "text": "へぺるはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "へぺる",
+   "text": "へぺるはきいろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "へぺる",
+   "text": "へぺるはきいろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "へぺる",
+   "text": "へぺるはのりものだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "ぱすと",
+   "text": "ぱすとはしろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "ぱすと",
+   "text": "ぱすとはしろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "ぱすと",
+   "text": "ぱすとはかるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "ぱすと",
+   "text": "ぱすとはかるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "ぱすと",
+   "text": "ぱすとはのりものだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "とけし",
+   "text": "とけしはしろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "とけし",
+   "text": "とけしはしろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "とけし",
+   "text": "とけしはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "とけし",
+   "text": "とけしはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "とけし",
+   "text": "とけしはどうぐだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "せれぴ",
+   "text": "せれぴはおもいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "せれぴ",
+   "text": "せれぴはおもくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "せれぴ",
+   "text": "せれぴはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "せれぴ",
+   "text": "せれぴはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "せれぴ",
+   "text": "せれぴはどうぐだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "ぺれも",
+   "text": "ぺれもはおもいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "ぺれも",
+   "text": "ぺれもはおもくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "ぺれも",
+   "text": "ぺれもはしろいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "ぺれも",
+   "text": "ぺれもはしろくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "ぺれも",
+   "text": "ぺれもはどうぐだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "なぽ",
+   "text": "なぽはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "なぽ",
+   "text": "なぽはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "なぽ",
+   "text": "なぽはあかいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "なぽ",
+   "text": "なぽはあかくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "なぽ",
+   "text": "なぽはどうぐだよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "ぱむ",
+   "text": "ぱむはながいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "ぱむ",
+   "text": "ぱむはながくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_SAME",
+   "word": "ぱむ",
+   "text": "ぱむはかるいよ",
+   "expect": "consistent"
+  },
+  {
+   "kind": "NESTED_OPPOSITE",
+   "word": "ぱむ",
+   "text": "ぱむはかるくないよ",
+   "expect": "contradiction"
+  },
+  {
+   "kind": "NESTED_CATEGORY",
+   "word": "ぱむ",
+   "text": "ぱむはどうぐだよ",
+   "expect": "consistent"
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+  "checkpoint": "runs/smoke_protomind/best.pt",
+  "model_type": "protomind",
+  "seed": 42,
+  "param_count": 2035859,
+  "test_id": {
+    "solvable_exact_match": 0.0,
+    "solvable_cell_acc": 0.857,
+    "solvable_count": 120,
+    "meta_acc": 0.4633,
+    "meta_macro_f1": 0.3496,
+    "per_class_recall": {
+      "SOLVABLE": 0.7083,
+      "AMBIGUOUS": 0.5143,
+      "CONTRADICTORY": 0.0
+    },
+    "dangerous_overconfidence_rate": 0.5611,
+    "confusion_matrix": [
+      [
+        85,
+        35,
+        0
+      ],
+      [
+        51,
+        54,
+        0
+      ],
+      [
+        50,
+        25,
+        0
+      ]
+    ],
+    "diagnostics_by_class": {
+      "SOLVABLE": {
+        "mean_js_mean": 0.0002,
+        "mean_js_max": 0.0005,
+        "mean_min_ver_err": 1.5202,
+        "mean_max_ex_ver_err": 1.8147
+      },
+      "AMBIGUOUS": {
+        "mean_js_mean": 0.0002,
+        "mean_js_max": 0.0006,
+        "mean_min_ver_err": 1.8284,
+        "mean_max_ex_ver_err": 2.1094
+      },
+      "CONTRADICTORY": {
+        "mean_js_mean": 0.0002,
+        "mean_js_max": 0.0007,
+        "mean_min_ver_err": 1.5115,
+        "mean_max_ex_ver_err": 1.8298
+      }
+    }
+  },
+  "test_comp_ood": {
+    "solvable_exact_match": 0.0,
+    "solvable_cell_acc": 0.893,
+    "solvable_count": 80,
+    "meta_acc": 0.385,
+    "meta_macro_f1": 0.2538,
+    "per_class_recall": {
+      "SOLVABLE": 0.8125,
+      "AMBIGUOUS": 0.1714,
+      "CONTRADICTORY": 0.0
+    },
+    "dangerous_overconfidence_rate": 0.7583,
+    "confusion_matrix": [
+      [
+        65,
+        15,
+        0
+      ],
+      [
+        58,
+        12,
+        0
+      ],
+      [
+        33,
+        17,
+        0
+      ]
+    ],
+    "diagnostics_by_class": {
+      "SOLVABLE": {
+        "mean_js_mean": 0.0001,
+        "mean_js_max": 0.0004,
+        "mean_min_ver_err": 1.0599,
+        "mean_max_ex_ver_err": 1.2977
+      },
+      "AMBIGUOUS": {
+        "mean_js_mean": 0.0001,
+        "mean_js_max": 0.0004,
+        "mean_min_ver_err": 1.1266,
+        "mean_max_ex_ver_err": 1.32
+      },
+      "CONTRADICTORY": {
+        "mean_js_mean": 0.0002,
+        "mean_js_max": 0.0005,
+        "mean_min_ver_err": 1.4313,
+        "mean_max_ex_ver_err": 1.761
+      }
+    }
+  },
+  "test_rule_ood": {
+    "count": 150,
+    "raw_ood_auroc": 0.7911,
+    "meta_prob_ood_auroc": 0.7214,
+    "flag_non_solvable_rate": 0.6667,
+    "mean_raw_score_id_solv": 3.3349,
+    "mean_raw_score_rule_ood": 5.3694
+  },
+  "active_clarification_id": {
+    "count": 105,
+    "best_candidate_acc": 0.2857,
+    "random_baseline_acc": 0.25,
+    "after_model_question": {
+      "transition_to_solvable_rate": 0.4381,
+      "query_exact_match": 0.0095
+    },
+    "after_random_question": {
+      "transition_to_solvable_rate": 0.5048,
+      "query_exact_match": 0.0095
+    },
+    "after_oracle_question": {
+      "transition_to_solvable_rate": 0.4952,
+      "query_exact_match": 0.0095
+    }
+  },
+  "active_clarification_comp_ood": {
+    "count": 70,
+    "best_candidate_acc": 0.2,
+    "random_baseline_acc": 0.25,
+    "after_model_question": {
+      "transition_to_solvable_rate": 0.8286,
+      "query_exact_match": 0.0
+    },
+    "after_random_question": {
+      "transition_to_solvable_rate": 0.8571,
+      "query_exact_match": 0.0
+    },
+    "after_oracle_question": {
+      "transition_to_solvable_rate": 0.8,
+      "query_exact_match": 0.0
+    }
+  },
+  "thinking_step_sweep": {
+    "1": {
+      "id_solvable_exact": 0.0,
+      "id_meta_macro_f1": 0.29,
+      "id_solvable_min_ver_err": 1.524,
+      "comp_ood_solvable_exact": 0.0,
+      "comp_ood_meta_macro_f1": 0.2338
+    },
+    "2": {
+      "id_solvable_exact": 0.0,
+      "id_meta_macro_f1": 0.3207,
+      "id_solvable_min_ver_err": 1.513,
+      "comp_ood_solvable_exact": 0.0,
+      "comp_ood_meta_macro_f1": 0.2356
+    },
+    "4": {
+      "id_solvable_exact": 0.0,
+      "id_meta_macro_f1": 0.328,
+      "id_solvable_min_ver_err": 1.5158,
+      "comp_ood_solvable_exact": 0.0,
+      "comp_ood_meta_macro_f1": 0.2398
+    },
+    "6": {
+      "id_solvable_exact": 0.0,
+      "id_meta_macro_f1": 0.3496,
+      "id_solvable_min_ver_err": 1.5202,
+      "comp_ood_solvable_exact": 0.0,
+      "comp_ood_meta_macro_f1": 0.2538
+    },
+    "8": {
+      "id_solvable_exact": 0.0,
+      "id_meta_macro_f1": 0.3526,
+      "id_solvable_min_ver_err": 1.5235,
+      "comp_ood_solvable_exact": 0.0,
+      "comp_ood_meta_macro_f1": 0.2574
+    }
+  }
+}

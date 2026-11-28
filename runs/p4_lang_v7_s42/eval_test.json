@@ -1,0 +1,46 @@
+{
+ "version": "p4_lang_v7",
+ "seed": 42,
+ "teacher": "runs/p2_full_protomind_sess_g15_s42/last.pt",
+ "params": 1374644,
+ "best_epoch": 30,
+ "truncation_count": 0,
+ "sec": 32.4,
+ "hist": [],
+ "val_best": {
+  "lang_seq_23": 0.935,
+  "chunk_reuse_greek": 0.89,
+  "chunk_level2_4step": 0.905,
+  "swap_both": 0.92,
+  "redef_override": 0.935,
+  "no_body": 0.0,
+  "same_cond_cos": 0.9658,
+  "same_act_cos": 0.9958,
+  "pua_cond_cos": 0.9833,
+  "jp_noise_cond_cos": 0.9817
+ },
+ "test_id": {
+  "lang_seq_23": 0.95,
+  "chunk_reuse_greek": 0.92,
+  "chunk_level2_4step": 0.93,
+  "swap_both": 0.9,
+  "redef_override": 0.945,
+  "no_body": 0.0,
+  "same_cond_cos": 0.9658,
+  "same_act_cos": 0.9958,
+  "pua_cond_cos": 0.9833,
+  "jp_noise_cond_cos": 0.9817
+ },
+ "test_comp_ood": {
+  "lang_seq_23": 0.93,
+  "chunk_reuse_greek": 0.915,
+  "chunk_level2_4step": 0.945,
+  "swap_both": 0.905,
+  "redef_override": 0.91,
+  "no_body": 0.005,
+  "same_cond_cos": 0.9697,
+  "same_act_cos": 0.9987,
+  "pua_cond_cos": 0.9837,
+  "jp_noise_cond_cos": 0.9807
+ }
+}

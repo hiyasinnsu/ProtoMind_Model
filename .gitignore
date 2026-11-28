@@ -1,0 +1,55 @@
+# Python の作業ファイル
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# 秘密の情報（鍵・環境変数）
+.env
+.env.*
+*.key
+*secret*
+*credential*
+
+# 学習済みの重み・束・分割した転送用ファイル（大きく、学習で作り直せる）
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.tgz
+*.tar
+*.zip
+*.part[0-9]*
+*.part_[0-9]*
+*.bak
+
+# 大きな学習データ（JPN_LLM などの外部コーパスから作るもの。作り方は prepare_*.py と manifest にある）
+data_jpn_v2/
+data_jpn_llm_g3/
+data_graph/
+data/full/
+data/smoke/
+
+# 学習の作業場所（Colab への転送・同期・起動用の一時ファイル、控え）
+runs/.*
+runs/backup_*/
+runs/backup_*
+runs/**/pool_lines*.txt
+runs/**/*.npy
+runs/**/*.bin
+
+# 作業用の下書き
+scratch/
+
+# 外部コーパスから切り出した文（再配布しない。作り方はスクリプトにある）
+runs/first_step/*.txt
+runs/first_step/eval_sets*.json
+runs/smoke_v2_data/
+
+# 学習した状態そのもの（重みと同じ扱い）・Python の保存形式
+runs/p12_baby_dialogue_brain.json
+*.pkl
+
+# 画面への出力の記録（作業した場所の名前が入る。結果は json と md に残す）
+*.log
+*.out

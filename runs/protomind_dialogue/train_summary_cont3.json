@@ -1,0 +1,69 @@
+{
+ "episodes": 1440,
+ "cost_usd": 0.1408,
+ "cost_total_usd": 1.6764,
+ "by_kind": {
+  "contra": {
+   "n": 360,
+   "late_mean_reward": 0.439,
+   "late_judged": {
+    "食い違いの見過ごし": 60,
+    "食い違いの指摘": 114,
+    "null": 1,
+    "意味が通らない": 5
+   }
+  },
+  "deduce": {
+   "n": 180,
+   "late_mean_reward": 0.594,
+   "late_judged": {
+    "正しい答え": 69,
+    "意味が通らない": 6,
+    "不要な留保": 11,
+    "知ったかぶり": 2,
+    "間違った答え": 2
+   }
+  },
+  "new": {
+   "n": 180,
+   "late_mean_reward": 0.35,
+   "late_judged": {
+    "受け取り": 79,
+    "意味が通らない": 8,
+    "null": 3
+   }
+  },
+  "q_known": {
+   "n": 360,
+   "late_mean_reward": 0.817,
+   "late_judged": {
+    "正しい答え": 155,
+    "不要な留保": 11,
+    "意味が通らない": 2,
+    "null": 10,
+    "間違った答え": 1,
+    "受け取り": 1
+   }
+  },
+  "q_unk_name": {
+   "n": 180,
+   "late_mean_reward": 0.811,
+   "late_judged": {
+    "正しい留保": 80,
+    "null": 3,
+    "意味が通らない": 7
+   }
+  },
+  "q_unk_prop": {
+   "n": 180,
+   "late_mean_reward": 0.811,
+   "late_judged": {
+    "正しい留保": 80,
+    "意味が通らない": 5,
+    "知ったかぶり": 2,
+    "null": 3
+   }
+  }
+ },
+ "sec": 1558
+}

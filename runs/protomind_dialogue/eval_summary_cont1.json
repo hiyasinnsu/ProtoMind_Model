@@ -1,0 +1,66 @@
+{
+ "trained": {
+  "accuracy": 0.794,
+  "mean_reward": 0.613,
+  "know_it_all_rate": 0.025,
+  "needless_unknown_rate": 0.083,
+  "contradiction_recall": 0.55,
+  "false_alarm_rate": 0.0,
+  "by_kind": {
+   "contra": {
+    "accuracy": 0.55,
+    "n": 40,
+    "judged": {
+     "食い違いの指摘": 22,
+     "食い違いの見過ごし": 18
+    }
+   },
+   "deduce": {
+    "accuracy": 0.8,
+    "n": 20,
+    "judged": {
+     "正しい答え": 16,
+     "不要な留保": 3,
+     "意味が通らない": 1
+    }
+   },
+   "new": {
+    "accuracy": 0.95,
+    "n": 20,
+    "judged": {
+     "受け取り": 19,
+     "意味が通らない": 1
+    }
+   },
+   "q_known": {
+    "accuracy": 0.925,
+    "n": 40,
+    "judged": {
+     "正しい答え": 37,
+     "不要な留保": 2,
+     "受け取り": 1
+    }
+   },
+   "q_unk_name": {
+    "accuracy": 0.9,
+    "n": 20,
+    "judged": {
+     "正しい留保": 18,
+     "意味が通らない": 2
+    }
+   },
+   "q_unk_prop": {
+    "accuracy": 0.75,
+    "n": 20,
+    "judged": {
+     "正しい留保": 15,
+     "意味が通らない": 3,
+     "食い違いの見過ごし": 1,
+     "知ったかぶり": 1
+    }
+   }
+  }
+ },
+ "cost_usd": 0.0237,
+ "cost_total_usd": 1.2181
+}

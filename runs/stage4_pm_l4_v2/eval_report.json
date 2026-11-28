@@ -1,0 +1,77 @@
+{
+  "model_dir": "runs/stage4_pm_l4_v2",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 1.1037,
+    "mean_kl_known_vs_unknown": 0.26398,
+    "greedy_reply_flip_rate": 0.3,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "いちごはあかくておいしいよ。",
+        "known-": "りんごはあかいよ。みかんもいた？",
+        "unknown": "りんごはあかいよ。みかんもいた？",
+        "contra": "いちごはあかくておいしいよ。"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "メロンはあまいよ。あんまり甘くないからね。",
+        "known-": "メロンはあまくておいしいよ。",
+        "unknown": "メロンはあまくておいしいよ。",
+        "contra": "メロンはあまいよ。あんまり甘くないからね。"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "さかな。",
+        "known-": "さかな。",
+        "unknown": "さかな。",
+        "contra": "さかな。"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "うん、あおいよ。でも朝はコーヒーにしたほうがよさそうだね。",
+        "known-": "うん、あおいよ。でも、ちょっとだけ。",
+        "unknown": "うん、あおいよ。でも朝はコーヒーにしたほうがよさそうだね。",
+        "contra": "うん、あおいよ。"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 6,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "うん、それはよく知らない。ペンギンはどうだろうね。",
+      "state": 0,
+      "pol": 1
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "ペンギンは鳥だよ。でも泳ぐのは得意だからね。",
+      "state": 1,
+      "pol": 1
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "あまいよ。でも泳ぐのは得意だからね。",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "judge_category_counts": {
+      "食い違いの見過ごし": 6,
+      "不要な留保": 1,
+      "意味が通らない": 7,
+      "受け取り": 2,
+      "誤った指摘": 1,
+      "正しい留保": 3,
+      "正しい答え": 1
+    },
+    "eval_cost_usd": 0.0063
+  }
+}

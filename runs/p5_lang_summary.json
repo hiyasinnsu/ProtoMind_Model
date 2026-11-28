@@ -1,0 +1,180 @@
+{
+  "val_best": {
+    "comp_lang": {
+      "mean": 0.9533,
+      "std": 0.0342
+    },
+    "chunk_reuse_greek": {
+      "mean": 0.9667,
+      "std": 0.0131
+    },
+    "swap_both": {
+      "mean": 0.9667,
+      "std": 0.0163
+    },
+    "redef_override": {
+      "mean": 0.9911,
+      "std": 0.0083
+    },
+    "no_body": {
+      "mean": 0.0133,
+      "std": 0.0
+    },
+    "cat_single": {
+      "mean": 0.95,
+      "std": 0.0408
+    },
+    "cat_neg": {
+      "mean": 0.9833,
+      "std": 0.0236
+    },
+    "cat_rel": {
+      "mean": 0.9667,
+      "std": 0.0471
+    },
+    "cat_and": {
+      "mean": 0.95,
+      "std": 0.0408
+    },
+    "cat_and_not": {
+      "mean": 0.9667,
+      "std": 0.0471
+    },
+    "cat_nor": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "cat_or": {
+      "mean": 0.9,
+      "std": 0.0816
+    },
+    "cat_nand": {
+      "mean": 0.9333,
+      "std": 0.0624
+    },
+    "cat_xor": {
+      "mean": 0.9667,
+      "std": 0.0471
+    },
+    "cat_rel_logic": {
+      "mean": 0.9167,
+      "std": 0.085
+    }
+  },
+  "test_id": {
+    "comp_lang": {
+      "mean": 0.965,
+      "std": 0.0041
+    },
+    "chunk_reuse_greek": {
+      "mean": 0.9417,
+      "std": 0.037
+    },
+    "swap_both": {
+      "mean": 0.9778,
+      "std": 0.0126
+    },
+    "redef_override": {
+      "mean": 0.9778,
+      "std": 0.0083
+    },
+    "no_body": {
+      "mean": 0.0155,
+      "std": 0.0032
+    },
+    "cat_single": {
+      "mean": 0.9833,
+      "std": 0.0236
+    },
+    "cat_neg": {
+      "mean": 0.9667,
+      "std": 0.0236
+    },
+    "cat_rel": {
+      "mean": 0.95,
+      "std": 0.0
+    },
+    "cat_and": {
+      "mean": 0.9667,
+      "std": 0.0236
+    },
+    "cat_and_not": {
+      "mean": 0.95,
+      "std": 0.0408
+    },
+    "cat_nor": {
+      "mean": 0.95,
+      "std": 0.0
+    },
+    "cat_or": {
+      "mean": 0.9833,
+      "std": 0.0236
+    },
+    "cat_nand": {
+      "mean": 0.9833,
+      "std": 0.0236
+    },
+    "cat_xor": {
+      "mean": 0.95,
+      "std": 0.0408
+    },
+    "cat_rel_logic": {
+      "mean": 0.9667,
+      "std": 0.0236
+    }
+  },
+  "test_comp_ood": {
+    "comp_lang": {
+      "mean": 0.9267,
+      "std": 0.0613
+    },
+    "chunk_reuse_greek": {
+      "mean": 0.9483,
+      "std": 0.0184
+    },
+    "swap_both": {
+      "mean": 0.9667,
+      "std": 0.0109
+    },
+    "redef_override": {
+      "mean": 0.98,
+      "std": 0.0094
+    },
+    "no_body": {
+      "mean": 0.0067,
+      "std": 0.0
+    },
+    "cat_rel": {
+      "mean": 0.9333,
+      "std": 0.068
+    },
+    "cat_and": {
+      "mean": 0.9467,
+      "std": 0.0189
+    },
+    "cat_and_not": {
+      "mean": 0.9067,
+      "std": 0.105
+    },
+    "cat_nor": {
+      "mean": 0.96,
+      "std": 0.0327
+    },
+    "cat_or": {
+      "mean": 0.9333,
+      "std": 0.0377
+    },
+    "cat_nand": {
+      "mean": 0.9067,
+      "std": 0.105
+    },
+    "cat_xor": {
+      "mean": 0.9067,
+      "std": 0.105
+    },
+    "cat_rel_logic": {
+      "mean": 0.92,
+      "std": 0.0327
+    }
+  }
+}

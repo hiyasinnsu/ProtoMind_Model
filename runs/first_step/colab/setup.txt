@@ -1,0 +1,2 @@
+%%bash
+mkdir -p /content/pm && cd /content/pm && tar -xzf /content/pkg.tgz && mkdir -p runs && cp /content/drv_*.sh runs/ 2>/dev/null; ls runs/first_step | head; nvidia-smi --query-gpu=name --format=csv

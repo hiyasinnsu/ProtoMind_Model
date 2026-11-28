@@ -1,0 +1,259 @@
+{
+ "mode": "curriculum",
+ "model_type": "protomind",
+ "curriculum": "docs/curriculum_g3.json",
+ "reverse": false,
+ "vocab": 4330,
+ "params": 967936,
+ "config": {
+  "d_model": 128,
+  "n_layers": 2,
+  "n_heads": 4,
+  "ctx": 128,
+  "dropout": 0.1,
+  "n_prefix": 4,
+  "model_type": "protomind"
+ },
+ "steps": 60,
+ "batch": 32,
+ "device": "NVIDIA GeForce GTX 1660 SUPER",
+ "bf16": true,
+ "stages": [
+  {
+   "name": "s1_childes",
+   "steps": 8,
+   "target_weights": {
+    "childes_early": 0.65,
+    "childes_late": 0.35
+   },
+   "empirical_shares": {
+    "childes_early": 0.6523,
+    "childes_late": 0.3477
+   },
+   "log": [
+    {
+     "global_step": 8,
+     "train": 8.3823,
+     "stage_val": 8.3808,
+     "val_by_source": {
+      "aozora_g1": 8.3895,
+      "aozora_g2": 8.3917,
+      "aozora_g3": 8.3916,
+      "childes": 8.3808,
+      "nucc": 8.3882,
+      "school_g1": 8.3874,
+      "school_g2": 8.3877,
+      "school_g3": 8.3853,
+      "synth_dialogue": 8.3872,
+      "tinystories": 8.3931
+     }
+    }
+   ]
+  },
+  {
+   "name": "b56",
+   "steps": 11,
+   "target_weights": {
+    "synth_dialogue": 0.25,
+    "childes_late": 0.2,
+    "tinystories": 0.35,
+    "childes_early": 0.2
+   },
+   "empirical_shares": {
+    "childes_early": 0.2358,
+    "childes_late": 0.1619,
+    "synth_dialogue": 0.2188,
+    "tinystories": 0.3835
+   },
+   "log": [
+    {
+     "global_step": 19,
+     "train": 8.3541,
+     "stage_val": 8.3536,
+     "val_by_source": {
+      "aozora_g1": 8.3625,
+      "aozora_g2": 8.366,
+      "aozora_g3": 8.3657,
+      "childes": 8.3425,
+      "nucc": 8.359,
+      "school_g1": 8.3542,
+      "school_g2": 8.3561,
+      "school_g3": 8.3545,
+      "synth_dialogue": 8.353,
+      "tinystories": 8.3667
+     }
+    }
+   ]
+  },
+  {
+   "name": "g1",
+   "steps": 10,
+   "target_weights": {
+    "school_g1": 0.22,
+    "synth_dialogue": 0.13,
+    "aozora_g1": 0.28,
+    "tinystories": 0.12,
+    "childes_late": 0.25
+   },
+   "empirical_shares": {
+    "aozora_g1": 0.2938,
+    "childes_late": 0.2406,
+    "school_g1": 0.2031,
+    "synth_dialogue": 0.1344,
+    "tinystories": 0.1281
+   },
+   "log": [
+    {
+     "global_step": 29,
+     "train": 8.3012,
+     "stage_val": 8.2907,
+     "val_by_source": {
+      "aozora_g1": 8.3039,
+      "aozora_g2": 8.3098,
+      "aozora_g3": 8.3092,
+      "childes": 8.2765,
+      "nucc": 8.3003,
+      "school_g1": 8.2849,
+      "school_g2": 8.2906,
+      "school_g3": 8.2902,
+      "synth_dialogue": 8.2826,
+      "tinystories": 8.3091
+     }
+    }
+   ]
+  },
+  {
+   "name": "g2",
+   "steps": 10,
+   "target_weights": {
+    "school_g2": 0.22,
+    "school_g1": 0.13,
+    "aozora_g2": 0.28,
+    "aozora_g1": 0.12,
+    "childes_late": 0.15,
+    "tinystories": 0.1
+   },
+   "empirical_shares": {
+    "aozora_g1": 0.1094,
+    "aozora_g2": 0.2719,
+    "childes_late": 0.1656,
+    "school_g1": 0.1313,
+    "school_g2": 0.2125,
+    "tinystories": 0.1094
+   },
+   "log": [
+    {
+     "global_step": 30,
+     "train": 8.2951,
+     "stage_val": 8.2821,
+     "val_by_source": {
+      "aozora_g1": 8.2899,
+      "aozora_g2": 8.2964,
+      "aozora_g3": 8.2956,
+      "childes": 8.2619,
+      "nucc": 8.2866,
+      "school_g1": 8.2687,
+      "school_g2": 8.2752,
+      "school_g3": 8.2751,
+      "synth_dialogue": 8.2662,
+      "tinystories": 8.2955
+     }
+    },
+    {
+     "global_step": 39,
+     "train": 8.18,
+     "stage_val": 8.1768,
+     "val_by_source": {
+      "aozora_g1": 8.1874,
+      "aozora_g2": 8.1975,
+      "aozora_g3": 8.1954,
+      "childes": 8.1582,
+      "nucc": 8.1863,
+      "school_g1": 8.1517,
+      "school_g2": 8.1638,
+      "school_g3": 8.1653,
+      "synth_dialogue": 8.1486,
+      "tinystories": 8.1957
+     }
+    }
+   ]
+  },
+  {
+   "name": "g3",
+   "steps": 12,
+   "target_weights": {
+    "school_g3": 0.25,
+    "school_g2": 0.15,
+    "aozora_g3": 0.25,
+    "aozora_g2": 0.1,
+    "childes_late": 0.15,
+    "tinystories": 0.1
+   },
+   "empirical_shares": {
+    "aozora_g2": 0.0807,
+    "aozora_g3": 0.276,
+    "childes_late": 0.1484,
+    "school_g2": 0.1458,
+    "school_g3": 0.2396,
+    "tinystories": 0.1094
+   },
+   "log": [
+    {
+     "global_step": 51,
+     "train": 7.9409,
+     "stage_val": 7.9261,
+     "val_by_source": {
+      "aozora_g1": 7.9396,
+      "aozora_g2": 7.9572,
+      "aozora_g3": 7.9507,
+      "childes": 7.9154,
+      "nucc": 7.9436,
+      "school_g1": 7.8746,
+      "school_g2": 7.8969,
+      "school_g3": 7.9015,
+      "synth_dialogue": 7.8708,
+      "tinystories": 7.9546
+     }
+    }
+   ]
+  },
+  {
+   "name": "adult",
+   "steps": 9,
+   "target_weights": {
+    "nucc": 0.55,
+    "school_g3": 0.15,
+    "childes_late": 0.1,
+    "aozora_g3": 0.1,
+    "tinystories": 0.1
+   },
+   "empirical_shares": {
+    "aozora_g3": 0.0694,
+    "childes_late": 0.0938,
+    "nucc": 0.6076,
+    "school_g3": 0.1458,
+    "tinystories": 0.0833
+   },
+   "log": [
+    {
+     "global_step": 60,
+     "train": 7.7483,
+     "stage_val": 7.7325,
+     "val_by_source": {
+      "aozora_g1": 7.7383,
+      "aozora_g2": 7.7613,
+      "aozora_g3": 7.7508,
+      "childes": 7.7158,
+      "nucc": 7.7403,
+      "school_g1": 7.6498,
+      "school_g2": 7.6787,
+      "school_g3": 7.6855,
+      "synth_dialogue": 7.6451,
+      "tinystories": 7.7584
+     }
+    }
+   ]
+  }
+ ],
+ "sec": 28.1
+}

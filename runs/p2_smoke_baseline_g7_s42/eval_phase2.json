@@ -1,0 +1,72 @@
+{
+  "ckpt": "runs\\p2_smoke_baseline_g7_s42\\best.pt",
+  "model_name": "baseline_graph",
+  "stage": "episode",
+  "single_episode": {
+    "meta_macro_f1": 0.6317,
+    "meta_acc": 0.6875,
+    "per_class_recall": {
+      "SOLVABLE": 0.8562,
+      "AMBIGUOUS": 0.2125,
+      "CONTRADICTORY": 0.825
+    },
+    "dangerous_overconfidence_rate": 0.4688,
+    "id_solv_acc": 0.05624999850988388,
+    "comp_ood_acc": 0.03750000149011612,
+    "rule_ood_auroc": 0.6575260416666666,
+    "err_id_solv": 0.12032794952392578,
+    "err_id_ambig": 0.1217101588845253,
+    "err_contra": 0.11950572580099106,
+    "err_rule_ood": 0.14413531124591827,
+    "jsd_solv": 0.0,
+    "jsd_ambig": 0.0
+  },
+  "sessions": {
+    "std_baseline": {
+      "ep_acc": [
+        0.07500000298023224,
+        0.07500000298023224,
+        0.01666666753590107,
+        0.0416666679084301,
+        0.05000000074505806
+      ],
+      "ep_write_gate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ep_read_gate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "dist_baseline": {
+      "ep_acc": [
+        0.03999999910593033,
+        0.019999999552965164,
+        0.029999999329447746,
+        0.05999999865889549,
+        0.03999999910593033
+      ],
+      "ep_write_gate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ep_read_gate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

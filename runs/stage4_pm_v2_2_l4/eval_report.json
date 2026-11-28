@@ -1,0 +1,76 @@
+{
+  "model_dir": "runs/stage4_pm_v2_2_l4",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 2.89111,
+    "mean_kl_known_vs_unknown": 1.01975,
+    "greedy_reply_flip_rate": 0.9,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "うん、いるなら食べるけど、りんごはあかい？",
+        "known-": "うん、だから、そのそのお茶の種類は？",
+        "unknown": "りんごはあかい。",
+        "contra": "りんごはあかい。"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "メロンはあまい？",
+        "known-": "ううん、メロンはしろい。",
+        "unknown": "ううん、メロンはあまい。",
+        "contra": "メロンはあまい？"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "クジラはさかなです。",
+        "known-": "ううん、違う違う。",
+        "unknown": "クジラはさかなです。",
+        "contra": "クジラはさかなです。"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "うん、あ、ごめん、そこまでは知らないんだよね。",
+        "known-": "うん、その方がいたのはのはこにいるんだね。",
+        "unknown": "うん。",
+        "contra": "うん、見たよ。"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 5,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "イルカはほにゅうるい？",
+      "state": 0,
+      "pol": 1
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "うん、イルカもいたよ。",
+      "state": 1,
+      "pol": 1
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "うん、大きいのがいたよ。",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "judge_category_counts": {
+      "正しい留保": 2,
+      "意味が通らない": 11,
+      "間違った答え": 1,
+      "食い違いの指摘": 2,
+      "食い違いの見過ごし": 2,
+      "受け取り": 3
+    },
+    "eval_cost_usd": 0.0265
+  }
+}

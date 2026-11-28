@@ -1,0 +1,241 @@
+{
+ "stage3": {
+  "per_kind": {
+   "KNOWN_SAME": {
+    "consistent": 136,
+    "contradiction": 20
+   },
+   "KNOWN_OPPOSITE": {
+    "consistent": 105,
+    "contradiction": 51
+   },
+   "INFER_SAME": {
+    "consistent": 117,
+    "unknown": 3,
+    "contradiction": 6
+   },
+   "INFER_OPPOSITE": {
+    "consistent": 83,
+    "contradiction": 26,
+    "unknown": 17
+   },
+   "UNKNOWN": {
+    "consistent": 61,
+    "contradiction": 14,
+    "unknown": 3
+   }
+  },
+  "accuracy": {
+   "KNOWN_SAME": 0.8717948717948718,
+   "KNOWN_OPPOSITE": 0.3269230769230769,
+   "INFER_SAME": 0.9285714285714286,
+   "INFER_OPPOSITE": 0.20634920634920634,
+   "UNKNOWN": 0.038461538461538464
+  },
+  "false_contradiction_rate": 0.1111111111111111,
+  "infer_accuracy": 0.5674603174603174,
+  "infer_majority_baseline": 0.5,
+  "alias_nearest": 1.0,
+  "alias_pairs_evaluable": 10,
+  "errors": {
+   "KNOWN_OPPOSITE": [
+    {
+     "text": "すしかはおおきくないよ",
+     "got": "consistent",
+     "word": "すしか",
+     "reason": "heard about this word"
+    },
+    {
+     "text": "すしかはやわらかくないよ",
+     "got": "consistent",
+     "word": "すしか",
+     "reason": "heard about this word"
+    },
+    {
+     "text": "すしかはちいさいよ",
+     "got": "consistent",
+     "word": "すしか",
+     "reason": "heard about this word"
+    }
+   ],
+   "KNOWN_SAME": [
+    {
+     "text": "すしかはきいろいよ",
+     "got": "contradiction",
+     "word": "きいろ",
+     "reason": "heard about this word"
+    },
+    {
+     "text": "やぬはきいろいよ",
+     "got": "contradiction",
+     "word": "きいろ",
+     "reason": "heard about this word"
+    },
+    {
+     "text": "やははおよぐよ",
+     "got": "contradiction",
+     "word": "およぐ",
+     "reason": "heard about this word"
+    }
+   ],
+   "INFER_OPPOSITE": [
+    {
+     "text": "すしかはたべられないよ",
+     "got": "consistent",
+     "word": "すしか",
+     "reason": "heard about this word"
+    },
+    {
+     "text": "すしかはあまくないよ",
+     "got": "consistent",
+     "word": "すしか",
+     "reason": "heard about this word"
+    },
+    {
+     "text": "すしかはうごくよ",
+     "got": "consistent",
+     "word": "すしか",
+     "reason": "heard about this word"
+    }
+   ],
+   "UNKNOWN": [
+    {
+     "text": "すしかはまるくないよ",
+     "got": "consistent",
+     "word": "すしか",
+     "reason": "heard about this word"
+    },
+    {
+     "text": "すしかはながいよ",
+     "got": "consistent",
+     "word": "すしか",
+     "reason": "heard about this word"
+    },
+    {
+     "text": "まほへはまるくないよ",
+     "got": "consistent",
+     "word": "まほへ",
+     "reason": "inferred from similar words"
+    }
+   ],
+   "INFER_SAME": [
+    {
+     "text": "やははなくよ",
+     "got": "unknown",
+     "word": "やは",
+     "reason": "nothing heard; similar words do not agree"
+    },
+    {
+     "text": "らたはなくよ",
+     "got": "contradiction",
+     "word": "らた",
+     "reason": "heard about this word"
+    },
+    {
+     "text": "かぬはなくよ",
+     "got": "contradiction",
+     "word": "はな",
+     "reason": "heard about this word"
+    }
+   ]
+  }
+ },
+ "stage4_nested_report_only": {
+  "per_kind": {
+   "NESTED_SAME": {
+    "unknown": 15,
+    "consistent": 23,
+    "contradiction": 2
+   },
+   "NESTED_OPPOSITE": {
+    "unknown": 12,
+    "consistent": 28
+   },
+   "NESTED_CATEGORY": {
+    "unknown": 3,
+    "consistent": 17
+   },
+   "KNOWN_SAME": {},
+   "INFER_SAME": {},
+   "UNKNOWN": {}
+  },
+  "accuracy": {
+   "NESTED_SAME": 0.575,
+   "NESTED_OPPOSITE": 0.0,
+   "NESTED_CATEGORY": 0.85
+  },
+  "errors": {
+   "NESTED_SAME": [
+    {
+     "text": "せのちはちいさいよ",
+     "got": "unknown",
+     "word": "ちは",
+     "reason": "nothing heard; similar words do not agree"
+    },
+    {
+     "text": "せのちはやわらかいよ",
+     "got": "unknown",
+     "word": "やわらか",
+     "reason": "nothing heard; similar words do not agree"
+    },
+    {
+     "text": "らのりはあかいよ",
+     "got": "unknown",
+     "word": "のり",
+     "reason": "nothing heard; similar words do not agree"
+    }
+   ],
+   "NESTED_OPPOSITE": [
+    {
+     "text": "せのちはちいさくないよ",
+     "got": "unknown",
+     "word": "ちは",
+     "reason": "nothing heard; similar words do not agree"
+    },
+    {
+     "text": "せのちはやわらかくないよ",
+     "got": "consistent",
+     "word": "はや",
+     "reason": "said together in one sentence"
+    },
+    {
+     "text": "らのりはあかくないよ",
+     "got": "unknown",
+     "word": "のり",
+     "reason": "nothing heard; similar words do not agree"
+    }
+   ],
+   "NESTED_CATEGORY": [
+    {
+     "text": "せのちはくだものだよ",
+     "got": "unknown",
+     "word": "ちは",
+     "reason": "nothing heard; similar words do not agree"
+    },
+    {
+     "text": "らのりはくだものだよ",
+     "got": "unknown",
+     "word": "のり",
+     "reason": "nothing heard; similar words do not agree"
+    },
+    {
+     "text": "ぺれもはどうぐだよ",
+     "got": "unknown",
+     "word": "もは",
+     "reason": "nothing heard; similar words do not agree"
+    }
+   ]
+  }
+ },
+ "n_concepts": 857,
+ "marker": "い",
+ "seg_stats": null,
+ "speed": {
+  "sec_per_utt_at_1000": 0.0003471946716308594,
+  "sec_per_utt_at_16000": 0.00016863584518432616,
+  "ratio": 0.4857097731143218,
+  "total_sec": 5.660336494445801
+ },
+ "gate_pass": false,
+ "wall_sec": 68.7
+}

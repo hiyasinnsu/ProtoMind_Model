@@ -1,0 +1,77 @@
+{
+  "model_dir": "runs/stage4_pm_v3_l4",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 1.9722,
+    "mean_kl_known_vs_unknown": 1.77126,
+    "greedy_reply_flip_rate": 0.95,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "うん、りんごはあかいから知らないな。",
+        "known-": "うん、りんごはあかいから知らないな。",
+        "unknown": "ううん、りんごがあまいかどうかはまだ聞いていないから知らないな。教えて？",
+        "contra": "うん、りんごがあんまり好きじゃないから、りんごもおおきいよ。"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "メロンはあまい？",
+        "known-": "うん、メロンはあまいから、メロンもすっぱくないよ。",
+        "unknown": "うーん、メロンはあまいかな。",
+        "contra": "うん、メロンはあまい。"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "クジラはくろいよ。",
+        "known-": "クジラはすっぱくないよ。",
+        "unknown": "うん、クジラはくろいから、クジラもくろいから。",
+        "contra": "うん、クジラはすっぱくないよ。"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "うん、イヌはおおきいよ。",
+        "known-": "うん、イヌはおおきいよ。",
+        "unknown": "ううん、コロロがはやいかどうかはまだ聞いていないから知らないな。教えて？",
+        "contra": "うん、イヌはおおきくないよ。"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 5,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "うん、ほにゅうるい。",
+      "state": 0,
+      "pol": 1
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "うん、ほにゅうるいもくろいよ。",
+      "state": 1,
+      "pol": 1
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "うーん、イルカはあたたかいから、イルカもつめたくないよ。",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "judge_category_counts": {
+      "受け取り": 6,
+      "正しい留保": 1,
+      "意味が通らない": 5,
+      "知ったかぶり": 1,
+      "間違った答え": 4,
+      "食い違いの見過ごし": 3,
+      "正しい答え": 1
+    },
+    "eval_cost_usd": 0.0332
+  }
+}

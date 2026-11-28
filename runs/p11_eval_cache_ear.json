@@ -1,0 +1,2651 @@
+{
+  "ear_chat_001": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1617,
+    "completion_tokens": 76,
+    "wall_sec": 1.2789457999751903,
+    "list_cost": 0.00028815
+  },
+  "ear_chat_000": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1614,
+    "completion_tokens": 76,
+    "wall_sec": 1.3025035000173375,
+    "list_cost": 0.0002877
+  },
+  "ear_chat_003": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "state",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1616,
+    "completion_tokens": 76,
+    "wall_sec": 1.7239382999832742,
+    "list_cost": 0.000288
+  },
+  "ear_chat_005": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "FUTURE",
+    "features": [],
+    "prompt_tokens": 1612,
+    "completion_tokens": 76,
+    "wall_sec": 2.0056766999769025,
+    "list_cost": 0.0002874
+  },
+  "ear_chat_002": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PAST",
+    "features": [],
+    "prompt_tokens": 1613,
+    "completion_tokens": 75,
+    "wall_sec": 2.247842299984768,
+    "list_cost": 6.116e-05
+  },
+  "ear_chat_004": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "私",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "FUTURE",
+    "features": [],
+    "prompt_tokens": 1615,
+    "completion_tokens": 74,
+    "wall_sec": 2.7664207000052556,
+    "list_cost": 0.00028665
+  },
+  "ear_chat_007": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1617,
+    "completion_tokens": 76,
+    "wall_sec": 1.5722919999971054,
+    "list_cost": 0.00028815
+  },
+  "ear_chat_006": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1614,
+    "completion_tokens": 74,
+    "wall_sec": 1.8085250000003725,
+    "list_cost": 0.0002865
+  },
+  "ear_chat_008": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PAST",
+    "features": [],
+    "prompt_tokens": 1613,
+    "completion_tokens": 75,
+    "wall_sec": 1.7660165000124834,
+    "list_cost": 0.00028695
+  },
+  "ear_chat_009": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "state",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1616,
+    "completion_tokens": 76,
+    "wall_sec": 1.479150999977719,
+    "list_cost": 0.000288
+  },
+  "ear_chat_010": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "FUTURE",
+    "features": [],
+    "prompt_tokens": 1615,
+    "completion_tokens": 76,
+    "wall_sec": 2.1305563999922015,
+    "list_cost": 0.00028785
+  },
+  "ear_chat_013": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1617,
+    "completion_tokens": 76,
+    "wall_sec": 1.5475721000111662,
+    "list_cost": 6.236e-05
+  },
+  "ear_chat_012": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1614,
+    "completion_tokens": 76,
+    "wall_sec": 1.9034693999565206,
+    "list_cost": 0.0002877
+  },
+  "ear_chat_011": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "FUTURE",
+    "features": [],
+    "prompt_tokens": 1612,
+    "completion_tokens": 76,
+    "wall_sec": 1.9999316000030376,
+    "list_cost": 6.161e-05
+  },
+  "ear_chat_015": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "state",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1616,
+    "completion_tokens": 76,
+    "wall_sec": 1.8663628000067547,
+    "list_cost": 0.000288
+  },
+  "ear_chat_014": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PAST",
+    "features": [],
+    "prompt_tokens": 1613,
+    "completion_tokens": 75,
+    "wall_sec": 1.9546100999577902,
+    "list_cost": 0.00028695
+  },
+  "ear_chat_016": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "FUTURE",
+    "features": [],
+    "prompt_tokens": 1615,
+    "completion_tokens": 76,
+    "wall_sec": 1.9128032999578863,
+    "list_cost": 0.00028785
+  },
+  "ear_chat_019": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1617,
+    "completion_tokens": 76,
+    "wall_sec": 1.6013125000172295,
+    "list_cost": 0.00028815
+  },
+  "ear_chat_017": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "FUTURE",
+    "features": [],
+    "prompt_tokens": 1612,
+    "completion_tokens": 76,
+    "wall_sec": 1.9404076000209898,
+    "list_cost": 0.0002874
+  },
+  "ear_chat_018": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1614,
+    "completion_tokens": 76,
+    "wall_sec": 2.0991509999730624,
+    "list_cost": 6.191e-05
+  },
+  "ear_chat_021": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "state",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1616,
+    "completion_tokens": 76,
+    "wall_sec": 1.7662178000318818,
+    "list_cost": 6.221e-05
+  },
+  "ear_chat_020": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PAST",
+    "features": [],
+    "prompt_tokens": 1613,
+    "completion_tokens": 75,
+    "wall_sec": 1.859441099979449,
+    "list_cost": 0.00028695
+  },
+  "ear_chat_023": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "FUTURE",
+    "features": [],
+    "prompt_tokens": 1612,
+    "completion_tokens": 76,
+    "wall_sec": 1.83658010000363,
+    "list_cost": 6.161e-05
+  },
+  "ear_chat_024": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1614,
+    "completion_tokens": 74,
+    "wall_sec": 1.6984327000100166,
+    "list_cost": 0.0002865
+  },
+  "ear_chat_025": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1617,
+    "completion_tokens": 76,
+    "wall_sec": 1.4988205999834463,
+    "list_cost": 0.00028815
+  },
+  "ear_chat_022": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "FUTURE",
+    "features": [],
+    "prompt_tokens": 1615,
+    "completion_tokens": 76,
+    "wall_sec": 2.0984964999952354,
+    "list_cost": 6.206e-05
+  },
+  "ear_chat_027": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "私",
+    "predicate": "state",
+    "polarity": 0,
+    "time_scope": "PRESENT",
+    "features": [],
+    "prompt_tokens": 1616,
+    "completion_tokens": 74,
+    "wall_sec": 1.318300699989777,
+    "list_cost": 0.0002868
+  },
+  "ear_chat_026": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "PAST",
+    "features": [],
+    "prompt_tokens": 1613,
+    "completion_tokens": 75,
+    "wall_sec": 1.8157135000219569,
+    "list_cost": 0.00028695
+  },
+  "ear_chat_028": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "FUTURE",
+    "features": [],
+    "prompt_tokens": 1615,
+    "completion_tokens": 76,
+    "wall_sec": 1.08307530003367,
+    "list_cost": 0.00028785
+  },
+  "ear_chat_029": {
+    "ok": true,
+    "error_type": null,
+    "intent": "FAST_CHAT",
+    "mentions": [],
+    "subject_actor": "ユーザー",
+    "predicate": "chat",
+    "polarity": 0,
+    "time_scope": "FUTURE",
+    "features": [],
+    "prompt_tokens": 1612,
+    "completion_tokens": 76,
+    "wall_sec": 1.9159000999643467,
+    "list_cost": 0.0002874
+  },
+  "ear_ep_000": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "りんご"
+    ],
+    "subject_actor": "私",
+    "predicate": "eat",
+    "polarity": -1,
+    "time_scope": "HABITUAL",
+    "features": [
+      "aromatic_fragrant",
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1614,
+    "completion_tokens": 181,
+    "wall_sec": 1.8399800999904983,
+    "list_cost": 0.0003507
+  },
+  "ear_ep_002": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "apple"
+    ],
+    "subject_actor": "鈴木さん",
+    "predicate": "like",
+    "polarity": -1,
+    "time_scope": "PAST",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 141,
+    "wall_sec": 1.9897746999631636,
+    "list_cost": 0.00010061
+  },
+  "ear_ep_003": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "高橋さん",
+      "梨"
+    ],
+    "subject_actor": "高橋さん",
+    "predicate": "like",
+    "polarity": 1,
+    "time_scope": "PRESENT",
+    "features": [
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "living",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "seasonal_autumn",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 234,
+    "wall_sec": 2.0629660000558943,
+    "list_cost": 0.00015641
+  },
+  "ear_ep_004": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "pear"
+    ],
+    "subject_actor": "私",
+    "predicate": "eat",
+    "polarity": -1,
+    "time_scope": "HABITUAL",
+    "features": [
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1613,
+    "completion_tokens": 162,
+    "wall_sec": 1.8754885999951512,
+    "list_cost": 0.00033915
+  },
+  "ear_ep_001": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "林檎"
+    ],
+    "subject_actor": "佐藤さん",
+    "predicate": "eat",
+    "polarity": 1,
+    "time_scope": "PAST",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 170,
+    "wall_sec": 3.123923500010278,
+    "list_cost": 0.00011861
+  },
+  "ear_ep_005": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "みかん"
+    ],
+    "subject_actor": "佐藤さん",
+    "predicate": "eat",
+    "polarity": 1,
+    "time_scope": "PAST",
+    "features": [
+      "color_yellow_warm",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sour_bitter_savory",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 174,
+    "wall_sec": 1.7942027000244707,
+    "list_cost": 0.0003468
+  },
+  "ear_ep_006": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "orange"
+    ],
+    "subject_actor": "鈴木さん",
+    "predicate": "like",
+    "polarity": -1,
+    "time_scope": "PAST",
+    "features": [],
+    "prompt_tokens": 1612,
+    "completion_tokens": 81,
+    "wall_sec": 1.9756571999751031,
+    "list_cost": 6.461e-05
+  },
+  "ear_ep_007": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "苺"
+    ],
+    "subject_actor": "高橋さん",
+    "predicate": "like",
+    "polarity": 1,
+    "time_scope": "PRESENT",
+    "features": [
+      "aromatic_fragrant",
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "grows_in_ground",
+      "has_seeds_core",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1613,
+    "completion_tokens": 170,
+    "wall_sec": 2.240975399967283,
+    "list_cost": 0.00011816
+  },
+  "ear_ep_008": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "りんご"
+    ],
+    "subject_actor": "私",
+    "predicate": "eat",
+    "polarity": -1,
+    "time_scope": "HABITUAL",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1614,
+    "completion_tokens": 171,
+    "wall_sec": 1.9076705999905244,
+    "list_cost": 0.0003447
+  },
+  "ear_ep_009": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "林檎"
+    ],
+    "subject_actor": "佐藤さん",
+    "predicate": "eat",
+    "polarity": 1,
+    "time_scope": "PAST",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 170,
+    "wall_sec": 1.987203299999237,
+    "list_cost": 0.00011861
+  },
+  "ear_ep_011": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "梨"
+    ],
+    "subject_actor": "高橋さん",
+    "predicate": "like",
+    "polarity": 1,
+    "time_scope": "PRESENT",
+    "features": [
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 152,
+    "wall_sec": 2.066078500007279,
+    "list_cost": 0.000333
+  },
+  "ear_ep_010": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "apple"
+    ],
+    "subject_actor": "鈴木さん",
+    "predicate": "like",
+    "polarity": -1,
+    "time_scope": "PAST",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 141,
+    "wall_sec": 2.653002699953504,
+    "list_cost": 0.00010061
+  },
+  "ear_ep_012": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "pear"
+    ],
+    "subject_actor": "私",
+    "predicate": "eat",
+    "polarity": -1,
+    "time_scope": "HABITUAL",
+    "features": [],
+    "prompt_tokens": 1613,
+    "completion_tokens": 82,
+    "wall_sec": 2.087117400020361,
+    "list_cost": 6.536e-05
+  },
+  "ear_ep_013": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "みかん"
+    ],
+    "subject_actor": "佐藤さん",
+    "predicate": "eat",
+    "polarity": 1,
+    "time_scope": "PAST",
+    "features": [
+      "color_yellow_warm",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sour_bitter_savory",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 184,
+    "wall_sec": 2.2319157000165433,
+    "list_cost": 0.0003528
+  },
+  "ear_ep_014": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "orange"
+    ],
+    "subject_actor": "鈴木さん",
+    "predicate": "like",
+    "polarity": -1,
+    "time_scope": "PAST",
+    "features": [
+      "color_yellow_warm",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 162,
+    "wall_sec": 2.079240499995649,
+    "list_cost": 0.00011321
+  },
+  "ear_ep_017": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "林檎"
+    ],
+    "subject_actor": "佐藤さん",
+    "predicate": "eat",
+    "polarity": 1,
+    "time_scope": "PAST",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 151,
+    "wall_sec": 1.8323131000506692,
+    "list_cost": 0.000333
+  },
+  "ear_ep_015": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "苺"
+    ],
+    "subject_actor": "高橋さん",
+    "predicate": "like",
+    "polarity": 1,
+    "time_scope": "PRESENT",
+    "features": [
+      "aromatic_fragrant",
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "fragile_breakable",
+      "grows_in_ground",
+      "has_seeds_core",
+      "living",
+      "plant_origin",
+      "round_shape",
+      "seasonal_autumn",
+      "small_handheld",
+      "sour_bitter_savory",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1613,
+    "completion_tokens": 282,
+    "wall_sec": 2.913324500026647,
+    "list_cost": 0.00041115
+  },
+  "ear_ep_018": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "apple"
+    ],
+    "subject_actor": "鈴木さん",
+    "predicate": "like",
+    "polarity": -1,
+    "time_scope": "PAST",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 141,
+    "wall_sec": 1.9655403000069782,
+    "list_cost": 0.00010061
+  },
+  "ear_ep_016": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "りんご"
+    ],
+    "subject_actor": "私",
+    "predicate": "eat",
+    "polarity": -1,
+    "time_scope": "HABITUAL",
+    "features": [
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1614,
+    "completion_tokens": 154,
+    "wall_sec": 2.2106478000059724,
+    "list_cost": 0.0003345
+  },
+  "ear_ep_020": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "pear"
+    ],
+    "subject_actor": "私",
+    "predicate": "eat",
+    "polarity": -1,
+    "time_scope": "HABITUAL",
+    "features": [],
+    "prompt_tokens": 1613,
+    "completion_tokens": 82,
+    "wall_sec": 1.8785265000187792,
+    "list_cost": 0.00029115
+  },
+  "ear_ep_019": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "梨"
+    ],
+    "subject_actor": "高橋さん",
+    "predicate": "like",
+    "polarity": 1,
+    "time_scope": "PRESENT",
+    "features": [
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "living",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "seasonal_autumn",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 229,
+    "wall_sec": 2.157781400019303,
+    "list_cost": 0.0003792
+  },
+  "ear_ep_022": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "orange"
+    ],
+    "subject_actor": "鈴木さん",
+    "predicate": "like",
+    "polarity": -1,
+    "time_scope": "PAST",
+    "features": [
+      "color_yellow_warm",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 162,
+    "wall_sec": 1.911295900004916,
+    "list_cost": 0.00011321
+  },
+  "ear_ep_021": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "みかん"
+    ],
+    "subject_actor": "佐藤さん",
+    "predicate": "eat",
+    "polarity": 1,
+    "time_scope": "PAST",
+    "features": [
+      "aromatic_fragrant",
+      "color_yellow_warm",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "seasonal_autumn",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 192,
+    "wall_sec": 2.1504413000075147,
+    "list_cost": 0.00013181
+  },
+  "ear_ep_024": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "りんご"
+    ],
+    "subject_actor": "私",
+    "predicate": "eat",
+    "polarity": -1,
+    "time_scope": "HABITUAL",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1614,
+    "completion_tokens": 152,
+    "wall_sec": 2.054748099995777,
+    "list_cost": 0.00010751
+  },
+  "ear_ep_023": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "苺"
+    ],
+    "subject_actor": "高橋さん",
+    "predicate": "like",
+    "polarity": 1,
+    "time_scope": "PRESENT",
+    "features": [
+      "aromatic_fragrant",
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "fragile_breakable",
+      "grows_in_ground",
+      "has_seeds_core",
+      "plant_origin",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1613,
+    "completion_tokens": 174,
+    "wall_sec": 2.6818358000018634,
+    "list_cost": 0.00034635
+  },
+  "ear_ep_025": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "林檎"
+    ],
+    "subject_actor": "佐藤さん",
+    "predicate": "eat",
+    "polarity": 1,
+    "time_scope": "PAST",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 170,
+    "wall_sec": 1.9827449999866076,
+    "list_cost": 0.00011861
+  },
+  "ear_ep_026": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "apple"
+    ],
+    "subject_actor": "鈴木さん",
+    "predicate": "like",
+    "polarity": -1,
+    "time_scope": "PAST",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 141,
+    "wall_sec": 2.0166180999949574,
+    "list_cost": 0.00010061
+  },
+  "ear_ep_028": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "pear"
+    ],
+    "subject_actor": "私",
+    "predicate": "eat",
+    "polarity": -1,
+    "time_scope": "HABITUAL",
+    "features": [],
+    "prompt_tokens": 1613,
+    "completion_tokens": 109,
+    "wall_sec": 1.6709524000179954,
+    "list_cost": 0.00030735
+  },
+  "ear_ep_029": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "みかん"
+    ],
+    "subject_actor": "佐藤さん",
+    "predicate": "eat",
+    "polarity": 1,
+    "time_scope": "PAST",
+    "features": [
+      "color_yellow_warm",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "seasonal_autumn",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 182,
+    "wall_sec": 1.9803015000070445,
+    "list_cost": 0.00012581
+  },
+  "ear_ep_030": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "orange"
+    ],
+    "subject_actor": "鈴木さん",
+    "predicate": "like",
+    "polarity": -1,
+    "time_scope": "PAST",
+    "features": [],
+    "prompt_tokens": 1612,
+    "completion_tokens": 81,
+    "wall_sec": 1.3894828999764286,
+    "list_cost": 0.0002904
+  },
+  "ear_ep_027": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "梨"
+    ],
+    "subject_actor": "高橋さん",
+    "predicate": "like",
+    "polarity": 1,
+    "time_scope": "PRESENT",
+    "features": [
+      "color_yellow_warm",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 162,
+    "wall_sec": 2.766734800010454,
+    "list_cost": 0.000339
+  },
+  "ear_ep_032": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "りんご"
+    ],
+    "subject_actor": "私",
+    "predicate": "eat",
+    "polarity": -1,
+    "time_scope": "HABITUAL",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1614,
+    "completion_tokens": 171,
+    "wall_sec": 2.0730576999485493,
+    "list_cost": 0.00011891
+  },
+  "ear_ep_031": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "苺"
+    ],
+    "subject_actor": "高橋さん",
+    "predicate": "like",
+    "polarity": 1,
+    "time_scope": "PRESENT",
+    "features": [
+      "aromatic_fragrant",
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "fragile_breakable",
+      "grows_in_ground",
+      "has_seeds_core",
+      "plant_origin",
+      "small_handheld",
+      "soft_flexible",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1613,
+    "completion_tokens": 193,
+    "wall_sec": 2.466918300022371,
+    "list_cost": 0.00013196
+  },
+  "ear_ep_035": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "高橋さん",
+      "梨"
+    ],
+    "subject_actor": "高橋さん",
+    "predicate": "like",
+    "polarity": 1,
+    "time_scope": "PRESENT",
+    "features": [
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 165,
+    "wall_sec": 1.6411688000080176,
+    "list_cost": 0.0003408
+  },
+  "ear_ep_033": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "林檎"
+    ],
+    "subject_actor": "佐藤さん",
+    "predicate": "eat",
+    "polarity": 1,
+    "time_scope": "PAST",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 170,
+    "wall_sec": 2.3155160000314936,
+    "list_cost": 0.00011861
+  },
+  "ear_ep_034": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "apple"
+    ],
+    "subject_actor": "鈴木さん",
+    "predicate": "like",
+    "polarity": -1,
+    "time_scope": "PAST",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 141,
+    "wall_sec": 2.1364654999924824,
+    "list_cost": 0.00010061
+  },
+  "ear_ep_036": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "pear"
+    ],
+    "subject_actor": "私",
+    "predicate": "eat",
+    "polarity": -1,
+    "time_scope": "HABITUAL",
+    "features": [],
+    "prompt_tokens": 1613,
+    "completion_tokens": 109,
+    "wall_sec": 2.137037099979352,
+    "list_cost": 8.156e-05
+  },
+  "ear_ep_038": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "orange"
+    ],
+    "subject_actor": "鈴木さん",
+    "predicate": "like",
+    "polarity": -1,
+    "time_scope": "PAST",
+    "features": [
+      "color_yellow_warm",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 171,
+    "wall_sec": 2.1003168000024743,
+    "list_cost": 0.0003444
+  },
+  "ear_ep_041": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "林檎"
+    ],
+    "subject_actor": "佐藤さん",
+    "predicate": "eat",
+    "polarity": 1,
+    "time_scope": "PAST",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 151,
+    "wall_sec": 1.768702499975916,
+    "list_cost": 0.000333
+  },
+  "ear_ep_037": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "みかん"
+    ],
+    "subject_actor": "佐藤さん",
+    "predicate": "eat",
+    "polarity": 1,
+    "time_scope": "PAST",
+    "features": [
+      "aromatic_fragrant",
+      "color_yellow_warm",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "seasonal_autumn",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 192,
+    "wall_sec": 3.298910600016825,
+    "list_cost": 0.0003576
+  },
+  "ear_ep_040": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "りんご"
+    ],
+    "subject_actor": "私",
+    "predicate": "eat",
+    "polarity": -1,
+    "time_scope": "HABITUAL",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1614,
+    "completion_tokens": 171,
+    "wall_sec": 2.4606904999818653,
+    "list_cost": 0.00011891
+  },
+  "ear_ep_039": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "苺"
+    ],
+    "subject_actor": "高橋さん",
+    "predicate": "like",
+    "polarity": 1,
+    "time_scope": "PRESENT",
+    "features": [
+      "aromatic_fragrant",
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "fragile_breakable",
+      "grows_in_ground",
+      "has_seeds_core",
+      "living",
+      "plant_origin",
+      "round_shape",
+      "seasonal_autumn",
+      "small_handheld",
+      "soft_flexible",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1613,
+    "completion_tokens": 279,
+    "wall_sec": 2.8116090999683365,
+    "list_cost": 0.00040935
+  },
+  "ear_ep_042": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "apple"
+    ],
+    "subject_actor": "鈴木さん",
+    "predicate": "like",
+    "polarity": -1,
+    "time_scope": "PAST",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 141,
+    "wall_sec": 2.5163634000346065,
+    "list_cost": 0.00010061
+  },
+  "ear_ep_043": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "高橋さん",
+      "梨"
+    ],
+    "subject_actor": "高橋さん",
+    "predicate": "like",
+    "polarity": 1,
+    "time_scope": "PRESENT",
+    "features": [
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "living",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "seasonal_autumn",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1612,
+    "completion_tokens": 234,
+    "wall_sec": 2.7924708999926224,
+    "list_cost": 0.00015641
+  },
+  "ear_prop_000": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "コルネ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1618,
+    "completion_tokens": 165,
+    "wall_sec": 1.8800432000425644,
+    "list_cost": 0.0003417
+  },
+  "ear_ep_044": {
+    "ok": true,
+    "error_type": null,
+    "intent": "EPISODIC_CLAIM",
+    "mentions": [
+      "pear"
+    ],
+    "subject_actor": "私",
+    "predicate": "eat",
+    "polarity": -1,
+    "time_scope": "HABITUAL",
+    "features": [
+      "color_green",
+      "color_yellow_warm",
+      "crisp_juicy",
+      "edible",
+      "grows_on_tree",
+      "has_seeds_core",
+      "peel_before_eat",
+      "plant_origin",
+      "round_shape",
+      "small_handheld",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1613,
+    "completion_tokens": 180,
+    "wall_sec": 2.3815969999996014,
+    "list_cost": 0.00012416
+  },
+  "ear_prop_002": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "「ヴァル」"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "has_wheels",
+      "human_made",
+      "metallic",
+      "motorized_powered",
+      "moves_people"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 170,
+    "wall_sec": 2.0315496000112034,
+    "list_cost": 0.00011966
+  },
+  "ear_prop_001": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "「ミラノ」"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "peel_before_eat"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 162,
+    "wall_sec": 2.432069899979979,
+    "list_cost": 0.00011486
+  },
+  "ear_prop_003": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "セレス"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "cold_cool",
+      "falls_from_sky",
+      "natural_form",
+      "weather_phenom"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 152,
+    "wall_sec": 1.939464199997019,
+    "list_cost": 0.00010781
+  },
+  "ear_prop_004": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "トリノ"
+    ],
+    "subject_actor": "トリノ",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 117,
+    "wall_sec": 1.8924816999933682,
+    "list_cost": 8.696e-05
+  },
+  "ear_prop_005": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "「レガロ」"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "peel_before_eat",
+      "plant_origin"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 173,
+    "wall_sec": 2.026900700002443,
+    "list_cost": 0.00034725
+  },
+  "ear_prop_007": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ピリカ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "cold_cool",
+      "falls_from_sky",
+      "natural_form",
+      "weather_phenom"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 155,
+    "wall_sec": 2.0428296999889426,
+    "list_cost": 0.00033555
+  },
+  "ear_prop_009": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "モーダ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "peel_before_eat"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 160,
+    "wall_sec": 1.6748122000135481,
+    "list_cost": 0.00033945
+  },
+  "ear_prop_006": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "バルト"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "hard_rigid",
+      "has_wheels",
+      "human_made",
+      "metallic",
+      "moves_people",
+      "outdoor_urban"
+    ],
+    "prompt_tokens": 1622,
+    "completion_tokens": 176,
+    "wall_sec": 2.916140399989672,
+    "list_cost": 0.00012311
+  },
+  "ear_prop_008": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ザイル"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 165,
+    "wall_sec": 2.521092300012242,
+    "list_cost": 0.00034155
+  },
+  "ear_prop_011": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "オルカ"
+    ],
+    "subject_actor": "オルカ",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "cold_cool",
+      "falls_from_sky",
+      "natural_form",
+      "weather_phenom"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 112,
+    "wall_sec": 1.8367170999990776,
+    "list_cost": 8.396e-05
+  },
+  "ear_prop_010": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ラピス"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "hard_rigid",
+      "has_wheels",
+      "human_made",
+      "large_scale",
+      "metallic",
+      "moves_people",
+      "outdoor_urban"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 191,
+    "wall_sec": 2.3557462000171654,
+    "list_cost": 0.00013226
+  },
+  "ear_prop_012": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "テトラ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 164,
+    "wall_sec": 2.0616046000504866,
+    "list_cost": 0.00011516
+  },
+  "ear_prop_014": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "「シエル」"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "hard_rigid",
+      "has_wheels",
+      "human_made",
+      "large_scale",
+      "metallic",
+      "motorized_powered",
+      "moves_people"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 141,
+    "wall_sec": 1.7527560000307858,
+    "list_cost": 0.00032805
+  },
+  "ear_prop_013": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ヘリオ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "peel_before_eat"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 160,
+    "wall_sec": 2.51869950001128,
+    "list_cost": 0.00033945
+  },
+  "ear_prop_016": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "コルネ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1618,
+    "completion_tokens": 165,
+    "wall_sec": 2.5539313000044785,
+    "list_cost": 0.0003417
+  },
+  "ear_prop_015": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ブラン"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "cold_cool",
+      "falls_from_sky",
+      "natural_form",
+      "weather_phenom"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 151,
+    "wall_sec": 2.669890299963299,
+    "list_cost": 0.000333
+  },
+  "ear_prop_017": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ミラノ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "peel_before_eat"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 160,
+    "wall_sec": 3.3397012000204995,
+    "list_cost": 0.00011366
+  },
+  "ear_prop_018": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ヴァル"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "hard_rigid",
+      "has_wheels",
+      "human_made",
+      "metallic",
+      "moves_people"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 167,
+    "wall_sec": 2.389493599999696,
+    "list_cost": 0.00034365
+  },
+  "ear_prop_019": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "セレス"
+    ],
+    "subject_actor": "セレス",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "cold_cool",
+      "falls_from_sky",
+      "natural_form",
+      "weather_phenom"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 153,
+    "wall_sec": 2.461243200057652,
+    "list_cost": 0.0003342
+  },
+  "ear_prop_020": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "トリノ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 164,
+    "wall_sec": 2.400937400001567,
+    "list_cost": 0.00011516
+  },
+  "ear_prop_021": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "レガロ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "peel_before_eat"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 160,
+    "wall_sec": 1.8583510000025854,
+    "list_cost": 0.00033945
+  },
+  "ear_prop_023": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ピリカ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "cold_cool",
+      "falls_from_sky",
+      "natural_form",
+      "weather_phenom"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 152,
+    "wall_sec": 2.462608200032264,
+    "list_cost": 0.00033375
+  },
+  "ear_prop_022": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "バルト"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "has_wheels",
+      "human_made",
+      "metallic",
+      "motorized_powered",
+      "moves_people"
+    ],
+    "prompt_tokens": 1622,
+    "completion_tokens": 167,
+    "wall_sec": 3.083514900004957,
+    "list_cost": 0.00011771
+  },
+  "ear_prop_024": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ザイル"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 164,
+    "wall_sec": 2.0537771999952383,
+    "list_cost": 0.00034095
+  },
+  "ear_prop_025": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "モーダ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "peel_before_eat"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 160,
+    "wall_sec": 2.4411586999776773,
+    "list_cost": 0.00011366
+  },
+  "ear_prop_026": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ラピス"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "hard_rigid",
+      "has_wheels",
+      "human_made",
+      "metallic",
+      "moves_people"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 168,
+    "wall_sec": 2.6851021999609657,
+    "list_cost": 0.00011846
+  },
+  "ear_prop_027": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "オルカ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "cold_cool",
+      "falls_from_sky",
+      "natural_form",
+      "weather_phenom"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 113,
+    "wall_sec": 2.619912500027567,
+    "list_cost": 8.456e-05
+  },
+  "ear_prop_028": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "テトラ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 118,
+    "wall_sec": 1.6026446999749169,
+    "list_cost": 8.756e-05
+  },
+  "ear_prop_029": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ヘリオ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "peel_before_eat"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 160,
+    "wall_sec": 2.421992199961096,
+    "list_cost": 0.00033945
+  },
+  "ear_prop_030": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "シエル"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "has_wheels",
+      "human_made",
+      "metallic",
+      "motorized_powered",
+      "moves_people"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 170,
+    "wall_sec": 3.030735399981495,
+    "list_cost": 0.00011966
+  },
+  "ear_prop_031": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ブラン"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "cold_cool",
+      "falls_from_sky",
+      "natural_form",
+      "weather_phenom"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 154,
+    "wall_sec": 2.729811900004279,
+    "list_cost": 0.00010901
+  },
+  "ear_prop_032": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "コルネ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1618,
+    "completion_tokens": 165,
+    "wall_sec": 2.398916900041513,
+    "list_cost": 0.00011591
+  },
+  "ear_prop_033": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ミラノ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "peel_before_eat"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 162,
+    "wall_sec": 1.6912169000133872,
+    "list_cost": 0.00034065
+  },
+  "ear_prop_034": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ヴァル"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "has_wheels",
+      "human_made",
+      "metallic",
+      "motorized_powered",
+      "moves_people"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 165,
+    "wall_sec": 2.1718265999807045,
+    "list_cost": 0.00011666
+  },
+  "ear_prop_035": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "セレス"
+    ],
+    "subject_actor": "セレス",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "cold_cool",
+      "falls_from_sky",
+      "natural_form",
+      "weather_phenom"
+    ],
+    "prompt_tokens": 1616,
+    "completion_tokens": 153,
+    "wall_sec": 2.5129506000084803,
+    "list_cost": 0.00010841
+  },
+  "ear_prop_036": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "トリノ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 164,
+    "wall_sec": 3.3131046000053175,
+    "list_cost": 0.00011516
+  },
+  "ear_prop_037": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "レガロ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "peel_before_eat"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 160,
+    "wall_sec": 2.4244526000111364,
+    "list_cost": 0.00033945
+  },
+  "ear_prop_038": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "バルト"
+    ],
+    "subject_actor": "バルト",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "hard_rigid",
+      "has_wheels",
+      "human_made",
+      "metallic",
+      "moves_people",
+      "outdoor_urban"
+    ],
+    "prompt_tokens": 1622,
+    "completion_tokens": 129,
+    "wall_sec": 1.8927663000067696,
+    "list_cost": 9.491e-05
+  },
+  "ear_prop_039": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ピリカ"
+    ],
+    "subject_actor": "ピリカ",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "cold_cool",
+      "falls_from_sky",
+      "natural_form",
+      "weather_phenom"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 112,
+    "wall_sec": 1.7260272999992594,
+    "list_cost": 8.396e-05
+  },
+  "ear_prop_040": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ザイル"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 120,
+    "wall_sec": 3.274000499979593,
+    "list_cost": 0.00031455
+  },
+  "ear_prop_042": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "ラピス"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "has_wheels",
+      "metallic",
+      "moves_people"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 142,
+    "wall_sec": 2.0991498000221327,
+    "list_cost": 0.00010286
+  },
+  "ear_prop_041": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "モーダ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "color_red",
+      "crisp_juicy",
+      "edible",
+      "peel_before_eat"
+    ],
+    "prompt_tokens": 1623,
+    "completion_tokens": 160,
+    "wall_sec": 3.400186999992002,
+    "list_cost": 0.00011366
+  },
+  "ear_prop_043": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "オルカ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "cold_cool",
+      "falls_from_sky",
+      "natural_form",
+      "weather_phenom"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 156,
+    "wall_sec": 2.0066526000155136,
+    "list_cost": 0.00033615
+  },
+  "ear_prop_044": {
+    "ok": true,
+    "error_type": null,
+    "intent": "CONCEPT_PROPERTY",
+    "mentions": [
+      "テトラ"
+    ],
+    "subject_actor": "ユーザー",
+    "predicate": "property",
+    "polarity": 1,
+    "time_scope": "TIMELESS",
+    "features": [
+      "edible",
+      "grows_on_tree",
+      "plant_origin",
+      "round_shape",
+      "sweet_taste"
+    ],
+    "prompt_tokens": 1617,
+    "completion_tokens": 164,
+    "wall_sec": 2.9162556000519544,
+    "list_cost": 0.00011516
+  }
+}

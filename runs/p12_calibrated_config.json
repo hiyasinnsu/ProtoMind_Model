@@ -1,0 +1,28 @@
+{
+  "calibrated_params": {
+    "tau_ctx": 0.55,
+    "theta_H": 0.85,
+    "N_cand": 2,
+    "N_word": 3,
+    "k_ev": 2,
+    "p_ev": 0.75,
+    "w_mix": 2.0,
+    "lambda_block": 1.0,
+    "tau_block_min": 2,
+    "alpha_new": 1.4,
+    "beta_compat": 2.8,
+    "gamma_conf": 5.2,
+    "tau_confirm": 0.65,
+    "tau_split": 0.5,
+    "tau_indep": 0.55,
+    "theta_ctx": 0.28
+  },
+  "dev_cal_scores": {
+    "dev_12a_f1": 0.020833333333333336,
+    "dev_12c_ari": 1.0,
+    "dev_12d_alias_f1": 1.0,
+    "dev_12d_novel_f1": 1.0,
+    "dev_12d_contra_f1": 1.0,
+    "mean_score": 0.8041666666666666
+  }
+}

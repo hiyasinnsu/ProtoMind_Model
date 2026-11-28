@@ -1,0 +1,51 @@
+{
+ "seed": 42,
+ "ref_val_from_examples": 0.9458333253860474,
+ "ref_comp_from_examples": 0.9175000190734863,
+ "hist": [
+  {
+   "ep": 5,
+   "loss": 0.3832,
+   "val_train_phr": 0.16249999403953552,
+   "val_heldout_words": 0.12083332985639572,
+   "val_heldout_pairs": 0.13124999403953552,
+   "val_heldout_words_with_defs": 0.0625,
+   "val_heldout_words_wrong_defs": 0.02083333395421505
+  },
+  {
+   "ep": 10,
+   "loss": 0.2331,
+   "val_train_phr": 0.5770833492279053,
+   "val_heldout_words": 0.36250001192092896,
+   "val_heldout_pairs": 0.40625,
+   "val_heldout_words_with_defs": 0.20416666567325592,
+   "val_heldout_words_wrong_defs": 0.03333333507180214
+  },
+  {
+   "ep": 15,
+   "loss": 0.0741,
+   "val_train_phr": 0.9645833373069763,
+   "val_heldout_words": 0.6645833253860474,
+   "val_heldout_pairs": 0.7749999761581421,
+   "val_heldout_words_with_defs": 0.4208333194255829,
+   "val_heldout_words_wrong_defs": 0.02916666679084301
+  },
+  {
+   "ep": 20,
+   "loss": 0.0388,
+   "val_train_phr": 0.9750000238418579,
+   "val_heldout_words": 0.6895833611488342,
+   "val_heldout_pairs": 0.7729166746139526,
+   "val_heldout_words_with_defs": 0.49791666865348816,
+   "val_heldout_words_wrong_defs": 0.03958333283662796
+  }
+ ],
+ "defs": true,
+ "comp_ood_heldout_words_with_defs": 0.4650000035762787,
+ "train_split": "train",
+ "comp_ood_train_phr": 0.8025000095367432,
+ "comp_ood_heldout_words": 0.5975000262260437,
+ "comp_ood_heldout_pairs": 0.6675000190734863,
+ "sec": 133.9,
+ "params": 497408
+}

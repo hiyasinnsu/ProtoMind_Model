@@ -1,0 +1,3877 @@
+{
+  "cal_pairs": [
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_lemon",
+      "is_similar": true,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "sweet_taste": -1.0,
+        "liquid": -1.0
+      },
+      "gt_tax_group": "citrus_pair"
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_cat",
+      "is_similar": true,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "small_handheld": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "gt_tax_group": "domestic_mammal_pair"
+    },
+    {
+      "concept_a": "c_knife",
+      "concept_b": "c_scissors",
+      "is_similar": true,
+      "obs_a": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "cuts_slices": 1.0,
+        "for_eating": 1.0,
+        "indoor_household": 1.0,
+        "shiny_lustrous": 1.0,
+        "poisonous_hazard": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "paired_set": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "small_handheld": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "cuts_slices": 1.0,
+        "indoor_household": 1.0,
+        "for_writing_info": 1.0,
+        "shiny_lustrous": 1.0,
+        "paired_set": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0
+      },
+      "gt_tax_group": "cutting_tool_pair"
+    },
+    {
+      "concept_a": "c_rain",
+      "concept_b": "c_snow",
+      "is_similar": true,
+      "obs_a": {
+        "natural_form": 1.0,
+        "liquid": 1.0,
+        "color_blue_white": 1.0,
+        "aquatic": 1.0,
+        "weather_phenom": 1.0,
+        "falls_from_sky": 1.0,
+        "cold_cool": 1.0,
+        "in_air": 1.0,
+        "human_made": -1.0,
+        "edible": -1.0,
+        "sweet_taste": -1.0,
+        "hard_rigid": -1.0,
+        "small_handheld": -1.0,
+        "living": -1.0,
+        "metallic": -1.0
+      },
+      "obs_b": {
+        "natural_form": 1.0,
+        "soft_flexible": 1.0,
+        "color_blue_white": 1.0,
+        "aquatic": 1.0,
+        "weather_phenom": 1.0,
+        "falls_from_sky": 1.0,
+        "cold_cool": 1.0,
+        "in_air": 1.0,
+        "human_made": -1.0,
+        "sweet_taste": -1.0,
+        "warm_hot": -1.0,
+        "living": -1.0,
+        "metallic": -1.0
+      },
+      "gt_tax_group": "precipitation_pair"
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_lemon",
+      "is_similar": true,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "sweet_taste": -1.0,
+        "liquid": -1.0
+      },
+      "gt_tax_group": "citrus_pair"
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_cat",
+      "is_similar": true,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "small_handheld": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "gt_tax_group": "domestic_mammal_pair"
+    },
+    {
+      "concept_a": "c_knife",
+      "concept_b": "c_scissors",
+      "is_similar": true,
+      "obs_a": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "cuts_slices": 1.0,
+        "for_eating": 1.0,
+        "indoor_household": 1.0,
+        "shiny_lustrous": 1.0,
+        "poisonous_hazard": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "paired_set": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "small_handheld": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "cuts_slices": 1.0,
+        "indoor_household": 1.0,
+        "for_writing_info": 1.0,
+        "shiny_lustrous": 1.0,
+        "paired_set": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0
+      },
+      "gt_tax_group": "cutting_tool_pair"
+    },
+    {
+      "concept_a": "c_rain",
+      "concept_b": "c_snow",
+      "is_similar": true,
+      "obs_a": {
+        "natural_form": 1.0,
+        "liquid": 1.0,
+        "color_blue_white": 1.0,
+        "aquatic": 1.0,
+        "weather_phenom": 1.0,
+        "falls_from_sky": 1.0,
+        "cold_cool": 1.0,
+        "in_air": 1.0,
+        "human_made": -1.0,
+        "edible": -1.0,
+        "sweet_taste": -1.0,
+        "hard_rigid": -1.0,
+        "small_handheld": -1.0,
+        "living": -1.0,
+        "metallic": -1.0
+      },
+      "obs_b": {
+        "natural_form": 1.0,
+        "soft_flexible": 1.0,
+        "color_blue_white": 1.0,
+        "aquatic": 1.0,
+        "weather_phenom": 1.0,
+        "falls_from_sky": 1.0,
+        "cold_cool": 1.0,
+        "in_air": 1.0,
+        "human_made": -1.0,
+        "sweet_taste": -1.0,
+        "warm_hot": -1.0,
+        "living": -1.0,
+        "metallic": -1.0
+      },
+      "gt_tax_group": "precipitation_pair"
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_lemon",
+      "is_similar": true,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "sweet_taste": -1.0,
+        "liquid": -1.0
+      },
+      "gt_tax_group": "citrus_pair"
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_cat",
+      "is_similar": true,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "small_handheld": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "gt_tax_group": "domestic_mammal_pair"
+    },
+    {
+      "concept_a": "c_knife",
+      "concept_b": "c_scissors",
+      "is_similar": true,
+      "obs_a": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "cuts_slices": 1.0,
+        "for_eating": 1.0,
+        "indoor_household": 1.0,
+        "shiny_lustrous": 1.0,
+        "poisonous_hazard": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "paired_set": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "small_handheld": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "cuts_slices": 1.0,
+        "indoor_household": 1.0,
+        "for_writing_info": 1.0,
+        "shiny_lustrous": 1.0,
+        "paired_set": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0
+      },
+      "gt_tax_group": "cutting_tool_pair"
+    },
+    {
+      "concept_a": "c_rain",
+      "concept_b": "c_snow",
+      "is_similar": true,
+      "obs_a": {
+        "natural_form": 1.0,
+        "liquid": 1.0,
+        "color_blue_white": 1.0,
+        "aquatic": 1.0,
+        "weather_phenom": 1.0,
+        "falls_from_sky": 1.0,
+        "cold_cool": 1.0,
+        "in_air": 1.0,
+        "human_made": -1.0,
+        "edible": -1.0,
+        "sweet_taste": -1.0,
+        "hard_rigid": -1.0,
+        "small_handheld": -1.0,
+        "living": -1.0,
+        "metallic": -1.0
+      },
+      "obs_b": {
+        "natural_form": 1.0,
+        "soft_flexible": 1.0,
+        "color_blue_white": 1.0,
+        "aquatic": 1.0,
+        "weather_phenom": 1.0,
+        "falls_from_sky": 1.0,
+        "cold_cool": 1.0,
+        "in_air": 1.0,
+        "human_made": -1.0,
+        "sweet_taste": -1.0,
+        "warm_hot": -1.0,
+        "living": -1.0,
+        "metallic": -1.0
+      },
+      "gt_tax_group": "precipitation_pair"
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_lemon",
+      "is_similar": true,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "sweet_taste": -1.0,
+        "liquid": -1.0
+      },
+      "gt_tax_group": "citrus_pair"
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_cat",
+      "is_similar": true,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "small_handheld": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "gt_tax_group": "domestic_mammal_pair"
+    },
+    {
+      "concept_a": "c_knife",
+      "concept_b": "c_scissors",
+      "is_similar": true,
+      "obs_a": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "cuts_slices": 1.0,
+        "for_eating": 1.0,
+        "indoor_household": 1.0,
+        "shiny_lustrous": 1.0,
+        "poisonous_hazard": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "paired_set": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "small_handheld": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "cuts_slices": 1.0,
+        "indoor_household": 1.0,
+        "for_writing_info": 1.0,
+        "shiny_lustrous": 1.0,
+        "paired_set": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0
+      },
+      "gt_tax_group": "cutting_tool_pair"
+    },
+    {
+      "concept_a": "c_rain",
+      "concept_b": "c_snow",
+      "is_similar": true,
+      "obs_a": {
+        "natural_form": 1.0,
+        "liquid": 1.0,
+        "color_blue_white": 1.0,
+        "aquatic": 1.0,
+        "weather_phenom": 1.0,
+        "falls_from_sky": 1.0,
+        "cold_cool": 1.0,
+        "in_air": 1.0,
+        "human_made": -1.0,
+        "edible": -1.0,
+        "sweet_taste": -1.0,
+        "hard_rigid": -1.0,
+        "small_handheld": -1.0,
+        "living": -1.0,
+        "metallic": -1.0
+      },
+      "obs_b": {
+        "natural_form": 1.0,
+        "soft_flexible": 1.0,
+        "color_blue_white": 1.0,
+        "aquatic": 1.0,
+        "weather_phenom": 1.0,
+        "falls_from_sky": 1.0,
+        "cold_cool": 1.0,
+        "in_air": 1.0,
+        "human_made": -1.0,
+        "sweet_taste": -1.0,
+        "warm_hot": -1.0,
+        "living": -1.0,
+        "metallic": -1.0
+      },
+      "gt_tax_group": "precipitation_pair"
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_lemon",
+      "is_similar": true,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "sweet_taste": -1.0,
+        "liquid": -1.0
+      },
+      "gt_tax_group": "citrus_pair"
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_cat",
+      "is_similar": true,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "small_handheld": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "gt_tax_group": "domestic_mammal_pair"
+    },
+    {
+      "concept_a": "c_knife",
+      "concept_b": "c_scissors",
+      "is_similar": true,
+      "obs_a": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "cuts_slices": 1.0,
+        "for_eating": 1.0,
+        "indoor_household": 1.0,
+        "shiny_lustrous": 1.0,
+        "poisonous_hazard": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "paired_set": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "small_handheld": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "cuts_slices": 1.0,
+        "indoor_household": 1.0,
+        "for_writing_info": 1.0,
+        "shiny_lustrous": 1.0,
+        "paired_set": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0
+      },
+      "gt_tax_group": "cutting_tool_pair"
+    },
+    {
+      "concept_a": "c_rain",
+      "concept_b": "c_snow",
+      "is_similar": true,
+      "obs_a": {
+        "natural_form": 1.0,
+        "liquid": 1.0,
+        "color_blue_white": 1.0,
+        "aquatic": 1.0,
+        "weather_phenom": 1.0,
+        "falls_from_sky": 1.0,
+        "cold_cool": 1.0,
+        "in_air": 1.0,
+        "human_made": -1.0,
+        "edible": -1.0,
+        "sweet_taste": -1.0,
+        "hard_rigid": -1.0,
+        "small_handheld": -1.0,
+        "living": -1.0,
+        "metallic": -1.0
+      },
+      "obs_b": {
+        "natural_form": 1.0,
+        "soft_flexible": 1.0,
+        "color_blue_white": 1.0,
+        "aquatic": 1.0,
+        "weather_phenom": 1.0,
+        "falls_from_sky": 1.0,
+        "cold_cool": 1.0,
+        "in_air": 1.0,
+        "human_made": -1.0,
+        "sweet_taste": -1.0,
+        "warm_hot": -1.0,
+        "living": -1.0,
+        "metallic": -1.0
+      },
+      "gt_tax_group": "precipitation_pair"
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_car",
+      "is_similar": false,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "large_scale": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "motorized_powered": 1.0,
+        "has_wheels": 1.0,
+        "moves_people": 1.0,
+        "outdoor_urban": 1.0,
+        "high_value_asset": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "soft_flexible": -1.0,
+        "sweet_taste": -1.0,
+        "on_rails": -1.0,
+        "in_air": -1.0,
+        "aquatic": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_pen",
+      "is_similar": false,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "hard_rigid": 1.0,
+        "for_writing_info": 1.0,
+        "indoor_household": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0,
+        "large_scale": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_car",
+      "is_similar": false,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "large_scale": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "motorized_powered": 1.0,
+        "has_wheels": 1.0,
+        "moves_people": 1.0,
+        "outdoor_urban": 1.0,
+        "high_value_asset": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "soft_flexible": -1.0,
+        "sweet_taste": -1.0,
+        "on_rails": -1.0,
+        "in_air": -1.0,
+        "aquatic": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_pen",
+      "is_similar": false,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "hard_rigid": 1.0,
+        "for_writing_info": 1.0,
+        "indoor_household": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0,
+        "large_scale": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_car",
+      "is_similar": false,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "large_scale": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "motorized_powered": 1.0,
+        "has_wheels": 1.0,
+        "moves_people": 1.0,
+        "outdoor_urban": 1.0,
+        "high_value_asset": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "soft_flexible": -1.0,
+        "sweet_taste": -1.0,
+        "on_rails": -1.0,
+        "in_air": -1.0,
+        "aquatic": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_pen",
+      "is_similar": false,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "hard_rigid": 1.0,
+        "for_writing_info": 1.0,
+        "indoor_household": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0,
+        "large_scale": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_car",
+      "is_similar": false,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "large_scale": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "motorized_powered": 1.0,
+        "has_wheels": 1.0,
+        "moves_people": 1.0,
+        "outdoor_urban": 1.0,
+        "high_value_asset": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "soft_flexible": -1.0,
+        "sweet_taste": -1.0,
+        "on_rails": -1.0,
+        "in_air": -1.0,
+        "aquatic": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_pen",
+      "is_similar": false,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "hard_rigid": 1.0,
+        "for_writing_info": 1.0,
+        "indoor_household": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0,
+        "large_scale": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_car",
+      "is_similar": false,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "large_scale": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "motorized_powered": 1.0,
+        "has_wheels": 1.0,
+        "moves_people": 1.0,
+        "outdoor_urban": 1.0,
+        "high_value_asset": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "soft_flexible": -1.0,
+        "sweet_taste": -1.0,
+        "on_rails": -1.0,
+        "in_air": -1.0,
+        "aquatic": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_pen",
+      "is_similar": false,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "hard_rigid": 1.0,
+        "for_writing_info": 1.0,
+        "indoor_household": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0,
+        "large_scale": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_car",
+      "is_similar": false,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "large_scale": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "motorized_powered": 1.0,
+        "has_wheels": 1.0,
+        "moves_people": 1.0,
+        "outdoor_urban": 1.0,
+        "high_value_asset": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "soft_flexible": -1.0,
+        "sweet_taste": -1.0,
+        "on_rails": -1.0,
+        "in_air": -1.0,
+        "aquatic": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_pen",
+      "is_similar": false,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "hard_rigid": 1.0,
+        "for_writing_info": 1.0,
+        "indoor_household": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0,
+        "large_scale": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_car",
+      "is_similar": false,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "large_scale": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "motorized_powered": 1.0,
+        "has_wheels": 1.0,
+        "moves_people": 1.0,
+        "outdoor_urban": 1.0,
+        "high_value_asset": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "soft_flexible": -1.0,
+        "sweet_taste": -1.0,
+        "on_rails": -1.0,
+        "in_air": -1.0,
+        "aquatic": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_pen",
+      "is_similar": false,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "hard_rigid": 1.0,
+        "for_writing_info": 1.0,
+        "indoor_household": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0,
+        "large_scale": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_car",
+      "is_similar": false,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "large_scale": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "motorized_powered": 1.0,
+        "has_wheels": 1.0,
+        "moves_people": 1.0,
+        "outdoor_urban": 1.0,
+        "high_value_asset": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "soft_flexible": -1.0,
+        "sweet_taste": -1.0,
+        "on_rails": -1.0,
+        "in_air": -1.0,
+        "aquatic": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_pen",
+      "is_similar": false,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "hard_rigid": 1.0,
+        "for_writing_info": 1.0,
+        "indoor_household": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0,
+        "large_scale": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_car",
+      "is_similar": false,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "large_scale": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "motorized_powered": 1.0,
+        "has_wheels": 1.0,
+        "moves_people": 1.0,
+        "outdoor_urban": 1.0,
+        "high_value_asset": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "soft_flexible": -1.0,
+        "sweet_taste": -1.0,
+        "on_rails": -1.0,
+        "in_air": -1.0,
+        "aquatic": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_pen",
+      "is_similar": false,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "hard_rigid": 1.0,
+        "for_writing_info": 1.0,
+        "indoor_household": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0,
+        "large_scale": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_orange",
+      "concept_b": "c_car",
+      "is_similar": false,
+      "obs_a": {
+        "plant_origin": 1.0,
+        "edible": 1.0,
+        "round_shape": 1.0,
+        "small_handheld": 1.0,
+        "color_yellow_warm": 1.0,
+        "sweet_taste": 1.0,
+        "sour_bitter_savory": 1.0,
+        "crisp_juicy": 1.0,
+        "aromatic_fragrant": 1.0,
+        "grows_on_tree": 1.0,
+        "peel_before_eat": 1.0,
+        "has_seeds_core": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "commercial_entity": -1.0,
+        "animal_origin": -1.0,
+        "liquid": -1.0,
+        "large_scale": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "large_scale": 1.0,
+        "metallic": 1.0,
+        "hard_rigid": 1.0,
+        "motorized_powered": 1.0,
+        "has_wheels": 1.0,
+        "moves_people": 1.0,
+        "outdoor_urban": 1.0,
+        "high_value_asset": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "soft_flexible": -1.0,
+        "sweet_taste": -1.0,
+        "on_rails": -1.0,
+        "in_air": -1.0,
+        "aquatic": -1.0
+      },
+      "gt_tax_group": null
+    },
+    {
+      "concept_a": "c_dog",
+      "concept_b": "c_pen",
+      "is_similar": false,
+      "obs_a": {
+        "living": 1.0,
+        "animal_origin": 1.0,
+        "four_legged": 1.0,
+        "soft_flexible": 1.0,
+        "indoor_household": 1.0,
+        "outdoor_urban": 1.0,
+        "human_made": -1.0,
+        "metallic": -1.0,
+        "motorized_powered": -1.0,
+        "electronic_digital": -1.0,
+        "plant_origin": -1.0,
+        "wild_animal": -1.0,
+        "has_wings_flies": -1.0,
+        "aquatic": -1.0,
+        "edible": -1.0
+      },
+      "obs_b": {
+        "human_made": 1.0,
+        "elongated_shape": 1.0,
+        "small_handheld": 1.0,
+        "hard_rigid": 1.0,
+        "for_writing_info": 1.0,
+        "indoor_household": 1.0,
+        "living": -1.0,
+        "edible": -1.0,
+        "plant_origin": -1.0,
+        "animal_origin": -1.0,
+        "weather_phenom": -1.0,
+        "sweet_taste": -1.0,
+        "electronic_digital": -1.0,
+        "for_eating": -1.0,
+        "large_scale": -1.0
+      },
+      "gt_tax_group": null
+    }
+  ],
+  "cal_contra": [
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "アップル",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "梨",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "pear",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "車",
+          "predicate": "use",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "car",
+          "predicate": "use",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "アップル",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "梨",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "pear",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "車",
+          "predicate": "use",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "car",
+          "predicate": "use",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "アップル",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "梨",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "pear",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "車",
+          "predicate": "use",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "car",
+          "predicate": "use",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "アップル",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "梨",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "pear",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "車",
+          "predicate": "use",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "car",
+          "predicate": "use",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "アップル",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "梨",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "pear",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": true,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "ユーザー",
+          "surface": "車",
+          "predicate": "use",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "ユーザー",
+          "surface": "car",
+          "predicate": "use",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    },
+    {
+      "gt_is_contra": false,
+      "claims": [
+        {
+          "turn_id": 1,
+          "subject_actor": "佐藤さん",
+          "surface": "りんご",
+          "predicate": "eat",
+          "polarity": -1,
+          "time_scope": "HABITUAL",
+          "claim_type": "EPISODIC_CLAIM"
+        },
+        {
+          "turn_id": 2,
+          "subject_actor": "田中さん",
+          "surface": "apple",
+          "predicate": "eat",
+          "polarity": 1,
+          "time_scope": "PAST",
+          "claim_type": "EPISODIC_CLAIM"
+        }
+      ]
+    }
+  ],
+  "cal_novel": [
+    {
+      "word": "デヴ語01_c0",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_apple_fruit",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "plant_origin": 1.0,
+            "small_handheld": 1.0,
+            "sour_bitter_savory": 1.0,
+            "peel_before_eat": 1.0,
+            "human_made": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "edible": 1.0,
+            "color_red": 1.0,
+            "crisp_juicy": 1.0,
+            "has_seeds_core": 1.0,
+            "metallic": -1.0,
+            "commercial_entity": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "round_shape": 1.0,
+            "sweet_taste": 1.0,
+            "grows_on_tree": 1.0,
+            "aromatic_fragrant": 1.0,
+            "motorized_powered": -1.0,
+            "animal_origin": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語02_c1",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_car",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "human_made": 1.0,
+            "hard_rigid": 1.0,
+            "moves_people": 1.0,
+            "living": -1.0,
+            "animal_origin": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "motorized_powered": 1.0,
+            "outdoor_urban": 1.0,
+            "edible": -1.0,
+            "soft_flexible": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "metallic": 1.0,
+            "has_wheels": 1.0,
+            "high_value_asset": 1.0,
+            "plant_origin": -1.0,
+            "sweet_taste": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語03_c2",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_apple_fruit",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "plant_origin": 1.0,
+            "small_handheld": 1.0,
+            "sour_bitter_savory": 1.0,
+            "peel_before_eat": 1.0,
+            "human_made": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "edible": 1.0,
+            "color_red": 1.0,
+            "crisp_juicy": 1.0,
+            "has_seeds_core": 1.0,
+            "metallic": -1.0,
+            "commercial_entity": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "round_shape": 1.0,
+            "sweet_taste": 1.0,
+            "grows_on_tree": 1.0,
+            "aromatic_fragrant": 1.0,
+            "motorized_powered": -1.0,
+            "animal_origin": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語04_c3",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_car",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "human_made": 1.0,
+            "hard_rigid": 1.0,
+            "moves_people": 1.0,
+            "living": -1.0,
+            "animal_origin": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "motorized_powered": 1.0,
+            "outdoor_urban": 1.0,
+            "edible": -1.0,
+            "soft_flexible": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "metallic": 1.0,
+            "has_wheels": 1.0,
+            "high_value_asset": 1.0,
+            "plant_origin": -1.0,
+            "sweet_taste": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語05_c4",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_apple_fruit",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "plant_origin": 1.0,
+            "small_handheld": 1.0,
+            "sour_bitter_savory": 1.0,
+            "peel_before_eat": 1.0,
+            "human_made": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "edible": 1.0,
+            "color_red": 1.0,
+            "crisp_juicy": 1.0,
+            "has_seeds_core": 1.0,
+            "metallic": -1.0,
+            "commercial_entity": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "round_shape": 1.0,
+            "sweet_taste": 1.0,
+            "grows_on_tree": 1.0,
+            "aromatic_fragrant": 1.0,
+            "motorized_powered": -1.0,
+            "animal_origin": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語06_c5",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_car",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "human_made": 1.0,
+            "hard_rigid": 1.0,
+            "moves_people": 1.0,
+            "living": -1.0,
+            "animal_origin": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "motorized_powered": 1.0,
+            "outdoor_urban": 1.0,
+            "edible": -1.0,
+            "soft_flexible": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "metallic": 1.0,
+            "has_wheels": 1.0,
+            "high_value_asset": 1.0,
+            "plant_origin": -1.0,
+            "sweet_taste": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語07_c6",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_apple_fruit",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "plant_origin": 1.0,
+            "small_handheld": 1.0,
+            "sour_bitter_savory": 1.0,
+            "peel_before_eat": 1.0,
+            "human_made": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "edible": 1.0,
+            "color_red": 1.0,
+            "crisp_juicy": 1.0,
+            "has_seeds_core": 1.0,
+            "metallic": -1.0,
+            "commercial_entity": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "round_shape": 1.0,
+            "sweet_taste": 1.0,
+            "grows_on_tree": 1.0,
+            "aromatic_fragrant": 1.0,
+            "motorized_powered": -1.0,
+            "animal_origin": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語08_c7",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_car",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "human_made": 1.0,
+            "hard_rigid": 1.0,
+            "moves_people": 1.0,
+            "living": -1.0,
+            "animal_origin": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "motorized_powered": 1.0,
+            "outdoor_urban": 1.0,
+            "edible": -1.0,
+            "soft_flexible": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "metallic": 1.0,
+            "has_wheels": 1.0,
+            "high_value_asset": 1.0,
+            "plant_origin": -1.0,
+            "sweet_taste": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語09_c8",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_apple_fruit",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "plant_origin": 1.0,
+            "small_handheld": 1.0,
+            "sour_bitter_savory": 1.0,
+            "peel_before_eat": 1.0,
+            "human_made": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "edible": 1.0,
+            "color_red": 1.0,
+            "crisp_juicy": 1.0,
+            "has_seeds_core": 1.0,
+            "metallic": -1.0,
+            "commercial_entity": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "round_shape": 1.0,
+            "sweet_taste": 1.0,
+            "grows_on_tree": 1.0,
+            "aromatic_fragrant": 1.0,
+            "motorized_powered": -1.0,
+            "animal_origin": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語10_c9",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_car",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "human_made": 1.0,
+            "hard_rigid": 1.0,
+            "moves_people": 1.0,
+            "living": -1.0,
+            "animal_origin": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "motorized_powered": 1.0,
+            "outdoor_urban": 1.0,
+            "edible": -1.0,
+            "soft_flexible": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "metallic": 1.0,
+            "has_wheels": 1.0,
+            "high_value_asset": 1.0,
+            "plant_origin": -1.0,
+            "sweet_taste": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語11_c10",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_apple_fruit",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "plant_origin": 1.0,
+            "small_handheld": 1.0,
+            "sour_bitter_savory": 1.0,
+            "peel_before_eat": 1.0,
+            "human_made": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "edible": 1.0,
+            "color_red": 1.0,
+            "crisp_juicy": 1.0,
+            "has_seeds_core": 1.0,
+            "metallic": -1.0,
+            "commercial_entity": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "round_shape": 1.0,
+            "sweet_taste": 1.0,
+            "grows_on_tree": 1.0,
+            "aromatic_fragrant": 1.0,
+            "motorized_powered": -1.0,
+            "animal_origin": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語12_c11",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_car",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "human_made": 1.0,
+            "hard_rigid": 1.0,
+            "moves_people": 1.0,
+            "living": -1.0,
+            "animal_origin": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "motorized_powered": 1.0,
+            "outdoor_urban": 1.0,
+            "edible": -1.0,
+            "soft_flexible": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "metallic": 1.0,
+            "has_wheels": 1.0,
+            "high_value_asset": 1.0,
+            "plant_origin": -1.0,
+            "sweet_taste": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語01_c12",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_apple_fruit",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "plant_origin": 1.0,
+            "small_handheld": 1.0,
+            "sour_bitter_savory": 1.0,
+            "peel_before_eat": 1.0,
+            "human_made": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "edible": 1.0,
+            "color_red": 1.0,
+            "crisp_juicy": 1.0,
+            "has_seeds_core": 1.0,
+            "metallic": -1.0,
+            "commercial_entity": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "round_shape": 1.0,
+            "sweet_taste": 1.0,
+            "grows_on_tree": 1.0,
+            "aromatic_fragrant": 1.0,
+            "motorized_powered": -1.0,
+            "animal_origin": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語02_c13",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_car",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "human_made": 1.0,
+            "hard_rigid": 1.0,
+            "moves_people": 1.0,
+            "living": -1.0,
+            "animal_origin": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "motorized_powered": 1.0,
+            "outdoor_urban": 1.0,
+            "edible": -1.0,
+            "soft_flexible": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "metallic": 1.0,
+            "has_wheels": 1.0,
+            "high_value_asset": 1.0,
+            "plant_origin": -1.0,
+            "sweet_taste": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語03_c14",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_apple_fruit",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "plant_origin": 1.0,
+            "small_handheld": 1.0,
+            "sour_bitter_savory": 1.0,
+            "peel_before_eat": 1.0,
+            "human_made": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "edible": 1.0,
+            "color_red": 1.0,
+            "crisp_juicy": 1.0,
+            "has_seeds_core": 1.0,
+            "metallic": -1.0,
+            "commercial_entity": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "round_shape": 1.0,
+            "sweet_taste": 1.0,
+            "grows_on_tree": 1.0,
+            "aromatic_fragrant": 1.0,
+            "motorized_powered": -1.0,
+            "animal_origin": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語04_c15",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_car",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "human_made": 1.0,
+            "hard_rigid": 1.0,
+            "moves_people": 1.0,
+            "living": -1.0,
+            "animal_origin": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "motorized_powered": 1.0,
+            "outdoor_urban": 1.0,
+            "edible": -1.0,
+            "soft_flexible": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "metallic": 1.0,
+            "has_wheels": 1.0,
+            "high_value_asset": 1.0,
+            "plant_origin": -1.0,
+            "sweet_taste": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語05_c16",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_apple_fruit",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "plant_origin": 1.0,
+            "small_handheld": 1.0,
+            "sour_bitter_savory": 1.0,
+            "peel_before_eat": 1.0,
+            "human_made": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "edible": 1.0,
+            "color_red": 1.0,
+            "crisp_juicy": 1.0,
+            "has_seeds_core": 1.0,
+            "metallic": -1.0,
+            "commercial_entity": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "round_shape": 1.0,
+            "sweet_taste": 1.0,
+            "grows_on_tree": 1.0,
+            "aromatic_fragrant": 1.0,
+            "motorized_powered": -1.0,
+            "animal_origin": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語06_c17",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_concept_id": "c_car",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "act_0",
+          "obs_feats": {
+            "human_made": 1.0,
+            "hard_rigid": 1.0,
+            "moves_people": 1.0,
+            "living": -1.0,
+            "animal_origin": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "act_1",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "motorized_powered": 1.0,
+            "outdoor_urban": 1.0,
+            "edible": -1.0,
+            "soft_flexible": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "act_2",
+          "obs_feats": {
+            "metallic": 1.0,
+            "has_wheels": 1.0,
+            "high_value_asset": 1.0,
+            "plant_origin": -1.0,
+            "sweet_taste": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語13_n0",
+      "gt_outcome": "NOVEL_CONCEPT",
+      "gt_concept_id": "dev_novel_0",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "dev_0",
+          "obs_feats": {
+            "living": 1.0,
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "human_made": -1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "dev_1",
+          "obs_feats": {
+            "animal_origin": 1.0,
+            "has_wings_flies": 1.0,
+            "wild_animal": 1.0,
+            "color_green": 1.0,
+            "metallic": -1.0,
+            "edible": -1.0,
+            "cold_cool": -1.0,
+            "weather_phenom": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "dev_2",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語14_n1",
+      "gt_outcome": "NOVEL_CONCEPT",
+      "gt_concept_id": "dev_novel_1",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "dev_0",
+          "obs_feats": {
+            "living": 1.0,
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "human_made": -1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "dev_1",
+          "obs_feats": {
+            "animal_origin": 1.0,
+            "has_wings_flies": 1.0,
+            "wild_animal": 1.0,
+            "color_green": 1.0,
+            "metallic": -1.0,
+            "edible": -1.0,
+            "cold_cool": -1.0,
+            "weather_phenom": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "dev_2",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語15_n2",
+      "gt_outcome": "NOVEL_CONCEPT",
+      "gt_concept_id": "dev_novel_2",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "dev_0",
+          "obs_feats": {
+            "living": 1.0,
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "human_made": -1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "dev_1",
+          "obs_feats": {
+            "animal_origin": 1.0,
+            "has_wings_flies": 1.0,
+            "wild_animal": 1.0,
+            "color_green": 1.0,
+            "metallic": -1.0,
+            "edible": -1.0,
+            "cold_cool": -1.0,
+            "weather_phenom": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "dev_2",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語16_n3",
+      "gt_outcome": "NOVEL_CONCEPT",
+      "gt_concept_id": "dev_novel_3",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "dev_0",
+          "obs_feats": {
+            "living": 1.0,
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "human_made": -1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "dev_1",
+          "obs_feats": {
+            "animal_origin": 1.0,
+            "has_wings_flies": 1.0,
+            "wild_animal": 1.0,
+            "color_green": 1.0,
+            "metallic": -1.0,
+            "edible": -1.0,
+            "cold_cool": -1.0,
+            "weather_phenom": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "dev_2",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語17_n4",
+      "gt_outcome": "NOVEL_CONCEPT",
+      "gt_concept_id": "dev_novel_4",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "dev_0",
+          "obs_feats": {
+            "living": 1.0,
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "human_made": -1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "dev_1",
+          "obs_feats": {
+            "animal_origin": 1.0,
+            "has_wings_flies": 1.0,
+            "wild_animal": 1.0,
+            "color_green": 1.0,
+            "metallic": -1.0,
+            "edible": -1.0,
+            "cold_cool": -1.0,
+            "weather_phenom": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "dev_2",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語18_n5",
+      "gt_outcome": "NOVEL_CONCEPT",
+      "gt_concept_id": "dev_novel_5",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "dev_0",
+          "obs_feats": {
+            "living": 1.0,
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "human_made": -1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "dev_1",
+          "obs_feats": {
+            "animal_origin": 1.0,
+            "has_wings_flies": 1.0,
+            "wild_animal": 1.0,
+            "color_green": 1.0,
+            "metallic": -1.0,
+            "edible": -1.0,
+            "cold_cool": -1.0,
+            "weather_phenom": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "dev_2",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語19_n6",
+      "gt_outcome": "NOVEL_CONCEPT",
+      "gt_concept_id": "dev_novel_6",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "dev_0",
+          "obs_feats": {
+            "living": 1.0,
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "human_made": -1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "dev_1",
+          "obs_feats": {
+            "animal_origin": 1.0,
+            "has_wings_flies": 1.0,
+            "wild_animal": 1.0,
+            "color_green": 1.0,
+            "metallic": -1.0,
+            "edible": -1.0,
+            "cold_cool": -1.0,
+            "weather_phenom": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "dev_2",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語20_n7",
+      "gt_outcome": "NOVEL_CONCEPT",
+      "gt_concept_id": "dev_novel_7",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "dev_0",
+          "obs_feats": {
+            "living": 1.0,
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "human_made": -1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "dev_1",
+          "obs_feats": {
+            "animal_origin": 1.0,
+            "has_wings_flies": 1.0,
+            "wild_animal": 1.0,
+            "color_green": 1.0,
+            "metallic": -1.0,
+            "edible": -1.0,
+            "cold_cool": -1.0,
+            "weather_phenom": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "dev_2",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語21_n8",
+      "gt_outcome": "NOVEL_CONCEPT",
+      "gt_concept_id": "dev_novel_8",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "dev_0",
+          "obs_feats": {
+            "living": 1.0,
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "human_made": -1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "dev_1",
+          "obs_feats": {
+            "animal_origin": 1.0,
+            "has_wings_flies": 1.0,
+            "wild_animal": 1.0,
+            "color_green": 1.0,
+            "metallic": -1.0,
+            "edible": -1.0,
+            "cold_cool": -1.0,
+            "weather_phenom": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "dev_2",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語22_n9",
+      "gt_outcome": "NOVEL_CONCEPT",
+      "gt_concept_id": "dev_novel_9",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "dev_0",
+          "obs_feats": {
+            "living": 1.0,
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "human_made": -1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "dev_1",
+          "obs_feats": {
+            "animal_origin": 1.0,
+            "has_wings_flies": 1.0,
+            "wild_animal": 1.0,
+            "color_green": 1.0,
+            "metallic": -1.0,
+            "edible": -1.0,
+            "cold_cool": -1.0,
+            "weather_phenom": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "dev_2",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語23_n10",
+      "gt_outcome": "NOVEL_CONCEPT",
+      "gt_concept_id": "dev_novel_10",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "dev_0",
+          "obs_feats": {
+            "living": 1.0,
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "human_made": -1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "dev_1",
+          "obs_feats": {
+            "animal_origin": 1.0,
+            "has_wings_flies": 1.0,
+            "wild_animal": 1.0,
+            "color_green": 1.0,
+            "metallic": -1.0,
+            "edible": -1.0,
+            "cold_cool": -1.0,
+            "weather_phenom": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "dev_2",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "word": "デヴ語24_n11",
+      "gt_outcome": "NOVEL_CONCEPT",
+      "gt_concept_id": "dev_novel_11",
+      "turns": [
+        {
+          "turn_id": 1,
+          "predicate": "dev_0",
+          "obs_feats": {
+            "living": 1.0,
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "human_made": -1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        },
+        {
+          "turn_id": 2,
+          "predicate": "dev_1",
+          "obs_feats": {
+            "animal_origin": 1.0,
+            "has_wings_flies": 1.0,
+            "wild_animal": 1.0,
+            "color_green": 1.0,
+            "metallic": -1.0,
+            "edible": -1.0,
+            "cold_cool": -1.0,
+            "weather_phenom": -1.0,
+            "electronic_digital": -1.0
+          }
+        },
+        {
+          "turn_id": 3,
+          "predicate": "dev_2",
+          "obs_feats": {
+            "large_scale": 1.0,
+            "aquatic": 1.0,
+            "in_air": 1.0,
+            "four_legged": -1.0,
+            "small_handheld": -1.0,
+            "plant_origin": -1.0,
+            "natural_form": -1.0,
+            "for_eating": -1.0
+          }
+        }
+      ]
+    }
+  ],
+  "cal_11d_prompt": [
+    {
+      "id": "dev_chat_1",
+      "category": "FAST_CHAT",
+      "gt_status": "FAST_CHAT",
+      "turns": [
+        "おはようございます。今日はいい天気ですね。"
+      ]
+    },
+    {
+      "id": "dev_chat_2",
+      "category": "FAST_CHAT",
+      "gt_status": "FAST_CHAT",
+      "turns": [
+        "こんにちは、いつも助かっています。ありがとう！"
+      ]
+    },
+    {
+      "id": "dev_contra_1",
+      "category": "CONTRADICTION",
+      "gt_status": "CONTRADICTORY",
+      "gt_is_contra": true,
+      "turns": [
+        "私はりんごをアレルギーで絶対に食べないことにしています。",
+        "さっきお腹が空いたのでappleを1つそのまま食べました。"
+      ]
+    },
+    {
+      "id": "dev_noncontra_1",
+      "category": "CONTRADICTION",
+      "gt_status": "CERTAIN",
+      "gt_is_contra": false,
+      "turns": [
+        "高橋さんはみかんを食べません。",
+        "伊藤さんはさっきorangeを食べました。"
+      ]
+    },
+    {
+      "id": "dev_poly_1",
+      "category": "POLYSEMY",
+      "gt_status": "AMBIGUOUS",
+      "turns": [
+        "アップルについて詳しく教えてもらえますか？"
+      ]
+    },
+    {
+      "id": "dev_novel_1",
+      "category": "NOVEL_WORD",
+      "gt_outcome": "CONFIRMED_ALIAS",
+      "gt_target_word": "デヴ語01",
+      "gt_alias_concept": "りんご",
+      "turns": [
+        "木になる丸い「デヴ語01」を収穫したよ。",
+        "皮をむいて噛むとシャキシャキして甘い「デヴ語01」だ。",
+        "真っ赤な「デヴ語01」でパイを焼いたよ。"
+      ]
+    }
+  ]
+}

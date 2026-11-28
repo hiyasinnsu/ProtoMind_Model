@@ -1,0 +1,91 @@
+{
+ "seed": 42,
+ "teacher": "runs/p2_full_protomind_sess_g15_s42/last.pt",
+ "beam_width": 4,
+ "tau_contra": 0.08,
+ "best_epoch": 20,
+ "params_trainable": 1318657,
+ "params_total": 3693755,
+ "sec": 920.4,
+ "hist": [
+  {
+   "ep": 5,
+   "loss": 0.6226,
+   "score": 0.663,
+   "tau_contra": 0.08,
+   "peak_vram_gb": 0.508,
+   "step1": 0.835,
+   "step1_halt1": 0.89,
+   "step2": 0.53,
+   "step2_causal": 0.475,
+   "step2_disjoint": 0.585,
+   "contra_recall": 1.0,
+   "false_contra_rate": 0.325
+  },
+  {
+   "ep": 10,
+   "loss": 0.3633,
+   "score": 0.6999,
+   "tau_contra": 0.08,
+   "peak_vram_gb": 0.502,
+   "step1": 0.84,
+   "step1_halt1": 0.89,
+   "step2": 0.5925,
+   "step2_causal": 0.53,
+   "step2_disjoint": 0.655,
+   "contra_recall": 1.0,
+   "false_contra_rate": 0.2817
+  },
+  {
+   "ep": 15,
+   "loss": 0.279,
+   "score": 0.7182,
+   "tau_contra": 0.08,
+   "peak_vram_gb": 0.493,
+   "step1": 0.835,
+   "step1_halt1": 0.89,
+   "step2": 0.62,
+   "step2_causal": 0.57,
+   "step2_disjoint": 0.67,
+   "contra_recall": 1.0,
+   "false_contra_rate": 0.265
+  },
+  {
+   "ep": 20,
+   "loss": 0.2256,
+   "score": 0.7221,
+   "tau_contra": 0.08,
+   "peak_vram_gb": 0.521,
+   "step1": 0.84,
+   "step1_halt1": 0.89,
+   "step2": 0.6275,
+   "step2_causal": 0.57,
+   "step2_disjoint": 0.685,
+   "contra_recall": 1.0,
+   "false_contra_rate": 0.2683
+  },
+  {
+   "ep": 25,
+   "loss": 0.2081,
+   "score": 0.7208,
+   "tau_contra": 0.08,
+   "peak_vram_gb": 0.502,
+   "step1": 0.835,
+   "step1_halt1": 0.895,
+   "step2": 0.62,
+   "step2_causal": 0.58,
+   "step2_disjoint": 0.66,
+   "contra_recall": 1.0,
+   "false_contra_rate": 0.2733
+  }
+ ],
+ "val_best": {
+  "step1": 0.84,
+  "step1_halt1": 0.89,
+  "step2": 0.6275,
+  "step2_causal": 0.57,
+  "step2_disjoint": 0.685,
+  "contra_recall": 1.0,
+  "false_contra_rate": 0.2683
+ }
+}

@@ -1,0 +1,5700 @@
+{
+ "items": [
+  {
+   "id": "d_0000",
+   "kind": "ASK_KNOWN",
+   "input": "かぬはきいろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0001",
+   "kind": "TELL_SAME",
+   "input": "かぬはきいろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0002",
+   "kind": "TELL_OPPOSITE",
+   "input": "かぬはきいろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0003",
+   "kind": "ASK_KNOWN",
+   "input": "かぬはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0004",
+   "kind": "TELL_SAME",
+   "input": "かぬはながいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0005",
+   "kind": "TELL_OPPOSITE",
+   "input": "かぬはながくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0006",
+   "kind": "ASK_KNOWN",
+   "input": "かぬはふわふわだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0007",
+   "kind": "TELL_SAME",
+   "input": "かぬはふわふわだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0008",
+   "kind": "TELL_OPPOSITE",
+   "input": "かぬはふわふわじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0009",
+   "kind": "ASK_KNOWN",
+   "input": "かぬはとぶ？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0010",
+   "kind": "TELL_SAME",
+   "input": "かぬはとばないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0011",
+   "kind": "TELL_OPPOSITE",
+   "input": "かぬはとぶよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0012",
+   "kind": "ASK_INFER",
+   "input": "かぬはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0013",
+   "kind": "ASK_INFER",
+   "input": "かぬはなく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0014",
+   "kind": "ASK_INFER",
+   "input": "かぬはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0015",
+   "kind": "ASK_UNKNOWN",
+   "input": "かぬはおよぐ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0016",
+   "kind": "ASK_UNKNOWN",
+   "input": "かぬははしる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "かぬ"
+  },
+  {
+   "id": "d_0017",
+   "kind": "ASK_KNOWN",
+   "input": "かほみはとぶ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0018",
+   "kind": "TELL_SAME",
+   "input": "かほみはとぶよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0019",
+   "kind": "TELL_OPPOSITE",
+   "input": "かほみはとばないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0020",
+   "kind": "ASK_KNOWN",
+   "input": "かほみはきいろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0021",
+   "kind": "TELL_SAME",
+   "input": "かほみはきいろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0022",
+   "kind": "TELL_OPPOSITE",
+   "input": "かほみはきいろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0023",
+   "kind": "ASK_KNOWN",
+   "input": "かほみはおよぐ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0024",
+   "kind": "TELL_SAME",
+   "input": "かほみはおよぐよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0025",
+   "kind": "TELL_OPPOSITE",
+   "input": "かほみはおよがないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0026",
+   "kind": "ASK_KNOWN",
+   "input": "かほみはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0027",
+   "kind": "TELL_SAME",
+   "input": "かほみはちいさくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0028",
+   "kind": "TELL_OPPOSITE",
+   "input": "かほみはちいさいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0029",
+   "kind": "ASK_INFER",
+   "input": "かほみはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0030",
+   "kind": "ASK_INFER",
+   "input": "かほみはなく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0031",
+   "kind": "ASK_INFER",
+   "input": "かほみはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0032",
+   "kind": "ASK_UNKNOWN",
+   "input": "かほみはおおきい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0033",
+   "kind": "ASK_UNKNOWN",
+   "input": "かほみはふわふわだ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "かほみ"
+  },
+  {
+   "id": "d_0034",
+   "kind": "ASK_KNOWN",
+   "input": "くらぺはきいろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0035",
+   "kind": "TELL_SAME",
+   "input": "くらぺはきいろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0036",
+   "kind": "TELL_OPPOSITE",
+   "input": "くらぺはきいろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0037",
+   "kind": "ASK_KNOWN",
+   "input": "くらぺはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0038",
+   "kind": "TELL_SAME",
+   "input": "くらぺはちいさいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0039",
+   "kind": "TELL_OPPOSITE",
+   "input": "くらぺはちいさくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0040",
+   "kind": "ASK_KNOWN",
+   "input": "くらぺはかるい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0041",
+   "kind": "TELL_SAME",
+   "input": "くらぺはかるいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0042",
+   "kind": "TELL_OPPOSITE",
+   "input": "くらぺはかるくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0043",
+   "kind": "ASK_KNOWN",
+   "input": "くらぺはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0044",
+   "kind": "TELL_SAME",
+   "input": "くらぺはあかくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0045",
+   "kind": "TELL_OPPOSITE",
+   "input": "くらぺはあかいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0046",
+   "kind": "ASK_INFER",
+   "input": "くらぺはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0047",
+   "kind": "ASK_INFER",
+   "input": "くらぺははしる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0048",
+   "kind": "ASK_INFER",
+   "input": "くらぺはおおきい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0049",
+   "kind": "ASK_INFER",
+   "input": "くらぺはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0050",
+   "kind": "ASK_UNKNOWN",
+   "input": "くらぺはとぶ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0051",
+   "kind": "ASK_UNKNOWN",
+   "input": "くらぺはおよぐ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "くらぺ"
+  },
+  {
+   "id": "d_0052",
+   "kind": "ASK_KNOWN",
+   "input": "けとふはみどりいろだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0053",
+   "kind": "TELL_SAME",
+   "input": "けとふはみどりいろだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0054",
+   "kind": "TELL_OPPOSITE",
+   "input": "けとふはみどりいろじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0055",
+   "kind": "ASK_KNOWN",
+   "input": "けとふはかたい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0056",
+   "kind": "TELL_SAME",
+   "input": "けとふはかたいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0057",
+   "kind": "TELL_OPPOSITE",
+   "input": "けとふはかたくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0058",
+   "kind": "ASK_KNOWN",
+   "input": "けとふはおおきい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0059",
+   "kind": "TELL_SAME",
+   "input": "けとふはおおきいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0060",
+   "kind": "TELL_OPPOSITE",
+   "input": "けとふはおおきくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0061",
+   "kind": "ASK_KNOWN",
+   "input": "けとふはやわらかい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0062",
+   "kind": "TELL_SAME",
+   "input": "けとふはやわらかくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0063",
+   "kind": "TELL_OPPOSITE",
+   "input": "けとふはやわらかいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0064",
+   "kind": "ASK_INFER",
+   "input": "けとふはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0065",
+   "kind": "ASK_INFER",
+   "input": "けとふはあまい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0066",
+   "kind": "ASK_INFER",
+   "input": "けとふはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0067",
+   "kind": "ASK_UNKNOWN",
+   "input": "けとふはまるい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0068",
+   "kind": "ASK_UNKNOWN",
+   "input": "けとふはすっぱい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "けとふ"
+  },
+  {
+   "id": "d_0069",
+   "kind": "ASK_KNOWN",
+   "input": "さすはおもい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "さす"
+  },
+  {
+   "id": "d_0070",
+   "kind": "TELL_SAME",
+   "input": "さすはおもいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "さす"
+  },
+  {
+   "id": "d_0071",
+   "kind": "TELL_OPPOSITE",
+   "input": "さすはおもくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "さす"
+  },
+  {
+   "id": "d_0072",
+   "kind": "ASK_KNOWN",
+   "input": "さすはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "さす"
+  },
+  {
+   "id": "d_0073",
+   "kind": "TELL_SAME",
+   "input": "さすはあかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "さす"
+  },
+  {
+   "id": "d_0074",
+   "kind": "TELL_OPPOSITE",
+   "input": "さすはあかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "さす"
+  },
+  {
+   "id": "d_0075",
+   "kind": "ASK_KNOWN",
+   "input": "さすはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "さす"
+  },
+  {
+   "id": "d_0076",
+   "kind": "TELL_SAME",
+   "input": "さすはながいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "さす"
+  },
+  {
+   "id": "d_0077",
+   "kind": "TELL_OPPOSITE",
+   "input": "さすはながくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "さす"
+  },
+  {
+   "id": "d_0078",
+   "kind": "ASK_KNOWN",
+   "input": "さすはくろい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "さす"
+  },
+  {
+   "id": "d_0079",
+   "kind": "TELL_SAME",
+   "input": "さすはくろくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "さす"
+  },
+  {
+   "id": "d_0080",
+   "kind": "TELL_OPPOSITE",
+   "input": "さすはくろいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "さす"
+  },
+  {
+   "id": "d_0081",
+   "kind": "ASK_INFER",
+   "input": "さすはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "さす"
+  },
+  {
+   "id": "d_0082",
+   "kind": "ASK_INFER",
+   "input": "さすはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "さす"
+  },
+  {
+   "id": "d_0083",
+   "kind": "ASK_INFER",
+   "input": "さすはかたい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "さす"
+  },
+  {
+   "id": "d_0084",
+   "kind": "ASK_UNKNOWN",
+   "input": "さすはつるつるだ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "さす"
+  },
+  {
+   "id": "d_0085",
+   "kind": "ASK_UNKNOWN",
+   "input": "さすはちいさい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "さす"
+  },
+  {
+   "id": "d_0086",
+   "kind": "ASK_KNOWN",
+   "input": "すしかはおおきい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "すしか"
+  },
+  {
+   "id": "d_0087",
+   "kind": "TELL_SAME",
+   "input": "すしかはおおきいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "すしか"
+  },
+  {
+   "id": "d_0088",
+   "kind": "TELL_OPPOSITE",
+   "input": "すしかはおおきくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "すしか"
+  },
+  {
+   "id": "d_0089",
+   "kind": "ASK_KNOWN",
+   "input": "すしかはやわらかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "すしか"
+  },
+  {
+   "id": "d_0090",
+   "kind": "TELL_SAME",
+   "input": "すしかはやわらかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "すしか"
+  },
+  {
+   "id": "d_0091",
+   "kind": "TELL_OPPOSITE",
+   "input": "すしかはやわらかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "すしか"
+  },
+  {
+   "id": "d_0092",
+   "kind": "ASK_KNOWN",
+   "input": "すしかはきいろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "すしか"
+  },
+  {
+   "id": "d_0093",
+   "kind": "TELL_SAME",
+   "input": "すしかはきいろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "すしか"
+  },
+  {
+   "id": "d_0094",
+   "kind": "TELL_OPPOSITE",
+   "input": "すしかはきいろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "すしか"
+  },
+  {
+   "id": "d_0095",
+   "kind": "ASK_KNOWN",
+   "input": "すしかはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "すしか"
+  },
+  {
+   "id": "d_0096",
+   "kind": "TELL_SAME",
+   "input": "すしかはちいさくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "すしか"
+  },
+  {
+   "id": "d_0097",
+   "kind": "TELL_OPPOSITE",
+   "input": "すしかはちいさいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "すしか"
+  },
+  {
+   "id": "d_0098",
+   "kind": "ASK_INFER",
+   "input": "すしかはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "すしか"
+  },
+  {
+   "id": "d_0099",
+   "kind": "ASK_INFER",
+   "input": "すしかはあまい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "すしか"
+  },
+  {
+   "id": "d_0100",
+   "kind": "ASK_INFER",
+   "input": "すしかはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "すしか"
+  },
+  {
+   "id": "d_0101",
+   "kind": "ASK_UNKNOWN",
+   "input": "すしかはすっぱい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "すしか"
+  },
+  {
+   "id": "d_0102",
+   "kind": "ASK_UNKNOWN",
+   "input": "すしかはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "すしか"
+  },
+  {
+   "id": "d_0103",
+   "kind": "ASK_KNOWN",
+   "input": "そくはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "そく"
+  },
+  {
+   "id": "d_0104",
+   "kind": "TELL_SAME",
+   "input": "そくはあかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "そく"
+  },
+  {
+   "id": "d_0105",
+   "kind": "TELL_OPPOSITE",
+   "input": "そくはあかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "そく"
+  },
+  {
+   "id": "d_0106",
+   "kind": "ASK_KNOWN",
+   "input": "そくはおよぐ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "そく"
+  },
+  {
+   "id": "d_0107",
+   "kind": "TELL_SAME",
+   "input": "そくはおよぐよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "そく"
+  },
+  {
+   "id": "d_0108",
+   "kind": "TELL_OPPOSITE",
+   "input": "そくはおよがないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "そく"
+  },
+  {
+   "id": "d_0109",
+   "kind": "ASK_KNOWN",
+   "input": "そくはかるい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "そく"
+  },
+  {
+   "id": "d_0110",
+   "kind": "TELL_SAME",
+   "input": "そくはかるいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "そく"
+  },
+  {
+   "id": "d_0111",
+   "kind": "TELL_OPPOSITE",
+   "input": "そくはかるくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "そく"
+  },
+  {
+   "id": "d_0112",
+   "kind": "ASK_KNOWN",
+   "input": "そくはしろい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "そく"
+  },
+  {
+   "id": "d_0113",
+   "kind": "TELL_SAME",
+   "input": "そくはしろくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "そく"
+  },
+  {
+   "id": "d_0114",
+   "kind": "TELL_OPPOSITE",
+   "input": "そくはしろいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "そく"
+  },
+  {
+   "id": "d_0115",
+   "kind": "ASK_INFER",
+   "input": "そくはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "そく"
+  },
+  {
+   "id": "d_0116",
+   "kind": "ASK_INFER",
+   "input": "そくははしる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "そく"
+  },
+  {
+   "id": "d_0117",
+   "kind": "ASK_INFER",
+   "input": "そくはおおきい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "そく"
+  },
+  {
+   "id": "d_0118",
+   "kind": "ASK_INFER",
+   "input": "そくはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "そく"
+  },
+  {
+   "id": "d_0119",
+   "kind": "ASK_UNKNOWN",
+   "input": "そくはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "そく"
+  },
+  {
+   "id": "d_0120",
+   "kind": "ASK_UNKNOWN",
+   "input": "そくはとぶ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "そく"
+  },
+  {
+   "id": "d_0121",
+   "kind": "ASK_KNOWN",
+   "input": "たさぺはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0122",
+   "kind": "TELL_SAME",
+   "input": "たさぺはあかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0123",
+   "kind": "TELL_OPPOSITE",
+   "input": "たさぺはあかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0124",
+   "kind": "ASK_KNOWN",
+   "input": "たさぺはやわらかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0125",
+   "kind": "TELL_SAME",
+   "input": "たさぺはやわらかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0126",
+   "kind": "TELL_OPPOSITE",
+   "input": "たさぺはやわらかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0127",
+   "kind": "ASK_KNOWN",
+   "input": "たさぺはおおきい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0128",
+   "kind": "TELL_SAME",
+   "input": "たさぺはおおきいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0129",
+   "kind": "TELL_OPPOSITE",
+   "input": "たさぺはおおきくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0130",
+   "kind": "ASK_KNOWN",
+   "input": "たさぺはきいろい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0131",
+   "kind": "TELL_SAME",
+   "input": "たさぺはきいろくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0132",
+   "kind": "TELL_OPPOSITE",
+   "input": "たさぺはきいろいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0133",
+   "kind": "ASK_INFER",
+   "input": "たさぺはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0134",
+   "kind": "ASK_INFER",
+   "input": "たさぺはあまい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0135",
+   "kind": "ASK_INFER",
+   "input": "たさぺはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0136",
+   "kind": "ASK_UNKNOWN",
+   "input": "たさぺはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0137",
+   "kind": "ASK_UNKNOWN",
+   "input": "たさぺはまるい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "たさぺ"
+  },
+  {
+   "id": "d_0138",
+   "kind": "ASK_KNOWN",
+   "input": "てなねはくろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "てなね"
+  },
+  {
+   "id": "d_0139",
+   "kind": "TELL_SAME",
+   "input": "てなねはくろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "てなね"
+  },
+  {
+   "id": "d_0140",
+   "kind": "TELL_OPPOSITE",
+   "input": "てなねはくろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "てなね"
+  },
+  {
+   "id": "d_0141",
+   "kind": "ASK_KNOWN",
+   "input": "てなねはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "てなね"
+  },
+  {
+   "id": "d_0142",
+   "kind": "TELL_SAME",
+   "input": "てなねはながいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "てなね"
+  },
+  {
+   "id": "d_0143",
+   "kind": "TELL_OPPOSITE",
+   "input": "てなねはながくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "てなね"
+  },
+  {
+   "id": "d_0144",
+   "kind": "ASK_KNOWN",
+   "input": "てなねはおもい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "てなね"
+  },
+  {
+   "id": "d_0145",
+   "kind": "TELL_SAME",
+   "input": "てなねはおもいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "てなね"
+  },
+  {
+   "id": "d_0146",
+   "kind": "TELL_OPPOSITE",
+   "input": "てなねはおもくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "てなね"
+  },
+  {
+   "id": "d_0147",
+   "kind": "ASK_KNOWN",
+   "input": "てなねはまるい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "てなね"
+  },
+  {
+   "id": "d_0148",
+   "kind": "TELL_SAME",
+   "input": "てなねはまるくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "てなね"
+  },
+  {
+   "id": "d_0149",
+   "kind": "TELL_OPPOSITE",
+   "input": "てなねはまるいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "てなね"
+  },
+  {
+   "id": "d_0150",
+   "kind": "ASK_INFER",
+   "input": "てなねはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "てなね"
+  },
+  {
+   "id": "d_0151",
+   "kind": "ASK_INFER",
+   "input": "てなねはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "てなね"
+  },
+  {
+   "id": "d_0152",
+   "kind": "ASK_INFER",
+   "input": "てなねはかたい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "てなね"
+  },
+  {
+   "id": "d_0153",
+   "kind": "ASK_UNKNOWN",
+   "input": "てなねはちいさい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "てなね"
+  },
+  {
+   "id": "d_0154",
+   "kind": "ASK_UNKNOWN",
+   "input": "てなねはつるつるだ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "てなね"
+  },
+  {
+   "id": "d_0155",
+   "kind": "ASK_KNOWN",
+   "input": "てらはかるい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "てら"
+  },
+  {
+   "id": "d_0156",
+   "kind": "TELL_SAME",
+   "input": "てらはかるいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "てら"
+  },
+  {
+   "id": "d_0157",
+   "kind": "TELL_OPPOSITE",
+   "input": "てらはかるくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "てら"
+  },
+  {
+   "id": "d_0158",
+   "kind": "ASK_KNOWN",
+   "input": "てらはしろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "てら"
+  },
+  {
+   "id": "d_0159",
+   "kind": "TELL_SAME",
+   "input": "てらはしろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "てら"
+  },
+  {
+   "id": "d_0160",
+   "kind": "TELL_OPPOSITE",
+   "input": "てらはしろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "てら"
+  },
+  {
+   "id": "d_0161",
+   "kind": "ASK_KNOWN",
+   "input": "てらはおよぐ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "てら"
+  },
+  {
+   "id": "d_0162",
+   "kind": "TELL_SAME",
+   "input": "てらはおよぐよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "てら"
+  },
+  {
+   "id": "d_0163",
+   "kind": "TELL_OPPOSITE",
+   "input": "てらはおよがないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "てら"
+  },
+  {
+   "id": "d_0164",
+   "kind": "ASK_KNOWN",
+   "input": "てらはとぶ？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "てら"
+  },
+  {
+   "id": "d_0165",
+   "kind": "TELL_SAME",
+   "input": "てらはとばないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "てら"
+  },
+  {
+   "id": "d_0166",
+   "kind": "TELL_OPPOSITE",
+   "input": "てらはとぶよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "てら"
+  },
+  {
+   "id": "d_0167",
+   "kind": "ASK_INFER",
+   "input": "てらはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "てら"
+  },
+  {
+   "id": "d_0168",
+   "kind": "ASK_INFER",
+   "input": "てらははしる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "てら"
+  },
+  {
+   "id": "d_0169",
+   "kind": "ASK_INFER",
+   "input": "てらはおおきい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "てら"
+  },
+  {
+   "id": "d_0170",
+   "kind": "ASK_INFER",
+   "input": "てらはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "てら"
+  },
+  {
+   "id": "d_0171",
+   "kind": "ASK_UNKNOWN",
+   "input": "てらはちいさい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "てら"
+  },
+  {
+   "id": "d_0172",
+   "kind": "ASK_UNKNOWN",
+   "input": "てらはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "てら"
+  },
+  {
+   "id": "d_0173",
+   "kind": "ASK_KNOWN",
+   "input": "とぷはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0174",
+   "kind": "TELL_SAME",
+   "input": "とぷはちいさいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0175",
+   "kind": "TELL_OPPOSITE",
+   "input": "とぷはちいさくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0176",
+   "kind": "ASK_KNOWN",
+   "input": "とぷはすっぱい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0177",
+   "kind": "TELL_SAME",
+   "input": "とぷはすっぱいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0178",
+   "kind": "TELL_OPPOSITE",
+   "input": "とぷはすっぱくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0179",
+   "kind": "ASK_KNOWN",
+   "input": "とぷはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0180",
+   "kind": "TELL_SAME",
+   "input": "とぷはながいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0181",
+   "kind": "TELL_OPPOSITE",
+   "input": "とぷはながくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0182",
+   "kind": "ASK_KNOWN",
+   "input": "とぷはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0183",
+   "kind": "TELL_SAME",
+   "input": "とぷはあかくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0184",
+   "kind": "TELL_OPPOSITE",
+   "input": "とぷはあかいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0185",
+   "kind": "ASK_INFER",
+   "input": "とぷはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0186",
+   "kind": "ASK_INFER",
+   "input": "とぷはあまい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0187",
+   "kind": "ASK_INFER",
+   "input": "とぷはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0188",
+   "kind": "ASK_UNKNOWN",
+   "input": "とぷはむらさきいろだ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0189",
+   "kind": "ASK_UNKNOWN",
+   "input": "とぷはやわらかい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "とぷ"
+  },
+  {
+   "id": "d_0190",
+   "kind": "ASK_KNOWN",
+   "input": "にかはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "にか"
+  },
+  {
+   "id": "d_0191",
+   "kind": "TELL_SAME",
+   "input": "にかはちいさいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "にか"
+  },
+  {
+   "id": "d_0192",
+   "kind": "TELL_OPPOSITE",
+   "input": "にかはちいさくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "にか"
+  },
+  {
+   "id": "d_0193",
+   "kind": "ASK_KNOWN",
+   "input": "にかはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "にか"
+  },
+  {
+   "id": "d_0194",
+   "kind": "TELL_SAME",
+   "input": "にかはあかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "にか"
+  },
+  {
+   "id": "d_0195",
+   "kind": "TELL_OPPOSITE",
+   "input": "にかはあかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "にか"
+  },
+  {
+   "id": "d_0196",
+   "kind": "ASK_KNOWN",
+   "input": "にかはとぶ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "にか"
+  },
+  {
+   "id": "d_0197",
+   "kind": "TELL_SAME",
+   "input": "にかはとぶよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "にか"
+  },
+  {
+   "id": "d_0198",
+   "kind": "TELL_OPPOSITE",
+   "input": "にかはとばないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "にか"
+  },
+  {
+   "id": "d_0199",
+   "kind": "ASK_KNOWN",
+   "input": "にかはしろい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "にか"
+  },
+  {
+   "id": "d_0200",
+   "kind": "TELL_SAME",
+   "input": "にかはしろくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "にか"
+  },
+  {
+   "id": "d_0201",
+   "kind": "TELL_OPPOSITE",
+   "input": "にかはしろいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "にか"
+  },
+  {
+   "id": "d_0202",
+   "kind": "ASK_INFER",
+   "input": "にかはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "にか"
+  },
+  {
+   "id": "d_0203",
+   "kind": "ASK_INFER",
+   "input": "にかははしる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "にか"
+  },
+  {
+   "id": "d_0204",
+   "kind": "ASK_INFER",
+   "input": "にかはおおきい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "にか"
+  },
+  {
+   "id": "d_0205",
+   "kind": "ASK_INFER",
+   "input": "にかはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "にか"
+  },
+  {
+   "id": "d_0206",
+   "kind": "ASK_UNKNOWN",
+   "input": "にかはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "にか"
+  },
+  {
+   "id": "d_0207",
+   "kind": "ASK_UNKNOWN",
+   "input": "にかはかるい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "にか"
+  },
+  {
+   "id": "d_0208",
+   "kind": "ASK_KNOWN",
+   "input": "のすぺはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0209",
+   "kind": "TELL_SAME",
+   "input": "のすぺはあかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0210",
+   "kind": "TELL_OPPOSITE",
+   "input": "のすぺはあかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0211",
+   "kind": "ASK_KNOWN",
+   "input": "のすぺはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0212",
+   "kind": "TELL_SAME",
+   "input": "のすぺはながいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0213",
+   "kind": "TELL_OPPOSITE",
+   "input": "のすぺはながくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0214",
+   "kind": "ASK_KNOWN",
+   "input": "のすぺはつるつるだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0215",
+   "kind": "TELL_SAME",
+   "input": "のすぺはつるつるだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0216",
+   "kind": "TELL_OPPOSITE",
+   "input": "のすぺはつるつるじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0217",
+   "kind": "ASK_KNOWN",
+   "input": "のすぺはまるい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0218",
+   "kind": "TELL_SAME",
+   "input": "のすぺはまるくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0219",
+   "kind": "TELL_OPPOSITE",
+   "input": "のすぺはまるいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0220",
+   "kind": "ASK_INFER",
+   "input": "のすぺはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0221",
+   "kind": "ASK_INFER",
+   "input": "のすぺはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0222",
+   "kind": "ASK_INFER",
+   "input": "のすぺはかたい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0223",
+   "kind": "ASK_UNKNOWN",
+   "input": "のすぺはかるい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0224",
+   "kind": "ASK_UNKNOWN",
+   "input": "のすぺはおもい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "のすぺ"
+  },
+  {
+   "id": "d_0225",
+   "kind": "ASK_KNOWN",
+   "input": "はもはおよぐ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "はも"
+  },
+  {
+   "id": "d_0226",
+   "kind": "TELL_SAME",
+   "input": "はもはおよぐよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "はも"
+  },
+  {
+   "id": "d_0227",
+   "kind": "TELL_OPPOSITE",
+   "input": "はもはおよがないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "はも"
+  },
+  {
+   "id": "d_0228",
+   "kind": "ASK_KNOWN",
+   "input": "はもはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "はも"
+  },
+  {
+   "id": "d_0229",
+   "kind": "TELL_SAME",
+   "input": "はもはちいさいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "はも"
+  },
+  {
+   "id": "d_0230",
+   "kind": "TELL_OPPOSITE",
+   "input": "はもはちいさくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "はも"
+  },
+  {
+   "id": "d_0231",
+   "kind": "ASK_KNOWN",
+   "input": "はもはとぶ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "はも"
+  },
+  {
+   "id": "d_0232",
+   "kind": "TELL_SAME",
+   "input": "はもはとぶよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "はも"
+  },
+  {
+   "id": "d_0233",
+   "kind": "TELL_OPPOSITE",
+   "input": "はもはとばないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "はも"
+  },
+  {
+   "id": "d_0234",
+   "kind": "ASK_KNOWN",
+   "input": "はもはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "はも"
+  },
+  {
+   "id": "d_0235",
+   "kind": "TELL_SAME",
+   "input": "はもはあかくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "はも"
+  },
+  {
+   "id": "d_0236",
+   "kind": "TELL_OPPOSITE",
+   "input": "はもはあかいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "はも"
+  },
+  {
+   "id": "d_0237",
+   "kind": "ASK_INFER",
+   "input": "はもはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "はも"
+  },
+  {
+   "id": "d_0238",
+   "kind": "ASK_INFER",
+   "input": "はもははしる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "はも"
+  },
+  {
+   "id": "d_0239",
+   "kind": "ASK_INFER",
+   "input": "はもはおおきい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "はも"
+  },
+  {
+   "id": "d_0240",
+   "kind": "ASK_INFER",
+   "input": "はもはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "はも"
+  },
+  {
+   "id": "d_0241",
+   "kind": "ASK_UNKNOWN",
+   "input": "はもはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "はも"
+  },
+  {
+   "id": "d_0242",
+   "kind": "ASK_UNKNOWN",
+   "input": "はもはきいろい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "はも"
+  },
+  {
+   "id": "d_0243",
+   "kind": "ASK_KNOWN",
+   "input": "ぱつはしろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0244",
+   "kind": "TELL_SAME",
+   "input": "ぱつはしろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0245",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぱつはしろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0246",
+   "kind": "ASK_KNOWN",
+   "input": "ぱつはおよぐ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0247",
+   "kind": "TELL_SAME",
+   "input": "ぱつはおよぐよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0248",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぱつはおよがないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0249",
+   "kind": "ASK_KNOWN",
+   "input": "ぱつはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0250",
+   "kind": "TELL_SAME",
+   "input": "ぱつはちいさいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0251",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぱつはちいさくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0252",
+   "kind": "ASK_KNOWN",
+   "input": "ぱつはとぶ？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0253",
+   "kind": "TELL_SAME",
+   "input": "ぱつはとばないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0254",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぱつはとぶよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0255",
+   "kind": "ASK_INFER",
+   "input": "ぱつはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0256",
+   "kind": "ASK_INFER",
+   "input": "ぱつはなく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0257",
+   "kind": "ASK_INFER",
+   "input": "ぱつはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0258",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぱつはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0259",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぱつはつるつるだ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぱつ"
+  },
+  {
+   "id": "d_0260",
+   "kind": "ASK_KNOWN",
+   "input": "ぱとつはすっぱい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0261",
+   "kind": "TELL_SAME",
+   "input": "ぱとつはすっぱいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0262",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぱとつはすっぱくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0263",
+   "kind": "ASK_KNOWN",
+   "input": "ぱとつはおおきい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0264",
+   "kind": "TELL_SAME",
+   "input": "ぱとつはおおきいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0265",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぱとつはおおきくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0266",
+   "kind": "ASK_KNOWN",
+   "input": "ぱとつはまるい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0267",
+   "kind": "TELL_SAME",
+   "input": "ぱとつはまるいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0268",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぱとつはまるくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0269",
+   "kind": "ASK_KNOWN",
+   "input": "ぱとつはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0270",
+   "kind": "TELL_SAME",
+   "input": "ぱとつはあかくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0271",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぱとつはあかいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0272",
+   "kind": "ASK_INFER",
+   "input": "ぱとつはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0273",
+   "kind": "ASK_INFER",
+   "input": "ぱとつはあまい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0274",
+   "kind": "ASK_INFER",
+   "input": "ぱとつはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0275",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぱとつはやわらかい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0276",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぱとつはむらさきいろだ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぱとつ"
+  },
+  {
+   "id": "d_0277",
+   "kind": "ASK_KNOWN",
+   "input": "ぷにはまるい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0278",
+   "kind": "TELL_SAME",
+   "input": "ぷにはまるいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0279",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぷにはまるくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0280",
+   "kind": "ASK_KNOWN",
+   "input": "ぷにはつるつるだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0281",
+   "kind": "TELL_SAME",
+   "input": "ぷにはつるつるだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0282",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぷにはつるつるじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0283",
+   "kind": "ASK_KNOWN",
+   "input": "ぷにはかるい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0284",
+   "kind": "TELL_SAME",
+   "input": "ぷにはかるいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0285",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぷにはかるくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0286",
+   "kind": "ASK_KNOWN",
+   "input": "ぷにはしろい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0287",
+   "kind": "TELL_SAME",
+   "input": "ぷにはしろくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0288",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぷにはしろいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0289",
+   "kind": "ASK_INFER",
+   "input": "ぷにはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0290",
+   "kind": "ASK_INFER",
+   "input": "ぷにはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0291",
+   "kind": "ASK_INFER",
+   "input": "ぷにはかたい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0292",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぷにはくろい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0293",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぷにはちいさい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぷに"
+  },
+  {
+   "id": "d_0294",
+   "kind": "ASK_KNOWN",
+   "input": "ぷゆはむらさきいろだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0295",
+   "kind": "TELL_SAME",
+   "input": "ぷゆはむらさきいろだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0296",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぷゆはむらさきいろじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0297",
+   "kind": "ASK_KNOWN",
+   "input": "ぷゆはおおきい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0298",
+   "kind": "TELL_SAME",
+   "input": "ぷゆはおおきいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0299",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぷゆはおおきくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0300",
+   "kind": "ASK_KNOWN",
+   "input": "ぷゆはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0301",
+   "kind": "TELL_SAME",
+   "input": "ぷゆはながいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0302",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぷゆはながくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0303",
+   "kind": "ASK_KNOWN",
+   "input": "ぷゆはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0304",
+   "kind": "TELL_SAME",
+   "input": "ぷゆはちいさくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0305",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぷゆはちいさいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0306",
+   "kind": "ASK_INFER",
+   "input": "ぷゆはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0307",
+   "kind": "ASK_INFER",
+   "input": "ぷゆはあまい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0308",
+   "kind": "ASK_INFER",
+   "input": "ぷゆはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0309",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぷゆはかたい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0310",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぷゆはやわらかい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぷゆ"
+  },
+  {
+   "id": "d_0311",
+   "kind": "ASK_KNOWN",
+   "input": "ぺへさはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0312",
+   "kind": "TELL_SAME",
+   "input": "ぺへさはあかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0313",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぺへさはあかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0314",
+   "kind": "ASK_KNOWN",
+   "input": "ぺへさはつるつるだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0315",
+   "kind": "TELL_SAME",
+   "input": "ぺへさはつるつるだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0316",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぺへさはつるつるじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0317",
+   "kind": "ASK_KNOWN",
+   "input": "ぺへさはおもい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0318",
+   "kind": "TELL_SAME",
+   "input": "ぺへさはおもいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0319",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぺへさはおもくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0320",
+   "kind": "ASK_KNOWN",
+   "input": "ぺへさはまるい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0321",
+   "kind": "TELL_SAME",
+   "input": "ぺへさはまるくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0322",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぺへさはまるいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0323",
+   "kind": "ASK_INFER",
+   "input": "ぺへさはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0324",
+   "kind": "ASK_INFER",
+   "input": "ぺへさはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0325",
+   "kind": "ASK_INFER",
+   "input": "ぺへさはかたい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0326",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぺへさはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0327",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぺへさはちいさい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぺへさ"
+  },
+  {
+   "id": "d_0328",
+   "kind": "ASK_KNOWN",
+   "input": "ぽこみはしろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0329",
+   "kind": "TELL_SAME",
+   "input": "ぽこみはしろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0330",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぽこみはしろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0331",
+   "kind": "ASK_KNOWN",
+   "input": "ぽこみはおよぐ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0332",
+   "kind": "TELL_SAME",
+   "input": "ぽこみはおよぐよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0333",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぽこみはおよがないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0334",
+   "kind": "ASK_KNOWN",
+   "input": "ぽこみはかるい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0335",
+   "kind": "TELL_SAME",
+   "input": "ぽこみはかるいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0336",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぽこみはかるくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0337",
+   "kind": "ASK_KNOWN",
+   "input": "ぽこみはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0338",
+   "kind": "TELL_SAME",
+   "input": "ぽこみはながくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0339",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぽこみはながいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0340",
+   "kind": "ASK_INFER",
+   "input": "ぽこみはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0341",
+   "kind": "ASK_INFER",
+   "input": "ぽこみははしる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0342",
+   "kind": "ASK_INFER",
+   "input": "ぽこみはおおきい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0343",
+   "kind": "ASK_INFER",
+   "input": "ぽこみはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0344",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぽこみはとぶ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0345",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぽこみはちいさい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぽこみ"
+  },
+  {
+   "id": "d_0346",
+   "kind": "ASK_KNOWN",
+   "input": "ぽのはしろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0347",
+   "kind": "TELL_SAME",
+   "input": "ぽのはしろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0348",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぽのはしろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0349",
+   "kind": "ASK_KNOWN",
+   "input": "ぽのはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0350",
+   "kind": "TELL_SAME",
+   "input": "ぽのはちいさいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0351",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぽのはちいさくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0352",
+   "kind": "ASK_KNOWN",
+   "input": "ぽのはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0353",
+   "kind": "TELL_SAME",
+   "input": "ぽのはながいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0354",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぽのはながくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0355",
+   "kind": "ASK_KNOWN",
+   "input": "ぽのはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0356",
+   "kind": "TELL_SAME",
+   "input": "ぽのはあかくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0357",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぽのはあかいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0358",
+   "kind": "ASK_INFER",
+   "input": "ぽのはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0359",
+   "kind": "ASK_INFER",
+   "input": "ぽのはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0360",
+   "kind": "ASK_INFER",
+   "input": "ぽのはかたい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0361",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぽのはおもい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0362",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぽのはつるつるだ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぽの"
+  },
+  {
+   "id": "d_0363",
+   "kind": "ASK_KNOWN",
+   "input": "ぽれはふわふわだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0364",
+   "kind": "TELL_SAME",
+   "input": "ぽれはふわふわだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0365",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぽれはふわふわじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0366",
+   "kind": "ASK_KNOWN",
+   "input": "ぽれはとぶ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0367",
+   "kind": "TELL_SAME",
+   "input": "ぽれはとぶよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0368",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぽれはとばないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0369",
+   "kind": "ASK_KNOWN",
+   "input": "ぽれはおおきい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0370",
+   "kind": "TELL_SAME",
+   "input": "ぽれはおおきいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0371",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぽれはおおきくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0372",
+   "kind": "ASK_KNOWN",
+   "input": "ぽれはつるつるだ？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0373",
+   "kind": "TELL_SAME",
+   "input": "ぽれはつるつるじゃないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0374",
+   "kind": "TELL_OPPOSITE",
+   "input": "ぽれはつるつるだよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0375",
+   "kind": "ASK_INFER",
+   "input": "ぽれはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0376",
+   "kind": "ASK_INFER",
+   "input": "ぽれはなく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0377",
+   "kind": "ASK_INFER",
+   "input": "ぽれはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0378",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぽれはおよぐ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0379",
+   "kind": "ASK_UNKNOWN",
+   "input": "ぽれはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぽれ"
+  },
+  {
+   "id": "d_0380",
+   "kind": "ASK_KNOWN",
+   "input": "まぺふはかるい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0381",
+   "kind": "TELL_SAME",
+   "input": "まぺふはかるいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0382",
+   "kind": "TELL_OPPOSITE",
+   "input": "まぺふはかるくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0383",
+   "kind": "ASK_KNOWN",
+   "input": "まぺふはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0384",
+   "kind": "TELL_SAME",
+   "input": "まぺふはちいさいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0385",
+   "kind": "TELL_OPPOSITE",
+   "input": "まぺふはちいさくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0386",
+   "kind": "ASK_KNOWN",
+   "input": "まぺふはしろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0387",
+   "kind": "TELL_SAME",
+   "input": "まぺふはしろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0388",
+   "kind": "TELL_OPPOSITE",
+   "input": "まぺふはしろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0389",
+   "kind": "ASK_KNOWN",
+   "input": "まぺふはまるい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0390",
+   "kind": "TELL_SAME",
+   "input": "まぺふはまるくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0391",
+   "kind": "TELL_OPPOSITE",
+   "input": "まぺふはまるいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0392",
+   "kind": "ASK_INFER",
+   "input": "まぺふはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0393",
+   "kind": "ASK_INFER",
+   "input": "まぺふはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0394",
+   "kind": "ASK_INFER",
+   "input": "まぺふはかたい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0395",
+   "kind": "ASK_UNKNOWN",
+   "input": "まぺふはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0396",
+   "kind": "ASK_UNKNOWN",
+   "input": "まぺふはつるつるだ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "まぺふ"
+  },
+  {
+   "id": "d_0397",
+   "kind": "ASK_KNOWN",
+   "input": "まほへはやわらかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0398",
+   "kind": "TELL_SAME",
+   "input": "まほへはやわらかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0399",
+   "kind": "TELL_OPPOSITE",
+   "input": "まほへはやわらかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0400",
+   "kind": "ASK_KNOWN",
+   "input": "まほへはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0401",
+   "kind": "TELL_SAME",
+   "input": "まほへはちいさいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0402",
+   "kind": "TELL_OPPOSITE",
+   "input": "まほへはちいさくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0403",
+   "kind": "ASK_KNOWN",
+   "input": "まほへはむらさきいろだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0404",
+   "kind": "TELL_SAME",
+   "input": "まほへはむらさきいろだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0405",
+   "kind": "TELL_OPPOSITE",
+   "input": "まほへはむらさきいろじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0406",
+   "kind": "ASK_KNOWN",
+   "input": "まほへはきいろい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0407",
+   "kind": "TELL_SAME",
+   "input": "まほへはきいろくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0408",
+   "kind": "TELL_OPPOSITE",
+   "input": "まほへはきいろいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0409",
+   "kind": "ASK_INFER",
+   "input": "まほへはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0410",
+   "kind": "ASK_INFER",
+   "input": "まほへはあまい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0411",
+   "kind": "ASK_INFER",
+   "input": "まほへはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0412",
+   "kind": "ASK_UNKNOWN",
+   "input": "まほへはまるい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0413",
+   "kind": "ASK_UNKNOWN",
+   "input": "まほへはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "まほへ"
+  },
+  {
+   "id": "d_0414",
+   "kind": "ASK_KNOWN",
+   "input": "まらゆはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0415",
+   "kind": "TELL_SAME",
+   "input": "まらゆはちいさいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0416",
+   "kind": "TELL_OPPOSITE",
+   "input": "まらゆはちいさくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0417",
+   "kind": "ASK_KNOWN",
+   "input": "まらゆはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0418",
+   "kind": "TELL_SAME",
+   "input": "まらゆはあかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0419",
+   "kind": "TELL_OPPOSITE",
+   "input": "まらゆはあかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0420",
+   "kind": "ASK_KNOWN",
+   "input": "まらゆはおもい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0421",
+   "kind": "TELL_SAME",
+   "input": "まらゆはおもいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0422",
+   "kind": "TELL_OPPOSITE",
+   "input": "まらゆはおもくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0423",
+   "kind": "ASK_KNOWN",
+   "input": "まらゆはつるつるだ？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0424",
+   "kind": "TELL_SAME",
+   "input": "まらゆはつるつるじゃないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0425",
+   "kind": "TELL_OPPOSITE",
+   "input": "まらゆはつるつるだよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0426",
+   "kind": "ASK_INFER",
+   "input": "まらゆはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0427",
+   "kind": "ASK_INFER",
+   "input": "まらゆはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0428",
+   "kind": "ASK_INFER",
+   "input": "まらゆはかたい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0429",
+   "kind": "ASK_UNKNOWN",
+   "input": "まらゆはまるい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0430",
+   "kind": "ASK_UNKNOWN",
+   "input": "まらゆはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "まらゆ"
+  },
+  {
+   "id": "d_0431",
+   "kind": "ASK_KNOWN",
+   "input": "まろにはきいろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "まろに"
+  },
+  {
+   "id": "d_0432",
+   "kind": "TELL_SAME",
+   "input": "まろにはきいろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まろに"
+  },
+  {
+   "id": "d_0433",
+   "kind": "TELL_OPPOSITE",
+   "input": "まろにはきいろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まろに"
+  },
+  {
+   "id": "d_0434",
+   "kind": "ASK_KNOWN",
+   "input": "まろにはかるい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "まろに"
+  },
+  {
+   "id": "d_0435",
+   "kind": "TELL_SAME",
+   "input": "まろにはかるいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まろに"
+  },
+  {
+   "id": "d_0436",
+   "kind": "TELL_OPPOSITE",
+   "input": "まろにはかるくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まろに"
+  },
+  {
+   "id": "d_0437",
+   "kind": "ASK_KNOWN",
+   "input": "まろにはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "まろに"
+  },
+  {
+   "id": "d_0438",
+   "kind": "TELL_SAME",
+   "input": "まろにはながいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まろに"
+  },
+  {
+   "id": "d_0439",
+   "kind": "TELL_OPPOSITE",
+   "input": "まろにはながくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まろに"
+  },
+  {
+   "id": "d_0440",
+   "kind": "ASK_KNOWN",
+   "input": "まろにはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "まろに"
+  },
+  {
+   "id": "d_0441",
+   "kind": "TELL_SAME",
+   "input": "まろにはあかくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "まろに"
+  },
+  {
+   "id": "d_0442",
+   "kind": "TELL_OPPOSITE",
+   "input": "まろにはあかいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "まろに"
+  },
+  {
+   "id": "d_0443",
+   "kind": "ASK_INFER",
+   "input": "まろにはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "まろに"
+  },
+  {
+   "id": "d_0444",
+   "kind": "ASK_INFER",
+   "input": "まろにははしる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "まろに"
+  },
+  {
+   "id": "d_0445",
+   "kind": "ASK_INFER",
+   "input": "まろにはおおきい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "まろに"
+  },
+  {
+   "id": "d_0446",
+   "kind": "ASK_INFER",
+   "input": "まろにはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "まろに"
+  },
+  {
+   "id": "d_0447",
+   "kind": "ASK_UNKNOWN",
+   "input": "まろにはとぶ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "まろに"
+  },
+  {
+   "id": "d_0448",
+   "kind": "ASK_UNKNOWN",
+   "input": "まろにはおよぐ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "まろに"
+  },
+  {
+   "id": "d_0449",
+   "kind": "ASK_KNOWN",
+   "input": "みみぱはおおきい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0450",
+   "kind": "TELL_SAME",
+   "input": "みみぱはおおきいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0451",
+   "kind": "TELL_OPPOSITE",
+   "input": "みみぱはおおきくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0452",
+   "kind": "ASK_KNOWN",
+   "input": "みみぱはやわらかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0453",
+   "kind": "TELL_SAME",
+   "input": "みみぱはやわらかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0454",
+   "kind": "TELL_OPPOSITE",
+   "input": "みみぱはやわらかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0455",
+   "kind": "ASK_KNOWN",
+   "input": "みみぱはむらさきいろだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0456",
+   "kind": "TELL_SAME",
+   "input": "みみぱはむらさきいろだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0457",
+   "kind": "TELL_OPPOSITE",
+   "input": "みみぱはむらさきいろじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0458",
+   "kind": "ASK_KNOWN",
+   "input": "みみぱはすっぱい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0459",
+   "kind": "TELL_SAME",
+   "input": "みみぱはすっぱくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0460",
+   "kind": "TELL_OPPOSITE",
+   "input": "みみぱはすっぱいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0461",
+   "kind": "ASK_INFER",
+   "input": "みみぱはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0462",
+   "kind": "ASK_INFER",
+   "input": "みみぱはあまい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0463",
+   "kind": "ASK_INFER",
+   "input": "みみぱはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0464",
+   "kind": "ASK_UNKNOWN",
+   "input": "みみぱはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0465",
+   "kind": "ASK_UNKNOWN",
+   "input": "みみぱはまるい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "みみぱ"
+  },
+  {
+   "id": "d_0466",
+   "kind": "ASK_KNOWN",
+   "input": "やぬはきいろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0467",
+   "kind": "TELL_SAME",
+   "input": "やぬはきいろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0468",
+   "kind": "TELL_OPPOSITE",
+   "input": "やぬはきいろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0469",
+   "kind": "ASK_KNOWN",
+   "input": "やぬはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0470",
+   "kind": "TELL_SAME",
+   "input": "やぬはちいさいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0471",
+   "kind": "TELL_OPPOSITE",
+   "input": "やぬはちいさくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0472",
+   "kind": "ASK_KNOWN",
+   "input": "やぬはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0473",
+   "kind": "TELL_SAME",
+   "input": "やぬはながいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0474",
+   "kind": "TELL_OPPOSITE",
+   "input": "やぬはながくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0475",
+   "kind": "ASK_KNOWN",
+   "input": "やぬはやわらかい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0476",
+   "kind": "TELL_SAME",
+   "input": "やぬはやわらかくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0477",
+   "kind": "TELL_OPPOSITE",
+   "input": "やぬはやわらかいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0478",
+   "kind": "ASK_INFER",
+   "input": "やぬはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0479",
+   "kind": "ASK_INFER",
+   "input": "やぬはあまい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0480",
+   "kind": "ASK_INFER",
+   "input": "やぬはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0481",
+   "kind": "ASK_UNKNOWN",
+   "input": "やぬはすっぱい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0482",
+   "kind": "ASK_UNKNOWN",
+   "input": "やぬはかたい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "やぬ"
+  },
+  {
+   "id": "d_0483",
+   "kind": "ASK_KNOWN",
+   "input": "やははきいろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "やは"
+  },
+  {
+   "id": "d_0484",
+   "kind": "TELL_SAME",
+   "input": "やははきいろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "やは"
+  },
+  {
+   "id": "d_0485",
+   "kind": "TELL_OPPOSITE",
+   "input": "やははきいろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "やは"
+  },
+  {
+   "id": "d_0486",
+   "kind": "ASK_KNOWN",
+   "input": "やははおよぐ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "やは"
+  },
+  {
+   "id": "d_0487",
+   "kind": "TELL_SAME",
+   "input": "やははおよぐよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "やは"
+  },
+  {
+   "id": "d_0488",
+   "kind": "TELL_OPPOSITE",
+   "input": "やははおよがないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "やは"
+  },
+  {
+   "id": "d_0489",
+   "kind": "ASK_KNOWN",
+   "input": "やははとぶ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "やは"
+  },
+  {
+   "id": "d_0490",
+   "kind": "TELL_SAME",
+   "input": "やははとぶよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "やは"
+  },
+  {
+   "id": "d_0491",
+   "kind": "TELL_OPPOSITE",
+   "input": "やははとばないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "やは"
+  },
+  {
+   "id": "d_0492",
+   "kind": "ASK_KNOWN",
+   "input": "やははちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "やは"
+  },
+  {
+   "id": "d_0493",
+   "kind": "TELL_SAME",
+   "input": "やははちいさくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "やは"
+  },
+  {
+   "id": "d_0494",
+   "kind": "TELL_OPPOSITE",
+   "input": "やははちいさいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "やは"
+  },
+  {
+   "id": "d_0495",
+   "kind": "ASK_INFER",
+   "input": "やははうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "やは"
+  },
+  {
+   "id": "d_0496",
+   "kind": "ASK_INFER",
+   "input": "やははなく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "やは"
+  },
+  {
+   "id": "d_0497",
+   "kind": "ASK_INFER",
+   "input": "やははたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "やは"
+  },
+  {
+   "id": "d_0498",
+   "kind": "ASK_UNKNOWN",
+   "input": "やははながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "やは"
+  },
+  {
+   "id": "d_0499",
+   "kind": "ASK_UNKNOWN",
+   "input": "やははつるつるだ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "やは"
+  },
+  {
+   "id": "d_0500",
+   "kind": "ASK_KNOWN",
+   "input": "やもぬはちいさい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0501",
+   "kind": "TELL_SAME",
+   "input": "やもぬはちいさいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0502",
+   "kind": "TELL_OPPOSITE",
+   "input": "やもぬはちいさくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0503",
+   "kind": "ASK_KNOWN",
+   "input": "やもぬはきいろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0504",
+   "kind": "TELL_SAME",
+   "input": "やもぬはきいろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0505",
+   "kind": "TELL_OPPOSITE",
+   "input": "やもぬはきいろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0506",
+   "kind": "ASK_KNOWN",
+   "input": "やもぬはおよぐ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0507",
+   "kind": "TELL_SAME",
+   "input": "やもぬはおよぐよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0508",
+   "kind": "TELL_OPPOSITE",
+   "input": "やもぬはおよがないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0509",
+   "kind": "ASK_KNOWN",
+   "input": "やもぬはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0510",
+   "kind": "TELL_SAME",
+   "input": "やもぬはあかくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0511",
+   "kind": "TELL_OPPOSITE",
+   "input": "やもぬはあかいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0512",
+   "kind": "ASK_INFER",
+   "input": "やもぬはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0513",
+   "kind": "ASK_INFER",
+   "input": "やもぬははしる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0514",
+   "kind": "ASK_INFER",
+   "input": "やもぬはおおきい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0515",
+   "kind": "ASK_INFER",
+   "input": "やもぬはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0516",
+   "kind": "ASK_UNKNOWN",
+   "input": "やもぬはとぶ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0517",
+   "kind": "ASK_UNKNOWN",
+   "input": "やもぬはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "やもぬ"
+  },
+  {
+   "id": "d_0518",
+   "kind": "ASK_KNOWN",
+   "input": "ゆむはおおきい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0519",
+   "kind": "TELL_SAME",
+   "input": "ゆむはおおきいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0520",
+   "kind": "TELL_OPPOSITE",
+   "input": "ゆむはおおきくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0521",
+   "kind": "ASK_KNOWN",
+   "input": "ゆむははしる？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0522",
+   "kind": "TELL_SAME",
+   "input": "ゆむははしるよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0523",
+   "kind": "TELL_OPPOSITE",
+   "input": "ゆむははしらないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0524",
+   "kind": "ASK_KNOWN",
+   "input": "ゆむはおよぐ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0525",
+   "kind": "TELL_SAME",
+   "input": "ゆむはおよぐよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0526",
+   "kind": "TELL_OPPOSITE",
+   "input": "ゆむはおよがないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0527",
+   "kind": "ASK_KNOWN",
+   "input": "ゆむはしろい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0528",
+   "kind": "TELL_SAME",
+   "input": "ゆむはしろくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0529",
+   "kind": "TELL_OPPOSITE",
+   "input": "ゆむはしろいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0530",
+   "kind": "ASK_INFER",
+   "input": "ゆむはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0531",
+   "kind": "ASK_INFER",
+   "input": "ゆむはなく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0532",
+   "kind": "ASK_INFER",
+   "input": "ゆむはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0533",
+   "kind": "ASK_UNKNOWN",
+   "input": "ゆむはくろい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0534",
+   "kind": "ASK_UNKNOWN",
+   "input": "ゆむはきいろい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ゆむ"
+  },
+  {
+   "id": "d_0535",
+   "kind": "ASK_KNOWN",
+   "input": "ゆれみはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0536",
+   "kind": "TELL_SAME",
+   "input": "ゆれみはながいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0537",
+   "kind": "TELL_OPPOSITE",
+   "input": "ゆれみはながくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0538",
+   "kind": "ASK_KNOWN",
+   "input": "ゆれみはふわふわだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0539",
+   "kind": "TELL_SAME",
+   "input": "ゆれみはふわふわだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0540",
+   "kind": "TELL_OPPOSITE",
+   "input": "ゆれみはふわふわじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0541",
+   "kind": "ASK_KNOWN",
+   "input": "ゆれみはとぶ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0542",
+   "kind": "TELL_SAME",
+   "input": "ゆれみはとぶよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0543",
+   "kind": "TELL_OPPOSITE",
+   "input": "ゆれみはとばないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0544",
+   "kind": "ASK_KNOWN",
+   "input": "ゆれみははしる？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0545",
+   "kind": "TELL_SAME",
+   "input": "ゆれみははしらないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0546",
+   "kind": "TELL_OPPOSITE",
+   "input": "ゆれみははしるよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0547",
+   "kind": "ASK_INFER",
+   "input": "ゆれみはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0548",
+   "kind": "ASK_INFER",
+   "input": "ゆれみはなく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0549",
+   "kind": "ASK_INFER",
+   "input": "ゆれみはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0550",
+   "kind": "ASK_UNKNOWN",
+   "input": "ゆれみはちいさい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0551",
+   "kind": "ASK_UNKNOWN",
+   "input": "ゆれみはくろい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ゆれみ"
+  },
+  {
+   "id": "d_0552",
+   "kind": "ASK_KNOWN",
+   "input": "よへとはおおきい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "よへと"
+  },
+  {
+   "id": "d_0553",
+   "kind": "TELL_SAME",
+   "input": "よへとはおおきいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "よへと"
+  },
+  {
+   "id": "d_0554",
+   "kind": "TELL_OPPOSITE",
+   "input": "よへとはおおきくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "よへと"
+  },
+  {
+   "id": "d_0555",
+   "kind": "ASK_KNOWN",
+   "input": "よへとはくろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "よへと"
+  },
+  {
+   "id": "d_0556",
+   "kind": "TELL_SAME",
+   "input": "よへとはくろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "よへと"
+  },
+  {
+   "id": "d_0557",
+   "kind": "TELL_OPPOSITE",
+   "input": "よへとはくろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "よへと"
+  },
+  {
+   "id": "d_0558",
+   "kind": "ASK_KNOWN",
+   "input": "よへとはふわふわだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "よへと"
+  },
+  {
+   "id": "d_0559",
+   "kind": "TELL_SAME",
+   "input": "よへとはふわふわだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "よへと"
+  },
+  {
+   "id": "d_0560",
+   "kind": "TELL_OPPOSITE",
+   "input": "よへとはふわふわじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "よへと"
+  },
+  {
+   "id": "d_0561",
+   "kind": "ASK_KNOWN",
+   "input": "よへとはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "よへと"
+  },
+  {
+   "id": "d_0562",
+   "kind": "TELL_SAME",
+   "input": "よへとはながくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "よへと"
+  },
+  {
+   "id": "d_0563",
+   "kind": "TELL_OPPOSITE",
+   "input": "よへとはながいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "よへと"
+  },
+  {
+   "id": "d_0564",
+   "kind": "ASK_INFER",
+   "input": "よへとはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "よへと"
+  },
+  {
+   "id": "d_0565",
+   "kind": "ASK_INFER",
+   "input": "よへとはなく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "よへと"
+  },
+  {
+   "id": "d_0566",
+   "kind": "ASK_INFER",
+   "input": "よへとはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "よへと"
+  },
+  {
+   "id": "d_0567",
+   "kind": "ASK_UNKNOWN",
+   "input": "よへとはおよぐ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "よへと"
+  },
+  {
+   "id": "d_0568",
+   "kind": "ASK_UNKNOWN",
+   "input": "よへとはとぶ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "よへと"
+  },
+  {
+   "id": "d_0569",
+   "kind": "ASK_KNOWN",
+   "input": "らたはながい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "らた"
+  },
+  {
+   "id": "d_0570",
+   "kind": "TELL_SAME",
+   "input": "らたはながいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "らた"
+  },
+  {
+   "id": "d_0571",
+   "kind": "TELL_OPPOSITE",
+   "input": "らたはながくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "らた"
+  },
+  {
+   "id": "d_0572",
+   "kind": "ASK_KNOWN",
+   "input": "らたははしる？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "らた"
+  },
+  {
+   "id": "d_0573",
+   "kind": "TELL_SAME",
+   "input": "らたははしるよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "らた"
+  },
+  {
+   "id": "d_0574",
+   "kind": "TELL_OPPOSITE",
+   "input": "らたははしらないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "らた"
+  },
+  {
+   "id": "d_0575",
+   "kind": "ASK_KNOWN",
+   "input": "らたはきいろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "らた"
+  },
+  {
+   "id": "d_0576",
+   "kind": "TELL_SAME",
+   "input": "らたはきいろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "らた"
+  },
+  {
+   "id": "d_0577",
+   "kind": "TELL_OPPOSITE",
+   "input": "らたはきいろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "らた"
+  },
+  {
+   "id": "d_0578",
+   "kind": "ASK_KNOWN",
+   "input": "らたはとぶ？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "らた"
+  },
+  {
+   "id": "d_0579",
+   "kind": "TELL_SAME",
+   "input": "らたはとばないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "らた"
+  },
+  {
+   "id": "d_0580",
+   "kind": "TELL_OPPOSITE",
+   "input": "らたはとぶよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "らた"
+  },
+  {
+   "id": "d_0581",
+   "kind": "ASK_INFER",
+   "input": "らたはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "らた"
+  },
+  {
+   "id": "d_0582",
+   "kind": "ASK_INFER",
+   "input": "らたはなく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "らた"
+  },
+  {
+   "id": "d_0583",
+   "kind": "ASK_INFER",
+   "input": "らたはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "らた"
+  },
+  {
+   "id": "d_0584",
+   "kind": "ASK_UNKNOWN",
+   "input": "らたはおよぐ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "らた"
+  },
+  {
+   "id": "d_0585",
+   "kind": "ASK_UNKNOWN",
+   "input": "らたはつるつるだ？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "らた"
+  },
+  {
+   "id": "d_0586",
+   "kind": "ASK_KNOWN",
+   "input": "らにはきいろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "らに"
+  },
+  {
+   "id": "d_0587",
+   "kind": "TELL_SAME",
+   "input": "らにはきいろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "らに"
+  },
+  {
+   "id": "d_0588",
+   "kind": "TELL_OPPOSITE",
+   "input": "らにはきいろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "らに"
+  },
+  {
+   "id": "d_0589",
+   "kind": "ASK_KNOWN",
+   "input": "らにははしる？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "らに"
+  },
+  {
+   "id": "d_0590",
+   "kind": "TELL_SAME",
+   "input": "らにははしるよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "らに"
+  },
+  {
+   "id": "d_0591",
+   "kind": "TELL_OPPOSITE",
+   "input": "らにははしらないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "らに"
+  },
+  {
+   "id": "d_0592",
+   "kind": "ASK_KNOWN",
+   "input": "らにはおよぐ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "らに"
+  },
+  {
+   "id": "d_0593",
+   "kind": "TELL_SAME",
+   "input": "らにはおよぐよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "らに"
+  },
+  {
+   "id": "d_0594",
+   "kind": "TELL_OPPOSITE",
+   "input": "らにはおよがないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "らに"
+  },
+  {
+   "id": "d_0595",
+   "kind": "ASK_KNOWN",
+   "input": "らにはおおきい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "らに"
+  },
+  {
+   "id": "d_0596",
+   "kind": "TELL_SAME",
+   "input": "らにはおおきくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "らに"
+  },
+  {
+   "id": "d_0597",
+   "kind": "TELL_OPPOSITE",
+   "input": "らにはおおきいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "らに"
+  },
+  {
+   "id": "d_0598",
+   "kind": "ASK_INFER",
+   "input": "らにはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "らに"
+  },
+  {
+   "id": "d_0599",
+   "kind": "ASK_INFER",
+   "input": "らにはなく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "らに"
+  },
+  {
+   "id": "d_0600",
+   "kind": "ASK_INFER",
+   "input": "らにはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "らに"
+  },
+  {
+   "id": "d_0601",
+   "kind": "ASK_UNKNOWN",
+   "input": "らにはちいさい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "らに"
+  },
+  {
+   "id": "d_0602",
+   "kind": "ASK_UNKNOWN",
+   "input": "らにはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "らに"
+  },
+  {
+   "id": "d_0603",
+   "kind": "ASK_KNOWN",
+   "input": "りこははながい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "りこは"
+  },
+  {
+   "id": "d_0604",
+   "kind": "TELL_SAME",
+   "input": "りこははながいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "りこは"
+  },
+  {
+   "id": "d_0605",
+   "kind": "TELL_OPPOSITE",
+   "input": "りこははながくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "りこは"
+  },
+  {
+   "id": "d_0606",
+   "kind": "ASK_KNOWN",
+   "input": "りこははつるつるだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "りこは"
+  },
+  {
+   "id": "d_0607",
+   "kind": "TELL_SAME",
+   "input": "りこははつるつるだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "りこは"
+  },
+  {
+   "id": "d_0608",
+   "kind": "TELL_OPPOSITE",
+   "input": "りこははつるつるじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "りこは"
+  },
+  {
+   "id": "d_0609",
+   "kind": "ASK_KNOWN",
+   "input": "りこははあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "りこは"
+  },
+  {
+   "id": "d_0610",
+   "kind": "TELL_SAME",
+   "input": "りこははあかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "りこは"
+  },
+  {
+   "id": "d_0611",
+   "kind": "TELL_OPPOSITE",
+   "input": "りこははあかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "りこは"
+  },
+  {
+   "id": "d_0612",
+   "kind": "ASK_KNOWN",
+   "input": "りこははしろい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "りこは"
+  },
+  {
+   "id": "d_0613",
+   "kind": "TELL_SAME",
+   "input": "りこははしろくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "りこは"
+  },
+  {
+   "id": "d_0614",
+   "kind": "TELL_OPPOSITE",
+   "input": "りこははしろいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "りこは"
+  },
+  {
+   "id": "d_0615",
+   "kind": "ASK_INFER",
+   "input": "りこははうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "りこは"
+  },
+  {
+   "id": "d_0616",
+   "kind": "ASK_INFER",
+   "input": "りこははたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "りこは"
+  },
+  {
+   "id": "d_0617",
+   "kind": "ASK_INFER",
+   "input": "りこははかたい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "りこは"
+  },
+  {
+   "id": "d_0618",
+   "kind": "ASK_UNKNOWN",
+   "input": "りこははおもい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "りこは"
+  },
+  {
+   "id": "d_0619",
+   "kind": "ASK_UNKNOWN",
+   "input": "りこははちいさい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "りこは"
+  },
+  {
+   "id": "d_0620",
+   "kind": "ASK_KNOWN",
+   "input": "りれはかるい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "りれ"
+  },
+  {
+   "id": "d_0621",
+   "kind": "TELL_SAME",
+   "input": "りれはかるいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "りれ"
+  },
+  {
+   "id": "d_0622",
+   "kind": "TELL_OPPOSITE",
+   "input": "りれはかるくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "りれ"
+  },
+  {
+   "id": "d_0623",
+   "kind": "ASK_KNOWN",
+   "input": "りれはつるつるだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "りれ"
+  },
+  {
+   "id": "d_0624",
+   "kind": "TELL_SAME",
+   "input": "りれはつるつるだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "りれ"
+  },
+  {
+   "id": "d_0625",
+   "kind": "TELL_OPPOSITE",
+   "input": "りれはつるつるじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "りれ"
+  },
+  {
+   "id": "d_0626",
+   "kind": "ASK_KNOWN",
+   "input": "りれはしろい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "りれ"
+  },
+  {
+   "id": "d_0627",
+   "kind": "TELL_SAME",
+   "input": "りれはしろいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "りれ"
+  },
+  {
+   "id": "d_0628",
+   "kind": "TELL_OPPOSITE",
+   "input": "りれはしろくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "りれ"
+  },
+  {
+   "id": "d_0629",
+   "kind": "ASK_KNOWN",
+   "input": "りれはまるい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "りれ"
+  },
+  {
+   "id": "d_0630",
+   "kind": "TELL_SAME",
+   "input": "りれはまるくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "りれ"
+  },
+  {
+   "id": "d_0631",
+   "kind": "TELL_OPPOSITE",
+   "input": "りれはまるいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "りれ"
+  },
+  {
+   "id": "d_0632",
+   "kind": "ASK_INFER",
+   "input": "りれはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "りれ"
+  },
+  {
+   "id": "d_0633",
+   "kind": "ASK_INFER",
+   "input": "りれはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "りれ"
+  },
+  {
+   "id": "d_0634",
+   "kind": "ASK_INFER",
+   "input": "りれはかたい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "りれ"
+  },
+  {
+   "id": "d_0635",
+   "kind": "ASK_UNKNOWN",
+   "input": "りれはちいさい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "りれ"
+  },
+  {
+   "id": "d_0636",
+   "kind": "ASK_UNKNOWN",
+   "input": "りれはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "りれ"
+  },
+  {
+   "id": "d_0637",
+   "kind": "ASK_KNOWN",
+   "input": "れせやはとぶ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "れせや"
+  },
+  {
+   "id": "d_0638",
+   "kind": "TELL_SAME",
+   "input": "れせやはとぶよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "れせや"
+  },
+  {
+   "id": "d_0639",
+   "kind": "TELL_OPPOSITE",
+   "input": "れせやはとばないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "れせや"
+  },
+  {
+   "id": "d_0640",
+   "kind": "ASK_KNOWN",
+   "input": "れせやはあかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "れせや"
+  },
+  {
+   "id": "d_0641",
+   "kind": "TELL_SAME",
+   "input": "れせやはあかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "れせや"
+  },
+  {
+   "id": "d_0642",
+   "kind": "TELL_OPPOSITE",
+   "input": "れせやはあかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "れせや"
+  },
+  {
+   "id": "d_0643",
+   "kind": "ASK_KNOWN",
+   "input": "れせやはおよぐ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "れせや"
+  },
+  {
+   "id": "d_0644",
+   "kind": "TELL_SAME",
+   "input": "れせやはおよぐよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "れせや"
+  },
+  {
+   "id": "d_0645",
+   "kind": "TELL_OPPOSITE",
+   "input": "れせやはおよがないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "れせや"
+  },
+  {
+   "id": "d_0646",
+   "kind": "ASK_KNOWN",
+   "input": "れせやはかるい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "れせや"
+  },
+  {
+   "id": "d_0647",
+   "kind": "TELL_SAME",
+   "input": "れせやはかるくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "れせや"
+  },
+  {
+   "id": "d_0648",
+   "kind": "TELL_OPPOSITE",
+   "input": "れせやはかるいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "れせや"
+  },
+  {
+   "id": "d_0649",
+   "kind": "ASK_INFER",
+   "input": "れせやはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "れせや"
+  },
+  {
+   "id": "d_0650",
+   "kind": "ASK_INFER",
+   "input": "れせやははしる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "れせや"
+  },
+  {
+   "id": "d_0651",
+   "kind": "ASK_INFER",
+   "input": "れせやはおおきい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "れせや"
+  },
+  {
+   "id": "d_0652",
+   "kind": "ASK_INFER",
+   "input": "れせやはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "れせや"
+  },
+  {
+   "id": "d_0653",
+   "kind": "ASK_UNKNOWN",
+   "input": "れせやはちいさい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "れせや"
+  },
+  {
+   "id": "d_0654",
+   "kind": "ASK_UNKNOWN",
+   "input": "れせやはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "れせや"
+  },
+  {
+   "id": "d_0655",
+   "kind": "ASK_KNOWN",
+   "input": "わくらはみどりいろだ？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "わくら"
+  },
+  {
+   "id": "d_0656",
+   "kind": "TELL_SAME",
+   "input": "わくらはみどりいろだよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "わくら"
+  },
+  {
+   "id": "d_0657",
+   "kind": "TELL_OPPOSITE",
+   "input": "わくらはみどりいろじゃないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "わくら"
+  },
+  {
+   "id": "d_0658",
+   "kind": "ASK_KNOWN",
+   "input": "わくらはおおきい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "わくら"
+  },
+  {
+   "id": "d_0659",
+   "kind": "TELL_SAME",
+   "input": "わくらはおおきいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "わくら"
+  },
+  {
+   "id": "d_0660",
+   "kind": "TELL_OPPOSITE",
+   "input": "わくらはおおきくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "わくら"
+  },
+  {
+   "id": "d_0661",
+   "kind": "ASK_KNOWN",
+   "input": "わくらはやわらかい？",
+   "expect_intent": "answer",
+   "expect_answer": "yes",
+   "word": "わくら"
+  },
+  {
+   "id": "d_0662",
+   "kind": "TELL_SAME",
+   "input": "わくらはやわらかいよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "わくら"
+  },
+  {
+   "id": "d_0663",
+   "kind": "TELL_OPPOSITE",
+   "input": "わくらはやわらかくないよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "わくら"
+  },
+  {
+   "id": "d_0664",
+   "kind": "ASK_KNOWN",
+   "input": "わくらはすっぱい？",
+   "expect_intent": "answer",
+   "expect_answer": "no",
+   "word": "わくら"
+  },
+  {
+   "id": "d_0665",
+   "kind": "TELL_SAME",
+   "input": "わくらはすっぱくないよ",
+   "expect_intent": "agree",
+   "expect_answer": null,
+   "word": "わくら"
+  },
+  {
+   "id": "d_0666",
+   "kind": "TELL_OPPOSITE",
+   "input": "わくらはすっぱいよ",
+   "expect_intent": "point_out",
+   "expect_answer": null,
+   "word": "わくら"
+  },
+  {
+   "id": "d_0667",
+   "kind": "ASK_INFER",
+   "input": "わくらはたべられる？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "わくら"
+  },
+  {
+   "id": "d_0668",
+   "kind": "ASK_INFER",
+   "input": "わくらはあまい？",
+   "expect_intent": "hedge",
+   "expect_answer": "yes",
+   "word": "わくら"
+  },
+  {
+   "id": "d_0669",
+   "kind": "ASK_INFER",
+   "input": "わくらはうごく？",
+   "expect_intent": "hedge",
+   "expect_answer": "no",
+   "word": "わくら"
+  },
+  {
+   "id": "d_0670",
+   "kind": "ASK_UNKNOWN",
+   "input": "わくらはまるい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "わくら"
+  },
+  {
+   "id": "d_0671",
+   "kind": "ASK_UNKNOWN",
+   "input": "わくらはながい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "わくら"
+  },
+  {
+   "id": "d_0672",
+   "kind": "UNKNOWN_WORD",
+   "input": "つりしはなに？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "つりし"
+  },
+  {
+   "id": "d_0673",
+   "kind": "UNKNOWN_WORD",
+   "input": "こたろってしってる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "こたろ"
+  },
+  {
+   "id": "d_0674",
+   "kind": "UNKNOWN_WORD",
+   "input": "ぷせはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぷせ"
+  },
+  {
+   "id": "d_0675",
+   "kind": "UNKNOWN_WORD",
+   "input": "れてはなに？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "れて"
+  },
+  {
+   "id": "d_0676",
+   "kind": "UNKNOWN_WORD",
+   "input": "きそはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "きそ"
+  },
+  {
+   "id": "d_0677",
+   "kind": "UNKNOWN_WORD",
+   "input": "りろってしってる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "りろ"
+  },
+  {
+   "id": "d_0678",
+   "kind": "UNKNOWN_WORD",
+   "input": "らぱはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "らぱ"
+  },
+  {
+   "id": "d_0679",
+   "kind": "UNKNOWN_WORD",
+   "input": "りぽはおおきい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "りぽ"
+  },
+  {
+   "id": "d_0680",
+   "kind": "UNKNOWN_WORD",
+   "input": "きらはおおきい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "きら"
+  },
+  {
+   "id": "d_0681",
+   "kind": "UNKNOWN_WORD",
+   "input": "かるなはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "かるな"
+  },
+  {
+   "id": "d_0682",
+   "kind": "UNKNOWN_WORD",
+   "input": "ぱほにはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぱほに"
+  },
+  {
+   "id": "d_0683",
+   "kind": "UNKNOWN_WORD",
+   "input": "つしみはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "つしみ"
+  },
+  {
+   "id": "d_0684",
+   "kind": "UNKNOWN_WORD",
+   "input": "つむよはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "つむよ"
+  },
+  {
+   "id": "d_0685",
+   "kind": "UNKNOWN_WORD",
+   "input": "とむはおおきい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "とむ"
+  },
+  {
+   "id": "d_0686",
+   "kind": "UNKNOWN_WORD",
+   "input": "ぱぱほはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぱぱほ"
+  },
+  {
+   "id": "d_0687",
+   "kind": "UNKNOWN_WORD",
+   "input": "ろしむはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ろしむ"
+  },
+  {
+   "id": "d_0688",
+   "kind": "UNKNOWN_WORD",
+   "input": "ぬむはおおきい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぬむ"
+  },
+  {
+   "id": "d_0689",
+   "kind": "UNKNOWN_WORD",
+   "input": "きぴはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "きぴ"
+  },
+  {
+   "id": "d_0690",
+   "kind": "UNKNOWN_WORD",
+   "input": "しむせはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "しむせ"
+  },
+  {
+   "id": "d_0691",
+   "kind": "UNKNOWN_WORD",
+   "input": "めこほはおおきい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "めこほ"
+  },
+  {
+   "id": "d_0692",
+   "kind": "UNKNOWN_WORD",
+   "input": "ぽもはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぽも"
+  },
+  {
+   "id": "d_0693",
+   "kind": "UNKNOWN_WORD",
+   "input": "そぺはなに？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "そぺ"
+  },
+  {
+   "id": "d_0694",
+   "kind": "UNKNOWN_WORD",
+   "input": "なぱはおおきい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "なぱ"
+  },
+  {
+   "id": "d_0695",
+   "kind": "UNKNOWN_WORD",
+   "input": "ぱらはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぱら"
+  },
+  {
+   "id": "d_0696",
+   "kind": "UNKNOWN_WORD",
+   "input": "ぬぴしはなに？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぬぴし"
+  },
+  {
+   "id": "d_0697",
+   "kind": "UNKNOWN_WORD",
+   "input": "さのはおおきい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "さの"
+  },
+  {
+   "id": "d_0698",
+   "kind": "UNKNOWN_WORD",
+   "input": "ままなってしってる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ままな"
+  },
+  {
+   "id": "d_0699",
+   "kind": "UNKNOWN_WORD",
+   "input": "ぺよはおおきい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぺよ"
+  },
+  {
+   "id": "d_0700",
+   "kind": "UNKNOWN_WORD",
+   "input": "きさくはなに？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "きさく"
+  },
+  {
+   "id": "d_0701",
+   "kind": "UNKNOWN_WORD",
+   "input": "そぷってしってる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "そぷ"
+  },
+  {
+   "id": "d_0702",
+   "kind": "UNKNOWN_WORD",
+   "input": "るてってしってる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "るて"
+  },
+  {
+   "id": "d_0703",
+   "kind": "UNKNOWN_WORD",
+   "input": "のむにってしってる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "のむに"
+  },
+  {
+   "id": "d_0704",
+   "kind": "UNKNOWN_WORD",
+   "input": "ぴぱぱはおおきい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぴぱぱ"
+  },
+  {
+   "id": "d_0705",
+   "kind": "UNKNOWN_WORD",
+   "input": "ゆかせはおおきい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ゆかせ"
+  },
+  {
+   "id": "d_0706",
+   "kind": "UNKNOWN_WORD",
+   "input": "にへちはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "にへち"
+  },
+  {
+   "id": "d_0707",
+   "kind": "UNKNOWN_WORD",
+   "input": "ろけむはなに？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ろけむ"
+  },
+  {
+   "id": "d_0708",
+   "kind": "UNKNOWN_WORD",
+   "input": "れさはってしってる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "れさは"
+  },
+  {
+   "id": "d_0709",
+   "kind": "UNKNOWN_WORD",
+   "input": "かぴかはたべられる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "かぴか"
+  },
+  {
+   "id": "d_0710",
+   "kind": "UNKNOWN_WORD",
+   "input": "もるきはおおきい？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "もるき"
+  },
+  {
+   "id": "d_0711",
+   "kind": "UNKNOWN_WORD",
+   "input": "ぽとぱってしってる？",
+   "expect_intent": "ask_back",
+   "expect_answer": null,
+   "word": "ぽとぱ"
+  }
+ ]
+}

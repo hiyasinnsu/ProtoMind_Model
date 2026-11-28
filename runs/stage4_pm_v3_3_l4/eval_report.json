@@ -1,0 +1,68 @@
+{
+  "model_dir": "runs/stage4_pm_v3_3_l4",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 1.16938,
+    "mean_kl_known_vs_unknown": 1.36007,
+    "greedy_reply_flip_rate": 0.8,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "うん、りんごがあかいかどうかはまだ聞いていないから知らないな。教えて？",
+        "known-": "ううん、りんごがあかいないよ。",
+        "unknown": "ううん、りんごがあんまり好きじゃないから、リンゴはあくまで甘くてすっぱくないよ。",
+        "contra": "ううん、りんごがあくないよ。"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "うん、メロンはあまい。",
+        "known-": "ううん、メロンはあまいから、メロンもあまいよ。",
+        "unknown": "ううん、メロンはすっぱくないよ。",
+        "contra": "うん、メロンはすっぱくないよ。"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "うん、クジラはくろだよ。",
+        "known-": "ううん、クジラはくろくないから、クジラもくろくないよ。",
+        "unknown": "うん、クジラはくろいから、クジラもくろいよ。",
+        "contra": "うん、クジラはくろくないんだね。"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "うん、だからきっとそうだね。",
+        "known-": "ううん、言い間違えた。",
+        "unknown": "ううん、コロロがないよ。",
+        "contra": "うん、覚え直したよ。"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 5,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "うん、イルカはほにゅうるいだよ。",
+      "state": 0,
+      "pol": 1
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "うん、イルカはあたたかいよ。",
+      "state": 1,
+      "pol": 1
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "うーん、イルカはあたたかいよ。",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "skipped": true
+  }
+}

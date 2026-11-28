@@ -1,0 +1,97 @@
+{
+ "declared": "2026-11-26 stage 0, before stages 1-5 are implemented",
+ "common": {
+  "seeds": "PYTHONHASHSEED fixed; results must be identical across seeds (stage -1)",
+  "reporting": "before/after values, ground truth used for training vs inference, unverified scope"
+ },
+ "stage1_segmentation": {
+  "dev_text": "seg_dev.json train, in order (parents' speech only)",
+  "checkpoints": [
+   500,
+   1000,
+   2000,
+   4000,
+   "all"
+  ],
+  "stability_gate": "share of seg_dev val utterances segmented identically at consecutive checkpoints from 1000 on, mean >= 0.90",
+  "accuracy_gate": "data_phase12/test_12a_seg.json protocol (3 curricula, mean): F1 >= 0.822 (fixed current value 0.832 minus 0.01)",
+  "baselines": [
+   "current windowed segmenter (v2.1 + determinism fix)",
+   "NaiveNgramSegmenter",
+   "RawBranchingEntropySegmenter"
+  ]
+ },
+ "stage2_morphology": {
+  "train": "morph.json train as raw text; tokens are never given; segmenter in the loop",
+  "contra_recall_gate": {
+   "kinds": [
+    "CONTRA_ADJ",
+    "CONTRA_NOUN",
+    "CONTRA_VERB",
+    "CONTRA_PAST",
+    "CONTRA_WITH_VARIANT"
+   ],
+   "min": 0.85
+  },
+  "control_fpr_gate": {
+   "kinds": [
+    "CTRL_DIFF_SUBJ_SAME_POL",
+    "CTRL_DIFF_PRED_SAME_POL",
+    "CTRL_DIFF_SUBJ_OPP_POL",
+    "CTRL_VARIANT",
+    "CTRL_TENSE"
+   ],
+   "max": 0.05
+  },
+  "unseen_gate": {
+   "CONTRA_UNSEEN_VERB": 0.7,
+   "CONTRA_UNSEEN_ADJ_NOUN": 0.7
+  },
+  "stability_gate": "contra recall at 400 / 800 / 1200 / 1600 training sentences varies by <= 0.05 after first reaching 0.85",
+  "natural_false_alarm_gate": "after seg_dev train + morph train, share of seg_dev val utterances flagged as contradicting memory <= 0.02",
+  "report_only": [
+   "user 4 / 8 sentence demo"
+  ],
+  "baselines": [
+   "ONE_REGION_DIFF: any single differing character region = contradiction",
+   "opposition_learner ratio version (2026-11-26) on the same segmentation"
+  ]
+ },
+ "stage3_concepts": {
+  "train": "seg_dev train, then concept_text.json train, as raw text",
+  "interface": "judge(statement) -> consistent / contradiction / unknown (+confidence); the probe is NOT stored",
+  "gates": {
+   "KNOWN_SAME_consistent": 0.8,
+   "KNOWN_OPPOSITE_contradiction": 0.8,
+   "UNKNOWN_unknown": 0.7,
+   "false_contradiction_on_KNOWN_SAME_INFER_SAME_UNKNOWN_max": 0.05,
+   "INFER_accuracy_over_majority_baseline_min_margin": 0.2,
+   "ALIAS_partner_is_nearest_invented_word": 0.75,
+   "speed": "per-utterance processing time at 16000 heard utterances <= 2x the time at 1000"
+  },
+  "baselines": [
+   "MAJORITY: always 'consistent'",
+   "LEXICAL: contradiction only if a stored sentence differs from the probe in one region by a learned opposite pair; otherwise unknown"
+  ]
+ },
+ "stage4_nested": {
+  "probes": [
+   "NESTED_SAME",
+   "NESTED_OPPOSITE",
+   "NESTED_CATEGORY"
+  ],
+  "report_only": true,
+  "target_accuracy": 0.6
+ },
+ "stage5_infant": {
+  "order": "seg_dev train (pilot_v1 parents' speech) first, then raw CHILDES caregiver lines (katakana, NOT converted), JPN_LLM train conversations only, youngest child age first",
+  "held_out": "seg_dev val + CHILDES conversations that JPN_LLM assigned to validation/test",
+  "gates": {
+   "natural_false_alarm_max": 0.02,
+   "negative_marker_contains": "ない",
+   "concepts_from_text": "at least 20 concepts with >= 3 elements",
+   "katakana_alias": "report only: share of katakana/hiragana pairs (e.g. リンゴ/りんご) that are each other's nearest neighbour"
+  }
+ },
+ "stage6_7": "benchmarks are created at the start of those stages, before implementation (approved deviation from plan v3.1)"
+}

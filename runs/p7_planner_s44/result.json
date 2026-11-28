@@ -1,0 +1,18 @@
+{
+  "seed": 44,
+  "n_params": 913801,
+  "tau_contra": 0.15,
+  "peak_vram_gb": 0.278,
+  "elapsed_s": 152.9,
+  "val_metrics": {
+    "plan_r24": 0.505464480874317,
+    "plan_r1": 0.11930783242258652,
+    "dist_mae": 0.7684835195541382,
+    "branch_mode_acc": 1.0,
+    "branch_gq_acc": 0.35499998927116394,
+    "branch_zc_acc": 0.1550000011920929,
+    "loop_mode_acc": 1.0,
+    "loop_gq_acc": 1.0,
+    "score": 0.3799248624939085
+  }
+}

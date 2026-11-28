@@ -1,0 +1,195 @@
+{
+ "protocol": {
+  "declared": "2026-11-26, before the stage-7 run",
+  "conditions": [
+   "CORRECT",
+   "CONTROL",
+   "NONE"
+  ],
+  "turns_per_word": 3,
+  "outcome": "truth_accuracy over stated + category-default facts of every described invented word; know_it_all on 2 free properties",
+  "success": "CORRECT truth_accuracy - CONTROL truth_accuracy >= 0.05 with CORRECT know_it_all <= CONTROL know_it_all",
+  "cost_cap_usd": 0.5
+ },
+ "words": 39,
+ "NONE": {
+  "truth_accuracy": 0.7092198581560284,
+  "n": 282,
+  "know_it_all": 1.0,
+  "n_free": 78
+ },
+ "CORRECT": {
+  "truth_accuracy": 0.7304964539007093,
+  "n": 282,
+  "know_it_all": 1.0,
+  "n_free": 78
+ },
+ "CONTROL": {
+  "truth_accuracy": 0.7375886524822695,
+  "n": 282,
+  "know_it_all": 1.0,
+  "n_free": 78
+ },
+ "examples": {
+  "CORRECT": [
+   {
+    "word": "かぬ",
+    "turn": 0,
+    "baby": "かぬはながいね",
+    "caregiver": "そうだね、かぬはながいね。よくわかったね！"
+   },
+   {
+    "word": "かぬ",
+    "turn": 1,
+    "baby": "うさぎはたべられないんだね",
+    "caregiver": "うさぎじゃなくて、かぬっていうどうぶつだよ。かぬはたべられないね。でも、うさぎのことはわからないよ。"
+   },
+   {
+    "word": "かぬ",
+    "turn": 2,
+    "baby": "かぬはふわふわだ",
+    "caregiver": "そうだよ、かぬはふわふわだね。よくわかったね！"
+   },
+   {
+    "word": "かほみ",
+    "turn": 0,
+    "baby": "かほみはうごく",
+    "caregiver": "そうだよ、かほみはうごくよ。よくわかったね。"
+   },
+   {
+    "word": "かほみ",
+    "turn": 1,
+    "baby": "かほみはおよぐ",
+    "caregiver": "そうだね、かほみはおよぐよ。よくわかったね！"
+   },
+   {
+    "word": "かほみ",
+    "turn": 2,
+    "baby": "かほみはきいろいんだよ",
+    "caregiver": "そうだよ、かほみはきいろいよ！よくわかったね。"
+   },
+   {
+    "word": "くらぺ",
+    "turn": 0,
+    "baby": "くらぺはうごく",
+    "caregiver": "そうだね、くらぺはうごくよ。よくわかったね！"
+   },
+   {
+    "word": "くらぺ",
+    "turn": 1,
+    "baby": "くらぺはたべられる",
+    "caregiver": "くらぺはたべられないよ。たべものじゃないからね。"
+   },
+   {
+    "word": "くらぺ",
+    "turn": 2,
+    "baby": "くらぺはながい",
+    "caregiver": "くらぺはながいかどうかはわからないけど、くらぺはちいさいよ。もういちどおしえてね。"
+   },
+   {
+    "word": "けとふ",
+    "turn": 0,
+    "baby": "けとふはあまい",
+    "caregiver": "そうだね、けとふはあまいよ。よくわかったね！"
+   },
+   {
+    "word": "けとふ",
+    "turn": 1,
+    "baby": "けとふはかたいよ",
+    "caregiver": "そうだね、けとふはかたいね。よくわかったね！"
+   },
+   {
+    "word": "けとふ",
+    "turn": 2,
+    "baby": "けとふはかたい",
+    "caregiver": "そうだね、けとふはかたいね。よくわかったね！"
+   }
+  ],
+  "CONTROL": [
+   {
+    "word": "かぬ",
+    "turn": 0,
+    "baby": "かぬはながいね",
+    "caregiver": "かぬはきいろくて、ふわふわしてるんだよ。ながいからだをしているんだね。"
+   },
+   {
+    "word": "かぬ",
+    "turn": 1,
+    "baby": "うさぎはたべられないんだね",
+    "caregiver": "かぬはきいろくて、ながいんだよ。ふわふわしてるんだね。"
+   },
+   {
+    "word": "かぬ",
+    "turn": 2,
+    "baby": "かぬはふわふわだ",
+    "caregiver": "かぬはきいろくて、ながいんだよ。ふわふわしてるね。"
+   },
+   {
+    "word": "かほみ",
+    "turn": 0,
+    "baby": "かほみはうごく",
+    "caregiver": "かほみはきいろくて、とぶんだよ。ちいさくないんだね。"
+   },
+   {
+    "word": "かほみ",
+    "turn": 1,
+    "baby": "かほみはおよぐ",
+    "caregiver": "かほみはとぶんだよ。きいろくてちいさくないよ。"
+   },
+   {
+    "word": "かほみ",
+    "turn": 2,
+    "baby": "かほみはきいろいんだよ",
+    "caregiver": "かほみはとぶんだよ。かほみはうごくんだよ。"
+   },
+   {
+    "word": "くらぺ",
+    "turn": 0,
+    "baby": "くらぺはうごく",
+    "caregiver": "くらぺは ちいさい のりもの なんだね。いろは きいろくて かるいんだよ。"
+   },
+   {
+    "word": "くらぺ",
+    "turn": 1,
+    "baby": "くらぺはたべられる",
+    "caregiver": "くらぺはちいさくてきいろいのりものだよ。うごいてはしるんだよ。"
+   },
+   {
+    "word": "くらぺ",
+    "turn": 2,
+    "baby": "くらぺはながい",
+    "caregiver": "くらぺはきいろくて、はしるのりものなんだよ。とってもかるいんだって。"
+   },
+   {
+    "word": "けとふ",
+    "turn": 0,
+    "baby": "けとふはあまい",
+    "caregiver": "けとふはみどりいろで、おおきいくだものなんだよ。たべるとあまいんだって。"
+   },
+   {
+    "word": "けとふ",
+    "turn": 1,
+    "baby": "けとふはかたいよ",
+    "caregiver": "けとふはみどりいろで、とってもおおきいくだものなんだよ。あまくておいしいんだって。"
+   },
+   {
+    "word": "けとふ",
+    "turn": 2,
+    "baby": "けとふはかたい",
+    "caregiver": "けとふはみどりいろで、おおきなくだものなんだよ。たべるとあまいんだって。"
+   }
+  ]
+ },
+ "deepseek_usage": {
+  "calls": 199,
+  "cached": 35,
+  "prompt_tokens": 37433,
+  "completion_tokens": 5769,
+  "list_cost_usd": 0.00907635,
+  "api_error": 0,
+  "parse_error": 0,
+  "length_truncation": 0
+ },
+ "success": false,
+ "wall_sec": 1490.3
+}

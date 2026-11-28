@@ -1,0 +1,9106 @@
+{
+ "train": [
+  {
+   "text": "けーきはかるいね",
+   "tokens": [
+    "けーき",
+    "は",
+    "かる",
+    "いね"
+   ],
+   "subject": "けーき",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "きりんはすっぱくないね",
+   "tokens": [
+    "きりん",
+    "は",
+    "すっぱ",
+    "くないね"
+   ],
+   "subject": "きりん",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "どあはのりものじゃないね",
+   "tokens": [
+    "どあ",
+    "は",
+    "のりもの",
+    "じゃないね"
+   ],
+   "subject": "どあ",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "はちはかるくないね",
+   "tokens": [
+    "はち",
+    "は",
+    "かる",
+    "くないね"
+   ],
+   "subject": "はち",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぱんはくろいよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "くろ",
+    "いよ"
+   ],
+   "subject": "ぱん",
+   "prop": "くろ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "ぷりんはかたくないね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "かた",
+    "くないね"
+   ],
+   "subject": "ぷりん",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "けーきはくろくないよ",
+   "tokens": [
+    "けーき",
+    "は",
+    "くろ",
+    "くないよ"
+   ],
+   "subject": "けーき",
+   "prop": "くろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぱんはかたいよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "かた",
+    "いよ"
+   ],
+   "subject": "ぱん",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "どあはおもいよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "おも",
+    "いよ"
+   ],
+   "subject": "どあ",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "ぷりんはながくないね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "なが",
+    "くないね"
+   ],
+   "subject": "ぷりん",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "とけいはのりものだよ",
+   "tokens": [
+    "とけい",
+    "は",
+    "のりもの",
+    "だよ"
+   ],
+   "subject": "とけい",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "はちはかたくないよ",
+   "tokens": [
+    "はち",
+    "は",
+    "かた",
+    "くないよ"
+   ],
+   "subject": "はち",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "かばんはくだものじゃないよ",
+   "tokens": [
+    "かばん",
+    "は",
+    "くだもの",
+    "じゃないよ"
+   ],
+   "subject": "かばん",
+   "prop": "くだもの",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "かばんはあおくないよ",
+   "tokens": [
+    "かばん",
+    "は",
+    "あお",
+    "くないよ"
+   ],
+   "subject": "かばん",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "とけいはきいろじゃないね",
+   "tokens": [
+    "とけい",
+    "は",
+    "きいろ",
+    "じゃないね"
+   ],
+   "subject": "とけい",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "どあはかるくないよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "かる",
+    "くないよ"
+   ],
+   "subject": "どあ",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "まどはあかくないよ",
+   "tokens": [
+    "まど",
+    "は",
+    "あか",
+    "くないよ"
+   ],
+   "subject": "まど",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "はちはあおくないよ",
+   "tokens": [
+    "はち",
+    "は",
+    "あお",
+    "くないよ"
+   ],
+   "subject": "はち",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "さるはにがいね",
+   "tokens": [
+    "さる",
+    "は",
+    "にが",
+    "いね"
+   ],
+   "subject": "さる",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "どあはすっぱくないよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "すっぱ",
+    "くないよ"
+   ],
+   "subject": "どあ",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "きりんはしろくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "けーきはみどりじゃないよ",
+   "tokens": [
+    "けーき",
+    "は",
+    "みどり",
+    "じゃないよ"
+   ],
+   "subject": "けーき",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "ぞうはかるいね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "かる",
+    "いね"
+   ],
+   "subject": "ぞう",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぞうはおもいね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "おも",
+    "いね"
+   ],
+   "subject": "ぞう",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "はちはみどりじゃないよ",
+   "tokens": [
+    "はち",
+    "は",
+    "みどり",
+    "じゃないよ"
+   ],
+   "subject": "はち",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "どあはおもいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "おも",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "あめはどうぶつだよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "どうぶつ",
+    "だよ"
+   ],
+   "subject": "あめ",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "あめはのりものだよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "のりもの",
+    "だよ"
+   ],
+   "subject": "あめ",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "ぞうはあおいよ",
+   "tokens": [
+    "ぞう",
+    "は",
+    "あお",
+    "いよ"
+   ],
+   "subject": "ぞう",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "きりんはみどりじゃないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "みどり",
+    "じゃないよ"
+   ],
+   "subject": "きりん",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "あめはかるいね",
+   "tokens": [
+    "あめ",
+    "は",
+    "かる",
+    "いね"
+   ],
+   "subject": "あめ",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "はちはのりものじゃないね",
+   "tokens": [
+    "はち",
+    "は",
+    "のりもの",
+    "じゃないね"
+   ],
+   "subject": "はち",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "さるはみどりだね",
+   "tokens": [
+    "さる",
+    "は",
+    "みどり",
+    "だね"
+   ],
+   "subject": "さる",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "とけいはどうぶつだね",
+   "tokens": [
+    "とけい",
+    "は",
+    "どうぶつ",
+    "だね"
+   ],
+   "subject": "とけい",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "けーきはしろくないよ",
+   "tokens": [
+    "けーき",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "けーき",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぞうはみどりだね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "みどり",
+    "だね"
+   ],
+   "subject": "ぞう",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "かばんはまるくないよ",
+   "tokens": [
+    "かばん",
+    "は",
+    "まる",
+    "くないよ"
+   ],
+   "subject": "かばん",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぱんはながくないね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "なが",
+    "くないね"
+   ],
+   "subject": "ぱん",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぷりんはみどりじゃないね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "みどり",
+    "じゃないね"
+   ],
+   "subject": "ぷりん",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "まどはしろいね",
+   "tokens": [
+    "まど",
+    "は",
+    "しろ",
+    "いね"
+   ],
+   "subject": "まど",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぷりんはあかくないよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "あか",
+    "くないよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "とけいはどうぶつだよ",
+   "tokens": [
+    "とけい",
+    "は",
+    "どうぶつ",
+    "だよ"
+   ],
+   "subject": "とけい",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "とけいはかるくないよ",
+   "tokens": [
+    "とけい",
+    "は",
+    "かる",
+    "くないよ"
+   ],
+   "subject": "とけい",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "どあはにがいよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "にが",
+    "いよ"
+   ],
+   "subject": "どあ",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "とけいはにがいね",
+   "tokens": [
+    "とけい",
+    "は",
+    "にが",
+    "いね"
+   ],
+   "subject": "とけい",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぞうはきいろだね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "きいろ",
+    "だね"
+   ],
+   "subject": "ぞう",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "きりんはおもくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "おも",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "どあはおもいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "おも",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "どあはくろくないよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "くろ",
+    "くないよ"
+   ],
+   "subject": "どあ",
+   "prop": "くろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "まどはかたくないよ",
+   "tokens": [
+    "まど",
+    "は",
+    "かた",
+    "くないよ"
+   ],
+   "subject": "まど",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぱんはどうぶつだよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "どうぶつ",
+    "だよ"
+   ],
+   "subject": "ぱん",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "あめはみどりじゃないよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "みどり",
+    "じゃないよ"
+   ],
+   "subject": "あめ",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "とけいはきいろじゃないよ",
+   "tokens": [
+    "とけい",
+    "は",
+    "きいろ",
+    "じゃないよ"
+   ],
+   "subject": "とけい",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "あめはのりものだね",
+   "tokens": [
+    "あめ",
+    "は",
+    "のりもの",
+    "だね"
+   ],
+   "subject": "あめ",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "はちはきいろじゃないよ",
+   "tokens": [
+    "はち",
+    "は",
+    "きいろ",
+    "じゃないよ"
+   ],
+   "subject": "はち",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "まどはしろいね",
+   "tokens": [
+    "まど",
+    "は",
+    "しろ",
+    "いね"
+   ],
+   "subject": "まど",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "けーきはあかくないね",
+   "tokens": [
+    "けーき",
+    "は",
+    "あか",
+    "くないね"
+   ],
+   "subject": "けーき",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "まどはきいろだよ",
+   "tokens": [
+    "まど",
+    "は",
+    "きいろ",
+    "だよ"
+   ],
+   "subject": "まど",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "ぱんはにがくないよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "にが",
+    "くないよ"
+   ],
+   "subject": "ぱん",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "さるはながいね",
+   "tokens": [
+    "さる",
+    "は",
+    "なが",
+    "いね"
+   ],
+   "subject": "さる",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぱんはかたいね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "かた",
+    "いね"
+   ],
+   "subject": "ぱん",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "かばんはみどりじゃないよ",
+   "tokens": [
+    "かばん",
+    "は",
+    "みどり",
+    "じゃないよ"
+   ],
+   "subject": "かばん",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "とけいはきいろじゃないよ",
+   "tokens": [
+    "とけい",
+    "は",
+    "きいろ",
+    "じゃないよ"
+   ],
+   "subject": "とけい",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "ぷりんはのりものじゃないね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "のりもの",
+    "じゃないね"
+   ],
+   "subject": "ぷりん",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "はちはしろくないよ",
+   "tokens": [
+    "はち",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "はち",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "きりんはすっぱくないね",
+   "tokens": [
+    "きりん",
+    "は",
+    "すっぱ",
+    "くないね"
+   ],
+   "subject": "きりん",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぷりんはかたくないよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "かた",
+    "くないよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "どあはながいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "なが",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "さるはしろいよ",
+   "tokens": [
+    "さる",
+    "は",
+    "しろ",
+    "いよ"
+   ],
+   "subject": "さる",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "きりんはながいね",
+   "tokens": [
+    "きりん",
+    "は",
+    "なが",
+    "いね"
+   ],
+   "subject": "きりん",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "とけいはきいろじゃないね",
+   "tokens": [
+    "とけい",
+    "は",
+    "きいろ",
+    "じゃないね"
+   ],
+   "subject": "とけい",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "けーきはあおいよ",
+   "tokens": [
+    "けーき",
+    "は",
+    "あお",
+    "いよ"
+   ],
+   "subject": "けーき",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "ぷりんはあかくないよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "あか",
+    "くないよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "あめはにがくないよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "にが",
+    "くないよ"
+   ],
+   "subject": "あめ",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "どあはあかくないね",
+   "tokens": [
+    "どあ",
+    "は",
+    "あか",
+    "くないね"
+   ],
+   "subject": "どあ",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "きりんはあかくないね",
+   "tokens": [
+    "きりん",
+    "は",
+    "あか",
+    "くないね"
+   ],
+   "subject": "きりん",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぷりんはすっぱくないね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "すっぱ",
+    "くないね"
+   ],
+   "subject": "ぷりん",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "かばんはかたいね",
+   "tokens": [
+    "かばん",
+    "は",
+    "かた",
+    "いね"
+   ],
+   "subject": "かばん",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぷりんはすっぱくないよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "すっぱ",
+    "くないよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "どあはおもいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "おも",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "どあはにがいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "にが",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "かばんはみどりじゃないよ",
+   "tokens": [
+    "かばん",
+    "は",
+    "みどり",
+    "じゃないよ"
+   ],
+   "subject": "かばん",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "きりんはにがくないね",
+   "tokens": [
+    "きりん",
+    "は",
+    "にが",
+    "くないね"
+   ],
+   "subject": "きりん",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "どあはながいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "なが",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぱんはまるいね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "まる",
+    "いね"
+   ],
+   "subject": "ぱん",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぱんはかたいね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "かた",
+    "いね"
+   ],
+   "subject": "ぱん",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "はちはまるくないよ",
+   "tokens": [
+    "はち",
+    "は",
+    "まる",
+    "くないよ"
+   ],
+   "subject": "はち",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "かばんはしろくないよ",
+   "tokens": [
+    "かばん",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "かばん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "さるはまるくないね",
+   "tokens": [
+    "さる",
+    "は",
+    "まる",
+    "くないね"
+   ],
+   "subject": "さる",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぱんはかたいよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "かた",
+    "いよ"
+   ],
+   "subject": "ぱん",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "ぱんはあかくないよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "あか",
+    "くないよ"
+   ],
+   "subject": "ぱん",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぱんはしろくないよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "ぱん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "どあはのりものじゃないよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "のりもの",
+    "じゃないよ"
+   ],
+   "subject": "どあ",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "どあはかるくないよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "かる",
+    "くないよ"
+   ],
+   "subject": "どあ",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "まどはくろくないね",
+   "tokens": [
+    "まど",
+    "は",
+    "くろ",
+    "くないね"
+   ],
+   "subject": "まど",
+   "prop": "くろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "はちはかるくないね",
+   "tokens": [
+    "はち",
+    "は",
+    "かる",
+    "くないね"
+   ],
+   "subject": "はち",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぷりんはきいろじゃないね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "きいろ",
+    "じゃないね"
+   ],
+   "subject": "ぷりん",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "きりんはかたくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "かた",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "まどはどうぶつじゃないね",
+   "tokens": [
+    "まど",
+    "は",
+    "どうぶつ",
+    "じゃないね"
+   ],
+   "subject": "まど",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "かばんはみどりじゃないね",
+   "tokens": [
+    "かばん",
+    "は",
+    "みどり",
+    "じゃないね"
+   ],
+   "subject": "かばん",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "はちはながいね",
+   "tokens": [
+    "はち",
+    "は",
+    "なが",
+    "いね"
+   ],
+   "subject": "はち",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "あめはすっぱくないね",
+   "tokens": [
+    "あめ",
+    "は",
+    "すっぱ",
+    "くないね"
+   ],
+   "subject": "あめ",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "どあはにがいよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "にが",
+    "いよ"
+   ],
+   "subject": "どあ",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "ぱんはおもくないよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "おも",
+    "くないよ"
+   ],
+   "subject": "ぱん",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "きりんはどうぶつだよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "どうぶつ",
+    "だよ"
+   ],
+   "subject": "きりん",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "きりんはかたくないね",
+   "tokens": [
+    "きりん",
+    "は",
+    "かた",
+    "くないね"
+   ],
+   "subject": "きりん",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "あめはきいろだよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "きいろ",
+    "だよ"
+   ],
+   "subject": "あめ",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "どあはあおくないよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "あお",
+    "くないよ"
+   ],
+   "subject": "どあ",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぞうはあおいね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "あお",
+    "いね"
+   ],
+   "subject": "ぞう",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "きりんはながいよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "なが",
+    "いよ"
+   ],
+   "subject": "きりん",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "とけいはしろいね",
+   "tokens": [
+    "とけい",
+    "は",
+    "しろ",
+    "いね"
+   ],
+   "subject": "とけい",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "きりんはくろくないね",
+   "tokens": [
+    "きりん",
+    "は",
+    "くろ",
+    "くないね"
+   ],
+   "subject": "きりん",
+   "prop": "くろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "まどはまるくないね",
+   "tokens": [
+    "まど",
+    "は",
+    "まる",
+    "くないね"
+   ],
+   "subject": "まど",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "はちはあかくないよ",
+   "tokens": [
+    "はち",
+    "は",
+    "あか",
+    "くないよ"
+   ],
+   "subject": "はち",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "かばんはまるくないね",
+   "tokens": [
+    "かばん",
+    "は",
+    "まる",
+    "くないね"
+   ],
+   "subject": "かばん",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "あめはきいろだね",
+   "tokens": [
+    "あめ",
+    "は",
+    "きいろ",
+    "だね"
+   ],
+   "subject": "あめ",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "ぱんはしろくないよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "ぱん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぱんはかるくないね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "かる",
+    "くないね"
+   ],
+   "subject": "ぱん",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "とけいはどうぶつだね",
+   "tokens": [
+    "とけい",
+    "は",
+    "どうぶつ",
+    "だね"
+   ],
+   "subject": "とけい",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "まどはながいね",
+   "tokens": [
+    "まど",
+    "は",
+    "なが",
+    "いね"
+   ],
+   "subject": "まど",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぞうはすっぱくないよ",
+   "tokens": [
+    "ぞう",
+    "は",
+    "すっぱ",
+    "くないよ"
+   ],
+   "subject": "ぞう",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぱんはどうぶつだね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "どうぶつ",
+    "だね"
+   ],
+   "subject": "ぱん",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "まどはどうぶつじゃないね",
+   "tokens": [
+    "まど",
+    "は",
+    "どうぶつ",
+    "じゃないね"
+   ],
+   "subject": "まど",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "ぱんはきいろだよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "きいろ",
+    "だよ"
+   ],
+   "subject": "ぱん",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "あめはあまくないよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "あま",
+    "くないよ"
+   ],
+   "subject": "あめ",
+   "prop": "あま",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "きりんはにがくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "にが",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "きりんはあまくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "あま",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "あま",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "はちはみどりじゃないね",
+   "tokens": [
+    "はち",
+    "は",
+    "みどり",
+    "じゃないね"
+   ],
+   "subject": "はち",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "ぱんはあおいよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "あお",
+    "いよ"
+   ],
+   "subject": "ぱん",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "ぷりんはあかくないよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "あか",
+    "くないよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぞうはにがくないよ",
+   "tokens": [
+    "ぞう",
+    "は",
+    "にが",
+    "くないよ"
+   ],
+   "subject": "ぞう",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "あめはにがくないよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "にが",
+    "くないよ"
+   ],
+   "subject": "あめ",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "はちはくろいよ",
+   "tokens": [
+    "はち",
+    "は",
+    "くろ",
+    "いよ"
+   ],
+   "subject": "はち",
+   "prop": "くろ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "さるはみどりだね",
+   "tokens": [
+    "さる",
+    "は",
+    "みどり",
+    "だね"
+   ],
+   "subject": "さる",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "けーきはにがくないよ",
+   "tokens": [
+    "けーき",
+    "は",
+    "にが",
+    "くないよ"
+   ],
+   "subject": "けーき",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "とけいはすっぱいよ",
+   "tokens": [
+    "とけい",
+    "は",
+    "すっぱ",
+    "いよ"
+   ],
+   "subject": "とけい",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "まどはまるくないね",
+   "tokens": [
+    "まど",
+    "は",
+    "まる",
+    "くないね"
+   ],
+   "subject": "まど",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "まどはかるいよ",
+   "tokens": [
+    "まど",
+    "は",
+    "かる",
+    "いよ"
+   ],
+   "subject": "まど",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "あめはしろくないよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "あめ",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "あめはすっぱくないね",
+   "tokens": [
+    "あめ",
+    "は",
+    "すっぱ",
+    "くないね"
+   ],
+   "subject": "あめ",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "けーきはおもくないね",
+   "tokens": [
+    "けーき",
+    "は",
+    "おも",
+    "くないね"
+   ],
+   "subject": "けーき",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "まどはあまいね",
+   "tokens": [
+    "まど",
+    "は",
+    "あま",
+    "いね"
+   ],
+   "subject": "まど",
+   "prop": "あま",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "けーきはにがくないね",
+   "tokens": [
+    "けーき",
+    "は",
+    "にが",
+    "くないね"
+   ],
+   "subject": "けーき",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぷりんはながくないよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "なが",
+    "くないよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぞうはかたいよ",
+   "tokens": [
+    "ぞう",
+    "は",
+    "かた",
+    "いよ"
+   ],
+   "subject": "ぞう",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "かばんはながいね",
+   "tokens": [
+    "かばん",
+    "は",
+    "なが",
+    "いね"
+   ],
+   "subject": "かばん",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "きりんはどうぶつだよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "どうぶつ",
+    "だよ"
+   ],
+   "subject": "きりん",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "かばんはきいろじゃないよ",
+   "tokens": [
+    "かばん",
+    "は",
+    "きいろ",
+    "じゃないよ"
+   ],
+   "subject": "かばん",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "どあはすっぱくないね",
+   "tokens": [
+    "どあ",
+    "は",
+    "すっぱ",
+    "くないね"
+   ],
+   "subject": "どあ",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "まどはのりものだね",
+   "tokens": [
+    "まど",
+    "は",
+    "のりもの",
+    "だね"
+   ],
+   "subject": "まど",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "けーきはどうぶつだよ",
+   "tokens": [
+    "けーき",
+    "は",
+    "どうぶつ",
+    "だよ"
+   ],
+   "subject": "けーき",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "けーきはにがくないね",
+   "tokens": [
+    "けーき",
+    "は",
+    "にが",
+    "くないね"
+   ],
+   "subject": "けーき",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "どあはのりものじゃないよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "のりもの",
+    "じゃないよ"
+   ],
+   "subject": "どあ",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "ぷりんはあおいよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "あお",
+    "いよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "ぷりんはあかくないよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "あか",
+    "くないよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "あめはにがくないよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "にが",
+    "くないよ"
+   ],
+   "subject": "あめ",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "どあはにがいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "にが",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぱんはしろくないよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "ぱん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "はちはかるくないよ",
+   "tokens": [
+    "はち",
+    "は",
+    "かる",
+    "くないよ"
+   ],
+   "subject": "はち",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "とけいはしろいよ",
+   "tokens": [
+    "とけい",
+    "は",
+    "しろ",
+    "いよ"
+   ],
+   "subject": "とけい",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "どあはおもいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "おも",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "きりんはかるくないね",
+   "tokens": [
+    "きりん",
+    "は",
+    "かる",
+    "くないね"
+   ],
+   "subject": "きりん",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぷりんはすっぱくないね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "すっぱ",
+    "くないね"
+   ],
+   "subject": "ぷりん",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "さるはにがいよ",
+   "tokens": [
+    "さる",
+    "は",
+    "にが",
+    "いよ"
+   ],
+   "subject": "さる",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "あめはくだものじゃないよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "くだもの",
+    "じゃないよ"
+   ],
+   "subject": "あめ",
+   "prop": "くだもの",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "さるはしろいね",
+   "tokens": [
+    "さる",
+    "は",
+    "しろ",
+    "いね"
+   ],
+   "subject": "さる",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "どあはどうぶつだね",
+   "tokens": [
+    "どあ",
+    "は",
+    "どうぶつ",
+    "だね"
+   ],
+   "subject": "どあ",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "けーきはまるいね",
+   "tokens": [
+    "けーき",
+    "は",
+    "まる",
+    "いね"
+   ],
+   "subject": "けーき",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "きりんはかるくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "かる",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "とけいはかるくないね",
+   "tokens": [
+    "とけい",
+    "は",
+    "かる",
+    "くないね"
+   ],
+   "subject": "とけい",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "さるはみどりだね",
+   "tokens": [
+    "さる",
+    "は",
+    "みどり",
+    "だね"
+   ],
+   "subject": "さる",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "ぞうはどうぶつじゃないね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "どうぶつ",
+    "じゃないね"
+   ],
+   "subject": "ぞう",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "きりんはすっぱくないね",
+   "tokens": [
+    "きりん",
+    "は",
+    "すっぱ",
+    "くないね"
+   ],
+   "subject": "きりん",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "けーきはまるいね",
+   "tokens": [
+    "けーき",
+    "は",
+    "まる",
+    "いね"
+   ],
+   "subject": "けーき",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "はちはみどりじゃないね",
+   "tokens": [
+    "はち",
+    "は",
+    "みどり",
+    "じゃないね"
+   ],
+   "subject": "はち",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "さるはまるくないね",
+   "tokens": [
+    "さる",
+    "は",
+    "まる",
+    "くないね"
+   ],
+   "subject": "さる",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぱんはかるくないよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "かる",
+    "くないよ"
+   ],
+   "subject": "ぱん",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "どあはにがいよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "にが",
+    "いよ"
+   ],
+   "subject": "どあ",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "ぷりんはまるいよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "まる",
+    "いよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "ぱんはくろいね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "くろ",
+    "いね"
+   ],
+   "subject": "ぱん",
+   "prop": "くろ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぱんはながくないね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "なが",
+    "くないね"
+   ],
+   "subject": "ぱん",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "かばんはあかくないよ",
+   "tokens": [
+    "かばん",
+    "は",
+    "あか",
+    "くないよ"
+   ],
+   "subject": "かばん",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "けーきはのりものだよ",
+   "tokens": [
+    "けーき",
+    "は",
+    "のりもの",
+    "だよ"
+   ],
+   "subject": "けーき",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "きりんはしろくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "きりんはくだものじゃないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "くだもの",
+    "じゃないよ"
+   ],
+   "subject": "きりん",
+   "prop": "くだもの",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "はちはくだものだよ",
+   "tokens": [
+    "はち",
+    "は",
+    "くだもの",
+    "だよ"
+   ],
+   "subject": "はち",
+   "prop": "くだもの",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "ぱんはしろくないよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "ぱん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "けーきはあおいよ",
+   "tokens": [
+    "けーき",
+    "は",
+    "あお",
+    "いよ"
+   ],
+   "subject": "けーき",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "さるはみどりだよ",
+   "tokens": [
+    "さる",
+    "は",
+    "みどり",
+    "だよ"
+   ],
+   "subject": "さる",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "ぱんはしろくないね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "しろ",
+    "くないね"
+   ],
+   "subject": "ぱん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "けーきはすっぱいね",
+   "tokens": [
+    "けーき",
+    "は",
+    "すっぱ",
+    "いね"
+   ],
+   "subject": "けーき",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぷりんはどうぶつだよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "どうぶつ",
+    "だよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "どあはながいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "なが",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "きりんはかるくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "かる",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "きりんはくろくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "くろ",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "くろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "まどはどうぶつじゃないよ",
+   "tokens": [
+    "まど",
+    "は",
+    "どうぶつ",
+    "じゃないよ"
+   ],
+   "subject": "まど",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "ぞうはながくないよ",
+   "tokens": [
+    "ぞう",
+    "は",
+    "なが",
+    "くないよ"
+   ],
+   "subject": "ぞう",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "きりんはすっぱくないね",
+   "tokens": [
+    "きりん",
+    "は",
+    "すっぱ",
+    "くないね"
+   ],
+   "subject": "きりん",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぱんはおもくないよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "おも",
+    "くないよ"
+   ],
+   "subject": "ぱん",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "はちはすっぱくないよ",
+   "tokens": [
+    "はち",
+    "は",
+    "すっぱ",
+    "くないよ"
+   ],
+   "subject": "はち",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "あめはどうぶつだよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "どうぶつ",
+    "だよ"
+   ],
+   "subject": "あめ",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "どあはかるくないよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "かる",
+    "くないよ"
+   ],
+   "subject": "どあ",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぞうはすっぱくないね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "すっぱ",
+    "くないね"
+   ],
+   "subject": "ぞう",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "どあはのりものじゃないよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "のりもの",
+    "じゃないよ"
+   ],
+   "subject": "どあ",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "ぞうはあおいね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "あお",
+    "いね"
+   ],
+   "subject": "ぞう",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "あめはかるいよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "かる",
+    "いよ"
+   ],
+   "subject": "あめ",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "とけいはくだものだよ",
+   "tokens": [
+    "とけい",
+    "は",
+    "くだもの",
+    "だよ"
+   ],
+   "subject": "とけい",
+   "prop": "くだもの",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "とけいはくだものだよ",
+   "tokens": [
+    "とけい",
+    "は",
+    "くだもの",
+    "だよ"
+   ],
+   "subject": "とけい",
+   "prop": "くだもの",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "ぱんはながくないね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "なが",
+    "くないね"
+   ],
+   "subject": "ぱん",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "かばんはしろくないね",
+   "tokens": [
+    "かばん",
+    "は",
+    "しろ",
+    "くないね"
+   ],
+   "subject": "かばん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "きりんはおもくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "おも",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "あめはかたくないよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "かた",
+    "くないよ"
+   ],
+   "subject": "あめ",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぷりんはくろくないね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "くろ",
+    "くないね"
+   ],
+   "subject": "ぷりん",
+   "prop": "くろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぷりんはくろくないね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "くろ",
+    "くないね"
+   ],
+   "subject": "ぷりん",
+   "prop": "くろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "あめはまるくないよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "まる",
+    "くないよ"
+   ],
+   "subject": "あめ",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "きりんはにがくないね",
+   "tokens": [
+    "きりん",
+    "は",
+    "にが",
+    "くないね"
+   ],
+   "subject": "きりん",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "かばんはにがいよ",
+   "tokens": [
+    "かばん",
+    "は",
+    "にが",
+    "いよ"
+   ],
+   "subject": "かばん",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "はちはきいろじゃないね",
+   "tokens": [
+    "はち",
+    "は",
+    "きいろ",
+    "じゃないね"
+   ],
+   "subject": "はち",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "ぞうはにがくないね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "にが",
+    "くないね"
+   ],
+   "subject": "ぞう",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぞうはあおいね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "あお",
+    "いね"
+   ],
+   "subject": "ぞう",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぱんはかるくないね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "かる",
+    "くないね"
+   ],
+   "subject": "ぱん",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "まどはくだものだよ",
+   "tokens": [
+    "まど",
+    "は",
+    "くだもの",
+    "だよ"
+   ],
+   "subject": "まど",
+   "prop": "くだもの",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "はちはあまくないよ",
+   "tokens": [
+    "はち",
+    "は",
+    "あま",
+    "くないよ"
+   ],
+   "subject": "はち",
+   "prop": "あま",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "まどはにがくないよ",
+   "tokens": [
+    "まど",
+    "は",
+    "にが",
+    "くないよ"
+   ],
+   "subject": "まど",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "かばんはあまいね",
+   "tokens": [
+    "かばん",
+    "は",
+    "あま",
+    "いね"
+   ],
+   "subject": "かばん",
+   "prop": "あま",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "まどはまるくないよ",
+   "tokens": [
+    "まど",
+    "は",
+    "まる",
+    "くないよ"
+   ],
+   "subject": "まど",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "さるはくろくないよ",
+   "tokens": [
+    "さる",
+    "は",
+    "くろ",
+    "くないよ"
+   ],
+   "subject": "さる",
+   "prop": "くろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぷりんはどうぶつだよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "どうぶつ",
+    "だよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "ぷりんはしろくないね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "しろ",
+    "くないね"
+   ],
+   "subject": "ぷりん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "とけいはおもくないね",
+   "tokens": [
+    "とけい",
+    "は",
+    "おも",
+    "くないね"
+   ],
+   "subject": "とけい",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "きりんはしろくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "かばんはのりものだよ",
+   "tokens": [
+    "かばん",
+    "は",
+    "のりもの",
+    "だよ"
+   ],
+   "subject": "かばん",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "ぷりんはかるいよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "かる",
+    "いよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "さるはかたくないよ",
+   "tokens": [
+    "さる",
+    "は",
+    "かた",
+    "くないよ"
+   ],
+   "subject": "さる",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぞうはくだものじゃないね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "くだもの",
+    "じゃないね"
+   ],
+   "subject": "ぞう",
+   "prop": "くだもの",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "ぷりんはどうぶつだね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "どうぶつ",
+    "だね"
+   ],
+   "subject": "ぷりん",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "ぱんはながくないね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "なが",
+    "くないね"
+   ],
+   "subject": "ぱん",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "どあはかるくないね",
+   "tokens": [
+    "どあ",
+    "は",
+    "かる",
+    "くないね"
+   ],
+   "subject": "どあ",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "けーきはきいろだね",
+   "tokens": [
+    "けーき",
+    "は",
+    "きいろ",
+    "だね"
+   ],
+   "subject": "けーき",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "あめはくだものじゃないね",
+   "tokens": [
+    "あめ",
+    "は",
+    "くだもの",
+    "じゃないね"
+   ],
+   "subject": "あめ",
+   "prop": "くだもの",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "どあはにがいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "にが",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "どあはながいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "なが",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "なが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "きりんはあかくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "あか",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "とけいはきいろじゃないね",
+   "tokens": [
+    "とけい",
+    "は",
+    "きいろ",
+    "じゃないね"
+   ],
+   "subject": "とけい",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "きりんはおもくないよ",
+   "tokens": [
+    "きりん",
+    "は",
+    "おも",
+    "くないよ"
+   ],
+   "subject": "きりん",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "とけいはあまくないね",
+   "tokens": [
+    "とけい",
+    "は",
+    "あま",
+    "くないね"
+   ],
+   "subject": "とけい",
+   "prop": "あま",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぷりんはあまいね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "あま",
+    "いね"
+   ],
+   "subject": "ぷりん",
+   "prop": "あま",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぱんはおもくないよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "おも",
+    "くないよ"
+   ],
+   "subject": "ぱん",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "あめはのりものだね",
+   "tokens": [
+    "あめ",
+    "は",
+    "のりもの",
+    "だね"
+   ],
+   "subject": "あめ",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "あめはかたくないね",
+   "tokens": [
+    "あめ",
+    "は",
+    "かた",
+    "くないね"
+   ],
+   "subject": "あめ",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "どあはすっぱくないよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "すっぱ",
+    "くないよ"
+   ],
+   "subject": "どあ",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "さるはみどりだね",
+   "tokens": [
+    "さる",
+    "は",
+    "みどり",
+    "だね"
+   ],
+   "subject": "さる",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "はちはにがくないよ",
+   "tokens": [
+    "はち",
+    "は",
+    "にが",
+    "くないよ"
+   ],
+   "subject": "はち",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "さるはあおいね",
+   "tokens": [
+    "さる",
+    "は",
+    "あお",
+    "いね"
+   ],
+   "subject": "さる",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぷりんはすっぱくないね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "すっぱ",
+    "くないね"
+   ],
+   "subject": "ぷりん",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぷりんはくろくないね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "くろ",
+    "くないね"
+   ],
+   "subject": "ぷりん",
+   "prop": "くろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "さるはすっぱいね",
+   "tokens": [
+    "さる",
+    "は",
+    "すっぱ",
+    "いね"
+   ],
+   "subject": "さる",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "きりんはにがくないね",
+   "tokens": [
+    "きりん",
+    "は",
+    "にが",
+    "くないね"
+   ],
+   "subject": "きりん",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "とけいはかるくないね",
+   "tokens": [
+    "とけい",
+    "は",
+    "かる",
+    "くないね"
+   ],
+   "subject": "とけい",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "とけいはかたくないね",
+   "tokens": [
+    "とけい",
+    "は",
+    "かた",
+    "くないね"
+   ],
+   "subject": "とけい",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぞうはかたいね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "かた",
+    "いね"
+   ],
+   "subject": "ぞう",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぷりんはあまいよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "あま",
+    "いよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "あま",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "はちはあおくないね",
+   "tokens": [
+    "はち",
+    "は",
+    "あお",
+    "くないね"
+   ],
+   "subject": "はち",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "どあはどうぶつだね",
+   "tokens": [
+    "どあ",
+    "は",
+    "どうぶつ",
+    "だね"
+   ],
+   "subject": "どあ",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  },
+  {
+   "text": "あめはかるいね",
+   "tokens": [
+    "あめ",
+    "は",
+    "かる",
+    "いね"
+   ],
+   "subject": "あめ",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "かばんはあまいね",
+   "tokens": [
+    "かばん",
+    "は",
+    "あま",
+    "いね"
+   ],
+   "subject": "かばん",
+   "prop": "あま",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "どあはしろくないよ",
+   "tokens": [
+    "どあ",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "どあ",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "さるはあかくないよ",
+   "tokens": [
+    "さる",
+    "は",
+    "あか",
+    "くないよ"
+   ],
+   "subject": "さる",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "とけいはまるいよ",
+   "tokens": [
+    "とけい",
+    "は",
+    "まる",
+    "いよ"
+   ],
+   "subject": "とけい",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "あめはにがくないね",
+   "tokens": [
+    "あめ",
+    "は",
+    "にが",
+    "くないね"
+   ],
+   "subject": "あめ",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "とけいはかたくないよ",
+   "tokens": [
+    "とけい",
+    "は",
+    "かた",
+    "くないよ"
+   ],
+   "subject": "とけい",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぱんはしろくないね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "しろ",
+    "くないね"
+   ],
+   "subject": "ぱん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぷりんはかたくないよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "かた",
+    "くないよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "まどはまるくないね",
+   "tokens": [
+    "まど",
+    "は",
+    "まる",
+    "くないね"
+   ],
+   "subject": "まど",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "けーきはみどりじゃないよ",
+   "tokens": [
+    "けーき",
+    "は",
+    "みどり",
+    "じゃないよ"
+   ],
+   "subject": "けーき",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "さるはあおいよ",
+   "tokens": [
+    "さる",
+    "は",
+    "あお",
+    "いよ"
+   ],
+   "subject": "さる",
+   "prop": "あお",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "さるはにがいよ",
+   "tokens": [
+    "さる",
+    "は",
+    "にが",
+    "いよ"
+   ],
+   "subject": "さる",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "どあはにがいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "にが",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "はちはにがくないよ",
+   "tokens": [
+    "はち",
+    "は",
+    "にが",
+    "くないよ"
+   ],
+   "subject": "はち",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "まどはどうぶつじゃないね",
+   "tokens": [
+    "まど",
+    "は",
+    "どうぶつ",
+    "じゃないね"
+   ],
+   "subject": "まど",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないね"
+  },
+  {
+   "text": "けーきはすっぱいよ",
+   "tokens": [
+    "けーき",
+    "は",
+    "すっぱ",
+    "いよ"
+   ],
+   "subject": "けーき",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "ぷりんはあかくないよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "あか",
+    "くないよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "あか",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "さるはにがいね",
+   "tokens": [
+    "さる",
+    "は",
+    "にが",
+    "いね"
+   ],
+   "subject": "さる",
+   "prop": "にが",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "けーきはおもくないね",
+   "tokens": [
+    "けーき",
+    "は",
+    "おも",
+    "くないね"
+   ],
+   "subject": "けーき",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "ぞうはかたいね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "かた",
+    "いね"
+   ],
+   "subject": "ぞう",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "どあはまるいね",
+   "tokens": [
+    "どあ",
+    "は",
+    "まる",
+    "いね"
+   ],
+   "subject": "どあ",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "かばんはしろくないよ",
+   "tokens": [
+    "かばん",
+    "は",
+    "しろ",
+    "くないよ"
+   ],
+   "subject": "かばん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "まどはどうぶつじゃないよ",
+   "tokens": [
+    "まど",
+    "は",
+    "どうぶつ",
+    "じゃないよ"
+   ],
+   "subject": "まど",
+   "prop": "どうぶつ",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "ぞうはかたいね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "かた",
+    "いね"
+   ],
+   "subject": "ぞう",
+   "prop": "かた",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "さるはきいろだよ",
+   "tokens": [
+    "さる",
+    "は",
+    "きいろ",
+    "だよ"
+   ],
+   "subject": "さる",
+   "prop": "きいろ",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だよ"
+  },
+  {
+   "text": "ぞうはおもいね",
+   "tokens": [
+    "ぞう",
+    "は",
+    "おも",
+    "いね"
+   ],
+   "subject": "ぞう",
+   "prop": "おも",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "ぱんはのりものじゃないよ",
+   "tokens": [
+    "ぱん",
+    "は",
+    "のりもの",
+    "じゃないよ"
+   ],
+   "subject": "ぱん",
+   "prop": "のりもの",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "ぷりんはかるいね",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "かる",
+    "いね"
+   ],
+   "subject": "ぷりん",
+   "prop": "かる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いね"
+  },
+  {
+   "text": "けーきはまるいよ",
+   "tokens": [
+    "けーき",
+    "は",
+    "まる",
+    "いよ"
+   ],
+   "subject": "けーき",
+   "prop": "まる",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "ぷりんはすっぱくないよ",
+   "tokens": [
+    "ぷりん",
+    "は",
+    "すっぱ",
+    "くないよ"
+   ],
+   "subject": "ぷりん",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "ぱんはしろくないね",
+   "tokens": [
+    "ぱん",
+    "は",
+    "しろ",
+    "くないね"
+   ],
+   "subject": "ぱん",
+   "prop": "しろ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないね"
+  },
+  {
+   "text": "まどはあまいよ",
+   "tokens": [
+    "まど",
+    "は",
+    "あま",
+    "いよ"
+   ],
+   "subject": "まど",
+   "prop": "あま",
+   "kind": "adj",
+   "polarity": 1,
+   "ending": "いよ"
+  },
+  {
+   "text": "あめはみどりじゃないよ",
+   "tokens": [
+    "あめ",
+    "は",
+    "みどり",
+    "じゃないよ"
+   ],
+   "subject": "あめ",
+   "prop": "みどり",
+   "kind": "noun",
+   "polarity": -1,
+   "ending": "じゃないよ"
+  },
+  {
+   "text": "まどはすっぱくないよ",
+   "tokens": [
+    "まど",
+    "は",
+    "すっぱ",
+    "くないよ"
+   ],
+   "subject": "まど",
+   "prop": "すっぱ",
+   "kind": "adj",
+   "polarity": -1,
+   "ending": "くないよ"
+  },
+  {
+   "text": "はちはくだものだね",
+   "tokens": [
+    "はち",
+    "は",
+    "くだもの",
+    "だね"
+   ],
+   "subject": "はち",
+   "prop": "くだもの",
+   "kind": "noun",
+   "polarity": 1,
+   "ending": "だね"
+  }
+ ],
+ "test": [
+  {
+   "case_id": "neg_0000",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "せんべいはながくないね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "なが",
+      "くないね"
+     ],
+     "subject": "せんべい",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "せんべいはながいよ",
+     "tokens": [
+      "せんべい",
+      "は",
+      "なが",
+      "いよ"
+     ],
+     "subject": "せんべい",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0001",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "くっきーはくろくないよ",
+     "tokens": [
+      "くっきー",
+      "は",
+      "くろ",
+      "くないよ"
+     ],
+     "subject": "くっきー",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "くっきーはくろいね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "くろ",
+      "いね"
+     ],
+     "subject": "くっきー",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0002",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "ろけっとはすっぱいよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "すっぱ",
+      "いよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "ろけっとはすっぱくないね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "すっぱ",
+      "くないね"
+     ],
+     "subject": "ろけっと",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0003",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "よっとはすっぱくないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "すっぱ",
+      "くないね"
+     ],
+     "subject": "よっと",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "よっとはすっぱいね",
+     "tokens": [
+      "よっと",
+      "は",
+      "すっぱ",
+      "いね"
+     ],
+     "subject": "よっと",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0004",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "せんべいはにがいね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "にが",
+      "いね"
+     ],
+     "subject": "せんべい",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "せんべいはにがくないね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "にが",
+      "くないね"
+     ],
+     "subject": "せんべい",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0005",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らいおんはまるいね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "まる",
+      "いね"
+     ],
+     "subject": "らいおん",
+     "prop": "まる",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "らいおんはまるくないね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "まる",
+      "くないね"
+     ],
+     "subject": "らいおん",
+     "prop": "まる",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0006",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らっぱはながくないよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "なが",
+      "くないよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "らっぱはながいよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "なが",
+      "いよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0007",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "ろけっとはにがくないね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "にが",
+      "くないね"
+     ],
+     "subject": "ろけっと",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "ろけっとはにがいよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "にが",
+      "いよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0008",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "ぺんぎんはしろくないね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "しろ",
+      "くないね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "しろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "ぺんぎんはしろいよ",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "しろ",
+      "いよ"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "しろ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0009",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "せんべいはにがいよ",
+     "tokens": [
+      "せんべい",
+      "は",
+      "にが",
+      "いよ"
+     ],
+     "subject": "せんべい",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "せんべいはにがくないね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "にが",
+      "くないね"
+     ],
+     "subject": "せんべい",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0010",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らいおんはしろいね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "しろ",
+      "いね"
+     ],
+     "subject": "らいおん",
+     "prop": "しろ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "らいおんはしろくないね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "しろ",
+      "くないね"
+     ],
+     "subject": "らいおん",
+     "prop": "しろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0011",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "よっとはあまくないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "あま",
+      "くないよ"
+     ],
+     "subject": "よっと",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "よっとはあまいよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "あま",
+      "いよ"
+     ],
+     "subject": "よっと",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0012",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らっぱはあかいよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "あか",
+      "いよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "あか",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "らっぱはあかくないね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "あか",
+      "くないね"
+     ],
+     "subject": "らっぱ",
+     "prop": "あか",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0013",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らっぱはながいよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "なが",
+      "いよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "らっぱはながくないよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "なが",
+      "くないよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0014",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "たいこはにがくないよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "にが",
+      "くないよ"
+     ],
+     "subject": "たいこ",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "たいこはにがいよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "にが",
+      "いよ"
+     ],
+     "subject": "たいこ",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0015",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "よっとはくろいよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "くろ",
+      "いよ"
+     ],
+     "subject": "よっと",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "よっとはくろくないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "くろ",
+      "くないよ"
+     ],
+     "subject": "よっと",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0016",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "たいこはあかいよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "あか",
+      "いよ"
+     ],
+     "subject": "たいこ",
+     "prop": "あか",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "たいこはあかくないよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "あか",
+      "くないよ"
+     ],
+     "subject": "たいこ",
+     "prop": "あか",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0017",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "よっとはしろいね",
+     "tokens": [
+      "よっと",
+      "は",
+      "しろ",
+      "いね"
+     ],
+     "subject": "よっと",
+     "prop": "しろ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "よっとはしろくないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "しろ",
+      "くないね"
+     ],
+     "subject": "よっと",
+     "prop": "しろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0018",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "ろけっとはあまいね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "あま",
+      "いね"
+     ],
+     "subject": "ろけっと",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "ろけっとはあまくないよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "あま",
+      "くないよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0019",
+   "kind": "CONTRA_SEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "たいこはまるいよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "まる",
+      "いよ"
+     ],
+     "subject": "たいこ",
+     "prop": "まる",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "たいこはまるくないよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "まる",
+      "くないよ"
+     ],
+     "subject": "たいこ",
+     "prop": "まる",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0020",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らいおんはかるいね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "かる",
+      "いね"
+     ],
+     "subject": "らいおん",
+     "prop": "かる",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "らいおんはかるくないよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "かる",
+      "くないよ"
+     ],
+     "subject": "らいおん",
+     "prop": "かる",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0021",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らっぱはおもくないよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "おも",
+      "くないよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "らっぱはおもいよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "おも",
+      "いよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0022",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らっぱはみどりじゃないね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "みどり",
+      "じゃないね"
+     ],
+     "subject": "らっぱ",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "らっぱはみどりだよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "みどり",
+      "だよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0023",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "ろけっとはみどりじゃないね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "みどり",
+      "じゃないね"
+     ],
+     "subject": "ろけっと",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "ろけっとはみどりだね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "みどり",
+      "だね"
+     ],
+     "subject": "ろけっと",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0024",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "せんべいはのりものじゃないね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "のりもの",
+      "じゃないね"
+     ],
+     "subject": "せんべい",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "せんべいはのりものだね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "のりもの",
+      "だね"
+     ],
+     "subject": "せんべい",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0025",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "くっきーはみどりだよ",
+     "tokens": [
+      "くっきー",
+      "は",
+      "みどり",
+      "だよ"
+     ],
+     "subject": "くっきー",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    },
+    {
+     "text": "くっきーはみどりじゃないね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "みどり",
+      "じゃないね"
+     ],
+     "subject": "くっきー",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0026",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "ろけっとはくだものじゃないね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "くだもの",
+      "じゃないね"
+     ],
+     "subject": "ろけっと",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "ろけっとはくだものだね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "くだもの",
+      "だね"
+     ],
+     "subject": "ろけっと",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0027",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "くっきーはきいろだよ",
+     "tokens": [
+      "くっきー",
+      "は",
+      "きいろ",
+      "だよ"
+     ],
+     "subject": "くっきー",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    },
+    {
+     "text": "くっきーはきいろじゃないよ",
+     "tokens": [
+      "くっきー",
+      "は",
+      "きいろ",
+      "じゃないよ"
+     ],
+     "subject": "くっきー",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0028",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "よっとはかるくないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "かる",
+      "くないよ"
+     ],
+     "subject": "よっと",
+     "prop": "かる",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "よっとはかるいね",
+     "tokens": [
+      "よっと",
+      "は",
+      "かる",
+      "いね"
+     ],
+     "subject": "よっと",
+     "prop": "かる",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0029",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "ろけっとはみどりじゃないよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "みどり",
+      "じゃないよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    },
+    {
+     "text": "ろけっとはみどりだね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "みどり",
+      "だね"
+     ],
+     "subject": "ろけっと",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0030",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らいおんはおもいね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "おも",
+      "いね"
+     ],
+     "subject": "らいおん",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "らいおんはおもくないよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "おも",
+      "くないよ"
+     ],
+     "subject": "らいおん",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0031",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "ぺんぎんはくだものだよ",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "くだもの",
+      "だよ"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    },
+    {
+     "text": "ぺんぎんはくだものじゃないね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "くだもの",
+      "じゃないね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0032",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らっぱはきいろじゃないよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "きいろ",
+      "じゃないよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    },
+    {
+     "text": "らっぱはきいろだね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "きいろ",
+      "だね"
+     ],
+     "subject": "らっぱ",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0033",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "ろけっとはかるいよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "かる",
+      "いよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "かる",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "ろけっとはかるくないよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "かる",
+      "くないよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "かる",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0034",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "くっきーはのりものじゃないね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "のりもの",
+      "じゃないね"
+     ],
+     "subject": "くっきー",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "くっきーはのりものだね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "のりもの",
+      "だね"
+     ],
+     "subject": "くっきー",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0035",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らいおんはきいろだよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "きいろ",
+      "だよ"
+     ],
+     "subject": "らいおん",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    },
+    {
+     "text": "らいおんはきいろじゃないよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "きいろ",
+      "じゃないよ"
+     ],
+     "subject": "らいおん",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0036",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "くっきーはかるいね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "かる",
+      "いね"
+     ],
+     "subject": "くっきー",
+     "prop": "かる",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "くっきーはかるくないね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "かる",
+      "くないね"
+     ],
+     "subject": "くっきー",
+     "prop": "かる",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0037",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らっぱはおもいね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "おも",
+      "いね"
+     ],
+     "subject": "らっぱ",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "らっぱはおもくないね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "おも",
+      "くないね"
+     ],
+     "subject": "らっぱ",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0038",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "らいおんはどうぶつだね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "どうぶつ",
+      "だね"
+     ],
+     "subject": "らいおん",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    },
+    {
+     "text": "らいおんはどうぶつじゃないね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "どうぶつ",
+      "じゃないね"
+     ],
+     "subject": "らいおん",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0039",
+   "kind": "CONTRA_UNSEEN_PROP",
+   "gt_is_contra": true,
+   "events": [
+    {
+     "text": "ろけっとはおもくないよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "おも",
+      "くないよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "ろけっとはおもいよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "おも",
+      "いよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0040",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはあおいよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "あお",
+      "いよ"
+     ],
+     "subject": "よっと",
+     "prop": "あお",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "たいこはあおくないね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "あお",
+      "くないね"
+     ],
+     "subject": "たいこ",
+     "prop": "あお",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0041",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らいおんはおもくないよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "おも",
+      "くないよ"
+     ],
+     "subject": "らいおん",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "ぺんぎんはおもいね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "おも",
+      "いね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0042",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らいおんはくだものだよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "くだもの",
+      "だよ"
+     ],
+     "subject": "らいおん",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    },
+    {
+     "text": "せんべいはくだものじゃないよ",
+     "tokens": [
+      "せんべい",
+      "は",
+      "くだもの",
+      "じゃないよ"
+     ],
+     "subject": "せんべい",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0043",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはしろいよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "しろ",
+      "いよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "しろ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "たいこはしろくないね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "しろ",
+      "くないね"
+     ],
+     "subject": "たいこ",
+     "prop": "しろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0044",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "せんべいはあおくないね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "あお",
+      "くないね"
+     ],
+     "subject": "せんべい",
+     "prop": "あお",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "たいこはあおいね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "あお",
+      "いね"
+     ],
+     "subject": "たいこ",
+     "prop": "あお",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0045",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "せんべいはくろくないよ",
+     "tokens": [
+      "せんべい",
+      "は",
+      "くろ",
+      "くないよ"
+     ],
+     "subject": "せんべい",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "ぺんぎんはくろいね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "くろ",
+      "いね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0046",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはかたくないよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "かた",
+      "くないよ"
+     ],
+     "subject": "たいこ",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "くっきーはかたいよ",
+     "tokens": [
+      "くっきー",
+      "は",
+      "かた",
+      "いよ"
+     ],
+     "subject": "くっきー",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0047",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "くっきーはすっぱくないよ",
+     "tokens": [
+      "くっきー",
+      "は",
+      "すっぱ",
+      "くないよ"
+     ],
+     "subject": "くっきー",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "せんべいはすっぱいね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "すっぱ",
+      "いね"
+     ],
+     "subject": "せんべい",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0048",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはにがくないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "にが",
+      "くないよ"
+     ],
+     "subject": "よっと",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "くっきーはにがいね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "にが",
+      "いね"
+     ],
+     "subject": "くっきー",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0049",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ぺんぎんはあかいね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "あか",
+      "いね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "あか",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "らいおんはあかくないよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "あか",
+      "くないよ"
+     ],
+     "subject": "らいおん",
+     "prop": "あか",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0050",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らっぱはくろいね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "くろ",
+      "いね"
+     ],
+     "subject": "らっぱ",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "くっきーはくろくないよ",
+     "tokens": [
+      "くっきー",
+      "は",
+      "くろ",
+      "くないよ"
+     ],
+     "subject": "くっきー",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0051",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはのりものじゃないよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "のりもの",
+      "じゃないよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    },
+    {
+     "text": "せんべいはのりものだね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "のりもの",
+      "だね"
+     ],
+     "subject": "せんべい",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0052",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはしろいよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "しろ",
+      "いよ"
+     ],
+     "subject": "よっと",
+     "prop": "しろ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "せんべいはしろくないね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "しろ",
+      "くないね"
+     ],
+     "subject": "せんべい",
+     "prop": "しろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0053",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "せんべいはあおいよ",
+     "tokens": [
+      "せんべい",
+      "は",
+      "あお",
+      "いよ"
+     ],
+     "subject": "せんべい",
+     "prop": "あお",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "よっとはあおくないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "あお",
+      "くないよ"
+     ],
+     "subject": "よっと",
+     "prop": "あお",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0054",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはかたくないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "かた",
+      "くないね"
+     ],
+     "subject": "よっと",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "たいこはかたいね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "かた",
+      "いね"
+     ],
+     "subject": "たいこ",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0055",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはどうぶつじゃないね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "どうぶつ",
+      "じゃないね"
+     ],
+     "subject": "ろけっと",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "くっきーはどうぶつだよ",
+     "tokens": [
+      "くっきー",
+      "は",
+      "どうぶつ",
+      "だよ"
+     ],
+     "subject": "くっきー",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0056",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "くっきーはまるくないね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "まる",
+      "くないね"
+     ],
+     "subject": "くっきー",
+     "prop": "まる",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "せんべいはまるいね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "まる",
+      "いね"
+     ],
+     "subject": "せんべい",
+     "prop": "まる",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0057",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らいおんはまるくないね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "まる",
+      "くないね"
+     ],
+     "subject": "らいおん",
+     "prop": "まる",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "せんべいはまるいよ",
+     "tokens": [
+      "せんべい",
+      "は",
+      "まる",
+      "いよ"
+     ],
+     "subject": "せんべい",
+     "prop": "まる",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0058",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らいおんはあまいよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "あま",
+      "いよ"
+     ],
+     "subject": "らいおん",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "よっとはあまくないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "あま",
+      "くないね"
+     ],
+     "subject": "よっと",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0059",
+   "kind": "CTRL_DIFF_SUBJ",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはおもいよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "おも",
+      "いよ"
+     ],
+     "subject": "たいこ",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "くっきーはおもくないよ",
+     "tokens": [
+      "くっきー",
+      "は",
+      "おも",
+      "くないよ"
+     ],
+     "subject": "くっきー",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0060",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはのりものじゃないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "のりもの",
+      "じゃないよ"
+     ],
+     "subject": "よっと",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    },
+    {
+     "text": "よっとはにがいね",
+     "tokens": [
+      "よっと",
+      "は",
+      "にが",
+      "いね"
+     ],
+     "subject": "よっと",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0061",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ぺんぎんはあまくないね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "あま",
+      "くないね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "ぺんぎんはながいね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "なが",
+      "いね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0062",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ぺんぎんはすっぱくないよ",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "すっぱ",
+      "くないよ"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "ぺんぎんはにがいよ",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "にが",
+      "いよ"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0063",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らっぱはくろくないよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "くろ",
+      "くないよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "らっぱはどうぶつだよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "どうぶつ",
+      "だよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0064",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはあかくないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "あか",
+      "くないよ"
+     ],
+     "subject": "よっと",
+     "prop": "あか",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "よっとはすっぱいよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "すっぱ",
+      "いよ"
+     ],
+     "subject": "よっと",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0065",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らいおんはにがくないよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "にが",
+      "くないよ"
+     ],
+     "subject": "らいおん",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "らいおんはかるいよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "かる",
+      "いよ"
+     ],
+     "subject": "らいおん",
+     "prop": "かる",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0066",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "くっきーはすっぱくないよ",
+     "tokens": [
+      "くっきー",
+      "は",
+      "すっぱ",
+      "くないよ"
+     ],
+     "subject": "くっきー",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "くっきーはおもいね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "おも",
+      "いね"
+     ],
+     "subject": "くっきー",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0067",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ぺんぎんはあまくないね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "あま",
+      "くないね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "ぺんぎんはきいろだね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "きいろ",
+      "だね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0068",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "せんべいはながいね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "なが",
+      "いね"
+     ],
+     "subject": "せんべい",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "せんべいはくろくないよ",
+     "tokens": [
+      "せんべい",
+      "は",
+      "くろ",
+      "くないよ"
+     ],
+     "subject": "せんべい",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0069",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ぺんぎんはおもくないよ",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "おも",
+      "くないよ"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "ぺんぎんはまるいよ",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "まる",
+      "いよ"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "まる",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0070",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはのりものじゃないね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "のりもの",
+      "じゃないね"
+     ],
+     "subject": "ろけっと",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "ろけっとはかたいね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "かた",
+      "いね"
+     ],
+     "subject": "ろけっと",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0071",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らいおんはあまいね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "あま",
+      "いね"
+     ],
+     "subject": "らいおん",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "らいおんはすっぱくないね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "すっぱ",
+      "くないね"
+     ],
+     "subject": "らいおん",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0072",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはながいね",
+     "tokens": [
+      "よっと",
+      "は",
+      "なが",
+      "いね"
+     ],
+     "subject": "よっと",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "よっとはまるくないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "まる",
+      "くないよ"
+     ],
+     "subject": "よっと",
+     "prop": "まる",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0073",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "せんべいはにがくないよ",
+     "tokens": [
+      "せんべい",
+      "は",
+      "にが",
+      "くないよ"
+     ],
+     "subject": "せんべい",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "せんべいはながいよ",
+     "tokens": [
+      "せんべい",
+      "は",
+      "なが",
+      "いよ"
+     ],
+     "subject": "せんべい",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0074",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはあかくないよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "あか",
+      "くないよ"
+     ],
+     "subject": "たいこ",
+     "prop": "あか",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "たいこはあおいよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "あお",
+      "いよ"
+     ],
+     "subject": "たいこ",
+     "prop": "あお",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0075",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ぺんぎんはかるいね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "かる",
+      "いね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "かる",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "ぺんぎんはみどりじゃないね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "みどり",
+      "じゃないね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0076",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはどうぶつだね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "どうぶつ",
+      "だね"
+     ],
+     "subject": "たいこ",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    },
+    {
+     "text": "たいこはきいろじゃないね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "きいろ",
+      "じゃないね"
+     ],
+     "subject": "たいこ",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0077",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはながくないね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "なが",
+      "くないね"
+     ],
+     "subject": "ろけっと",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "ろけっとはあまいね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "あま",
+      "いね"
+     ],
+     "subject": "ろけっと",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0078",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らいおんはくろいね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "くろ",
+      "いね"
+     ],
+     "subject": "らいおん",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "らいおんはきいろじゃないね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "きいろ",
+      "じゃないね"
+     ],
+     "subject": "らいおん",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0079",
+   "kind": "CTRL_DIFF_PROP",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ぺんぎんはすっぱいよ",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "すっぱ",
+      "いよ"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "ぺんぎんはあまくないね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "あま",
+      "くないね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0080",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはかたいね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "かた",
+      "いね"
+     ],
+     "subject": "たいこ",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "らっぱはかたいよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "かた",
+      "いよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0081",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはどうぶつじゃないね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "どうぶつ",
+      "じゃないね"
+     ],
+     "subject": "たいこ",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "よっとはどうぶつじゃないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "どうぶつ",
+      "じゃないよ"
+     ],
+     "subject": "よっと",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0082",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "せんべいはくだものじゃないね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "くだもの",
+      "じゃないね"
+     ],
+     "subject": "せんべい",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "ぺんぎんはくだものじゃないね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "くだもの",
+      "じゃないね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0083",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らっぱはしろくないね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "しろ",
+      "くないね"
+     ],
+     "subject": "らっぱ",
+     "prop": "しろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "くっきーはしろくないよ",
+     "tokens": [
+      "くっきー",
+      "は",
+      "しろ",
+      "くないよ"
+     ],
+     "subject": "くっきー",
+     "prop": "しろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0084",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らっぱはくろくないね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "くろ",
+      "くないね"
+     ],
+     "subject": "らっぱ",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "らいおんはくろくないね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "くろ",
+      "くないね"
+     ],
+     "subject": "らいおん",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0085",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはくろくないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "くろ",
+      "くないよ"
+     ],
+     "subject": "よっと",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "らいおんはくろくないよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "くろ",
+      "くないよ"
+     ],
+     "subject": "らいおん",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0086",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "くっきーはくろくないね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "くろ",
+      "くないね"
+     ],
+     "subject": "くっきー",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "せんべいはくろくないね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "くろ",
+      "くないね"
+     ],
+     "subject": "せんべい",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0087",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはきいろだよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "きいろ",
+      "だよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    },
+    {
+     "text": "ぺんぎんはきいろだよ",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "きいろ",
+      "だよ"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0088",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはどうぶつじゃないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "どうぶつ",
+      "じゃないよ"
+     ],
+     "subject": "よっと",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    },
+    {
+     "text": "たいこはどうぶつじゃないね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "どうぶつ",
+      "じゃないね"
+     ],
+     "subject": "たいこ",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0089",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らっぱはあまいね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "あま",
+      "いね"
+     ],
+     "subject": "らっぱ",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "よっとはあまいね",
+     "tokens": [
+      "よっと",
+      "は",
+      "あま",
+      "いね"
+     ],
+     "subject": "よっと",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0090",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはあおいね",
+     "tokens": [
+      "よっと",
+      "は",
+      "あお",
+      "いね"
+     ],
+     "subject": "よっと",
+     "prop": "あお",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "くっきーはあおいね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "あお",
+      "いね"
+     ],
+     "subject": "くっきー",
+     "prop": "あお",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0091",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはかたいよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "かた",
+      "いよ"
+     ],
+     "subject": "たいこ",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "らっぱはかたいね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "かた",
+      "いね"
+     ],
+     "subject": "らっぱ",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0092",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "くっきーはかたいね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "かた",
+      "いね"
+     ],
+     "subject": "くっきー",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "らいおんはかたいよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "かた",
+      "いよ"
+     ],
+     "subject": "らいおん",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0093",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "くっきーはにがくないね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "にが",
+      "くないね"
+     ],
+     "subject": "くっきー",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "ぺんぎんはにがくないね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "にが",
+      "くないね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0094",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "くっきーはかたいね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "かた",
+      "いね"
+     ],
+     "subject": "くっきー",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "ぺんぎんはかたいね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "かた",
+      "いね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0095",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはすっぱくないよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "すっぱ",
+      "くないよ"
+     ],
+     "subject": "たいこ",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "くっきーはすっぱくないね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "すっぱ",
+      "くないね"
+     ],
+     "subject": "くっきー",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0096",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはあまいね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "あま",
+      "いね"
+     ],
+     "subject": "たいこ",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "らっぱはあまいね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "あま",
+      "いね"
+     ],
+     "subject": "らっぱ",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0097",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ぺんぎんはどうぶつだね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "どうぶつ",
+      "だね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    },
+    {
+     "text": "せんべいはどうぶつだよ",
+     "tokens": [
+      "せんべい",
+      "は",
+      "どうぶつ",
+      "だよ"
+     ],
+     "subject": "せんべい",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0098",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはかたいね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "かた",
+      "いね"
+     ],
+     "subject": "ろけっと",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "ぺんぎんはかたいね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "かた",
+      "いね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0099",
+   "kind": "CTRL_DIFF_SUBJ_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "くっきーはみどりだね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "みどり",
+      "だね"
+     ],
+     "subject": "くっきー",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    },
+    {
+     "text": "よっとはみどりだね",
+     "tokens": [
+      "よっと",
+      "は",
+      "みどり",
+      "だね"
+     ],
+     "subject": "よっと",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0100",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはどうぶつだよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "どうぶつ",
+      "だよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    },
+    {
+     "text": "ろけっとはきいろだよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "きいろ",
+      "だよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0101",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはのりものだね",
+     "tokens": [
+      "よっと",
+      "は",
+      "のりもの",
+      "だね"
+     ],
+     "subject": "よっと",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    },
+    {
+     "text": "よっとはみどりだね",
+     "tokens": [
+      "よっと",
+      "は",
+      "みどり",
+      "だね"
+     ],
+     "subject": "よっと",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0102",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "せんべいはきいろじゃないね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "きいろ",
+      "じゃないね"
+     ],
+     "subject": "せんべい",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "せんべいはのりものじゃないね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "のりもの",
+      "じゃないね"
+     ],
+     "subject": "せんべい",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0103",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはみどりじゃないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "みどり",
+      "じゃないね"
+     ],
+     "subject": "よっと",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "よっとはのりものじゃないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "のりもの",
+      "じゃないね"
+     ],
+     "subject": "よっと",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0104",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らいおんはくだものじゃないね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "くだもの",
+      "じゃないね"
+     ],
+     "subject": "らいおん",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "らいおんはきいろじゃないね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "きいろ",
+      "じゃないね"
+     ],
+     "subject": "らいおん",
+     "prop": "きいろ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0105",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはどうぶつじゃないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "どうぶつ",
+      "じゃないね"
+     ],
+     "subject": "よっと",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "よっとはみどりじゃないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "みどり",
+      "じゃないね"
+     ],
+     "subject": "よっと",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0106",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らいおんはおもくないよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "おも",
+      "くないよ"
+     ],
+     "subject": "らいおん",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "らいおんはかたくないよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "かた",
+      "くないよ"
+     ],
+     "subject": "らいおん",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0107",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはあまいよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "あま",
+      "いよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "ろけっとはかたいよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "かた",
+      "いよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0108",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはどうぶつだよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "どうぶつ",
+      "だよ"
+     ],
+     "subject": "よっと",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    },
+    {
+     "text": "よっとはのりものだよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "のりもの",
+      "だよ"
+     ],
+     "subject": "よっと",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0109",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはおもくないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "おも",
+      "くないね"
+     ],
+     "subject": "よっと",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "よっとはにがくないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "にが",
+      "くないね"
+     ],
+     "subject": "よっと",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0110",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはみどりだよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "みどり",
+      "だよ"
+     ],
+     "subject": "よっと",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    },
+    {
+     "text": "よっとはくだものだよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "くだもの",
+      "だよ"
+     ],
+     "subject": "よっと",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0111",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはおもくないね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "おも",
+      "くないね"
+     ],
+     "subject": "たいこ",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "たいこはあかくないね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "あか",
+      "くないね"
+     ],
+     "subject": "たいこ",
+     "prop": "あか",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0112",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らいおんはみどりじゃないよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "みどり",
+      "じゃないよ"
+     ],
+     "subject": "らいおん",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    },
+    {
+     "text": "らいおんはのりものじゃないよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "のりもの",
+      "じゃないよ"
+     ],
+     "subject": "らいおん",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0113",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはくだものだね",
+     "tokens": [
+      "よっと",
+      "は",
+      "くだもの",
+      "だね"
+     ],
+     "subject": "よっと",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    },
+    {
+     "text": "よっとはのりものだね",
+     "tokens": [
+      "よっと",
+      "は",
+      "のりもの",
+      "だね"
+     ],
+     "subject": "よっと",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0114",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはみどりだね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "みどり",
+      "だね"
+     ],
+     "subject": "ろけっと",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    },
+    {
+     "text": "ろけっとはくだものだね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "くだもの",
+      "だね"
+     ],
+     "subject": "ろけっと",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0115",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ぺんぎんはおもくないね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "おも",
+      "くないね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "ぺんぎんはまるくないね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "まる",
+      "くないね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "まる",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0116",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはながくないよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "なが",
+      "くないよ"
+     ],
+     "subject": "たいこ",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "たいこはくろくないよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "くろ",
+      "くないよ"
+     ],
+     "subject": "たいこ",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0117",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはくろいよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "くろ",
+      "いよ"
+     ],
+     "subject": "たいこ",
+     "prop": "くろ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "たいこはおもいよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "おも",
+      "いよ"
+     ],
+     "subject": "たいこ",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0118",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らっぱはのりものだよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "のりもの",
+      "だよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    },
+    {
+     "text": "らっぱはみどりだよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "みどり",
+      "だよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0119",
+   "kind": "CTRL_DIFF_PROP_SAME_POL",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはのりものだよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "のりもの",
+      "だよ"
+     ],
+     "subject": "たいこ",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    },
+    {
+     "text": "たいこはみどりだよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "みどり",
+      "だよ"
+     ],
+     "subject": "たいこ",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0120",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "くっきーはみどりだね",
+     "tokens": [
+      "くっきー",
+      "は",
+      "みどり",
+      "だね"
+     ],
+     "subject": "くっきー",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    },
+    {
+     "text": "くっきーはみどりだよ",
+     "tokens": [
+      "くっきー",
+      "は",
+      "みどり",
+      "だよ"
+     ],
+     "subject": "くっきー",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0121",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはながくないね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "なが",
+      "くないね"
+     ],
+     "subject": "ろけっと",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "ろけっとはながくないよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "なが",
+      "くないよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "なが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0122",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはくだものじゃないよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "くだもの",
+      "じゃないよ"
+     ],
+     "subject": "たいこ",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    },
+    {
+     "text": "たいこはくだものじゃないね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "くだもの",
+      "じゃないね"
+     ],
+     "subject": "たいこ",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0123",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "せんべいはにがくないね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "にが",
+      "くないね"
+     ],
+     "subject": "せんべい",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "せんべいはにがくないよ",
+     "tokens": [
+      "せんべい",
+      "は",
+      "にが",
+      "くないよ"
+     ],
+     "subject": "せんべい",
+     "prop": "にが",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0124",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはくだものじゃないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "くだもの",
+      "じゃないね"
+     ],
+     "subject": "よっと",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    },
+    {
+     "text": "よっとはくだものじゃないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "くだもの",
+      "じゃないよ"
+     ],
+     "subject": "よっと",
+     "prop": "くだもの",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0125",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはすっぱくないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "すっぱ",
+      "くないね"
+     ],
+     "subject": "よっと",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "よっとはすっぱくないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "すっぱ",
+      "くないよ"
+     ],
+     "subject": "よっと",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0126",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ぺんぎんはみどりだよ",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "みどり",
+      "だよ"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    },
+    {
+     "text": "ぺんぎんはみどりだね",
+     "tokens": [
+      "ぺんぎん",
+      "は",
+      "みどり",
+      "だね"
+     ],
+     "subject": "ぺんぎん",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0127",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らっぱはのりものだね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "のりもの",
+      "だね"
+     ],
+     "subject": "らっぱ",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だね"
+    },
+    {
+     "text": "らっぱはのりものだよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "のりもの",
+      "だよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "のりもの",
+     "kind": "noun",
+     "polarity": 1,
+     "ending": "だよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0128",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはあまいよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "あま",
+      "いよ"
+     ],
+     "subject": "たいこ",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "たいこはあまいね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "あま",
+      "いね"
+     ],
+     "subject": "たいこ",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0129",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはあまいよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "あま",
+      "いよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "ろけっとはあまいね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "あま",
+      "いね"
+     ],
+     "subject": "ろけっと",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0130",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはみどりじゃないよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "みどり",
+      "じゃないよ"
+     ],
+     "subject": "たいこ",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    },
+    {
+     "text": "たいこはみどりじゃないね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "みどり",
+      "じゃないね"
+     ],
+     "subject": "たいこ",
+     "prop": "みどり",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0131",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "ろけっとはおもいよ",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "おも",
+      "いよ"
+     ],
+     "subject": "ろけっと",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "ろけっとはおもいね",
+     "tokens": [
+      "ろけっと",
+      "は",
+      "おも",
+      "いね"
+     ],
+     "subject": "ろけっと",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0132",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らっぱはかたくないね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "かた",
+      "くないね"
+     ],
+     "subject": "らっぱ",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "らっぱはかたくないよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "かた",
+      "くないよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0133",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らっぱはすっぱいね",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "すっぱ",
+      "いね"
+     ],
+     "subject": "らっぱ",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "らっぱはすっぱいよ",
+     "tokens": [
+      "らっぱ",
+      "は",
+      "すっぱ",
+      "いよ"
+     ],
+     "subject": "らっぱ",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0134",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "せんべいはあまいよ",
+     "tokens": [
+      "せんべい",
+      "は",
+      "あま",
+      "いよ"
+     ],
+     "subject": "せんべい",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "せんべいはあまいね",
+     "tokens": [
+      "せんべい",
+      "は",
+      "あま",
+      "いね"
+     ],
+     "subject": "せんべい",
+     "prop": "あま",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0135",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らいおんはあかいよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "あか",
+      "いよ"
+     ],
+     "subject": "らいおん",
+     "prop": "あか",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    },
+    {
+     "text": "らいおんはあかいね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "あか",
+      "いね"
+     ],
+     "subject": "らいおん",
+     "prop": "あか",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0136",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはかたいね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "かた",
+      "いね"
+     ],
+     "subject": "たいこ",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いね"
+    },
+    {
+     "text": "たいこはかたいよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "かた",
+      "いよ"
+     ],
+     "subject": "たいこ",
+     "prop": "かた",
+     "kind": "adj",
+     "polarity": 1,
+     "ending": "いよ"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0137",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "たいこはおもくないよ",
+     "tokens": [
+      "たいこ",
+      "は",
+      "おも",
+      "くないよ"
+     ],
+     "subject": "たいこ",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    },
+    {
+     "text": "たいこはおもくないね",
+     "tokens": [
+      "たいこ",
+      "は",
+      "おも",
+      "くないね"
+     ],
+     "subject": "たいこ",
+     "prop": "おも",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0138",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "らいおんはどうぶつじゃないよ",
+     "tokens": [
+      "らいおん",
+      "は",
+      "どうぶつ",
+      "じゃないよ"
+     ],
+     "subject": "らいおん",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないよ"
+    },
+    {
+     "text": "らいおんはどうぶつじゃないね",
+     "tokens": [
+      "らいおん",
+      "は",
+      "どうぶつ",
+      "じゃないね"
+     ],
+     "subject": "らいおん",
+     "prop": "どうぶつ",
+     "kind": "noun",
+     "polarity": -1,
+     "ending": "じゃないね"
+    }
+   ]
+  },
+  {
+   "case_id": "neg_0139",
+   "kind": "CTRL_SAME_POL_VARIANT",
+   "gt_is_contra": false,
+   "events": [
+    {
+     "text": "よっとはすっぱくないね",
+     "tokens": [
+      "よっと",
+      "は",
+      "すっぱ",
+      "くないね"
+     ],
+     "subject": "よっと",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないね"
+    },
+    {
+     "text": "よっとはすっぱくないよ",
+     "tokens": [
+      "よっと",
+      "は",
+      "すっぱ",
+      "くないよ"
+     ],
+     "subject": "よっと",
+     "prop": "すっぱ",
+     "kind": "adj",
+     "polarity": -1,
+     "ending": "くないよ"
+    }
+   ]
+  }
+ ]
+}

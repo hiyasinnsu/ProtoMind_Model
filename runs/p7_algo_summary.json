@@ -1,0 +1,234 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "elapsed_s": 3100.1,
+  "peak_vram_gb_max": 0.992,
+  "total_truncation_count": 0,
+  "per_seed": [
+    {
+      "seed": 42,
+      "peak_vram_gb": 0.991,
+      "p6_macros_discovered": 8,
+      "off": {
+        "branch_id": 0.13958333333333334,
+        "branch_comp_ood": 0.15208333333333332,
+        "loop_id": 0.24791666666666667,
+        "loop_extrap_ood": 0.17083333333333334,
+        "plan_horizon_6_8": 0.09166666666666666
+      },
+      "on": {
+        "branch_id": 0.925,
+        "branch_comp_ood": 0.8291666666666667,
+        "loop_id": 1.0,
+        "loop_extrap_ood": 0.98125,
+        "cycle_escape_rate": 1.0,
+        "plan_horizon_6_8": 0.9750000238418579,
+        "plan_macro_sub": 0.98333340883255,
+        "plan_general_sub": 0.9666666984558105,
+        "plan_wp_calls": 1036,
+        "plan_wp_graphs": 103808,
+        "contra_reject": 1.0,
+        "contra_branch": 1.0,
+        "contra_loop": 1.0,
+        "contra_plan": 1.0,
+        "lang_ctrl_flow": 0.9,
+        "ctrl_id": 0.9666666666666667,
+        "ctrl_ood_phrasing": 0.9833333333333333,
+        "ctrl_greek_alias": 0.7875,
+        "swap_both": 0.95,
+        "redef_override": 0.975,
+        "no_body": 0.0,
+        "truncation_count": 0
+      }
+    },
+    {
+      "seed": 43,
+      "peak_vram_gb": 0.992,
+      "p6_macros_discovered": 8,
+      "off": {
+        "branch_id": 0.11458333333333333,
+        "branch_comp_ood": 0.08541666666666667,
+        "loop_id": 0.26666666666666666,
+        "loop_extrap_ood": 0.11458333333333333,
+        "plan_horizon_6_8": 0.09166666666666666
+      },
+      "on": {
+        "branch_id": 0.9270833333333334,
+        "branch_comp_ood": 0.81875,
+        "loop_id": 0.9645833333333333,
+        "loop_extrap_ood": 0.96875,
+        "cycle_escape_rate": 1.0,
+        "plan_horizon_6_8": 0.9750000238418579,
+        "plan_macro_sub": 0.9666666984558105,
+        "plan_general_sub": 0.98333340883255,
+        "plan_wp_calls": 1034,
+        "plan_wp_graphs": 103552,
+        "contra_reject": 1.0,
+        "contra_branch": 1.0,
+        "contra_loop": 1.0,
+        "contra_plan": 1.0,
+        "lang_ctrl_flow": 0.935,
+        "ctrl_id": 0.9833333333333333,
+        "ctrl_ood_phrasing": 0.95,
+        "ctrl_greek_alias": 0.8875,
+        "swap_both": 0.9,
+        "redef_override": 1.0,
+        "no_body": 0.0,
+        "truncation_count": 0
+      }
+    },
+    {
+      "seed": 44,
+      "peak_vram_gb": 0.991,
+      "p6_macros_discovered": 8,
+      "off": {
+        "branch_id": 0.12083333333333333,
+        "branch_comp_ood": 0.13541666666666666,
+        "loop_id": 0.25416666666666665,
+        "loop_extrap_ood": 0.17083333333333334,
+        "plan_horizon_6_8": 0.06666666666666667
+      },
+      "on": {
+        "branch_id": 0.95625,
+        "branch_comp_ood": 0.85625,
+        "loop_id": 1.0,
+        "loop_extrap_ood": 0.99375,
+        "cycle_escape_rate": 1.0,
+        "plan_horizon_6_8": 0.9666666984558105,
+        "plan_macro_sub": 0.9500000476837158,
+        "plan_general_sub": 0.98333340883255,
+        "plan_wp_calls": 1044,
+        "plan_wp_graphs": 104832,
+        "contra_reject": 1.0,
+        "contra_branch": 1.0,
+        "contra_loop": 1.0,
+        "contra_plan": 1.0,
+        "lang_ctrl_flow": 0.97,
+        "ctrl_id": 1.0,
+        "ctrl_ood_phrasing": 1.0,
+        "ctrl_greek_alias": 0.925,
+        "swap_both": 0.975,
+        "redef_override": 1.0,
+        "no_body": 0.0,
+        "truncation_count": 0
+      }
+    }
+  ],
+  "mean_std": {
+    "off": {
+      "branch_id": {
+        "mean": 0.125,
+        "std": 0.010622957319984971
+      },
+      "branch_comp_ood": {
+        "mean": 0.12430555555555556,
+        "std": 0.028327886186626575
+      },
+      "loop_id": {
+        "mean": 0.25625000000000003,
+        "std": 0.007795119555779042
+      },
+      "loop_extrap_ood": {
+        "mean": 0.15208333333333332,
+        "std": 0.026516504294495535
+      },
+      "plan_horizon_6_8": {
+        "mean": 0.08333333333333333,
+        "std": 0.01178511301977579
+      }
+    },
+    "on": {
+      "branch_id": {
+        "mean": 0.9361111111111112,
+        "std": 0.01426572123900982
+      },
+      "branch_comp_ood": {
+        "mean": 0.8347222222222221,
+        "std": 0.015805287051029206
+      },
+      "loop_id": {
+        "mean": 0.9881944444444445,
+        "std": 0.0166955767780157
+      },
+      "loop_extrap_ood": {
+        "mean": 0.9812500000000001,
+        "std": 0.010206207261596585
+      },
+      "cycle_escape_rate": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "plan_horizon_6_8": {
+        "mean": 0.9722222487131754,
+        "std": 0.003928367260205397
+      },
+      "plan_macro_sub": {
+        "mean": 0.9666667183240255,
+        "std": 0.013608287704433376
+      },
+      "plan_general_sub": {
+        "mean": 0.9777778387069702,
+        "std": 0.0078567626183098
+      },
+      "plan_wp_calls": {
+        "mean": 1038.0,
+        "std": 4.320493798938574
+      },
+      "plan_wp_graphs": {
+        "mean": 104064.0,
+        "std": 553.0232062641375
+      },
+      "contra_reject": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "contra_branch": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "contra_loop": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "contra_plan": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "lang_ctrl_flow": {
+        "mean": 0.9349999999999999,
+        "std": 0.02857738033247039
+      },
+      "ctrl_id": {
+        "mean": 0.9833333333333334,
+        "std": 0.01360827634879543
+      },
+      "ctrl_ood_phrasing": {
+        "mean": 0.9777777777777777,
+        "std": 0.020786985482077466
+      },
+      "ctrl_greek_alias": {
+        "mean": 0.8666666666666666,
+        "std": 0.05803495115493385
+      },
+      "swap_both": {
+        "mean": 0.9416666666666668,
+        "std": 0.03118047822311616
+      },
+      "redef_override": {
+        "mean": 0.9916666666666667,
+        "std": 0.011785113019775804
+      },
+      "no_body": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "truncation_count": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  }
+}

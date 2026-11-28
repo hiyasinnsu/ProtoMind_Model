@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>ProtoMind-Baby 実対話学習レポート</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#1a1a1a}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid #d0d7de;padding:6px 10px;text-align:left;font-size:13px}
+th{background:#f6f8fa}
+pre{background:#f6f8fa;padding:12px;overflow:auto;font-size:12px}
+</style></head><body>
+<h1>ProtoMind-Baby 長期対話学習レポート（JPN_LLM 幼児会話 + deepseek-v4.1-flash ライブ 160T）</h1>
+<p>最終脳統計: <code>{&quot;turns&quot;: 1560, &quot;words&quot;: 396, &quot;candidates&quot;: 6186, &quot;constructions&quot;: 417, &quot;concepts&quot;: 14, &quot;blocks&quot;: 10, &quot;lexicon_links&quot;: 21, &quot;events&quot;: 1560}</code> | 保存先: <code>F:\GLM_PROJECT\PROTO_MIND\runs\p12_baby_dialogue_brain.json</code></p>
+<h2>Stage 1: JPN_LLM 幼児会話（1,400 ターン、空白除去生テキスト）発達推移</h2>
+<table><tr><th>ターン</th><th>獲得語数</th><th>構文数</th><th>Held-out 文節分節 F1</th></tr><tr><td>t=0</td><td>0</td><td>0</td><td>0.000 (P=0.000, R=0.000)</td></tr>
+<tr><td>t=50</td><td>25</td><td>4</td><td>0.109 (P=0.086, R=0.148)</td></tr>
+<tr><td>t=200</td><td>138</td><td>32</td><td>0.111 (P=0.085, R=0.160)</td></tr>
+<tr><td>t=600</td><td>289</td><td>144</td><td>0.120 (P=0.087, R=0.193)</td></tr>
+<tr><td>t=1000</td><td>381</td><td>234</td><td>0.079 (P=0.057, R=0.132)</td></tr>
+<tr><td>t=1400</td><td>436</td><td>343</td><td>0.151 (P=0.111, R=0.235)</td></tr></table>
+<h2>Stage 2: 親役 LLM（deepseek-v4.1-flash）8 対象 × 20 巡回ライブ対話（費用 $0.00670, err=api:0/parse:0/len:0）</h2>
+<table><tr><th>ターン</th><th>語数</th><th>構文数</th><th>概念数</th><th>性質ブロック数</th><th>分節 F1</th></tr><tr><td>live=20 (総t=1420)</td><td>436</td><td>344</td><td>2</td><td>4</td><td>0.126</td></tr>
+<tr><td>live=40 (総t=1440)</td><td>447</td><td>356</td><td>5</td><td>6</td><td>0.133</td></tr>
+<tr><td>live=60 (総t=1460)</td><td>447</td><td>366</td><td>6</td><td>8</td><td>0.111</td></tr>
+<tr><td>live=80 (総t=1480)</td><td>434</td><td>370</td><td>9</td><td>8</td><td>0.115</td></tr>
+<tr><td>live=100 (総t=1500)</td><td>434</td><td>382</td><td>11</td><td>8</td><td>0.143</td></tr>
+<tr><td>live=120 (総t=1520)</td><td>425</td><td>394</td><td>11</td><td>9</td><td>0.145</td></tr>
+<tr><td>live=140 (総t=1540)</td><td>425</td><td>404</td><td>13</td><td>10</td><td>0.130</td></tr>
+<tr><td>live=160 (総t=1560)</td><td>396</td><td>417</td><td>14</td><td>10</td><td>0.137</td></tr></table>
+<h2>対照（Stage 1 事前学習なし・Stage 2 のみ 160T）</h2>
+<pre>{
+  &quot;stats&quot;: {
+    &quot;turns&quot;: 160,
+    &quot;words&quot;: 37,
+    &quot;candidates&quot;: 525,
+    &quot;constructions&quot;: 76,
+    &quot;concepts&quot;: 12,
+    &quot;blocks&quot;: 11,
+    &quot;lexicon_links&quot;: 14,
+    &quot;events&quot;: 160
+  },
+  &quot;heldout_bunsetsu_seg&quot;: {
+    &quot;precision&quot;: 0.09477124183006536,
+    &quot;recall&quot;: 0.11934156378600823,
+    &quot;f1&quot;: 0.10564663023679416
+  },
+  &quot;sample_probe_segs&quot;: {
+    &quot;きょうのばんごはん&quot;: [
+      &quot;きょうのばんご&quot;,
+      &quot;は&quot;,
+      &quot;ん&quot;
+    ],
+    &quot;りんごはあかいよ&quot;: [
+      &quot;りんご&quot;,
+      &quot;は&quot;,
+      &quot;あか&quot;,
+      &quot;いよ&quot;
+    ],
+    &quot;くるまがはしるね&quot;: [
+      &quot;くるま&quot;,
+      &quot;が&quot;,
+      &quot;は&quot;,
+      &quot;しるね&quot;
+    ],
+    &quot;いぬとさんぽする&quot;: [
+      &quot;いぬ&quot;,
+      &quot;とさんぽする&quot;
+    ],
+    &quot;おふろにはいるよ&quot;: [
+      &quot;おふろに&quot;,
+      &quot;は&quot;,
+      &quot;いるよ&quot;
+    ]
+  }
+}</pre>
+<h2>獲得された性質ブロック＆概念クラスタ</h2>
+<pre>{
+  &quot;blocks&quot;: {
+    &quot;0&quot;: [
+      &quot;ev_02&quot;
+    ],
+    &quot;1&quot;: [
+      &quot;ev_05&quot;
+    ],
+    &quot;2&quot;: [
+      &quot;ev_06&quot;
+    ],
+    &quot;4&quot;: [
+      &quot;ev_01&quot;,
+      &quot;ev_07&quot;
+    ],
+    &quot;5&quot;: [
+      &quot;ev_08&quot;,
+      &quot;ev_09&quot;
+    ],
+    &quot;6&quot;: [
+      &quot;ev_03&quot;
+    ],
+    &quot;7&quot;: [
+      &quot;ev_11&quot;
+    ],
+    &quot;8&quot;: [
+      &quot;ev_04&quot;
+    ],
+    &quot;9&quot;: [
+      &quot;ev_00&quot;
+    ],
+    &quot;10&quot;: [
+      &quot;ev_10&quot;
+    ]
+  },
+  &quot;concept_clusters&quot;: {
+    &quot;novel_0001&quot;: 0,
+    &quot;novel_0007&quot;: 0,
+    &quot;novel_0009&quot;: 0,
+    &quot;novel_0002&quot;: 1,
+    &quot;novel_0003&quot;: 1,
+    &quot;novel_0004&quot;: 1,
+    &quot;novel_0006&quot;: 1,
+    &quot;novel_0005&quot;: 1,
+    &quot;novel_0008&quot;: 1,
+    &quot;novel_0013&quot;: 1,
+    &quot;novel_0010&quot;: 2,
+    &quot;novel_0011&quot;: 3,
+    &quot;novel_0014&quot;: 3,
+    &quot;novel_0012&quot;: 3
+  },
+  &quot;top_words_40&quot;: [
+    [
+      &quot;か&quot;,
+      698
+    ],
+    [
+      &quot;ん&quot;,
+      686
+    ],
+    [
+      &quot;た&quot;,
+      628
+    ],
+    [
+      &quot;は&quot;,
+      608
+    ],
+    [
+      &quot;が&quot;,
+      272
+    ],
+    [
+      &quot;れ&quot;,
+      225
+    ],
+    [
+      &quot;いね&quot;,
+      162
+    ],
+    [
+      &quot;った&quot;,
+      147
+    ],
+    [
+      &quot;だよ&quot;,
+      144
+    ],
+    [
+      &quot;って&quot;,
+      142
+    ],
+    [
+      &quot;り&quot;,
+      140
+    ],
+    [
+      &quot;はい&quot;,
+      138
+    ],
+    [
+      &quot;どう&quot;,
+      133
+    ],
+    [
+      &quot;いい&quot;,
+      124
+    ],
+    [
+      &quot;そう&quot;,
+      120
+    ],
+    [
+      &quot;だね&quot;,
+      118
+    ],
+    [
+      &quot;よう&quot;,
+      108
+    ],
+    [
+      &quot;かな&quot;,
+      108
+    ],
+    [
+      &quot;なに&quot;,
+      105
+    ],
+    [
+      &quot;うか&quot;,
+      104
+    ],
+    [
+      &quot;んだ&quot;,
+      103
+    ],
+    [
+      &quot;ろう&quot;,
+      95
+    ],
+    [
+      &quot;じゃ&quot;,
+      92
+    ],
+    [
+      &quot;け&quot;,
+      87
+    ],
+    [
+      &quot;ない&quot;,
+      80
+    ],
+    [
+      &quot;した&quot;,
+      76
+    ],
+    [
+      &quot;いよ&quot;,
+      74
+    ],
+    [
+      &quot;るよ&quot;,
+      74
+    ],
+    [
+      &quot;んで&quot;,
+      73
+    ],
+    [
+      &quot;いっ&quot;,
+      70
+    ],
+    [
+      &quot;しょ&quot;,
+      70
+    ],
+    [
+      &quot;るの&quot;,
+      67
+    ],
+    [
+      &quot;たい&quot;,
+      66
+    ],
+    [
+      &quot;たね&quot;,
+      65
+    ],
+    [
+      &quot;しゃ&quot;,
+      64
+    ],
+    [
+      &quot;いいね&quot;,
+      62
+    ],
+    [
+      &quot;じゃあ&quot;,
+      61
+    ],
+    [
+      &quot;にを&quot;,
+      60
+    ],
+    [
+      &quot;なにを&quot;,
+      59
+    ],
+    [
+      &quot;うん&quot;,
+      57
+    ]
+  ],
+  &quot;top_constructions_15&quot;: [
+    {
+      &quot;cid&quot;: &quot;C_0002&quot;,
+      &quot;support&quot;: 458,
+      &quot;pattern&quot;: &quot;はい &lt;S0&gt;&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0016&quot;,
+      &quot;support&quot;: 132,
+      &quot;pattern&quot;: &quot;うん &lt;S0&gt;&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0357&quot;,
+      &quot;support&quot;: 114,
+      &quot;pattern&quot;: &quot;&lt;S0&gt; は じぶんでうごくよ&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0009&quot;,
+      &quot;support&quot;: 103,
+      &quot;pattern&quot;: &quot;&lt;S0&gt; は &lt;S1&gt;&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0015&quot;,
+      &quot;support&quot;: 70,
+      &quot;pattern&quot;: &quot;&lt;S0&gt; どう &lt;S1&gt;&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0000&quot;,
+      &quot;support&quot;: 68,
+      &quot;pattern&quot;: &quot;&lt;S0&gt; った&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0156&quot;,
+      &quot;support&quot;: 53,
+      &quot;pattern&quot;: &quot;&lt;S0&gt; が &lt;S1&gt;&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0063&quot;,
+      &quot;support&quot;: 51,
+      &quot;pattern&quot;: &quot;&lt;S0&gt; いっ しょに &lt;S1&gt;&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0137&quot;,
+      &quot;support&quot;: 51,
+      &quot;pattern&quot;: &quot;&lt;S0&gt; で &lt;S1&gt;&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0066&quot;,
+      &quot;support&quot;: 47,
+      &quot;pattern&quot;: &quot;&lt;S0&gt; を &lt;S1&gt;&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0023&quot;,
+      &quot;support&quot;: 40,
+      &quot;pattern&quot;: &quot;&lt;S0&gt; って &lt;S1&gt;&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0020&quot;,
+      &quot;support&quot;: 27,
+      &quot;pattern&quot;: &quot;&lt;S0&gt; し &lt;S1&gt;&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0014&quot;,
+      &quot;support&quot;: 26,
+      &quot;pattern&quot;: &quot;いいね &lt;S0&gt;&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0025&quot;,
+      &quot;support&quot;: 26,
+      &quot;pattern&quot;: &quot;&lt;S0&gt; ったね&quot;
+    },
+    {
+      &quot;cid&quot;: &quot;C_0038&quot;,
+      &quot;support&quot;: 24,
+      &quot;pattern&quot;: &quot;ああ &lt;S0&gt;&quot;
+    }
+  ]
+}</pre>
+<h2>保存脳リロード後の対話プローブ</h2>
+<table><tr><th>話者</th><th>入力</th><th>Baby 分節トークン</th><th>Baby 発話</th></tr><tr><td>user_mom</td><td>おはよう</td><td>おはよう</td><td>？</td></tr>
+<tr><td>user_mom</td><td>りんごはあかいよ</td><td>りんご / は / あか / いよ</td><td>× りんご あか いよ</td></tr>
+<tr><td>user_dad</td><td>りんごはあかくないよ</td><td>りんごはあ / かく / ないよ</td><td>かく ないよ</td></tr>
+<tr><td>user_mom</td><td>くるまははしるよ</td><td>くるま / は / は / しるよ</td><td>くるま は は しるよ</td></tr>
+<tr><td>user_mom</td><td>いぬがはしるね</td><td>いぬ / が / は / しるね</td><td>いぬ が は</td></tr>
+<tr><td>user_mom</td><td>さかなはみずにおよぐよ</td><td>さかな / は / みず / におよ / ぐよ</td><td>さかな は みず</td></tr>
+<tr><td>user_mom</td><td>きょうのばんごはんはカレーだよ</td><td>きょう / のば / んごはん / は / カレー / だよ</td><td>きょう のば は だよ</td></tr>
+<tr><td>user_mom</td><td>はさみはきるものだよ</td><td>はさみ / は / きる / もの / だよ</td><td>はさみ は もの だよ</td></tr>
+<tr><td>user_mom</td><td>こっぷはまるいね</td><td>こっぷ / は / まる / いね</td><td>こっぷ は まる いね</td></tr>
+<tr><td>user_mom</td><td>ゾルグはあかくてまるいよ</td><td>ゾルグ / は / あか / くて / まる / いよ</td><td>は あか くて まる いよ</td></tr></table>
+</body></html>

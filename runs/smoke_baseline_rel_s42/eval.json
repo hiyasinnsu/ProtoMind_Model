@@ -1,0 +1,109 @@
+{
+  "checkpoint": "runs/smoke_baseline_rel_s42/best.pt",
+  "model_type": "baseline_rel",
+  "seed": 42,
+  "param_count": 2103509,
+  "test_id": {
+    "solvable_exact_match": 0.05,
+    "solvable_cell_acc": 0.8733,
+    "solvable_count": 120,
+    "meta_acc": 0.47,
+    "meta_macro_f1": 0.4008,
+    "per_class_recall": {
+      "SOLVABLE": 0.7667,
+      "AMBIGUOUS": 0.381,
+      "CONTRADICTORY": 0.12
+    },
+    "dangerous_overconfidence_rate": 0.6111,
+    "confusion_matrix": [
+      [
+        92,
+        19,
+        9
+      ],
+      [
+        56,
+        40,
+        9
+      ],
+      [
+        54,
+        12,
+        9
+      ]
+    ]
+  },
+  "test_comp_ood": {
+    "solvable_exact_match": 0.0625,
+    "solvable_cell_acc": 0.906,
+    "solvable_count": 80,
+    "meta_acc": 0.415,
+    "meta_macro_f1": 0.3162,
+    "per_class_recall": {
+      "SOLVABLE": 0.8625,
+      "AMBIGUOUS": 0.0857,
+      "CONTRADICTORY": 0.16
+    },
+    "dangerous_overconfidence_rate": 0.8167,
+    "confusion_matrix": [
+      [
+        69,
+        8,
+        3
+      ],
+      [
+        63,
+        6,
+        1
+      ],
+      [
+        35,
+        7,
+        8
+      ]
+    ]
+  },
+  "test_rule_ood": {
+    "count": 150,
+    "raw_ood_auroc": 0.6574,
+    "meta_prob_ood_auroc": 0.5562,
+    "flag_non_solvable_rate": 0.5,
+    "mean_raw_score_id_solv": 0.9348,
+    "mean_raw_score_rule_ood": 1.2717
+  },
+  "active_clarification_id": {
+    "count": 105,
+    "best_candidate_acc": 0.3524,
+    "random_baseline_acc": 0.25,
+    "after_model_question": {
+      "transition_to_solvable_rate": 0.5238,
+      "query_exact_match": 0.0381
+    },
+    "after_random_question": {
+      "transition_to_solvable_rate": 0.5143,
+      "query_exact_match": 0.0381
+    },
+    "after_oracle_question": {
+      "transition_to_solvable_rate": 0.5238,
+      "query_exact_match": 0.0286
+    }
+  },
+  "active_clarification_comp_ood": {
+    "count": 70,
+    "best_candidate_acc": 0.3429,
+    "random_baseline_acc": 0.25,
+    "after_model_question": {
+      "transition_to_solvable_rate": 0.9,
+      "query_exact_match": 0.0429
+    },
+    "after_random_question": {
+      "transition_to_solvable_rate": 0.8714,
+      "query_exact_match": 0.0429
+    },
+    "after_oracle_question": {
+      "transition_to_solvable_rate": 0.8857,
+      "query_exact_match": 0.0429
+    }
+  },
+  "thinking_step_sweep": {}
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>ProtoMind-Baby Phase 12 Evaluation Report</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#1a1a1a}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid #d0d7de;padding:6px 10px;text-align:left;font-size:14px}
+th{background:#f6f8fa}
+.pass{color:#1a7f37;font-weight:700} .fail{color:#cf222e;font-weight:700}
+pre{background:#f6f8fa;padding:12px;overflow:auto;font-size:12px}
+</style></head>
+<body>
+<h1>Phase 12 (`ProtoMind-Baby`) 定量評価・発達曲線レポート</h1>
+<p>All Gate Status: <span class="pass">PASS</span> | Model Allowlist: <code>deepseek-v4.1-flash</code> ONLY (External Caregiver Demo only)</p>
+<h2>12A〜12D 主要ゲート結果（独立 3 カリキュラム平均 ± 標本 SD (ddof=1)）</h2>
+<table>
+<tr><th>区分</th><th>主要指標（提案手法）</th><th>単純ベースライン</th><th>合否</th></tr>
+<tr><td>12A 単語発見</td><td>F1=0.832 ± 0.009 (95% CI ±0.022) (P=0.853, R=0.812)</td><td>N-gram F1=0.191 / RBE F1=0.338</td><td>PASS</td></tr>
+<tr><td>12B 構文＆対極</td><td>Slot F1=0.963 ± 0.000 (95% CI ±0.000) | 対極=評価から除外（否定信号の形式を破棄、runs/p12_negation_summary.json を参照）<br>独立別表現(75文): F1=0.561 (P=0.593, R=0.533)</td><td>完全一致記憶 Acc=0.000</td><td>PASS</td></tr>
+<tr><td>12C ラティス(Mode B)</td><td>Block F1=1.000 ± 0.000 (95% CI ±0.000) (P=1.000, R=1.000)<br>V-Meas=1.000, ARI=1.000, Ratio=1.00x (12T=True)</td><td>Static ARI=0.475 / Naive Ratio=1.60x<br>Mode A ARI=1.000</td><td>PASS</td></tr>
+<tr><td>12D 統合・記憶</td><td>Alias F1 (同値類)=0.924 (exact_id=0.433) | Novel F1=1.000 | Reg F1=1.000<br>Contra P=1.000, R=1.000, FPR=0.0000</td><td>Reg Exact=0.340 | Contra Exact F1=0.000</td><td>PASS</td></tr>
+</table>
+<h2>12E 発達マイルストーン曲線（t = 5, 50, 150, 300, 500）</h2>
+<table><tr><th>ターン</th><th>12A Seg F1</th><th>12B Grammar F1</th><th>12B E2E Seg+Grammar F1</th><th>12C V-Measure</th></tr><tr><td>t=5</td><td>0.127 ± 0.012 (95% CI ±0.029)</td><td>0.650 ± 0.000 (95% CI ±0.000)</td><td>0.172 ± 0.041 (95% CI ±0.102)</td><td>0.550 ± 0.048 (95% CI ±0.120)</td></tr>
+<tr><td>t=50</td><td>0.628 ± 0.046 (95% CI ±0.115)</td><td>0.963 ± 0.000 (95% CI ±0.000)</td><td>0.589 ± 0.071 (95% CI ±0.176)</td><td>0.000 ± 0.000 (95% CI ±0.000)</td></tr>
+<tr><td>t=150</td><td>0.792 ± 0.031 (95% CI ±0.078)</td><td>0.963 ± 0.000 (95% CI ±0.000)</td><td>0.682 ± 0.035 (95% CI ±0.087)</td><td>0.000 ± 0.000 (95% CI ±0.000)</td></tr>
+<tr><td>t=300</td><td>0.827 ± 0.016 (95% CI ±0.039)</td><td>0.963 ± 0.000 (95% CI ±0.000)</td><td>0.698 ± 0.039 (95% CI ±0.096)</td><td>1.000 ± 0.000 (95% CI ±0.000)</td></tr>
+<tr><td>t=500</td><td>0.848 ± 0.045 (95% CI ±0.111)</td><td>0.963 ± 0.000 (95% CI ±0.000)</td><td>0.764 ± 0.056 (95% CI ±0.139)</td><td>1.000 ± 0.000 (95% CI ±0.000)</td></tr></table>
+<h2>親役 LLM（deepseek-v4.1-flash）ライブ実演ログ（非ゲート）</h2>
+<pre>{
+  &quot;is_gate&quot;: false,
+  &quot;model&quot;: &quot;deepseek-v4.1-flash&quot;,
+  &quot;max_cost_cap_usd&quot;: 0.2,
+  &quot;status&quot;: &quot;SKIPPED_NO_API_KEY&quot;,
+  &quot;episodes&quot;: []
+}</pre>
+</body></html>

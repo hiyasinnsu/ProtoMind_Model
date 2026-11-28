@@ -1,0 +1,2 @@
+%%bash
+cd /content/pm; ls runs/ | grep fs24; ls runs/first_step | grep dev; tail -1 runs/first_step/f24_dev_all.train.log 2>/dev/null; ps aux | grep train_char_lm | grep -v grep | wc -l

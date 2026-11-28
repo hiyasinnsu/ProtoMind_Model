@@ -1,0 +1,20 @@
+[
+  {
+    "seed": 42,
+    "tau_verify": 0.16,
+    "best_val_score": 2.490886978805065,
+    "vram_gb": 0.485787648
+  },
+  {
+    "seed": 43,
+    "tau_verify": 0.16,
+    "best_val_score": 2.4299384150654078,
+    "vram_gb": 0.485169152
+  },
+  {
+    "seed": 44,
+    "tau_verify": 0.16,
+    "best_val_score": 2.453060109168291,
+    "vram_gb": 0.485169152
+  }
+]

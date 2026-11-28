@@ -1,0 +1,16 @@
+runs/first_step/f24_c3M/model.pt
+runs/first_step/f24_c3M/train_info.json
+runs/first_step/f24_c10M/model.pt
+runs/first_step/f24_c10M/train_info.json
+runs/first_step/f24_c_all/model.pt
+runs/first_step/f24_c_all/train_info.json
+runs/first_step/b24_c3M/model.pt
+runs/first_step/b24_c3M/train_info.json
+runs/first_step/b24_c10M/model.pt
+runs/first_step/b24_c10M/train_info.json
+runs/first_step/b24_c_all/model.pt
+runs/first_step/b24_c_all/train_info.json
+runs/first_step/f24_dev_all/model.pt
+runs/first_step/f24_dev_all/train_info.json
+runs/first_step/b24_dev_all/model.pt
+runs/first_step/b24_dev_all/train_info.json

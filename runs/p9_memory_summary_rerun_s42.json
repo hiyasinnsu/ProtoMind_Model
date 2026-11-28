@@ -1,0 +1,74 @@
+{
+  "mean": {
+    "sep_pre": 0.8564840853214264,
+    "sep_delta": 1.0038626119494438,
+    "id_top5": 0.9916666666666667,
+    "id_exact": 0.9541666666666667,
+    "ood_dyn_top5": 0.9222222222222223,
+    "ood_dyn_exact": 0.9027777777777778,
+    "chain_on_exact": 0.91875,
+    "chain_off_exact": 0.21666666666666667,
+    "chain_on_vs_off_gain": 0.7020833333333333,
+    "chain_pair_ratio": 0.0029417172274315132,
+    "max_pairs_checked": 64.0,
+    "absent_reject_rate": 1.0,
+    "lang_ood_top5": 0.9776995305164319,
+    "lang_ood_top1": 0.892018779342723,
+    "lang_fuzzy_exact": 0.9141414141414141,
+    "name_match_rate": 0.0,
+    "truncation_count": 0.0,
+    "peak_vram_gb": 0.089383424
+  },
+  "gates": {
+    "9A_sep_pre_ge_0.45": true,
+    "9A_sep_delta_ge_0.45": true,
+    "9A_id_top5_ge_0.92": true,
+    "9A_id_exact_ge_0.90": true,
+    "9A_ood_top5_ge_0.85": true,
+    "9A_ood_exact_ge_0.85": true,
+    "9B_chain_on_ge_0.85": true,
+    "9B_gain_vs_off_ge_0.20": true,
+    "9B_pair_ratio_lt_0.10": true,
+    "9C_absent_reject_ge_0.95": true,
+    "9D_lang_ood_top5_ge_0.85": true,
+    "9D_lang_ood_top1_ge_0.70": true,
+    "9D_lang_fuzzy_exact_ge_0.88": true,
+    "9D_name_match_0": true,
+    "truncation_0": true,
+    "vram_lt_2.5": true
+  },
+  "all_gates_pass": true,
+  "per_seed": [
+    {
+      "seed": 42,
+      "tau_verify": 0.16,
+      "peak_vram_gb": 0.089383424,
+      "9A": {
+        "sep_pre": 0.8564840853214264,
+        "sep_delta": 1.0038626119494438,
+        "id_top5": 0.9916666666666667,
+        "id_exact": 0.9541666666666667,
+        "ood_dyn_top5": 0.9222222222222223,
+        "ood_dyn_exact": 0.9027777777777778
+      },
+      "9B": {
+        "chain_on_exact": 0.91875,
+        "chain_off_exact": 0.21666666666666667,
+        "chain_on_vs_off_gain": 0.7020833333333333,
+        "max_pairs_checked": 64,
+        "chain_pair_ratio": 0.0029417172274315132
+      },
+      "9C": {
+        "absent_reject_rate": 1.0
+      },
+      "9D": {
+        "lang_ood_top5": 0.9776995305164319,
+        "lang_ood_top1": 0.892018779342723,
+        "lang_fuzzy_exact": 0.9141414141414141,
+        "name_match_rate": 0.0,
+        "truncation_count": 0
+      }
+    }
+  ],
+  "elapsed_sec": 173.0833432674408
+}

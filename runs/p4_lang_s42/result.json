@@ -1,0 +1,110 @@
+{
+ "version": "p4_lang_v1",
+ "seed": 42,
+ "teacher": "runs/p2_full_protomind_sess_g15_s42/last.pt",
+ "params": 1373689,
+ "best_epoch": 20,
+ "truncation_count": 0,
+ "sec": 802.5,
+ "hist": [
+  {
+   "ep": 5,
+   "loss": 2.6281,
+   "score": 0.349,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.127,
+   "lang_seq_23": 0.005,
+   "chunk_reuse_greek": 0.17,
+   "chunk_level2_4step": 0.18,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 10,
+   "loss": 1.9956,
+   "score": 0.485,
+   "truncation_count": 0,
+   "peak_vram_gb": 0.954,
+   "lang_seq_23": 0.045,
+   "chunk_reuse_greek": 0.45,
+   "chunk_level2_4step": 0.46,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 15,
+   "loss": 1.4561,
+   "score": 0.6562,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.013,
+   "lang_seq_23": 0.065,
+   "chunk_reuse_greek": 0.835,
+   "chunk_level2_4step": 0.81,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 20,
+   "loss": 1.2178,
+   "score": 0.7125,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.01,
+   "lang_seq_23": 0.145,
+   "chunk_reuse_greek": 0.9,
+   "chunk_level2_4step": 0.91,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 25,
+   "loss": 1.0644,
+   "score": 0.6937,
+   "truncation_count": 0,
+   "peak_vram_gb": 1.034,
+   "lang_seq_23": 0.065,
+   "chunk_reuse_greek": 0.905,
+   "chunk_level2_4step": 0.91,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 30,
+   "loss": 1.0247,
+   "score": 0.6937,
+   "truncation_count": 0,
+   "peak_vram_gb": 0.958,
+   "lang_seq_23": 0.075,
+   "chunk_reuse_greek": 0.895,
+   "chunk_level2_4step": 0.91,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  },
+  {
+   "ep": 35,
+   "loss": 1.0009,
+   "score": 0.6997,
+   "truncation_count": 0,
+   "peak_vram_gb": 0.963,
+   "lang_seq_23": 0.095,
+   "chunk_reuse_greek": 0.895,
+   "chunk_level2_4step": 0.915,
+   "swap_both": 0.855,
+   "redef_override": 0.94,
+   "no_body": 0.0
+  }
+ ],
+ "val_best": {
+  "lang_seq_23": 0.145,
+  "chunk_reuse_greek": 0.9,
+  "chunk_level2_4step": 0.91,
+  "swap_both": 0.855,
+  "redef_override": 0.94,
+  "no_body": 0.0
+ }
+}

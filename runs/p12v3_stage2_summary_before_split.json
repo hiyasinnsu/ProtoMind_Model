@@ -1,0 +1,421 @@
+{
+ "note": "design choices of char_alternation.py were revised while looking at morph.json test errors (2026-11-26); independent checks: data_phase12_negation, natural seg_dev val, user demo",
+ "morph_curve": {
+  "400": {
+   "contra_recall": 0.9666666666666667,
+   "control_fpr": 0.016666666666666666,
+   "unseen_verb": 0.85,
+   "unseen_adj_noun": 1.0,
+   "per_kind": {
+    "CONTRA_ADJ": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CONTRA_NOUN": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CONTRA_PAST": {
+     "pred_contra": 50,
+     "n": 60,
+     "rate": 0.8333333333333334
+    },
+    "CONTRA_UNSEEN_ADJ_NOUN": {
+     "pred_contra": 40,
+     "n": 40,
+     "rate": 1.0
+    },
+    "CONTRA_UNSEEN_VERB": {
+     "pred_contra": 51,
+     "n": 60,
+     "rate": 0.85
+    },
+    "CONTRA_VERB": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CONTRA_WITH_VARIANT": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CTRL_DIFF_PRED_SAME_POL": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_DIFF_SUBJ_OPP_POL": {
+     "pred_contra": 5,
+     "n": 60,
+     "rate": 0.08333333333333333
+    },
+    "CTRL_DIFF_SUBJ_SAME_POL": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_TENSE": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_VARIANT": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    }
+   },
+   "marker": "な"
+  },
+  "800": {
+   "contra_recall": 0.9666666666666667,
+   "control_fpr": 0.006666666666666667,
+   "unseen_verb": 0.85,
+   "unseen_adj_noun": 1.0,
+   "per_kind": {
+    "CONTRA_ADJ": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CONTRA_NOUN": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CONTRA_PAST": {
+     "pred_contra": 50,
+     "n": 60,
+     "rate": 0.8333333333333334
+    },
+    "CONTRA_UNSEEN_ADJ_NOUN": {
+     "pred_contra": 40,
+     "n": 40,
+     "rate": 1.0
+    },
+    "CONTRA_UNSEEN_VERB": {
+     "pred_contra": 51,
+     "n": 60,
+     "rate": 0.85
+    },
+    "CONTRA_VERB": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CONTRA_WITH_VARIANT": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CTRL_DIFF_PRED_SAME_POL": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_DIFF_SUBJ_OPP_POL": {
+     "pred_contra": 2,
+     "n": 60,
+     "rate": 0.03333333333333333
+    },
+    "CTRL_DIFF_SUBJ_SAME_POL": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_TENSE": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_VARIANT": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    }
+   },
+   "marker": "な"
+  },
+  "1200": {
+   "contra_recall": 0.9666666666666667,
+   "control_fpr": 0.01,
+   "unseen_verb": 0.85,
+   "unseen_adj_noun": 1.0,
+   "per_kind": {
+    "CONTRA_ADJ": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CONTRA_NOUN": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CONTRA_PAST": {
+     "pred_contra": 50,
+     "n": 60,
+     "rate": 0.8333333333333334
+    },
+    "CONTRA_UNSEEN_ADJ_NOUN": {
+     "pred_contra": 40,
+     "n": 40,
+     "rate": 1.0
+    },
+    "CONTRA_UNSEEN_VERB": {
+     "pred_contra": 51,
+     "n": 60,
+     "rate": 0.85
+    },
+    "CONTRA_VERB": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CONTRA_WITH_VARIANT": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CTRL_DIFF_PRED_SAME_POL": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_DIFF_SUBJ_OPP_POL": {
+     "pred_contra": 3,
+     "n": 60,
+     "rate": 0.05
+    },
+    "CTRL_DIFF_SUBJ_SAME_POL": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_TENSE": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_VARIANT": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    }
+   },
+   "marker": "な"
+  },
+  "1600": {
+   "contra_recall": 0.9666666666666667,
+   "control_fpr": 0.0,
+   "unseen_verb": 0.85,
+   "unseen_adj_noun": 1.0,
+   "per_kind": {
+    "CONTRA_ADJ": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CONTRA_NOUN": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CONTRA_PAST": {
+     "pred_contra": 50,
+     "n": 60,
+     "rate": 0.8333333333333334
+    },
+    "CONTRA_UNSEEN_ADJ_NOUN": {
+     "pred_contra": 40,
+     "n": 40,
+     "rate": 1.0
+    },
+    "CONTRA_UNSEEN_VERB": {
+     "pred_contra": 51,
+     "n": 60,
+     "rate": 0.85
+    },
+    "CONTRA_VERB": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CONTRA_WITH_VARIANT": {
+     "pred_contra": 60,
+     "n": 60,
+     "rate": 1.0
+    },
+    "CTRL_DIFF_PRED_SAME_POL": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_DIFF_SUBJ_OPP_POL": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_DIFF_SUBJ_SAME_POL": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_TENSE": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    },
+    "CTRL_VARIANT": {
+     "pred_contra": 0,
+     "n": 60,
+     "rate": 0.0
+    }
+   },
+   "marker": "な"
+  }
+ },
+ "stability_spread_after_reaching_085": 0.0,
+ "baseline_one_region": {
+  "contra_recall": 0.57,
+  "control_fpr": 0.5766666666666667,
+  "unseen_verb": 0.7333333333333333,
+  "unseen_adj_noun": 0.4
+ },
+ "independent_negation_set": {
+  "per_kind": {
+   "CONTRA_SEEN_PROP": {
+    "pred_contra": 60,
+    "n": 60,
+    "rate": 1.0
+   },
+   "CONTRA_UNSEEN_PROP": {
+    "pred_contra": 60,
+    "n": 60,
+    "rate": 1.0
+   },
+   "CTRL_DIFF_PROP": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_PROP_SAME_POL": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_SUBJ": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_DIFF_SUBJ_SAME_POL": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "CTRL_SAME_POL_VARIANT": {
+    "pred_contra": 0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "UNSEEN_NEG_FORM_VERB": {
+    "pred_contra": 40,
+    "n": 40,
+    "rate": 1.0
+   }
+  },
+  "contra_recall": 1.0,
+  "control_fpr": 0.0,
+  "marker": "な"
+ },
+ "natural_false_alarm": {
+  "n": 393,
+  "flagged": 13,
+  "rate": 0.03307888040712468,
+  "examples": [
+   {
+    "text": "なにをおるの？",
+    "against": [
+     "なにをおっているの",
+     "なにをかいにきたの"
+    ]
+   },
+   {
+    "text": "どんなゆめがこわいの？",
+    "against": [
+     "どんなゆめだったの"
+    ]
+   },
+   {
+    "text": "じゃあはいってみようかな。",
+    "against": [
+     "じゃあやってみようかな"
+    ]
+   },
+   {
+    "text": "どうして？",
+    "against": [
+     "どうしてきらいなの",
+     "どうしてないたの"
+    ]
+   },
+   {
+    "text": "よくおぼえてるね。すごい！",
+    "against": [
+     "よくおぼえてるね",
+     "そうだねよくおぼえてたね"
+    ]
+   },
+   {
+    "text": "どんなこだった？",
+    "against": [
+     "どんないろだった",
+     "いいよどんなおねがい"
+    ]
+   },
+   {
+    "text": "こんどきいてみたら？",
+    "against": [
+     "きいてみたいな"
+    ]
+   },
+   {
+    "text": "それはたのしいゆめだね。",
+    "against": [
+     "それはたのしみだね"
+    ]
+   },
+   {
+    "text": "どういたしまして。おいしい？",
+    "against": [
+     "どういたしまして"
+    ]
+   },
+   {
+    "text": "だいじょうぶ。ゆっくりあらうよ。",
+    "against": [
+     "だいじょうぶゆっくりでいいよ"
+    ]
+   }
+  ],
+  "marker": "い"
+ },
+ "user_demo": {
+  "4文": {
+   "marker": null,
+   "りんごはあかいよ/りんごはあかくないよ": "different",
+   "りんごはあかいよ/ばななはあかいよ": "different"
+  },
+  "8文": {
+   "marker": null,
+   "りんごはあかいよ/りんごはあかくないよ": "different",
+   "りんごはあかいよ/ばななはあかいよ": "different"
+  }
+ },
+ "gate_pass": false,
+ "wall_sec": 54.1
+}

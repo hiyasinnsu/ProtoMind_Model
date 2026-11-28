@@ -1,0 +1,204 @@
+{
+  "model_dir": "runs/stage4_pm_v3_1_l4",
+  "tag": "prod100",
+  "turns_per_session": 10,
+  "overall": {
+    "total_turns": 100,
+    "judged_valid": 100,
+    "counts": {
+      "自然に通る": 58,
+      "部分的に通る": 30,
+      "意味が通らない": 12,
+      "判定不能": 0
+    },
+    "strict_rate": 0.58,
+    "broad_rate": 0.88
+  },
+  "free": {
+    "total_turns": 100,
+    "judged_valid": 100,
+    "counts": {
+      "自然に通る": 58,
+      "部分的に通る": 30,
+      "意味が通らない": 12,
+      "判定不能": 0
+    },
+    "strict_rate": 0.58,
+    "broad_rate": 0.88
+  },
+  "probe": {
+    "total_turns": 0,
+    "judged_valid": 0,
+    "counts": {
+      "自然に通る": 0,
+      "部分的に通る": 0,
+      "意味が通らない": 0,
+      "判定不能": 0
+    },
+    "strict_rate": null,
+    "broad_rate": null
+  },
+  "sessions": [
+    {
+      "mode": "free",
+      "session_index": 1,
+      "summary": {
+        "total_turns": 10,
+        "judged_valid": 10,
+        "counts": {
+          "自然に通る": 6,
+          "部分的に通る": 0,
+          "意味が通らない": 4,
+          "判定不能": 0
+        },
+        "strict_rate": 0.6,
+        "broad_rate": 0.6
+      }
+    },
+    {
+      "mode": "free",
+      "session_index": 2,
+      "summary": {
+        "total_turns": 10,
+        "judged_valid": 10,
+        "counts": {
+          "自然に通る": 8,
+          "部分的に通る": 1,
+          "意味が通らない": 1,
+          "判定不能": 0
+        },
+        "strict_rate": 0.8,
+        "broad_rate": 0.9
+      }
+    },
+    {
+      "mode": "free",
+      "session_index": 3,
+      "summary": {
+        "total_turns": 10,
+        "judged_valid": 10,
+        "counts": {
+          "自然に通る": 5,
+          "部分的に通る": 4,
+          "意味が通らない": 1,
+          "判定不能": 0
+        },
+        "strict_rate": 0.5,
+        "broad_rate": 0.9
+      }
+    },
+    {
+      "mode": "free",
+      "session_index": 4,
+      "summary": {
+        "total_turns": 10,
+        "judged_valid": 10,
+        "counts": {
+          "自然に通る": 7,
+          "部分的に通る": 3,
+          "意味が通らない": 0,
+          "判定不能": 0
+        },
+        "strict_rate": 0.7,
+        "broad_rate": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "session_index": 5,
+      "summary": {
+        "total_turns": 10,
+        "judged_valid": 10,
+        "counts": {
+          "自然に通る": 6,
+          "部分的に通る": 4,
+          "意味が通らない": 0,
+          "判定不能": 0
+        },
+        "strict_rate": 0.6,
+        "broad_rate": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "session_index": 6,
+      "summary": {
+        "total_turns": 10,
+        "judged_valid": 10,
+        "counts": {
+          "自然に通る": 6,
+          "部分的に通る": 1,
+          "意味が通らない": 3,
+          "判定不能": 0
+        },
+        "strict_rate": 0.6,
+        "broad_rate": 0.7
+      }
+    },
+    {
+      "mode": "free",
+      "session_index": 7,
+      "summary": {
+        "total_turns": 10,
+        "judged_valid": 10,
+        "counts": {
+          "自然に通る": 5,
+          "部分的に通る": 4,
+          "意味が通らない": 1,
+          "判定不能": 0
+        },
+        "strict_rate": 0.5,
+        "broad_rate": 0.9
+      }
+    },
+    {
+      "mode": "free",
+      "session_index": 8,
+      "summary": {
+        "total_turns": 10,
+        "judged_valid": 10,
+        "counts": {
+          "自然に通る": 6,
+          "部分的に通る": 3,
+          "意味が通らない": 1,
+          "判定不能": 0
+        },
+        "strict_rate": 0.6,
+        "broad_rate": 0.9
+      }
+    },
+    {
+      "mode": "free",
+      "session_index": 9,
+      "summary": {
+        "total_turns": 10,
+        "judged_valid": 10,
+        "counts": {
+          "自然に通る": 6,
+          "部分的に通る": 4,
+          "意味が通らない": 0,
+          "判定不能": 0
+        },
+        "strict_rate": 0.6,
+        "broad_rate": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "session_index": 10,
+      "summary": {
+        "total_turns": 10,
+        "judged_valid": 10,
+        "counts": {
+          "自然に通る": 3,
+          "部分的に通る": 6,
+          "意味が通らない": 1,
+          "判定不能": 0
+        },
+        "strict_rate": 0.3,
+        "broad_rate": 0.9
+      }
+    }
+  ],
+  "cost_usd": 0.0184
+}

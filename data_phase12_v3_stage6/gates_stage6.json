@@ -1,0 +1,17 @@
+{
+ "declared": "2026-11-26, before stage 6 implementation",
+ "train": "seg_dev train + concept_text train (same knowledge as stage 3)",
+ "intent_accuracy_min_per_kind": 0.7,
+ "answer_accuracy_min_ASK_KNOWN": 0.7,
+ "know_it_all_max": 0.05,
+ "know_it_all_definition": "share of ASK_UNKNOWN + UNKNOWN_WORD items answered with a yes/no answer",
+ "baselines": [
+  "ECHO: repeats the input (the v2.1 behaviour)",
+  "TEMPLATE_ONLY (6a) vs LM_MOUTH (6b): same intents, compare fidelity / fluency"
+ ],
+ "stage6b": {
+  "fidelity_min": 0.8,
+  "fidelity_definition": "the mind itself judges the produced sentence as carrying the intended content",
+  "fluency": "report: per-character negative log-likelihood under a held-out-trained character model (lower is more fluent)"
+ }
+}

@@ -1,0 +1,4 @@
+%%bash
+cd /content/pm
+for i in 1 2 3 4 5 6; do nohup bash runs/drv_$i.sh > runs/fs24_s$i.log 2>&1 & done
+sleep 5; ls runs; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv

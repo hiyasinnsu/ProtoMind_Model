@@ -1,0 +1,2 @@
+%%bash
+cd /content/pm && tar -xzf /content/pkg_dev.tgz && cp /content/drv_7.sh /content/drv_8.sh runs/ && for i in 7 8; do nohup bash runs/drv_$i.sh > runs/fs24_s$i.log 2>&1 & done; sleep 20; ls runs/first_step | grep dev; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv

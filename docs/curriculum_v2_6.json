@@ -1,0 +1,23 @@
+{
+ "note": "Stage 2.6 epoch-safe sustained-topic everyday conversation consolidation + reading anchor (Supreme Principle 3).",
+ "stages": [
+  {
+   "name": "adult_everyday_v26",
+   "note": "純粋トピック日常対話＋多様会話70%(topic_chat+RPC+everyday+NUCC) + 読み物保持24%(jawiki+aozora) + 思考連動・実用6%",
+   "steps_frac": 1.0,
+   "lr_mult": 1.0,
+   "weights": {
+    "real_persona_chat": 0.30,
+    "natural_topic_chat": 0.24,
+    "natural_everyday": 0.10,
+    "nucc": 0.06,
+    "jawiki": 0.15,
+    "aozora_adult": 0.09,
+    "natural_epistemic": 0.025,
+    "jmultiwoz": 0.015,
+    "epistemic_synth": 0.01,
+    "school_g3": 0.01
+   }
+  }
+ ]
+}

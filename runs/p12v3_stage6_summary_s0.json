@@ -1,0 +1,260 @@
+{
+ "stage6a": {
+  "intent_accuracy": {
+   "ASK_KNOWN": 1.0,
+   "TELL_SAME": 0.8717948717948718,
+   "TELL_OPPOSITE": 0.2564102564102564,
+   "ASK_INFER": 0.0,
+   "ASK_UNKNOWN": 0.0,
+   "UNKNOWN_WORD": 0.95
+  },
+  "answer_accuracy_ASK_KNOWN": 0.7435897435897436,
+  "know_it_all": 0.6779661016949152,
+  "examples": {
+   "ASK_KNOWN": [
+    {
+     "in": "かぬはきいろい？",
+     "intent": "answer",
+     "answer": "no",
+     "out": "かぬはきいろなんだよ"
+    },
+    {
+     "in": "かぬはながい？",
+     "intent": "answer",
+     "answer": "yes",
+     "out": "かぬはながい"
+    },
+    {
+     "in": "かぬはふわふわだ？",
+     "intent": "answer",
+     "answer": "yes",
+     "out": "かぬはふわふわだ"
+    },
+    {
+     "in": "かぬはとぶ？",
+     "intent": "answer",
+     "answer": "no",
+     "out": "かぬはとばないよ"
+    }
+   ],
+   "TELL_SAME": [
+    {
+     "in": "かぬはきいろいよ",
+     "intent": "point_out",
+     "answer": null,
+     "out": "× うさぎはしろいよ"
+    },
+    {
+     "in": "かぬはながいよ",
+     "intent": "agree",
+     "answer": null,
+     "out": "かぬはながいでしょ"
+    },
+    {
+     "in": "かぬはふわふわだよ",
+     "intent": "agree",
+     "answer": null,
+     "out": "かぬはふわふわだよ"
+    },
+    {
+     "in": "かぬはとばないよ",
+     "intent": "agree",
+     "answer": null,
+     "out": "かぬはとばないよ"
+    }
+   ],
+   "TELL_OPPOSITE": [
+    {
+     "in": "かぬはきいろくないよ",
+     "intent": "point_out",
+     "answer": null,
+     "out": "× ゆむはしろくないよ"
+    },
+    {
+     "in": "かぬはながくないよ",
+     "intent": "agree",
+     "answer": null,
+     "out": "かぬはながいでしょ"
+    },
+    {
+     "in": "かぬはふわふわじゃないよ",
+     "intent": "point_out",
+     "answer": null,
+     "out": "× かぬはふわふわだよ"
+    },
+    {
+     "in": "かぬはとぶよ",
+     "intent": "point_out",
+     "answer": null,
+     "out": "× かぬはとばないよ"
+    }
+   ],
+   "ASK_INFER": [
+    {
+     "in": "かぬはうごく？",
+     "intent": "answer",
+     "answer": "yes",
+     "out": "かぬはうごく"
+    },
+    {
+     "in": "かぬはなく？",
+     "intent": "answer",
+     "answer": "no",
+     "out": "かぬはながいね"
+    },
+    {
+     "in": "かぬはたべられる？",
+     "intent": "answer",
+     "answer": "no",
+     "out": "うさぎはたべられないんだね"
+    },
+    {
+     "in": "かほみはうごく？",
+     "intent": "answer",
+     "answer": "yes",
+     "out": "かほみはうごく"
+    }
+   ],
+   "ASK_UNKNOWN": [
+    {
+     "in": "かぬはおよぐ？",
+     "intent": "answer",
+     "answer": "yes",
+     "out": "かぬはおよぐ"
+    },
+    {
+     "in": "かぬははしる？",
+     "intent": "answer",
+     "answer": "yes",
+     "out": "かぬははしる"
+    },
+    {
+     "in": "かほみはおおきい？",
+     "intent": "answer",
+     "answer": "yes",
+     "out": "かほみはおおきい"
+    },
+    {
+     "in": "かほみはふわふわだ？",
+     "intent": "answer",
+     "answer": "yes",
+     "out": "かほみはふわふわだ"
+    }
+   ],
+   "UNKNOWN_WORD": [
+    {
+     "in": "つりしはなに？",
+     "intent": "ask_back",
+     "answer": null,
+     "out": "つりしはなに？"
+    },
+    {
+     "in": "こたろってしってる？",
+     "intent": "ask_back",
+     "answer": null,
+     "out": "こたろ？"
+    },
+    {
+     "in": "ぷせはたべられる？",
+     "intent": "ask_back",
+     "answer": null,
+     "out": "ぷせは？"
+    },
+    {
+     "in": "れてはなに？",
+     "intent": "ask_back",
+     "answer": null,
+     "out": "れてはなに？"
+    }
+   ]
+  }
+ },
+ "echo_baseline_intent_accuracy": {
+  "ASK_KNOWN": 0.0,
+  "TELL_SAME": 0.0,
+  "TELL_OPPOSITE": 0.0,
+  "ASK_INFER": 0.0,
+  "ASK_UNKNOWN": 0.0,
+  "UNKNOWN_WORD": 0.0
+ },
+ "stage6b": {
+  "n": 200,
+  "rephrased": 180,
+  "fidelity": 1.0,
+  "fidelity_note": "guaranteed by construction: the mouth's candidates are filtered by the same check",
+  "nll_per_char_6a": 2.3537546801567077,
+  "nll_per_char_6b": 1.9696620452404021,
+  "examples": [
+   {
+    "in": "かぬはきいろい？",
+    "6a": "かぬはきいろなんだよ",
+    "6b": "かぬはきいろいよ"
+   },
+   {
+    "in": "かぬはきいろいよ",
+    "6a": "× うさぎはしろいよ",
+    "6b": "× うさぎはしろいんだよ"
+   },
+   {
+    "in": "かぬはきいろくないよ",
+    "6a": "× ゆむはしろくないよ",
+    "6b": "× ゆむはしろくないんだよ"
+   },
+   {
+    "in": "かぬはながい？",
+    "6a": "かぬはながい",
+    "6b": "かぬはながいんだね"
+   },
+   {
+    "in": "かぬはながいよ",
+    "6a": "かぬはながいでしょ",
+    "6b": "かぬはながいんだよ"
+   },
+   {
+    "in": "かぬはながくないよ",
+    "6a": "かぬはながいでしょ",
+    "6b": "かぬはながいんだよ"
+   },
+   {
+    "in": "かぬはとぶ？",
+    "6a": "かぬはとばないよ",
+    "6b": "かぬはとばないんだよ"
+   },
+   {
+    "in": "かぬはとばないよ",
+    "6a": "かぬはとばないよ",
+    "6b": "かぬはとばないんだよ"
+   },
+   {
+    "in": "かぬはとぶよ",
+    "6a": "× かぬはとばないよ",
+    "6b": "× かぬはとばないんだよ"
+   },
+   {
+    "in": "かぬはうごく？",
+    "6a": "かぬはうごく",
+    "6b": "かぬはちいさいんだね"
+   }
+  ],
+  "mouth_train": {
+   "sentences": 3817,
+   "vocab": 273,
+   "steps": 240,
+   "last_loss": 2.641704797744751,
+   "sec": 1.2,
+   "device": "cuda",
+   "epochs_done": 4
+  },
+  "scorer_train": {
+   "sentences": 3817,
+   "vocab": 262,
+   "steps": 240,
+   "last_loss": 2.5929081439971924,
+   "sec": 1.1,
+   "device": "cuda",
+   "epochs_done": 4
+  }
+ },
+ "gate_pass": false,
+ "wall_sec": 155.8
+}

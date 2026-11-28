@@ -1,0 +1,22 @@
+{
+ "note": "Stage 2.5 epoch-safe everyday conversation consolidation + reading retention (Supreme Principle 3).",
+ "stages": [
+  {
+   "name": "adult_everyday_v25",
+   "note": "自然日常対話71%(RPC+natural_everyday+NUCC) + 読み物保持23%(jawiki+aozora) + 実務/思考連動6%(過学習防止の低比率)",
+   "steps_frac": 1.0,
+   "lr_mult": 1.0,
+   "weights": {
+    "real_persona_chat": 0.36,
+    "natural_everyday": 0.27,
+    "nucc": 0.08,
+    "jawiki": 0.14,
+    "aozora_adult": 0.09,
+    "jmultiwoz": 0.02,
+    "natural_epistemic": 0.02,
+    "school_g3": 0.01,
+    "epistemic_synth": 0.01
+   }
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+  "mean": {
+    "id_clutter_f1": 1.0,
+    "id_attr_acc": 0.9980931238615666,
+    "id_edge_acc": 0.9973197032973884,
+    "ood_clutter_f1": 0.9999429174872277,
+    "ood_attr_acc": 0.9961023651988744,
+    "ood_edge_acc": 0.9931774496757705,
+    "raw_id_exact": 0.9069444444444444,
+    "raw_ood_exact": 0.8319444444444445,
+    "raw_mem_exact": 0.9388888888888888,
+    "raw_chain_exact": 0.9027777777777777,
+    "raw_contra_reject": 0.9388888888888888,
+    "occ_topdown_exact": 0.835,
+    "occ_bottomup_exact": 0.085,
+    "occ_topdown_vs_bottomup_gain": 0.75,
+    "sit_lang_ood_top5": 0.9921171171171171,
+    "sit_lang_raw_exact": 0.9527027027027026,
+    "name_match_rate": 0.0,
+    "truncation_count": 0.0,
+    "unk_count": 0.0,
+    "peak_vram_gb": 0.06658935546875
+  },
+  "gates": {
+    "10A_id_clutter_f1_ge_0.95": true,
+    "10A_id_attr_acc_ge_0.95": true,
+    "10A_id_edge_acc_ge_0.95": true,
+    "10A_ood_clutter_f1_ge_0.90": true,
+    "10A_ood_attr_acc_ge_0.90": true,
+    "10A_ood_edge_acc_ge_0.90": true,
+    "10B_raw_id_exact_ge_0.85": true,
+    "10B_raw_ood_exact_ge_0.80": true,
+    "10B_raw_mem_exact_ge_0.85": true,
+    "10B_raw_chain_exact_ge_0.80": true,
+    "10B_raw_contra_reject_ge_0.90": true,
+    "10B_occ_topdown_exact_ge_0.80": true,
+    "10B_occ_gain_ge_0.10": true,
+    "10C_sit_lang_top5_ge_0.85": true,
+    "10C_sit_lang_raw_exact_ge_0.85": true,
+    "10C_name_match_0": true,
+    "10C_truncation_0": true,
+    "10C_unk_0": true,
+    "vram_lt_2.5": true
+  },
+  "all_gates_pass": true,
+  "v3_trigger": {
+    "n10_native_clutter_f1": 1.0,
+    "n10_native_attr_acc": 0.9980972222222223,
+    "n10_native_edge_acc": 0.9979115226337448,
+    "n10_v2_truncated_exact": 0.0,
+    "cont_diffusion_quant_mse": 0.08083545416593552,
+    "verdict": "EXTEND_V2_SUFFICIENT_FOR_N8_DISCRETE"
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "peak_vram_gb": 0.0665888786315918,
+      "10A": {
+        "id_clutter_f1": 1.0,
+        "id_attr_acc": 0.9982069672131147,
+        "id_edge_acc": 0.9972885370566602,
+        "ood_clutter_f1": 1.0,
+        "ood_attr_acc": 0.9961498973305954,
+        "ood_edge_acc": 0.9929979088777644
+      },
+      "10B": {
+        "raw_id_exact": 0.9229166666666667,
+        "raw_ood_exact": 0.8166666666666667,
+        "raw_mem_exact": 0.9333333333333333,
+        "raw_chain_exact": 0.9111111111111111,
+        "raw_chain_max_pairs": 64,
+        "raw_contra_reject": 0.9333333333333333,
+        "occ_topdown_exact": 0.8275,
+        "occ_bottomup_exact": 0.0825,
+        "occ_topdown_vs_bottomup_gain": 0.745
+      },
+      "10C": {
+        "sit_lang_ood_top5": 0.9898648648648649,
+        "sit_lang_raw_exact": 0.9594594594594594,
+        "name_match_rate": 0.0,
+        "truncation_count": 0,
+        "unk_count": 0
+      },
+      "10D_v3_probe": {
+        "n10_native_clutter_f1": 1.0,
+        "n10_native_attr_acc": 0.9981666666666666,
+        "n10_native_edge_acc": 0.9979320987654321,
+        "n10_v2_truncated_exact": 0.0,
+        "cont_diffusion_quant_mse": 0.08083545416593552
+      }
+    },
+    {
+      "seed": 43,
+      "peak_vram_gb": 0.0665884017944336,
+      "10A": {
+        "id_clutter_f1": 1.0,
+        "id_attr_acc": 0.9980931238615665,
+        "id_edge_acc": 0.9972262045752042,
+        "ood_clutter_f1": 0.9999143762308417,
+        "ood_attr_acc": 0.9961784166096281,
+        "ood_edge_acc": 0.9931246435587099
+      },
+      "10B": {
+        "raw_id_exact": 0.875,
+        "raw_ood_exact": 0.8354166666666667,
+        "raw_mem_exact": 0.9416666666666667,
+        "raw_chain_exact": 0.875,
+        "raw_chain_max_pairs": 64,
+        "raw_contra_reject": 0.95,
+        "occ_topdown_exact": 0.8575,
+        "occ_bottomup_exact": 0.1,
+        "occ_topdown_vs_bottomup_gain": 0.7575
+      },
+      "10C": {
+        "sit_lang_ood_top5": 0.9864864864864865,
+        "sit_lang_raw_exact": 0.9459459459459459,
+        "name_match_rate": 0.0,
+        "truncation_count": 0,
+        "unk_count": 0
+      },
+      "10D_v3_probe": {
+        "n10_native_clutter_f1": 1.0,
+        "n10_native_attr_acc": 0.99825,
+        "n10_native_edge_acc": 0.9978703703703704,
+        "n10_v2_truncated_exact": 0.0,
+        "cont_diffusion_quant_mse": 0.08083545416593552
+      }
+    },
+    {
+      "seed": 44,
+      "peak_vram_gb": 0.06658935546875,
+      "10A": {
+        "id_clutter_f1": 1.0,
+        "id_attr_acc": 0.9979792805100182,
+        "id_edge_acc": 0.9974443682603005,
+        "ood_clutter_f1": 0.9999143762308417,
+        "ood_attr_acc": 0.9959787816563997,
+        "ood_edge_acc": 0.9934097965908371
+      },
+      "10B": {
+        "raw_id_exact": 0.9229166666666667,
+        "raw_ood_exact": 0.84375,
+        "raw_mem_exact": 0.9416666666666667,
+        "raw_chain_exact": 0.9222222222222223,
+        "raw_chain_max_pairs": 64,
+        "raw_contra_reject": 0.9333333333333333,
+        "occ_topdown_exact": 0.82,
+        "occ_bottomup_exact": 0.0725,
+        "occ_topdown_vs_bottomup_gain": 0.7475
+      },
+      "10C": {
+        "sit_lang_ood_top5": 1.0,
+        "sit_lang_raw_exact": 0.9527027027027027,
+        "name_match_rate": 0.0,
+        "truncation_count": 0,
+        "unk_count": 0
+      },
+      "10D_v3_probe": {
+        "n10_native_clutter_f1": 1.0,
+        "n10_native_attr_acc": 0.997875,
+        "n10_native_edge_acc": 0.9979320987654321,
+        "n10_v2_truncated_exact": 0.0,
+        "cont_diffusion_quant_mse": 0.08083545416593552
+      }
+    }
+  ],
+  "elapsed_sec": 628.0751979351044
+}

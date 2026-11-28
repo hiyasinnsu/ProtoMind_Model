@@ -1,0 +1,26 @@
+{
+ "declared": "2026-11-26, before the learner code existed",
+ "main_condition": "tokens given (gold segmentation), learner trained on test_negation.json train only",
+ "contra_kinds": [
+  "CONTRA_SEEN_PROP",
+  "CONTRA_UNSEEN_PROP"
+ ],
+ "control_kinds": [
+  "CTRL_DIFF_SUBJ",
+  "CTRL_DIFF_PROP",
+  "CTRL_DIFF_SUBJ_SAME_POL",
+  "CTRL_DIFF_PROP_SAME_POL",
+  "CTRL_SAME_POL_VARIANT"
+ ],
+ "gate_contra_recall_min": 0.85,
+ "gate_control_fpr_max": 0.05,
+ "report_only": [
+  "raw-text condition (segmenter in the loop)",
+  "UNSEEN_NEG_FORM_VERB recall",
+  "user 4-sentence demo"
+ ],
+ "baselines": [
+  "ONE_SPAN_DIFF: any one-span difference is a contradiction",
+  "EXACT: never (no polarity knowledge)"
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "mode": "stage4_dialogue",
+ "init_from": "runs/smoke_stage2_pm",
+ "steps": 40,
+ "batch": 16,
+ "lr": 0.0003,
+ "device": "NVIDIA GeForce GTX 1660 SUPER",
+ "bf16": true,
+ "sec": 96.0,
+ "train_counts": {
+  "grounded_epistemic": 1717,
+  "epistemic_synth": 3093,
+  "synth_dialogue": 3311,
+  "nucc": 2405
+ },
+ "val_counts": {
+  "grounded_epistemic": 186,
+  "epistemic_synth": 465,
+  "synth_dialogue": 457,
+  "nucc": 566
+ },
+ "log": [
+  {
+   "step": 20,
+   "train_lm": 7.6222,
+   "train_ws": 2.6182,
+   "val_with_history": 7.5887,
+   "val_thought_only": 7.5619,
+   "counterfactual_logit_diff": 0.00824
+  },
+  {
+   "step": 40,
+   "train_lm": 7.4813,
+   "train_ws": 2.6042,
+   "val_with_history": 7.4607,
+   "val_thought_only": 7.4328,
+   "counterfactual_logit_diff": 0.00654
+  }
+ ]
+}

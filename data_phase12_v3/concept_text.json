@@ -1,0 +1,7431 @@
+{
+ "model": "deepseek-v4.1-flash",
+ "train": [
+  {
+   "text": "ばすってのりものなんだよ",
+   "word": "ばす",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "すいかはくだものでしょ",
+   "word": "すいか",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "いちごはあまいね",
+   "word": "いちご",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "めぴはやわらかいんだね",
+   "word": "めぴ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ばすははしるよ",
+   "word": "ばす",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "けとふってくだものなの",
+   "word": "けとふ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "でんしゃはおもいよ",
+   "word": "でんしゃ",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽひむはつるつるだよ",
+   "word": "ぽひむ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "うさぎはどうぶつだよ",
+   "word": "うさぎ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぷにはかるいね",
+   "word": "ぷに",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽのはしろいんだね",
+   "word": "ぽの",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆむははしるよ",
+   "word": "ゆむ",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぬめはおもいよ",
+   "word": "ぬめ",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "さかなってどうぶつなんだね",
+   "word": "さかな",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さよらはどうぶつなんだね",
+   "word": "さよら",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "さかなはうごくでしょ",
+   "word": "さかな",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぷゆはむらさきいろなの",
+   "word": "ぷゆ",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "みみぱはむらさきいろだね",
+   "word": "みみぱ",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "とりはかるいの",
+   "word": "とり",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぶどうはうごかないね",
+   "word": "ぶどう",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "なひわはちいさいんだよ",
+   "word": "なひわ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "とりってうごくんだね",
+   "word": "とり",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ほうきはたべられないんだよ",
+   "word": "ほうき",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "まろにはかるいでしょ",
+   "word": "まろに",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "わむはくだものなんだよ",
+   "word": "わむ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "りよらはおもいんだね",
+   "word": "りよら",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ねこはたべられないのでしょ",
+   "word": "ねこ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "やははどうぶつだね",
+   "word": "やは",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "らにはおおきくないんだね",
+   "word": "らに",
+   "fact": "おおきい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "けとふはおおきいでしょ",
+   "word": "けとふ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "こっぷはうごかないでしょ",
+   "word": "こっぷ",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねゆすはどうぶつなんだね",
+   "word": "ねゆす",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ばすはながいでしょ",
+   "word": "ばす",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばすはおおきいよ",
+   "word": "ばす",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "えんぴつはかるいでしょ",
+   "word": "えんぴつ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まろにはながいね",
+   "word": "まろに",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽれはつるつるじゃないよ",
+   "word": "ぽれ",
+   "fact": "つるつる",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "はさみってたべられないでしょ",
+   "word": "はさみ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "たふわはしろいよ",
+   "word": "たふわ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ほうきはたべられないよ",
+   "word": "ほうき",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "みかんはすっぱいね",
+   "word": "みかん",
+   "fact": "すっぱい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まほへはくだものなんだよ",
+   "word": "まほへ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かなづちはどうぐでしょ",
+   "word": "かなづち",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くらぺはちいさいね",
+   "word": "くらぺ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かなづちはおもいんだよ",
+   "word": "かなづち",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やぬってくだものなんだね",
+   "word": "やぬ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "らたははしるの",
+   "word": "らた",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "はもはおよぐよ",
+   "word": "はも",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ふねはおおきいでしょ",
+   "word": "ふね",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "みみぱはすっぱくないよ",
+   "word": "みみぱ",
+   "fact": "すっぱい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "すいかはおおきいんだね",
+   "word": "すいか",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "すしかはくだものだね",
+   "word": "すしか",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ねぺぬはきいろいよ",
+   "word": "ねぺぬ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "りこははながいよ",
+   "word": "りこは",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "てらはしろいんだよ",
+   "word": "てら",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かぬはふわふわなの",
+   "word": "かぬ",
+   "fact": "ふわふわ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽれってふわふわなの",
+   "word": "ぽれ",
+   "fact": "ふわふわ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "とぷはちいさいよ",
+   "word": "とぷ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆれみはとぶんだね",
+   "word": "ゆれみ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まらゆはちいさいよ",
+   "word": "まらゆ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ふねってのりものなんだね",
+   "word": "ふね",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "わくらはすっぱくないよ",
+   "word": "わくら",
+   "fact": "すっぱい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "まらゆはつるつるじゃないよ",
+   "word": "まらゆ",
+   "fact": "つるつる",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ぶどうはむらさきいろでしょ",
+   "word": "ぶどう",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばななはあまいよ",
+   "word": "ばなな",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りこははあかいね",
+   "word": "りこは",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うしはどうぶつでしょ",
+   "word": "うし",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "よふらはどうぐだね",
+   "word": "よふら",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "かほみはきいろいでしょ",
+   "word": "かほみ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りれはどうぐだよ",
+   "word": "りれ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぶどうはうごかないでしょ",
+   "word": "ぶどう",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "てなねはおもいね",
+   "word": "てなね",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かなづちはくろいなの",
+   "word": "かなづち",
+   "fact": "くろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぱとつはあかくないんだよ",
+   "word": "ぱとつ",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "てらはのりものなんだよ",
+   "word": "てら",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かほみはちいさくないよ",
+   "word": "かほみ",
+   "fact": "ちいさい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "かぬはながいね",
+   "word": "かぬ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ふねはおよぐよ",
+   "word": "ふね",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "てらはおよぐよ",
+   "word": "てら",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽのはどうぐなんだよ",
+   "word": "ぽの",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "れせやはおよぐよね。",
+   "word": "れせや",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うさぎってどうぶつなんだね",
+   "word": "うさぎ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ほうきはながいの",
+   "word": "ほうき",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さかなはたべられないでしょ",
+   "word": "さかな",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "きれむはくだものだよ",
+   "word": "きれむ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "いぬってどうぶつだよね",
+   "word": "いぬ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りんごってたべられるんだよ",
+   "word": "りんご",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "たふわはおよぐんだよ",
+   "word": "たふわ",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ちぺわはつるつるなの",
+   "word": "ちぺわ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "くるまははしるよ",
+   "word": "くるま",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "けとふはやわらかくないよ",
+   "word": "けとふ",
+   "fact": "やわらかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ひこうきはおおきいね",
+   "word": "ひこうき",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "なべはおもいんだよ",
+   "word": "なべ",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽこみはながくないよ",
+   "word": "ぽこみ",
+   "fact": "ながい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "いぬはなくんだよ",
+   "word": "いぬ",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぶどうはあまいんだよ",
+   "word": "ぶどう",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ちひはまるいんだね",
+   "word": "ちひ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "らにはきいろなんだよ",
+   "word": "らに",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "さかなはどうぶつなの",
+   "word": "さかな",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "せゆたはのりものだね",
+   "word": "せゆた",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "えんぴつはかるいんだね",
+   "word": "えんぴつ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽのはどうぐだね",
+   "word": "ぽの",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "はさみってどうぐでしょ",
+   "word": "はさみ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さかなはなくよ",
+   "word": "さかな",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ふねっておおきいんだね",
+   "word": "ふね",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばすはおもいなの",
+   "word": "ばす",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぱとつはおおきいんだよ",
+   "word": "ぱとつ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "さすはあかいよ",
+   "word": "さす",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "はさみってかたいよ",
+   "word": "はさみ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くらぺはあかくないよ",
+   "word": "くらぺ",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "きれむはながいね",
+   "word": "きれむ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "とりはどうぶつだよ",
+   "word": "とり",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まほへはきいろくないでしょ",
+   "word": "まほへ",
+   "fact": "きいろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ばすはうごくでしょ",
+   "word": "ばす",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽひむはまるいよ",
+   "word": "ぽひむ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "なひわはとぶよ",
+   "word": "なひわ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ほうきはかたいよ",
+   "word": "ほうき",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねぺぬはちいさいよ",
+   "word": "ねぺぬ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "まほへはちいさいね",
+   "word": "まほへ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りんごはたべられるよ",
+   "word": "りんご",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぶどうはちいさいよ",
+   "word": "ぶどう",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やもぬはあかくないよ。",
+   "word": "やもぬ",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "りこははつるつるなの",
+   "word": "りこは",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "てらはとばないよ",
+   "word": "てら",
+   "fact": "とぶ",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "てむみはつるつるだよ",
+   "word": "てむみ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "とりはどうぶつなの",
+   "word": "とり",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やもぬはおよぐんだよ。",
+   "word": "やもぬ",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かほみはきいろいんだよ",
+   "word": "かほみ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ねぺぬってのりものなんだね",
+   "word": "ねぺぬ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぽらこはおおきいんだね",
+   "word": "ぽらこ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "くらぺはのりものだよ",
+   "word": "くらぺ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まらゆはあかいんだよ",
+   "word": "まらゆ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ねこってどうぶつでしょ",
+   "word": "ねこ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "めぴってくだものなんだね",
+   "word": "めぴ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ねこはなくね",
+   "word": "ねこ",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "きれむってくだものなんだね",
+   "word": "きれむ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ばすはおもいよ",
+   "word": "ばす",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "じてんしゃはかるいんだよ",
+   "word": "じてんしゃ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "れせやはおよぐんだよ。",
+   "word": "れせや",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "みみぱはおおきいんだよ",
+   "word": "みみぱ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぱつっておよぐんだね",
+   "word": "ぱつ",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ひこうきってのりものなんだね",
+   "word": "ひこうき",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "へけはとぶよ",
+   "word": "へけ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "かなづちはたべられないなの",
+   "word": "かなづち",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "はもはちいさいよ",
+   "word": "はも",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ちひはしろいよ",
+   "word": "ちひ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "よふらはかるいんだよ",
+   "word": "よふら",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "うしはうごくなの",
+   "word": "うし",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くらぺはあかくないんだ",
+   "word": "くらぺ",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ぱつってどうぶつなんだね",
+   "word": "ぱつ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "せゆたはちいさいよ",
+   "word": "せゆた",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ゆわかはまるいね",
+   "word": "ゆわか",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ゆれみははしらないよ",
+   "word": "ゆれみ",
+   "fact": "はしる",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ぷにはどうぐなんだよ",
+   "word": "ぷに",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "くるまってうごくんだね",
+   "word": "くるま",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "みみぱはやわらかいよ",
+   "word": "みみぱ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ろねみはすっぱいよ",
+   "word": "ろねみ",
+   "fact": "すっぱい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "はさみはちいさいなの",
+   "word": "はさみ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぷゆはながいでしょ",
+   "word": "ぷゆ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "らにはおおきくないよ",
+   "word": "らに",
+   "fact": "おおきい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "さかなってうごくんだね",
+   "word": "さかな",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "こっぷはまるいよ",
+   "word": "こっぷ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぺへさはまるくないでしょ。",
+   "word": "ぺへさ",
+   "fact": "まるい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ぱとつってくだものなの",
+   "word": "ぱとつ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "へけはどうぶつなんだよ",
+   "word": "へけ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "くらぺはきいろいよ",
+   "word": "くらぺ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽらこはみどりいろなの",
+   "word": "ぽらこ",
+   "fact": "みどりいろ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "さかなはつるつるなの",
+   "word": "さかな",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "いちごはくだものだよ",
+   "word": "いちご",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りんごってうごかないんだね",
+   "word": "りんご",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "みかんはすっぱいよ",
+   "word": "みかん",
+   "fact": "すっぱい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ふねはおおきいよ",
+   "word": "ふね",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "わくらはみどりいろだよ",
+   "word": "わくら",
+   "fact": "みどりいろ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ふねはうごくでしょ",
+   "word": "ふね",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "みかんはくだものなんだよ",
+   "word": "みかん",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かほみってどうぶつなの",
+   "word": "かほみ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "さすはおもいよ",
+   "word": "さす",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぶどうはうごかないよ",
+   "word": "ぶどう",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "えんぴつはうごかないね",
+   "word": "えんぴつ",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "よふらはしろいよ",
+   "word": "よふら",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "てなねはくろいよ",
+   "word": "てなね",
+   "fact": "くろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "なべはくろいんだよ",
+   "word": "なべ",
+   "fact": "くろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "のすぺはながいんだよ",
+   "word": "のすぺ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まらゆはあかいね",
+   "word": "まらゆ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かほみはおよぐんだね",
+   "word": "かほみ",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "やもぬはあかくないの。",
+   "word": "やもぬ",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ろねみはすっぱいでしょ",
+   "word": "ろねみ",
+   "fact": "すっぱい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "さよらはどうぶつだよ",
+   "word": "さよら",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "とりはとぶでしょ",
+   "word": "とり",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さかなってつるつるなんだね",
+   "word": "さかな",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "たさぺってきいろくないね",
+   "word": "たさぺ",
+   "fact": "きいろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "すしかはきいろいね",
+   "word": "すしか",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "てなねってどうぐなの",
+   "word": "てなね",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "たさぺってくだものだね",
+   "word": "たさぺ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "すいかはたべられるよ",
+   "word": "すいか",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "えんぴつはながいね",
+   "word": "えんぴつ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "すいかはおもいよ",
+   "word": "すいか",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "けとふってかたいんだね",
+   "word": "けとふ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かほみはちいさくないんだ",
+   "word": "かほみ",
+   "fact": "ちいさい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "やもぬはちいさいんだよ。",
+   "word": "やもぬ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "とぷはすっぱいよ",
+   "word": "とぷ",
+   "fact": "すっぱい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "めぴはながいんだね",
+   "word": "めぴ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ふねはたべられないなの",
+   "word": "ふね",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽらこはおおきいよ",
+   "word": "ぽらこ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "わむはあかいでしょ",
+   "word": "わむ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "たふわはしろいのでしょ",
+   "word": "たふわ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぽれってつるつるじゃないね",
+   "word": "ぽれ",
+   "fact": "つるつる",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "えんぴつはうごかないんだよ",
+   "word": "えんぴつ",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "すしかはやわらかいんだよ",
+   "word": "すしか",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "さかなっておよぐんだね",
+   "word": "さかな",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かほみはとぶよ",
+   "word": "かほみ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "よへとはおおきいんだよ",
+   "word": "よへと",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りんごはあまいなの",
+   "word": "りんご",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まぺふはまるくないでしょ",
+   "word": "まぺふ",
+   "fact": "まるい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ばななはくだものだよ",
+   "word": "ばなな",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぱとつはまるいんだね",
+   "word": "ぱとつ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぷにはまるいんだね",
+   "word": "ぷに",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "せゆたはちいさいのでしょ",
+   "word": "せゆた",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "そくはあかいよ",
+   "word": "そく",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かなづちはかたいよ",
+   "word": "かなづち",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "うさぎはなくよ",
+   "word": "うさぎ",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "よこなというのは、ながくてあかいのりものなんだよ。",
+   "word": "よこな",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "すしかはおおきいんだね",
+   "word": "すしか",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うしはなくよ",
+   "word": "うし",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "らたはきいろいね",
+   "word": "らた",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆわかはかるいでしょ",
+   "word": "ゆわか",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ゆれみはふわふわだよ",
+   "word": "ゆれみ",
+   "fact": "ふわふわ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "てなねはながいんだよ",
+   "word": "てなね",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "たさぺってやわらかいね",
+   "word": "たさぺ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "てなねはおもいんだな",
+   "word": "てなね",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "よふらはしろいでしょ",
+   "word": "よふら",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "いぬってなくんだね",
+   "word": "いぬ",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くるまはおおきいね",
+   "word": "くるま",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かなづちはうごかないんだ",
+   "word": "かなづち",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばすはのりものだよ",
+   "word": "ばす",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽのはちいさいよ",
+   "word": "ぽの",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "でんしゃはのりものだね",
+   "word": "でんしゃ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "いちごはあかいんだよ",
+   "word": "いちご",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "いぬははしるんだよ",
+   "word": "いぬ",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽこみはかるいよ",
+   "word": "ぽこみ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "こっぷはどうぐなんだよ",
+   "word": "こっぷ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さかなはおよぐよ",
+   "word": "さかな",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さよらはつるつるだよ",
+   "word": "さよら",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "とけしというのはしろくてながいどうぐなんだよ。",
+   "word": "とけし",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "ふねはおもいよ",
+   "word": "ふね",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ひこうきはうごくんだよ",
+   "word": "ひこうき",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "すいかはおもいんだよ",
+   "word": "すいか",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "てらはおよぐんだね",
+   "word": "てら",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "とるねはきいろいよ",
+   "word": "とるね",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "よへとはくろいよ",
+   "word": "よへと",
+   "fact": "くろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "いちごってたべられるでしょ",
+   "word": "いちご",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "らのりというくだものはあかくてまるいんだよ",
+   "word": "らのり",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "じてんしゃははしるでしょ",
+   "word": "じてんしゃ",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねこってなくんだ",
+   "word": "ねこ",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "うさぎはしろいよ",
+   "word": "うさぎ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "えんぴつはながいよ",
+   "word": "えんぴつ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "すいかはうごかないでしょ",
+   "word": "すいか",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "まほへはちいさいんだよ",
+   "word": "まほへ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りよらはどうぐなんだよ",
+   "word": "りよら",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "にかはしろくないよ",
+   "word": "にか",
+   "fact": "しろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽのはながいね",
+   "word": "ぽの",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "くるまっておもいんだよ",
+   "word": "くるま",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まらゆはおもいよ",
+   "word": "まらゆ",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "でんしゃはながいよ",
+   "word": "でんしゃ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りよらはまるいよ",
+   "word": "りよら",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "すいかはうごかないんだね",
+   "word": "すいか",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "こっぷはまるいね",
+   "word": "こっぷ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ちひはかるいね",
+   "word": "ちひ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぽれはおおきいよ",
+   "word": "ぽれ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "でんしゃはおおきいよ",
+   "word": "でんしゃ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ゆらまはおおきいんだね。",
+   "word": "ゆらま",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぷゆはおおきいんだよ",
+   "word": "ぷゆ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "とるねはちいさいね",
+   "word": "とるね",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "わくらはすっぱくないなの",
+   "word": "わくら",
+   "fact": "すっぱい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "よへとはふわふわだよ",
+   "word": "よへと",
+   "fact": "ふわふわ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ねこはどうぶつなんだよ",
+   "word": "ねこ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "じてんしゃははしるよ",
+   "word": "じてんしゃ",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さすはあかいでしょ",
+   "word": "さす",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りめというくだものはちいさくてまるいくだものなんだよ",
+   "word": "りめ",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "りぬというくだものはちいさくてやわらかいんだよ",
+   "word": "りぬ",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "ねぺぬはとぶのね",
+   "word": "ねぺぬ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "うしってなくんだよ",
+   "word": "うし",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "いぬはどうぶつなんだよ",
+   "word": "いぬ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りれはかるいんだね",
+   "word": "りれ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "さかなはおよぐでしょ",
+   "word": "さかな",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "めぴはあかいよ",
+   "word": "めぴ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "かぬはどうぶつだよ",
+   "word": "かぬ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "くらぺはかるいよ",
+   "word": "くらぺ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ひこうきはしろいよ",
+   "word": "ひこうき",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かなづちはたべられないでしょ",
+   "word": "かなづち",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "こっぷはかたいね",
+   "word": "こっぷ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "らたはとばないの",
+   "word": "らた",
+   "fact": "とぶ",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "えんぴつってどうぐなんだよ",
+   "word": "えんぴつ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "きれむはむらさきいろなの",
+   "word": "きれむ",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "みみぱはむらさきいろなの",
+   "word": "みみぱ",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "のすぺはながいね",
+   "word": "のすぺ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ほうきはかたいんだね",
+   "word": "ほうき",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さよらはながいよ",
+   "word": "さよら",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "せれぴというおもいあかいどうぐであるものだよ",
+   "word": "せれぴ",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "にかはちいさいんだね",
+   "word": "にか",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まろにはきいろいのがあるよ",
+   "word": "まろに",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "じてんしゃははしるんだよ",
+   "word": "じてんしゃ",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "とりってどうぶつなんだね",
+   "word": "とり",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まろにはあかくないよ",
+   "word": "まろに",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "りれはしろいんだね",
+   "word": "りれ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うさぎってたべられないのでしょ",
+   "word": "うさぎ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねこはちいさいのでしょ",
+   "word": "ねこ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "でんしゃはおもいんだよ",
+   "word": "でんしゃ",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "こっぷはたべられないね",
+   "word": "こっぷ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "まほへはやわらかいでしょ",
+   "word": "まほへ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "らたってどうぶつでしょ",
+   "word": "らた",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぷゆはくだものなんだね",
+   "word": "ぷゆ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆれみはながいんだよ",
+   "word": "ゆれみ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "いちごはくだものなの",
+   "word": "いちご",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "すしかはちいさくないよ",
+   "word": "すしか",
+   "fact": "ちいさい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ぶどうはむらさきいろだよ",
+   "word": "ぶどう",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "わむはやわらかいんだよ",
+   "word": "わむ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ゆらまはくだものだよ。",
+   "word": "ゆらま",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ゆわかはどうぐだよ",
+   "word": "ゆわか",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぬめはおもいんだね",
+   "word": "ぬめ",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぽひむはかるいね",
+   "word": "ぽひむ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "なべはおもいよ",
+   "word": "なべ",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぺへさはおもいね。",
+   "word": "ぺへさ",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "さすはおもいんだね",
+   "word": "さす",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "てらはかるいよ",
+   "word": "てら",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うしはどうぶつだよ",
+   "word": "うし",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "てむみはどうぶつなんだね",
+   "word": "てむみ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "みみぱはおおきいね",
+   "word": "みみぱ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "やははちいさくないんだよ",
+   "word": "やは",
+   "fact": "ちいさい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ぺへさはどうぐなんだよ。",
+   "word": "ぺへさ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "いちごはあかいね",
+   "word": "いちご",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "てらはとばないんだよ",
+   "word": "てら",
+   "fact": "とぶ",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "むぺというどうぶつはしろくてとぶんだよ。",
+   "word": "むぺ",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "ぶどうはむらさきいろなの",
+   "word": "ぶどう",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "いぬってたべられないんだね",
+   "word": "いぬ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぱすとというのは、しろくてかるいのりものなんだよ。",
+   "word": "ぱすと",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "りんごってくだものだよね",
+   "word": "りんご",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ひこうきはのりものなの",
+   "word": "ひこうき",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やもぬはおよぐね。",
+   "word": "やもぬ",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "とりはうごくなの",
+   "word": "とり",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くるまってたべられないんだね",
+   "word": "くるま",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "かなづちはくろいでしょ",
+   "word": "かなづち",
+   "fact": "くろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "はさみはかるいね",
+   "word": "はさみ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さかなってたべられないんだね",
+   "word": "さかな",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ろねみってくだものなの",
+   "word": "ろねみ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ひこうきはおおきいよ",
+   "word": "ひこうき",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くらぺはきいろなんだ",
+   "word": "くらぺ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "こっぷはどうぐでしょ",
+   "word": "こっぷ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぺへさはおもいんだよ。",
+   "word": "ぺへさ",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "てむみはちいさいなの",
+   "word": "てむみ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "えんぴつはかたいんだよ",
+   "word": "えんぴつ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ひこうきはしろいんだね",
+   "word": "ひこうき",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばすってはしるんだね",
+   "word": "ばす",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さすはどうぐだよ",
+   "word": "さす",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "えんぴつはどうぐでしょ",
+   "word": "えんぴつ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りれはどうぐなんだね",
+   "word": "りれ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "いぬはどうぶつだよ",
+   "word": "いぬ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "いぬはなくよ",
+   "word": "いぬ",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "とりはなくよ",
+   "word": "とり",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まぺふはしろいんだよ",
+   "word": "まぺふ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆらまはみどりいろだよ。",
+   "word": "ゆらま",
+   "fact": "みどりいろ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "さすはどうぐなんだね",
+   "word": "さす",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "とぷはすっぱいんだって",
+   "word": "とぷ",
+   "fact": "すっぱい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "せゆたはのりものなんだよ",
+   "word": "せゆた",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "りこははながいんだね",
+   "word": "りこは",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "てむみはちいさいね",
+   "word": "てむみ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ゆれみははしらないでしょ",
+   "word": "ゆれみ",
+   "fact": "はしる",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽのはながいんだよ",
+   "word": "ぽの",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ほうきはたべられないでしょ",
+   "word": "ほうき",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "なべはかたいんだよ",
+   "word": "なべ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "とぷはあかくないんだね",
+   "word": "とぷ",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "はさみはかたいね",
+   "word": "はさみ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "えんぴつはうごかないよ",
+   "word": "えんぴつ",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "とぷはあかくないよ",
+   "word": "とぷ",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "らにはどうぶつなんだね",
+   "word": "らに",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ちひはかるいんだよ",
+   "word": "ちひ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "じてんしゃはうごくんだね",
+   "word": "じてんしゃ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ほうきはかるいんだよ",
+   "word": "ほうき",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ちぺわはとぶよ",
+   "word": "ちぺわ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "すいかはたべられるでしょ",
+   "word": "すいか",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まほへはむらさきいろなの",
+   "word": "まほへ",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "そくはおよぐよ",
+   "word": "そく",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "そくはしろくないんだね",
+   "word": "そく",
+   "fact": "しろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ほうきはどうぐなんだね",
+   "word": "ほうき",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "はさみはどうぐだね",
+   "word": "はさみ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "うさぎはうごくんだね",
+   "word": "うさぎ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "じてんしゃはかるいね",
+   "word": "じてんしゃ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "みかんはまるいんだよ",
+   "word": "みかん",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さかなはなくの",
+   "word": "さかな",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やぬはながいでしょ",
+   "word": "やぬ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "よふらはまるいんだね",
+   "word": "よふら",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "すいかはおおきいでしょ",
+   "word": "すいか",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぶどうはくだものだね",
+   "word": "ぶどう",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぷゆはおおきいね",
+   "word": "ぷゆ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "みかんはすっぱいんだよ",
+   "word": "みかん",
+   "fact": "すっぱい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くるまはかたいでしょ",
+   "word": "くるま",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "えんぴつはかるいよ",
+   "word": "えんぴつ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まぺふはかるいんだね",
+   "word": "まぺふ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ねぺぬはのりものだよ",
+   "word": "ねぺぬ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "たさぺはあかいよ",
+   "word": "たさぺ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "たふわはながいなの",
+   "word": "たふわ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ねこはなくよ",
+   "word": "ねこ",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばななはくだものなんだよ",
+   "word": "ばなな",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "みかんはうごかないんだよ",
+   "word": "みかん",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "やははちいさくないよ",
+   "word": "やは",
+   "fact": "ちいさい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "やははきいろなんだね",
+   "word": "やは",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆれみはどうぶつなんだよ",
+   "word": "ゆれみ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "すしかはきいろいんだよ",
+   "word": "すしか",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うしはたべられないのでしょ",
+   "word": "うし",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "いぬはたべられないんだよ",
+   "word": "いぬ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "そくはかるいんだよ",
+   "word": "そく",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りよらはあかいね",
+   "word": "りよら",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "いぬはたべられないよ",
+   "word": "いぬ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ふねははしるなの",
+   "word": "ふね",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぷにはかるいんだよ",
+   "word": "ぷに",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽこみはながくないね",
+   "word": "ぽこみ",
+   "fact": "ながい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "とりはたべられないよ",
+   "word": "とり",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽれはふわふわだね",
+   "word": "ぽれ",
+   "fact": "ふわふわ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "でんしゃはおおきいんだよ",
+   "word": "でんしゃ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぶどうはたべられるでしょ",
+   "word": "ぶどう",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ゆらまはくだものなんだね。",
+   "word": "ゆらま",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "くらぺはちいさいのだよ",
+   "word": "くらぺ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うさぎってうごくのでしょ",
+   "word": "うさぎ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ちひはまるいよ",
+   "word": "ちひ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "やははとぶよ",
+   "word": "やは",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "らにはおよぐんだよ",
+   "word": "らに",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "いちごってあまいなの",
+   "word": "いちご",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "とりはとぶよ",
+   "word": "とり",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ちぺわはおおきいね",
+   "word": "ちぺわ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぽらこはくだものだね",
+   "word": "ぽらこ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "いちごはあまいんだよ",
+   "word": "いちご",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まらゆはおもいなの",
+   "word": "まらゆ",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "いちごはちいさいよ",
+   "word": "いちご",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "いちごってくだものなんだね",
+   "word": "いちご",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ゆむはしろくないよ",
+   "word": "ゆむ",
+   "fact": "しろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "よへとはどうぶつだよ",
+   "word": "よへと",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りんごはくだものなんだよ",
+   "word": "りんご",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "なべはたべられないでしょ",
+   "word": "なべ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "やははとぶんだね",
+   "word": "やは",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "はさみってかるいでしょ",
+   "word": "はさみ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "わくらはおおきいよ",
+   "word": "わくら",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ほうきはかたいの",
+   "word": "ほうき",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "うしってうごくんだね",
+   "word": "うし",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "とるねはのりものだよ",
+   "word": "とるね",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぷにはつるつるなの",
+   "word": "ぷに",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "いぬってうごくんだね",
+   "word": "いぬ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ゆむはおよぐよ",
+   "word": "ゆむ",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "やぬはくだものだよ",
+   "word": "やぬ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぺへさはまるくないよ。",
+   "word": "ぺへさ",
+   "fact": "まるい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "でんしゃはながいんだよ",
+   "word": "でんしゃ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "れせやはのりものなんだよ。",
+   "word": "れせや",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "さすはくろくないね",
+   "word": "さす",
+   "fact": "くろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "まぺふはちいさいなの",
+   "word": "まぺふ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ひこうきははしるんだね",
+   "word": "ひこうき",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "よへとはどうぶつなんだね",
+   "word": "よへと",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まぺふはまるくないね",
+   "word": "まぺふ",
+   "fact": "まるい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "はさみはたべられないんだよ",
+   "word": "はさみ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "いぬはうごくよ",
+   "word": "いぬ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "らにははしるよ",
+   "word": "らに",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りれはまるくないよ",
+   "word": "りれ",
+   "fact": "まるい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽひむはどうぐだね",
+   "word": "ぽひむ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "みかんはあまいね",
+   "word": "みかん",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かぬはふわふわだよ",
+   "word": "かぬ",
+   "fact": "ふわふわ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "てらはしろいよ",
+   "word": "てら",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "はさみはうごかないよ",
+   "word": "はさみ",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ろねみはくだものなんだよ",
+   "word": "ろねみ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "のすぺはまるくないよ",
+   "word": "のすぺ",
+   "fact": "まるい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "くるまはかたいよ",
+   "word": "くるま",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "わくらはやわらかいんだよ",
+   "word": "わくら",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぷにはまるいよ",
+   "word": "ぷに",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うしはなくでしょ",
+   "word": "うし",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ゆれみってどうぶつでしょ",
+   "word": "ゆれみ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かなづちはおもいよ",
+   "word": "かなづち",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぱとつはおおきいよ",
+   "word": "ぱとつ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "にかはしろくないんだよ",
+   "word": "にか",
+   "fact": "しろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "やもぬはきいろいでしょ。",
+   "word": "やもぬ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ばななはながいよ",
+   "word": "ばなな",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "はさみってうごかないね",
+   "word": "はさみ",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "れせやはあかいよ。",
+   "word": "れせや",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "なべはくろいね",
+   "word": "なべ",
+   "fact": "くろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねゆすはつるつるなんだね",
+   "word": "ねゆす",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "すしかはおおきいよ",
+   "word": "すしか",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆらまはみどりいろなの。",
+   "word": "ゆらま",
+   "fact": "みどりいろ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "うさぎはたべられないんだね",
+   "word": "うさぎ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "たさぺはやわらかいんだ",
+   "word": "たさぺ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "くやくはしろいんだね",
+   "word": "くやく",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "くやくはのりものなんだね",
+   "word": "くやく",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "いぬってはしるんだね",
+   "word": "いぬ",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くるまってのりものなんだね",
+   "word": "くるま",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "こっぷはまるいなの",
+   "word": "こっぷ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねこってたべられないんだね",
+   "word": "ねこ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "けぱひというのりものは、かるくておよぐんだよ。",
+   "word": "けぱひ",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "さすはながいね",
+   "word": "さす",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りこははしろくないんだ",
+   "word": "りこは",
+   "fact": "しろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆらまはまるいよ。",
+   "word": "ゆらま",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "てむみはながいでしょ",
+   "word": "てむみ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "こっぷはうごかないよ",
+   "word": "こっぷ",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "たふわはおよぐね",
+   "word": "たふわ",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ちぺわはとぶんだよ",
+   "word": "ちぺわ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぶどうはちいさいね",
+   "word": "ぶどう",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りこははあかいでしょ",
+   "word": "りこは",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "なべはくろいよ",
+   "word": "なべ",
+   "fact": "くろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さよらはつるつるなんだね",
+   "word": "さよら",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "せゆたはとぶね",
+   "word": "せゆた",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "のすぺはあかいよ",
+   "word": "のすぺ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "わむはあかいよ",
+   "word": "わむ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ねゆすはおよぐよ",
+   "word": "ねゆす",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "なべはどうぐでしょ",
+   "word": "なべ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さよらはちいさいよ",
+   "word": "さよら",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "くるまはうごくよ",
+   "word": "くるま",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぺへさはつるつるだよ。",
+   "word": "ぺへさ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぱつってしろいんだね",
+   "word": "ぱつ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "じてんしゃはおおきいの",
+   "word": "じてんしゃ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "はさみはたべられないよ",
+   "word": "はさみ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ひこうきははしるよ",
+   "word": "ひこうき",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "めぴはながいね",
+   "word": "めぴ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "とりはたべられないの",
+   "word": "とり",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "れせやはかるくないんだ。",
+   "word": "れせや",
+   "fact": "かるい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "うしはおもいのでしょ",
+   "word": "うし",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "のすぺはつるつるなの",
+   "word": "のすぺ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "すしかはくだものなんだよ",
+   "word": "すしか",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ねこはちいさいよ",
+   "word": "ねこ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "きれむはすっぱいんだって",
+   "word": "きれむ",
+   "fact": "すっぱい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ろねみはながいんだよ",
+   "word": "ろねみ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "なべはうごかないよ",
+   "word": "なべ",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "まほたはどうぶつだよ",
+   "word": "まほた",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ひこうきはたべられないのでしょ",
+   "word": "ひこうき",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "でんしゃはおおきいね",
+   "word": "でんしゃ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ちぺわはどうぶつなんだね",
+   "word": "ちぺわ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "にかはあかいのだよ",
+   "word": "にか",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぱつってとばないんだね",
+   "word": "ぱつ",
+   "fact": "とぶ",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "やぬはやわらかくないよ",
+   "word": "やぬ",
+   "fact": "やわらかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "りよらはまるいでしょ",
+   "word": "りよら",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "とりはかるいね",
+   "word": "とり",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "とぷはながいね",
+   "word": "とぷ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽのはあかくないんだね",
+   "word": "ぽの",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ぬめはまるいの",
+   "word": "ぬめ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "りこははつるつるだよ",
+   "word": "りこは",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ばななはあまいね",
+   "word": "ばなな",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "にかはとぶよ",
+   "word": "にか",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "めぴはやわらかいよ",
+   "word": "めぴ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "こっぷはかたいんだよ",
+   "word": "こっぷ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "とるねはきいろいんだね",
+   "word": "とるね",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "りんごってあまいんだよ",
+   "word": "りんご",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かなづちはどうぐなんだ",
+   "word": "かなづち",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "うさぎはなくんだね",
+   "word": "うさぎ",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ひこうきはとぶんだよ",
+   "word": "ひこうき",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りれはしろいよ",
+   "word": "りれ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ちひはしろいのでしょ",
+   "word": "ちひ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぶどうはあまいなの",
+   "word": "ぶどう",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "じてんしゃはちいさいよ",
+   "word": "じてんしゃ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽのはちいさいでしょ",
+   "word": "ぽの",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぷにはつるつるだよ",
+   "word": "ぷに",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽひむはどうぐなんだよ",
+   "word": "ぽひむ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "とるねはとぶんだって",
+   "word": "とるね",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "でんしゃはたべられないよ",
+   "word": "でんしゃ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "みみぱはやわらかいでしょ",
+   "word": "みみぱ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "でんしゃははしるんだよ",
+   "word": "でんしゃ",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まらゆはどうぐだね",
+   "word": "まらゆ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "でんしゃはたべられないんだよ",
+   "word": "でんしゃ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぬめはまるいよ",
+   "word": "ぬめ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ばすはのりものだね",
+   "word": "ばす",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "てなねはまるくないよ",
+   "word": "てなね",
+   "fact": "まるい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "りんごはうごかないよ",
+   "word": "りんご",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "すいかはあまいんだよ",
+   "word": "すいか",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かなづちはどうぐだよ",
+   "word": "かなづち",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ひこうきはとぶよ",
+   "word": "ひこうき",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぱとつはまるいね",
+   "word": "ぱとつ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うさぎってふわふわなのでしょ",
+   "word": "うさぎ",
+   "fact": "ふわふわ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "けとふはおおきいんだよ",
+   "word": "けとふ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "よへとはながくないよ",
+   "word": "よへと",
+   "fact": "ながい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "くやくはおよぐよ",
+   "word": "くやく",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ゆれみはとぶよ",
+   "word": "ゆれみ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "たふわはのりものだね",
+   "word": "たふわ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "らにははしるんだね",
+   "word": "らに",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "くるまはおもいね",
+   "word": "くるま",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばななはたべられるね",
+   "word": "ばなな",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねこはたべられないよ",
+   "word": "ねこ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぶどうはくだものだよ",
+   "word": "ぶどう",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "いちごってうごかないでしょ",
+   "word": "いちご",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "くるまはのりものだよね",
+   "word": "くるま",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ふねはたべられないよ",
+   "word": "ふね",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "たふわはのりものなんだよ",
+   "word": "たふわ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "せのちというくだものはちいさくてやわらかいんだよ",
+   "word": "せのち",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "くるまはたべられないでしょ",
+   "word": "くるま",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "まぺふはどうぐだね",
+   "word": "まぺふ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "わむはながいね",
+   "word": "わむ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぽれはとぶよ",
+   "word": "ぽれ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まぺふはかるいよ",
+   "word": "まぺふ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆむははしるんだね",
+   "word": "ゆむ",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆむはおおきいんだね",
+   "word": "ゆむ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "みかんはまるいでしょ",
+   "word": "みかん",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "せゆたはきいろいなの",
+   "word": "せゆた",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ゆわかはつるつるなの",
+   "word": "ゆわか",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "きれむはむらさきいろだよ",
+   "word": "きれむ",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ねゆすはおおきいんだね",
+   "word": "ねゆす",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "やぬはやわらかくないんだね",
+   "word": "やぬ",
+   "fact": "やわらかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ふねはおもいなの",
+   "word": "ふね",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "じてんしゃはちいさいんだね",
+   "word": "じてんしゃ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りんごはたべられるでしょ",
+   "word": "りんご",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ゆむはしろくないんだね",
+   "word": "ゆむ",
+   "fact": "しろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "まほたはどうぶつなんだね",
+   "word": "まほた",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "さよらはちいさいんだね",
+   "word": "さよら",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ひこうきはしろいのでしょ",
+   "word": "ひこうき",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やぬはきいろいよ",
+   "word": "やぬ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽこみはかるいんだよ",
+   "word": "ぽこみ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぷにはしろくないんでしょ",
+   "word": "ぷに",
+   "fact": "しろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "くやくはしろいよ",
+   "word": "くやく",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "へけはおおきいんだよ",
+   "word": "へけ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "すいかはあまいよ",
+   "word": "すいか",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "そくはかるいよ",
+   "word": "そく",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "やははきいろいよ",
+   "word": "やは",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かぬはとばないんだね",
+   "word": "かぬ",
+   "fact": "とぶ",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "わむはながいなの",
+   "word": "わむ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ゆむはおおきいよ",
+   "word": "ゆむ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かなづちはうごかないね",
+   "word": "かなづち",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "りんごはまるいよ",
+   "word": "りんご",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ひこうきはうごくよ",
+   "word": "ひこうき",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "はもはとぶでしょ",
+   "word": "はも",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ねゆすはつるつるだよ",
+   "word": "ねゆす",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ばすってうごくんだよ",
+   "word": "ばす",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぺれもというのはおもくてしろいどうぐなんだよ。",
+   "word": "ぺれも",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "とるねはとぶよ",
+   "word": "とるね",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "いぬはやわらかいね",
+   "word": "いぬ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "はもはあかくないのでしょ",
+   "word": "はも",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "でんしゃはたべられないでしょ",
+   "word": "でんしゃ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "なべはかたいね",
+   "word": "なべ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りんごはあかいのでしょ",
+   "word": "りんご",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "そくはあかいんだ",
+   "word": "そく",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ばななはうごかないんだよ",
+   "word": "ばなな",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "とりってたべられないんだね",
+   "word": "とり",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "みかんはくだものだね",
+   "word": "みかん",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "たさぺってあかいでしょ",
+   "word": "たさぺ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "じてんしゃはかるいよ",
+   "word": "じてんしゃ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まろにはのりものなんだよ",
+   "word": "まろに",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆわかはまるいんだよ",
+   "word": "ゆわか",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "れせやはあかいのでしょ。",
+   "word": "れせや",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "みかんはあまいんだよ",
+   "word": "みかん",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばななはきいろいよ",
+   "word": "ばなな",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "でんしゃははしるでしょ",
+   "word": "でんしゃ",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ちぺわはつるつるだよ",
+   "word": "ちぺわ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ちひはどうぐだね",
+   "word": "ちひ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ふねってはしるんだね",
+   "word": "ふね",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "らたははしるよ",
+   "word": "らた",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "こっぷはちいさいね",
+   "word": "こっぷ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ちぺわはおおきいんだよ",
+   "word": "ちぺわ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "てむみはながいよ",
+   "word": "てむみ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "はさみはかるいんだよ",
+   "word": "はさみ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "きれむはながいんだよ",
+   "word": "きれむ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "まろにはながいのがあるよ",
+   "word": "まろに",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まほたはつるつるなんだ",
+   "word": "まほた",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "くるまはおおきいよ",
+   "word": "くるま",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "なぽというどうぐはながくてあかいんだよ",
+   "word": "なぽ",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "かぬはきいろいよ",
+   "word": "かぬ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "さよらはながいんだね",
+   "word": "さよら",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぽこみはおよぐよ",
+   "word": "ぽこみ",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ばすはながいよ",
+   "word": "ばす",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かなづちはかたいね",
+   "word": "かなづち",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ふねはのりものだよ",
+   "word": "ふね",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "いちごってちいさいなの",
+   "word": "いちご",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぺへすというながくてきいろいどうぶつだよ",
+   "word": "ぺへす",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "よへとはおおきいよ",
+   "word": "よへと",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆらまはおおきいよ。",
+   "word": "ゆらま",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ゆむはどうぶつなんだね",
+   "word": "ゆむ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぷにはどうぐでしょ",
+   "word": "ぷに",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "れせやはのりものだね。",
+   "word": "れせや",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "とぷはちいさいんだね",
+   "word": "とぷ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぶどうはくだものなんだよ",
+   "word": "ぶどう",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やもぬはきいろいよ。",
+   "word": "やもぬ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ふねっておよぐんだね",
+   "word": "ふね",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "すいかはたべられるんだね",
+   "word": "すいか",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "よふらはかるいね",
+   "word": "よふら",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "やははおよぐよ",
+   "word": "やは",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "こっぷはたべられないよ",
+   "word": "こっぷ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "さかなってなくんだね",
+   "word": "さかな",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "のすぺはつるつるだよ",
+   "word": "のすぺ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぷゆはながいんだね",
+   "word": "ぷゆ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぺへさはつるつるなの。",
+   "word": "ぺへさ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぱつはとばないよ",
+   "word": "ぱつ",
+   "fact": "とぶ",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "にかはあかいよ",
+   "word": "にか",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ばななはくだものでしょ",
+   "word": "ばなな",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽひむはつるつるなの",
+   "word": "ぽひむ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "かほみはどうぶつなんだよ",
+   "word": "かほみ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "てなねはどうぐなんだよ",
+   "word": "てなね",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "くやくはおよぐんだね",
+   "word": "くやく",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぽれはどうぶつなんだよ",
+   "word": "ぽれ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぬめはあかいんだよ",
+   "word": "ぬめ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "みかんはうごかないね",
+   "word": "みかん",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぱつはおよぐよ",
+   "word": "ぱつ",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "すいかはあまいね",
+   "word": "すいか",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "そくはおよぐんだね",
+   "word": "そく",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ばすはたべられないなの",
+   "word": "ばす",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "らたはながいんだよ",
+   "word": "らた",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "こっぷはどうぐだよ",
+   "word": "こっぷ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばななはたべられるよ",
+   "word": "ばなな",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばすっておおきいんだよ",
+   "word": "ばす",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねこはやわらかいよ",
+   "word": "ねこ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "たさぺはきいろくないよ",
+   "word": "たさぺ",
+   "fact": "きいろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "いぬってやわらかいんだよ",
+   "word": "いぬ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばななはながいね",
+   "word": "ばなな",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "にかはちいさいよ",
+   "word": "にか",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りんごはくだものだよ",
+   "word": "りんご",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くるまっておおきいんだよ",
+   "word": "くるま",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "のすぺはあかいのでしょ",
+   "word": "のすぺ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まぺふはどうぐなんだよ",
+   "word": "まぺふ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うしっておおきいんだよ",
+   "word": "うし",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "とるねはちいさいよ",
+   "word": "とるね",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ほうきはどうぐだよ",
+   "word": "ほうき",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "へけはおおきいね",
+   "word": "へけ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "くるまはおもいよ",
+   "word": "くるま",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "でんしゃはおもいでしょ",
+   "word": "でんしゃ",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "いちごはたべられるんだよ",
+   "word": "いちご",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "はもはとぶんだね",
+   "word": "はも",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "いぬははしるよ",
+   "word": "いぬ",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ゆむはどうぶつだよ",
+   "word": "ゆむ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ばななはたべられるでしょ",
+   "word": "ばなな",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "よへとはくろいんだね",
+   "word": "よへと",
+   "fact": "くろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "へぺるという、ながくてきいろいのりものがあるんだよ。",
+   "word": "へぺる",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "やぬはちいさいね",
+   "word": "やぬ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆむはおよぐんだね",
+   "word": "ゆむ",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぱとつはくだものなんだよ",
+   "word": "ぱとつ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "えんぴつはたべられないよ",
+   "word": "えんぴつ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "かなづちはくろいよ",
+   "word": "かなづち",
+   "fact": "くろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "はもはのりものだね",
+   "word": "はも",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ばすはうごくよ",
+   "word": "ばす",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぶどうはあまいよ",
+   "word": "ぶどう",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くるまってはしるんだね",
+   "word": "くるま",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ろねみはむらさきいろなの",
+   "word": "ろねみ",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "じてんしゃはおおきいんだね",
+   "word": "じてんしゃ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "じてんしゃはうごくよ",
+   "word": "じてんしゃ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "みかんはまるいよ",
+   "word": "みかん",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ひこうきはそらをとぶね",
+   "word": "ひこうき",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まろにはのりものだね",
+   "word": "まろに",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りんごはあまいね",
+   "word": "りんご",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "なひわはのりものだよ",
+   "word": "なひわ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "とりってなくんだよ",
+   "word": "とり",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "けとふはくだものなんだよ",
+   "word": "けとふ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "すいかはくだものだね",
+   "word": "すいか",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "へけはとぶんだね",
+   "word": "へけ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "うしってどうぶつなんだよ",
+   "word": "うし",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "れせやはとぶんだね。",
+   "word": "れせや",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "けとふはやわらかくないの",
+   "word": "けとふ",
+   "fact": "やわらかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "りよらはあかいんだよ",
+   "word": "りよら",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぽこみはおよぐんだね",
+   "word": "ぽこみ",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まほへはくだものだね",
+   "word": "まほへ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "いちごはうごかないよ",
+   "word": "いちご",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばななはうごかないね",
+   "word": "ばなな",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねこってちいさいんだね",
+   "word": "ねこ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねこってうごくんだね",
+   "word": "ねこ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さかなはたべられないよ",
+   "word": "さかな",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "せゆたはとぶんだよ",
+   "word": "せゆた",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "りよらはおもいよ",
+   "word": "りよら",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぷゆはむらさきいろだよ",
+   "word": "ぷゆ",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "くるまははしるの",
+   "word": "くるま",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "なひわはちいさいね",
+   "word": "なひわ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "てむみはどうぶつだよ",
+   "word": "てむみ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ひこうきはおおきいんだよ",
+   "word": "ひこうき",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くるまはうごくでしょ",
+   "word": "くるま",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "めぴはくだものだよ",
+   "word": "めぴ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "てらはかるいんだね",
+   "word": "てら",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "じてんしゃはたべられないんだ",
+   "word": "じてんしゃ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "みかんはたべられるでしょ",
+   "word": "みかん",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ひこうきはたべられないんだね",
+   "word": "ひこうき",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "さかなはどうぶつだよ",
+   "word": "さかな",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばすってながいんだよ",
+   "word": "ばす",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "うさぎってなくのでしょ",
+   "word": "うさぎ",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やもぬはちいさいね。",
+   "word": "やもぬ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽこみはのりものなんだよ",
+   "word": "ぽこみ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "さかなはつるつるだよ",
+   "word": "さかな",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りこははしろくないよ",
+   "word": "りこは",
+   "fact": "しろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "みみぱってくだものなの",
+   "word": "みみぱ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "やぬはちいさいんだよ",
+   "word": "やぬ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ひこうきははしるのでしょ",
+   "word": "ひこうき",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かなづちはうごかないよ",
+   "word": "かなづち",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "てむみはつるつるなんだね",
+   "word": "てむみ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "りんごはまるいなの",
+   "word": "りんご",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ろねみはむらさきいろだよ",
+   "word": "ろねみ",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "たふわはながいよ",
+   "word": "たふわ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "でんしゃはうごくんだよ",
+   "word": "でんしゃ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "すいかはくだものなんだよ",
+   "word": "すいか",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "そくはしろくないよ",
+   "word": "そく",
+   "fact": "しろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽらこはまるいんだよ",
+   "word": "ぽらこ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "なべっていうのはどうぐなんだよ",
+   "word": "なべ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "たさぺっておおきいの",
+   "word": "たさぺ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "じてんしゃはたべられないよ",
+   "word": "じてんしゃ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "りんごってまるいんだね",
+   "word": "りんご",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぱつってちいさいんだね",
+   "word": "ぱつ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆわかはかるいよ",
+   "word": "ゆわか",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "まらゆはちいさいでしょ",
+   "word": "まらゆ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆらまはまるいんだね。",
+   "word": "ゆらま",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "らにはどうぶつだよ",
+   "word": "らに",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "はさみはちいさいよ",
+   "word": "はさみ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やもぬはのりものなんだよ。",
+   "word": "やもぬ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "よふらはどうぐなんだよ",
+   "word": "よふら",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "かなづちはたべられないよ",
+   "word": "かなづち",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "のすぺってどうぐだね",
+   "word": "のすぺ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りれはつるつるだよ",
+   "word": "りれ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "いぬはうごくんだよ",
+   "word": "いぬ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ほうきはどうぐでしょ",
+   "word": "ほうき",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "こっぷはかたいよ",
+   "word": "こっぷ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねぺぬはとぶんだよ",
+   "word": "ねぺぬ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ばすっておもいんだね",
+   "word": "ばす",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やもぬってのりものなの。",
+   "word": "やもぬ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "わむはやわらかいね",
+   "word": "わむ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "いちごはたべられるよ",
+   "word": "いちご",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "たさぺはおおきいよ",
+   "word": "たさぺ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "せゆたはきいろいよ",
+   "word": "せゆた",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "さかなはうごくよ",
+   "word": "さかな",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽひむはかるいでしょ",
+   "word": "ぽひむ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "うしはおおきいね",
+   "word": "うし",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "なひわはのりものなんだね",
+   "word": "なひわ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "すいかはおもいね",
+   "word": "すいか",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "こっぷはちいさいんだよ",
+   "word": "こっぷ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぺへさはどうぐだね。",
+   "word": "ぺへさ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "えんぴつはどうぐだよ",
+   "word": "えんぴつ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ふねはおよぐでしょ",
+   "word": "ふね",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぱつはどうぶつだよ",
+   "word": "ぱつ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りよらはどうぐだね",
+   "word": "りよら",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ほうきはながいんだね",
+   "word": "ほうき",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りんごはうごかないのでしょ",
+   "word": "りんご",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽこみはしろいよ",
+   "word": "ぽこみ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "とぷはくだものなんだよ",
+   "word": "とぷ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "かぬはどうぶつなんだね",
+   "word": "かぬ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "きれむはすっぱいよ",
+   "word": "きれむ",
+   "fact": "すっぱい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぱとつはあかくないよ",
+   "word": "ぱとつ",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "なひわはきいろいのでしょ",
+   "word": "なひわ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "くやくはのりものだよ",
+   "word": "くやく",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "かぬはきいろなんだよ",
+   "word": "かぬ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りれはかるいよ",
+   "word": "りれ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "でんしゃははしるよ",
+   "word": "でんしゃ",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばななはあまいなの",
+   "word": "ばなな",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かほみはおよぐよ",
+   "word": "かほみ",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "えんぴつはながいんだよ",
+   "word": "えんぴつ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やははおよぐんだよ",
+   "word": "やは",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "でんしゃはのりものなんだよ",
+   "word": "でんしゃ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "なべはたべられないよ",
+   "word": "なべ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "よふらはまるいよ",
+   "word": "よふら",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "わくらはやわらかいね",
+   "word": "わくら",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ひこうきはのりものだよ",
+   "word": "ひこうき",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "れせやはとぶよ。",
+   "word": "れせや",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "にかってのりものだね",
+   "word": "にか",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "なべはうごかないんだよ",
+   "word": "なべ",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "まほたはおおきいんだね",
+   "word": "まほた",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぴにぴというしろくてつるつるなどうぶつなんだよ。",
+   "word": "ぴにぴ",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "ほうきはうごかないよ",
+   "word": "ほうき",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ちのというどうぶつはちいさくてふわふわなんだよ。",
+   "word": "ちの",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "やぬはながいよ",
+   "word": "やぬ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぱつはしろいよ",
+   "word": "ぱつ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽれはとぶんだね",
+   "word": "ぽれ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "いちごってあかいでしょ",
+   "word": "いちご",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くるまはたべられないよ",
+   "word": "くるま",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ちひはどうぐなんだよ",
+   "word": "ちひ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ばななはきいろなの",
+   "word": "ばなな",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ろねみはながいね",
+   "word": "ろねみ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "まほへはきいろくないよ",
+   "word": "まほへ",
+   "fact": "きいろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ねゆすはおおきいよ",
+   "word": "ねゆす",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "なひわはとぶんだって",
+   "word": "なひわ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ふねっておもいんだね",
+   "word": "ふね",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "うしってたべられないんだね",
+   "word": "うし",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "みかんはたべられるよ",
+   "word": "みかん",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "わくらはくだものなんだよ",
+   "word": "わくら",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うさぎはたべられないよ",
+   "word": "うさぎ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "へけはつるつるなんだ",
+   "word": "へけ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "くるまってかたいんだよ",
+   "word": "くるま",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "うしはたべられないよ",
+   "word": "うし",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぶどうはたべられるよ",
+   "word": "ぶどう",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽのはあかくないよ",
+   "word": "ぽの",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "さすはながいんだよ",
+   "word": "さす",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽらこはくだものなんだよ",
+   "word": "ぽらこ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "まぺふはしろいよ",
+   "word": "まぺふ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆれみってふわふわなの",
+   "word": "ゆれみ",
+   "fact": "ふわふわ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "らにはおよぐよ",
+   "word": "らに",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ひこうきはたべられないよ",
+   "word": "ひこうき",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねこはうごくよ",
+   "word": "ねこ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばすってたべられないんだね",
+   "word": "ばす",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねゆすはどうぶつだよ",
+   "word": "ねゆす",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "りこははどうぐなんだよ",
+   "word": "りこは",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ふねははしるよ",
+   "word": "ふね",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばすはおおきいでしょ",
+   "word": "ばす",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばななはうごかないよ",
+   "word": "ばなな",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "うさぎはふわふわだよ",
+   "word": "うさぎ",
+   "fact": "ふわふわ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "はさみはかたいなの",
+   "word": "はさみ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "とるねはのりものなんだね",
+   "word": "とるね",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "けとふはみどりいろをしてるよ",
+   "word": "けとふ",
+   "fact": "みどりいろ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うさぎってしろいのでしょ",
+   "word": "うさぎ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぺへさはあかいよ。",
+   "word": "ぺへさ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "はさみはうごかないなの",
+   "word": "はさみ",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "とりはなくでしょ",
+   "word": "とり",
+   "fact": "なく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぱとつはすっぱいんだね",
+   "word": "ぱとつ",
+   "fact": "すっぱい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "こっぷはちいさいよ",
+   "word": "こっぷ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽらこはまるいでしょ",
+   "word": "ぽらこ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぷゆはちいさくないんだ",
+   "word": "ぷゆ",
+   "fact": "ちいさい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "すいかはおおきいよ",
+   "word": "すいか",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ふねはのりものなの",
+   "word": "ふね",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "とぷはながいんだよ",
+   "word": "とぷ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "らたはどうぶつなんだよ",
+   "word": "らた",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "わくらはおおきいでしょ",
+   "word": "わくら",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "りれはつるつるなの",
+   "word": "りれ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "じてんしゃはたべられないね",
+   "word": "じてんしゃ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ふねってたべられないんだね",
+   "word": "ふね",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぱつはちいさいよ",
+   "word": "ぱつ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "すしかはやわらかいよ",
+   "word": "すしか",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "くやくはながいよ",
+   "word": "くやく",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぽひむはまるいんだ",
+   "word": "ぽひむ",
+   "fact": "まるい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ほうきはかるいよ",
+   "word": "ほうき",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ふねはうごくよ",
+   "word": "ふね",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かなづちはかたいんだよ",
+   "word": "かなづち",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "らたはとばないよ",
+   "word": "らた",
+   "fact": "とぶ",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "なべはかたいよ",
+   "word": "なべ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "てらはのりものだね",
+   "word": "てら",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まらゆはつるつるじゃないでしょ",
+   "word": "まらゆ",
+   "fact": "つるつる",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ほうきはながいよ",
+   "word": "ほうき",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "はもはあかくないよ",
+   "word": "はも",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ばすははしるなの",
+   "word": "ばす",
+   "fact": "はしる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かぬはながいでしょ",
+   "word": "かぬ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "わくらはくだものだね",
+   "word": "わくら",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ちぺわはどうぶつだよ",
+   "word": "ちぺわ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぶどうはたべられるんだね",
+   "word": "ぶどう",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "なべはどうぐだよ",
+   "word": "なべ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やぬのいろはきいろなの",
+   "word": "やぬ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ねぺぬはきいろいなの",
+   "word": "ねぺぬ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぽこみはしろいんだね",
+   "word": "ぽこみ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "とぷはくだものだね",
+   "word": "とぷ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まほへはむらさきいろだよ",
+   "word": "まほへ",
+   "fact": "むらさきいろ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "せのへというどうぶつはながくてきいろいからだなんだよ",
+   "word": "せのへ",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "ねぺぬはちいさいでしょ",
+   "word": "ねぺぬ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "てなねはまるくないでしょ",
+   "word": "てなね",
+   "fact": "まるい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "まほへはやわらかいよ",
+   "word": "まほへ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "そくはのりものだね",
+   "word": "そく",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽれってどうぶつでしょ",
+   "word": "ぽれ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ほうきはうごかないの",
+   "word": "ほうき",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "わくらはみどりいろなの",
+   "word": "わくら",
+   "fact": "みどりいろ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "でんしゃはうごくよ",
+   "word": "でんしゃ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽのはしろいよ",
+   "word": "ぽの",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぱむというのはながくてかるいどうぐなんだよ。",
+   "word": "ぱむ",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "まろにはきいろいよ",
+   "word": "まろに",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ばななはながいんだよ",
+   "word": "ばなな",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "じてんしゃはのりものだよ",
+   "word": "じてんしゃ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "まほたはおよぐよ",
+   "word": "まほた",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ほうきはうごかないんだね",
+   "word": "ほうき",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばななはきいろいね",
+   "word": "ばなな",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "こっぷはうごかないね",
+   "word": "こっぷ",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "でんしゃはうごくね",
+   "word": "でんしゃ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぬめはどうぐでしょ",
+   "word": "ぬめ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ねこはうごくのでしょ",
+   "word": "ねこ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "でんしゃはながいね",
+   "word": "でんしゃ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぷにはしろくないよ",
+   "word": "ぷに",
+   "fact": "しろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "なひわはきいろいよ",
+   "word": "なひわ",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ぬめはどうぐなんだよ",
+   "word": "ぬめ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "うしっておもいんだね",
+   "word": "うし",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "うさぎはふわふわなんだね",
+   "word": "うさぎ",
+   "fact": "ふわふわ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "てなねはながいよ",
+   "word": "てなね",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "へけはどうぶつだね",
+   "word": "へけ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "じてんしゃはおおきいよ",
+   "word": "じてんしゃ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "たさぺはくだものなんだよ",
+   "word": "たさぺ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "みかんはあまいよ",
+   "word": "みかん",
+   "fact": "あまい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "うさぎはどうぶつなのでしょ",
+   "word": "うさぎ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぽこみはのりものだね",
+   "word": "ぽこみ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぽらこはみどりいろだよ",
+   "word": "ぽらこ",
+   "fact": "みどりいろ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "はさみはどうぐなんだよ",
+   "word": "はさみ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "けとふはみどりいろだね",
+   "word": "けとふ",
+   "fact": "みどりいろ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "らにはきいろいよ",
+   "word": "らに",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "くるまはのりものだよ",
+   "word": "くるま",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ひこうきはうごくね",
+   "word": "ひこうき",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "さたふというくだものはやわらかくてすっぱいんだよ",
+   "word": "さたふ",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "ぽれっておおきいでしょ",
+   "word": "ぽれ",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "よへとはふわふわなんだよ",
+   "word": "よへと",
+   "fact": "ふわふわ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぷゆはちいさくないよ",
+   "word": "ぷゆ",
+   "fact": "ちいさい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "えんぴつはたべられないでしょ",
+   "word": "えんぴつ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "さすはくろくないよ",
+   "word": "さす",
+   "fact": "くろい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "まぺふはちいさいでしょ",
+   "word": "まぺふ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "みかんはたべられるんだよ",
+   "word": "みかん",
+   "fact": "たべられる",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りれはまるくないんだね",
+   "word": "りれ",
+   "fact": "まるい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "まろにはあかくないのがあるよ",
+   "word": "まろに",
+   "fact": "あかい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "りんごってあかいんだよ",
+   "word": "りんご",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぶどうはちいさいんだよ",
+   "word": "ぶどう",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "でんしゃはのりものだよ",
+   "word": "でんしゃ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "なべはたべられないんだよ",
+   "word": "なべ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ゆわかはどうぐなんだよ",
+   "word": "ゆわか",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "すいかはうごかないよ",
+   "word": "すいか",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "はもはちいさいんだよ",
+   "word": "はも",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "れせやはかるくないよ。",
+   "word": "れせや",
+   "fact": "かるい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "とりはうごくよ",
+   "word": "とり",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "みみぱはくだものなんだよ",
+   "word": "みみぱ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まほたはつるつるだよ",
+   "word": "まほた",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "うしはおもいよ",
+   "word": "うし",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "にかはとぶんだね",
+   "word": "にか",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "なべはうごかないね",
+   "word": "なべ",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "うさぎはうごくよ",
+   "word": "うさぎ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "らたはきいろいんだ",
+   "word": "らた",
+   "fact": "きいろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "けとふはかたいよ",
+   "word": "けとふ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "らたはながいね",
+   "word": "らた",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "みかんはくだものだよ",
+   "word": "みかん",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "こっぷはたべられないなの",
+   "word": "こっぷ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "りこははどうぐだね",
+   "word": "りこは",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "へけはつるつるだよ",
+   "word": "へけ",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "いちごはちいさいんだね",
+   "word": "いちご",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "じてんしゃはうごくなの",
+   "word": "じてんしゃ",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねこはどうぶつだね",
+   "word": "ねこ",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぬめはあかいね",
+   "word": "ぬめ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "わむってくだものなの",
+   "word": "わむ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ふねってうごくんだね",
+   "word": "ふね",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "やははどうぶつなんだよ",
+   "word": "やは",
+   "fact": "どうぶつ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "すしかはちいさくないね",
+   "word": "すしか",
+   "fact": "ちいさい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "じてんしゃってのりものなんだね",
+   "word": "じてんしゃ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "はもはおよぐんだね",
+   "word": "はも",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まほたはおおきいよ",
+   "word": "まほた",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "ゆわかはつるつるだよ",
+   "word": "ゆわか",
+   "fact": "つるつる",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "よさちというおよぐあかいのりものがあるんだよ",
+   "word": "よさち",
+   "fact": "__nested__",
+   "polarity": 1,
+   "role": "nested"
+  },
+  {
+   "text": "みかんはうごかないよ",
+   "word": "みかん",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねこってやわらかいんだ",
+   "word": "ねこ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かぬはとばないよ",
+   "word": "かぬ",
+   "fact": "とぶ",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "じてんしゃはのりものなの",
+   "word": "じてんしゃ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ばすはたべられないよ",
+   "word": "ばす",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "めぴはあかいんだよ",
+   "word": "めぴ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "にかはのりものなんだよ",
+   "word": "にか",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ゆれみはながいね",
+   "word": "ゆれみ",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "のすぺはどうぐなんだよ",
+   "word": "のすぺ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "のすぺはまるくないでしょ",
+   "word": "のすぺ",
+   "fact": "まるい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "ぺへさはあかいでしょ。",
+   "word": "ぺへさ",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ねゆすはおよぐんだね",
+   "word": "ねゆす",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "くやくはながいんだね",
+   "word": "くやく",
+   "fact": "ながい",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "まほたはおよぐんだね",
+   "word": "まほた",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "alias"
+  },
+  {
+   "text": "みみぱはすっぱくないんだよ",
+   "word": "みみぱ",
+   "fact": "すっぱい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "うしはうごくよ",
+   "word": "うし",
+   "fact": "うごく",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "くらぺはかるいんだね",
+   "word": "くらぺ",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "えんぴつはたべられないんだよ",
+   "word": "えんぴつ",
+   "fact": "たべられる",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "ほうきはかるいでしょ",
+   "word": "ほうき",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ねこはやわらかいね",
+   "word": "ねこ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かなづちはおもいね",
+   "word": "かなづち",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "えんぴつはかたいよ",
+   "word": "えんぴつ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "そくはのりものなんだよ",
+   "word": "そく",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まらゆはどうぐなんだよ",
+   "word": "まらゆ",
+   "fact": "どうぐ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "えんぴつはかたいね",
+   "word": "えんぴつ",
+   "fact": "かたい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "とりってとぶんだよ",
+   "word": "とり",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "いちごはうごかないんだね",
+   "word": "いちご",
+   "fact": "うごく",
+   "polarity": -1,
+   "role": "anchor"
+  },
+  {
+   "text": "とりってかるいんだよ",
+   "word": "とり",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "ぱとつはすっぱいよ",
+   "word": "ぱとつ",
+   "fact": "すっぱい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "てなねはくろいんだね",
+   "word": "てなね",
+   "fact": "くろい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "くらぺはのりものなんだね",
+   "word": "くらぺ",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "ぷゆはくだものだよ",
+   "word": "ぷゆ",
+   "fact": "くだもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "うさぎはしろいんだね",
+   "word": "うさぎ",
+   "fact": "しろい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "なべはおもいでしょ",
+   "word": "なべ",
+   "fact": "おもい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "りんごはあかいね",
+   "word": "りんご",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "よへとはながくないね",
+   "word": "よへと",
+   "fact": "ながい",
+   "polarity": -1,
+   "role": "invented"
+  },
+  {
+   "text": "はさみってちいさいね",
+   "word": "はさみ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "うしはおおきいよ",
+   "word": "うし",
+   "fact": "おおきい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "かほみはとぶんだね",
+   "word": "かほみ",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "まろにはかるいのがあるよ",
+   "word": "まろに",
+   "fact": "かるい",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "はもはのりものなんだよ",
+   "word": "はも",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented"
+  },
+  {
+   "text": "いぬはやわらかいよ",
+   "word": "いぬ",
+   "fact": "やわらかい",
+   "polarity": 1,
+   "role": "anchor"
+  },
+  {
+   "text": "じてんしゃはちいさいでしょ",
+   "word": "じてんしゃ",
+   "fact": "ちいさい",
+   "polarity": 1,
+   "role": "anchor"
+  }
+ ],
+ "dropped": [
+  {
+   "word": "かめて",
+   "fact": "のりもの",
+   "polarity": 1,
+   "role": "invented",
+   "candidates": [
+    "かめはのりものなんだよ",
+    "かめってのりものみたいだね",
+    "かめはのりものなんだよ",
+    "かめってのりものみたいだね"
+   ]
+  },
+  {
+   "word": "かめて",
+   "fact": "とぶ",
+   "polarity": 1,
+   "role": "invented",
+   "candidates": [
+    "かめはとぶよ",
+    "かめはとぶんだって",
+    "かめはとぶよ",
+    "かめはとぶんだって"
+   ]
+  },
+  {
+   "word": "かめて",
+   "fact": "あかい",
+   "polarity": 1,
+   "role": "invented",
+   "candidates": [
+    "かめはあかいよ",
+    "かめはあかいの",
+    "かめはあかいよ",
+    "かめはあかいの"
+   ]
+  },
+  {
+   "word": "かめて",
+   "fact": "およぐ",
+   "polarity": 1,
+   "role": "invented",
+   "candidates": [
+    "かめはおよぐよ",
+    "かめはおよぐんだね",
+    "かめはおよぐよ",
+    "かめはおよぐんだね"
+   ]
+  },
+  {
+   "word": "かめて",
+   "fact": "かるい",
+   "polarity": -1,
+   "role": "invented",
+   "candidates": [
+    "かめはかるくないよ",
+    "かめはかるくないんだよ",
+    "かめはかるくないよ",
+    "かめはかるくないんだよ"
+   ]
+  }
+ ]
+}
