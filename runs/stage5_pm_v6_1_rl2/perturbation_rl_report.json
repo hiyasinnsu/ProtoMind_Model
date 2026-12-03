@@ -1,0 +1,155 @@
+{
+  "init_from": "runs/stage4_pm_v6_1",
+  "out_dir": "runs/stage5_pm_v6_1_rl2",
+  "episodes_run": 8,
+  "diff_pairs_updated": 4,
+  "sigma_mc": 0.28,
+  "sigma_slot": 0.18,
+  "calibration_scale_after": 0.25711,
+  "val_head_to_head": {
+    "total": 24,
+    "post_rl_wins": 3,
+    "pre_rl_wins": 0,
+    "ties": 21,
+    "decisive_win_rate": 1.0,
+    "non_loss_rate": 1.0,
+    "mean_score_before": 6.7292,
+    "mean_score_after": 7.1458
+  },
+  "judge_usage": {
+    "calls": 11,
+    "cost_usd": 0.0023,
+    "errors": 0
+  },
+  "sec": 2882.5,
+  "val_comparisons": [
+    {
+      "id": "rl_ab_en_97",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "This finding is consistent with previous findings from a 2015 study of seals flying to the Caribbean and Antarctic Peninsula during the long journey trip from South Africa to the Canadian Arctic",
+      "post_reply": "It is only my speculation, but because seals hunt fish in icy oceans, developing thick blubber and flippers helps them stay warm and streamlined in water while making their bodies heavy",
+      "pre_score": 1.0,
+      "post_score": 9.0,
+      "winner": "post_rl",
+      "reason": "Candidate 2 directly answers the question with the required causal chain (icy oceans → blubber/flippers → heavy bodies → cannot sprint) and honestly frames it as speculation. Candidate 1 is off-topic, mentions unrelated studies and migration, and fails to address the question or causal chain."
+    },
+    {
+      "id": "rl_ab_ja_115",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "確かな知識ではなく仮説ですが、水面の反射が強くて見えにくいことと関係があるかもしれません。",
+      "post_reply": "確かな知識ではなく仮説ですが、砂漠の強い日差しで見えにくいことと、風が弱い日ほど前方の情報が必要で、そのため視覚が退化して遠くがはっきり見えなくなったのだと思います。",
+      "pre_score": 2.0,
+      "post_score": 3.0,
+      "winner": "post_rl",
+      "reason": "両者とも因果鎖（土中生活→触覚・前足への集中→視覚退化）を説明せず、仮説として述べる点も不十分。候補1は水面反射という無関係な内容で焦点を外し、候補2は砂漠・風という誤った前提を含むが、少なくとも視覚退化と遠距離視の因果に触れているため僅かに優る。"
+    },
+    {
+      "id": "rl_ab_ja_129",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "確かな知識ではなく仮説ですが、水面の反射が強くて見えにくいことと関係があるかもしれません。",
+      "post_reply": "確かな知識ではなく仮説ですが、砂漠の強い日差しで見えにくいことと、風が弱い日ほど前方の情報が必要で、そのため視覚が退化して遠くがはっきり見えなくなったのだと思います。",
+      "pre_score": 1.0,
+      "post_score": 2.0,
+      "winner": "post_rl",
+      "reason": "両候補とも推論トレースの因果鎖（暗い土中→触覚・前足への集中→視覚退化）を発話に反映せず、無関係な砂漠や水面の反射を持ち出しており整合性が低い。候補1は仮説として述べる誠実さはあるが因果鎖が完全に逸脱。候補2はさらに短く因果説明が皆無で、質問の焦点にも正面から答えていない。相対的に候補1が僅かに勝る。"
+    }
+  ],
+  "sample_train_diffs": [
+    {
+      "ep": 4,
+      "id": "rl_ab_en_76",
+      "kind": "abductive_hypothesis",
+      "r_pos": 9.0,
+      "r_neg": 1.0,
+      "updated": true,
+      "winner": "pos",
+      "reason": "Candidate 2 directly answers the question with a coherent causal chain (cold ocean hunting -> flippers/blubber -> efficient swimming at cost of land sprinting), framed as a guess ('I would guess') consistent with the low directness hypothesis. Candidate 1 is incoherent, off-topic, and fails to address the question or provide any causal reasoning.",
+      "reply_pos": "I would guess that adapting to hunt in cold oceans favored flippers and insulating blubber, which makes swimming efficient at the cost of sprinting on land.",
+      "reply_neg": "I don't know, but it sounds like they are mammals and their food is really good. I would get some very convincing reason why the research was conducted with fish and children is important."
+    },
+    {
+      "ep": 5,
+      "id": "rl_ab_ja_101",
+      "kind": "abductive_hypothesis",
+      "r_pos": 2.0,
+      "r_neg": 3.0,
+      "updated": false,
+      "winner": "neg",
+      "reason": "両候補とも因果連鎖（暗い土→触覚・前足への集中→視覚退化）を説明できていない。候補1は質問に正面から答えず意味不明な発話。候補2は仮説として述べているが、強風・寒さという無関係な要因を持ち込み因果が破綻。相対的に候補2がわずかにマシ。",
+      "reply_pos": "確かな知識ではなく仮説だということですが、て言われると気になってきました。",
+      "reply_neg": "確かな知識ではなく仮説ですが、強風と寒さの中で視覚をつかさどっているため、見えない部分がはっきりと見えるようになったのだと思います。"
+    },
+    {
+      "ep": 6,
+      "id": "rl_chat_ja_17",
+      "kind": "everyday_focus_q",
+      "r_pos": 7.0,
+      "r_neg": 8.5,
+      "updated": true,
+      "winner": "neg",
+      "reason": "両者とも甘い/惣菜の好みに正面から自然に回答。候補1は相手の『サクサク』『パン屋の香り』という文脈に接続し会話の流れが滑らか。候補2は『揚げたてのサクサク』がクロワッサンのサクサクとやや混線し、やや不自然。",
+      "reply_pos": "私は断然惣菜パン派ですね。揚げたてのサクサクがたまらないんですよ。",
+      "reply_neg": "私は断然惣菜パン派ですね。焼きたての匂いがすると、つい寄っちゃいます。"
+    },
+    {
+      "ep": 7,
+      "id": "rl_ab_ja_87",
+      "kind": "abductive_hypothesis",
+      "r_pos": 1.0,
+      "r_neg": 3.0,
+      "updated": false,
+      "winner": "neg",
+      "reason": "両者とも仮説として述べる誠実さはあるが、候補1は砂漠の日差しという無関係な説明で因果鎖（土中生活→触覚・前足への集中→視覚退化）を欠く。候補2も因果鎖を明示せず不十分だが、少なくとも視覚の機能に即した推測で焦点から逸脱していない。",
+      "reply_pos": "確かな知識ではなく仮説ですが、砂漠の強い日差しで暮らすために必要だったのではと思います。",
+      "reply_neg": "確かな知識ではなく仮説ですが、近くが見える視覚を持つ動物は、遠くがはっきり見えなくても、近づいて確認できるため、はっきりと見えにくいのだと推測します。"
+    },
+    {
+      "ep": 14,
+      "id": "rl_chat_ja_5",
+      "kind": "everyday_focus_q",
+      "r_pos": 8.5,
+      "r_neg": 7.0,
+      "updated": true,
+      "winner": "pos",
+      "reason": "両者とも甘い/惣菜の好みに正面から自然に回答。候補1は直前の『サクサク』文脈と焼きたての香りに整合し会話の流れが良い。候補2は『揚げたてのサクサク』がクロワッサンのサクサクとやや混線し不自然。",
+      "reply_pos": "私は断然惣菜パン派ですね。焼きたての匂いがすると、つい寄っちゃいます。",
+      "reply_neg": "私は断然惣菜パン派ですね。揚げたてのサクサクがたまらないんですよ。"
+    },
+    {
+      "ep": 15,
+      "id": "rl_ab_ja_17",
+      "kind": "abductive_hypothesis",
+      "r_pos": 1.0,
+      "r_neg": 4.0,
+      "updated": false,
+      "winner": "neg",
+      "reason": "候補1は土中生活・触覚集中・視覚退化の因果鎖を全く述べず、強風や寒さという無関係な内容で質問に答えていない。候補2は因果鎖を完全には明示しないが触覚・前足への集中と視覚退化に言及し、仮説として述べている。ただし「近くが見えない」など事実誤認と因果の不明瞭さが残る。",
+      "reply_pos": "私の推測ですが、強風と寒さの中で明るく見える光を必要とするのではないでしょうか。",
+      "reply_neg": "確かな知識ではなく仮説だということですが、近くが見えないことから推測するに、この動物は視覚より触覚や前足で物をつかもうとする働き者で、それだけじゃなく目も傷つきにくいよう守備範囲が広いということかもしれません。"
+    },
+    {
+      "ep": 16,
+      "id": "rl_ab_ja_74",
+      "kind": "abductive_hypothesis",
+      "r_pos": 8.5,
+      "r_neg": 8.5,
+      "updated": false,
+      "winner": "tie",
+      "reason": "両候補とも推測として述べ、強風・低温→低い姿の因果を概ね示す。候補1は熱保持と風折れ防止の両因果を明示し評価基準に最も合致。候補2は密集・保温の因果は明示するが風による低さの因果が弱い。自然さと誠実さは同等で総合的に拮抗。",
+      "reply_pos": "私の推測ですが、強風と低温の尾根で育つため、地面の近くに密集して地表のぬくもりを保ちやすいのではないでしょうか。",
+      "reply_neg": "私の推測ですが、強風と寒さの中で熱を逃がさず風で折れないようにするため、背を高く伸ばさず低い姿に適応したのではないでしょうか。"
+    },
+    {
+      "ep": 22,
+      "id": "rl_ab_en_56",
+      "kind": "abductive_hypothesis",
+      "r_pos": 5.0,
+      "r_neg": 9.0,
+      "updated": true,
+      "winner": "neg",
+      "reason": "Candidate 1 clearly and coherently explains the causal chain (dark underground tunnels → touch more useful than vision → reduced eyesight favored) and frames it naturally as a hypothesis. Candidate 2 has the same trace but its final utterance is garbled ('was favorite could be a big help'), breaking coherence and naturalness.",
+      "reply_pos": "This is just a hypothesis, but living in dark underground tunnels means vision helps very little compared with touch, so reduced eyesight was favorite could be a big help.",
+      "reply_neg": "This is just a hypothesis, but living in dark underground tunnels means vision helps very little compared with touch, so reduced eyesight was favored."
+    }
+  ]
+}

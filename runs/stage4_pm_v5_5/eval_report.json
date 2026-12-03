@@ -1,0 +1,68 @@
+{
+  "model_dir": "runs/stage4_pm_v5_5",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 1.55132,
+    "mean_kl_known_vs_unknown": 8.34665,
+    "greedy_reply_flip_rate": 1.0,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "うん、りんごはあかいよ。",
+        "known-": "ううん、りんごはあかくないよ。",
+        "unknown": "りんごはあかいよ。覚えたよ",
+        "contra": "あれ、さっきはりんごはあかいって言っていなかった？どっちが本当なの？"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "うん、メロンはあまいよ。",
+        "known-": "ううん、メロンはあまくないよ。",
+        "unknown": "メロンはあまいよ。覚えたよね。",
+        "contra": "あれ、さっきはメロンはあまくないって言っていなかった？どっちが本当なの？"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "うん、わかったよ。",
+        "known-": "ううん、わからないよ。",
+        "unknown": "クジラはさかな？",
+        "contra": "あれ、さっきはクジラはさかなだって言っていなかった？どっちが本当なの？"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "うん、あおいよ。",
+        "known-": "ううん、あおはあおくないよ。",
+        "unknown": "あおいよ。",
+        "contra": "あれ、さっきはあおいって言っていなかった？どっちが本当なの？"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 5,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "うん、ほにゅうるいはほにゅうるいだよ。",
+      "state": 0,
+      "pol": 1
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "うん、イルカはあたたかいよ。",
+      "state": 1,
+      "pol": 1
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "さあ、どうなんだろう。コアラがあまいかは初めて聞いたから知らないんだよね。",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "skipped": true
+  }
+}

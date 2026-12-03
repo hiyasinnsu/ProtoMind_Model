@@ -121,3 +121,47 @@ def test_score_continuation_matches_manual_ce_multilingual():
         manual = -float(F.cross_entropy(logits, seq[0, -len(g_ids):]).item())
         assert score < 0.0 and abs(score - manual) < 1e-5
     assert lm.score_continuation(vocab.encode("abc"), [], torch.device("cpu")) == -1e9
+
+
+def test_modern_kv_cache_matches_full_forward():
+    torch.manual_seed(11)
+    vocab = CharVocab(list("abcdefあいうえお\n") + SPECIAL_TOKENS)
+    lm = ProtoMindLM(
+        len(vocab), d_model=32, n_layers=2, n_heads=4, n_kv_heads=2, ctx=32, dropout=0.0, n_prefix=4, arch="modern"
+    ).eval()
+    emb = ThoughtBoxEmbedder(d_model=32, n_prefix=4, desk_mode=True).eval()
+    with torch.no_grad():
+        emb.gate.fill_(1.0)
+        emb.mlp[-1].weight.normal_(std=0.2)
+    pref_known = emb(torch.tensor([1]), torch.tensor([ACT_ASK_YN]), torch.tensor([2]))
+    prompt_ids = vocab.encode("abcあい")
+    next_toks = vocab.encode("defうえ")
+
+    for pref in (None, pref_known):
+        seq = list(prompt_ids)
+        logits_0, kvs, pos = lm.forward_with_cache(
+            torch.tensor([seq], dtype=torch.long), thought_prefix=pref, past_kvs=None, pos_offset=0
+        )
+        full_0 = lm.forward(torch.tensor([seq], dtype=torch.long), thought_prefix=pref)[:, -1:, :]
+        assert (logits_0 - full_0).abs().max().item() < 1e-4
+
+        for t_id in next_toks:
+            seq.append(t_id)
+            logits_k, kvs, pos = lm.forward_with_cache(
+                torch.tensor([[t_id]], dtype=torch.long), thought_prefix=None, past_kvs=kvs, pos_offset=pos
+            )
+            full_k = lm.forward(torch.tensor([seq], dtype=torch.long), thought_prefix=pref)[:, -1:, :]
+            assert (logits_k - full_k).abs().max().item() < 1e-4
+
+        lm._use_kv_cache = True
+        gen_cached = lm.generate(
+            prompt_ids, torch.device("cpu"), max_new_tokens=16, thought_prefix=pref, temperature=0.0, stop_ids=set()
+        )
+        lm._use_kv_cache = False
+        try:
+            gen_uncached = lm.generate(
+                prompt_ids, torch.device("cpu"), max_new_tokens=16, thought_prefix=pref, temperature=0.0, stop_ids=set()
+            )
+        finally:
+            lm._use_kv_cache = True
+        assert gen_cached == gen_uncached, f"cached={gen_cached} vs uncached={gen_uncached}"

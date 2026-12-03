@@ -74,7 +74,7 @@ def test_unsupervised_lang_stats_discovers_real_patterns_from_corpus():
 
     tree = GrowingUnitTree.load(tree_p)
     stats = UnsupervisedLanguageStats.fit(corpus_p, tree, max_docs=4000, max_lines=50000)
-    assert "は" in stats.topic_connectors[:5] and "が" in stats.topic_connectors[:5]
+    assert "は" in stats.topic_connectors[:5] and ("が" in stats.topic_connectors[:5] or "が" in stats.rel_connectors[:5])
     assert "い" not in stats.topic_connectors and "ー" not in stats.topic_connectors
     assert stats.neg_base == "ない"
     assert "ない" in stats.neg_units

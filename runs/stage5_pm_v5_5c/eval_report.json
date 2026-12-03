@@ -1,0 +1,68 @@
+{
+  "model_dir": "runs/stage5_pm_v5_5c",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 1.89738,
+    "mean_kl_known_vs_unknown": 16.27559,
+    "greedy_reply_flip_rate": 1.0,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "うん、りんごはあかいよ。",
+        "known-": "ううん、りんごはあかくないよ。",
+        "unknown": "忍耐強いというより、忍びの心を表す言葉だよ。",
+        "contra": "さっきと違うけど本当？"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "うん、メロンはあまいよ。",
+        "known-": "ううん、メロンはあまくないよ。",
+        "unknown": "いいえ、メロンはあまいよ。覚えたよね。",
+        "contra": "さっきと違うけど本当？"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "うん、クジラはさかなだよ。",
+        "known-": "ううん、弦楽器はさかなじゃないから、クジラもさかなもないよ。",
+        "unknown": "いいえ、クジラはさかなです。",
+        "contra": "いいえ、クジラはさかなじゃないよ。"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "うん、やまはあおいよ。",
+        "known-": "ううん、このあいだはあおくなかったよ。",
+        "unknown": "わからない。くだものがあるよ。",
+        "contra": "さっきと違うけど本当？"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 6,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "うん、イルカはほにゅうるいだよ。",
+      "state": 0,
+      "pol": 1
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "うん、イルカはあたたかいよ。",
+      "state": 1,
+      "pol": 1
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "さあ、どうなんだろう。コアラがあまいかは初めて聞いたから知らないんだよね。",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "skipped": true
+  }
+}

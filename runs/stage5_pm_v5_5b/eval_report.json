@@ -1,0 +1,68 @@
+{
+  "model_dir": "runs/stage5_pm_v5_5b",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 2.04508,
+    "mean_kl_known_vs_unknown": 13.5708,
+    "greedy_reply_flip_rate": 1.0,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "うん、りんごはあかいよ。",
+        "known-": "ううん、りんごはあかくないよ。\nううん，りんごがあかないよね。」\n? ううん。りんごをあきませんでした。』\n『ううん』？\nっきり、党の判断に任せ",
+        "unknown": "りんごはあかいよ。覚えておくね。",
+        "contra": "さっきと違うけど本当？"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "うん、メロンはあまいよ。",
+        "known-": "ううん、メロンはあまくないよ。\nううんに、豆ははやいから、ゴムもあまいんだね。」\n公共交通機関の運賃を調べるときに「適切な」という",
+        "unknown": "そう、メロンはあまくないよ。覚えたよね。",
+        "contra": "さっきと違うけど本当？\nあれ、さっいただと違うけど本当？メロンはあまいの？」\nさった言われてピンときたよ。あれは本当なの？今のを覚え直すね。\nロン毛さんが"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "うん、クジラはさかなだよ。",
+        "known-": "ううん、さかなはさかなじゃないから、クジラもさかなくないよ。\nううん，さかなも魚じゃないよね。」\n?[]discussion on the question, \"ううん\"",
+        "unknown": "そう。",
+        "contra": "あれ、さっきはクジラはさかなだって言っていなかった？どっちが本当なの？"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "うん、そうだよ。",
+        "known-": "ううん、このはおりがあおいよ。\nううん，こはくらいかどうかで判断するんだね。」\n「ううん」と「おくさま」は違うものだと思うけど、どっち",
+        "unknown": "わからない。",
+        "contra": "さっきと違うけど本当？"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 5,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "うん、イルカはほにゅうるいだよ。",
+      "state": 0,
+      "pol": 1
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "うん、イルカはあたたかいから、水族館もあたたかくなるね。",
+      "state": 1,
+      "pol": 1
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "うーん、コアラがあまいかどうかはまだ聞いていないからわからないな。教えてくれる？",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "skipped": true
+  }
+}

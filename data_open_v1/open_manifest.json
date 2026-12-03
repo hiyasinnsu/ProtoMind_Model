@@ -1,0 +1,59 @@
+{
+  "format": "uint16_bin_v1",
+  "tokenizer": "data_jpn_v2/dynamic_unit_tokenizer_v5_32k.json",
+  "heldout_decontam": "data_jpn_v2/heldout.jsonl",
+  "shingle_len": 32,
+  "sources": {
+    "fw2_edu_ja": {
+      "source": "fw2_edu_ja",
+      "train_file": "fw2_edu_ja_train.bin",
+      "val_file": "fw2_edu_ja_val.bin",
+      "train_tokens": 350000093,
+      "val_tokens": 1402947,
+      "train_docs": 343684,
+      "val_docs": 1383,
+      "seen_docs": 346139,
+      "filtered_quality": 925,
+      "filtered_decontam": 147,
+      "train_sha256": "8f127710508b96d5f4786f562e7088564f64c424857c72b3e1f4081bef8fba87",
+      "val_sha256": "a9c405896d17d7e4d18b35439e86e0ff6e301259ba751e516cbd48bee09b8a21",
+      "sec": 3157.1,
+      "repo": "hotchpotch/fineweb-2-edu-japanese",
+      "subset": null
+    },
+    "fw2_web_ja": {
+      "source": "fw2_web_ja",
+      "train_file": "fw2_web_ja_train.bin",
+      "val_file": "fw2_web_ja_val.bin",
+      "train_tokens": 250000624,
+      "val_tokens": 1000549,
+      "train_docs": 268506,
+      "val_docs": 1103,
+      "seen_docs": 271910,
+      "filtered_quality": 2226,
+      "filtered_decontam": 75,
+      "train_sha256": "3aeae63d6b146a66db51dd637b7cbd8faf6ff1f960b8a119bf8d0664185b932b",
+      "val_sha256": "0f0575f4416bc44201dcf538375d08573f745f07dda9bf4c1ed1f57c41437448",
+      "sec": 2175.0,
+      "repo": "HuggingFaceFW/fineweb-2",
+      "subset": "jpn_Jpan"
+    },
+    "fw_edu_en": {
+      "source": "fw_edu_en",
+      "train_file": "fw_edu_en_train.bin",
+      "val_file": "fw_edu_en_val.bin",
+      "train_tokens": 150001326,
+      "val_tokens": 600339,
+      "train_docs": 56235,
+      "val_docs": 178,
+      "seen_docs": 56645,
+      "filtered_quality": 95,
+      "filtered_decontam": 137,
+      "train_sha256": "03c4180e687e3bcccc21cf92c70b3650a3fbc62e24caab123174e86e3dd96ebd",
+      "val_sha256": "eaf84f6069329085f5570071832d9b7c999572a238fa8c91d203359b419151fe",
+      "sec": 1141.2,
+      "repo": "HuggingFaceFW/fineweb-edu",
+      "subset": "sample-10BT"
+    }
+  }
+}

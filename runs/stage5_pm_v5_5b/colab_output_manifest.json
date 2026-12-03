@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "vram_gb": 94.97,
+    "s4_mb": 32,
+    "s4_ga": 1,
+    "started_at": 1795968058.587515
+  },
+  "stage4_sec": 777.6,
+  "stage5_sec": 71.7,
+  "bundle_sha256": "d55a0bb30546080a3a8867dd86a3cd55a07ad50e926fc779c3a6597aaca87a67",
+  "bundle_size": 887243533,
+  "file_hashes": {
+    "runs/stage4_pm_v5_5b/dynamic_unit_tokenizer.json": "b4859ab86f78f4c263f47ea55679d91605f632804601279b0c5fb28e06a6effa",
+    "runs/stage4_pm_v5_5b/embedder.pt": "4a5ddb14ed9bd3a447a093ee8e7c0a6b25538d716c3f0bd5fc8d321c986990d4",
+    "runs/stage4_pm_v5_5b/lang_stats.json": "3a0d38a589ee3adfaeecc9805ca877399202d146acded0aa49de87500d1623e8",
+    "runs/stage4_pm_v5_5b/model.pt": "df9f2c890a11e61b895741b6c20cb55c9c7790c62354583ef1ebafa44a80967e",
+    "runs/stage4_pm_v5_5b/model_config.json": "23f38c888b5efb1e34a903004a0cf590fdb44b22aa869b024b77625dd4911afb",
+    "runs/stage4_pm_v5_5b/projector.pt": "d225b027070690501ff850b5c4e7791aadbe5b890e849e3caeb4372ce8792e89",
+    "runs/stage4_pm_v5_5b/train_info.json": "ed8924ddf3136f7246fe8fdd9cc988fb3a3775c9c0bb415574369a3e6b0982e9",
+    "runs/stage5_pm_v5_5b/dynamic_unit_tokenizer.json": "b4859ab86f78f4c263f47ea55679d91605f632804601279b0c5fb28e06a6effa",
+    "runs/stage5_pm_v5_5b/embedder.pt": "4a5ddb14ed9bd3a447a093ee8e7c0a6b25538d716c3f0bd5fc8d321c986990d4",
+    "runs/stage5_pm_v5_5b/lang_stats.json": "3a0d38a589ee3adfaeecc9805ca877399202d146acded0aa49de87500d1623e8",
+    "runs/stage5_pm_v5_5b/model.pt": "a034d72c2d2a810cdd94b50e66841a6c4e6cb3d282f846f70f2545686c95b2f3",
+    "runs/stage5_pm_v5_5b/model_config.json": "9e926079a0f323029c60c58207588ec2e56d08df3041e04518816546d8c1240b",
+    "runs/stage5_pm_v5_5b/projector.pt": "d225b027070690501ff850b5c4e7791aadbe5b890e849e3caeb4372ce8792e89",
+    "runs/stage5_pm_v5_5b/train_info.json": "40df3c1d3eb32f27f974300bce59bcf69eaeef25415da68c459448b376c4a19b",
+    "data_jpn_v2/dpo_pairs_v5_5b.pt": "a16f476357efe5dbf7d88452d36ec44b377f6b3b45f59c14f2be7ee5b3f8fe95",
+    "runs/stage5_pm_v5_5b/colab_remote_train.log": "abe211c23482028ecdcd07be5ae13230bdc25bdcd2c21ff45f772287e9e08d63"
+  },
+  "chunks": [
+    {
+      "name": "out_part_000",
+      "size": 47185920,
+      "sha256": "8f217b0a8eb995e89cd718c247cb507a800a1c42e2f88190fc8559921d2102e8"
+    },
+    {
+      "name": "out_part_001",
+      "size": 47185920,
+      "sha256": "67315ee37119615ec8ee6f641d5dd63a7ae138537f396d44dabcb47f3116d31b"
+    },
+    {
+      "name": "out_part_002",
+      "size": 47185920,
+      "sha256": "65ab2cab175f7c65c6342aa62b5d5343d01534f11d179005190683521fdf722e"
+    },
+    {
+      "name": "out_part_003",
+      "size": 47185920,
+      "sha256": "8eff6f8c363c59af21c0e1a1967efc2822bfca2c8916a49479d6cef3de216918"
+    },
+    {
+      "name": "out_part_004",
+      "size": 47185920,
+      "sha256": "328f388b3c35ceef6eb5f0a17854858ea2043781a3e55104237786f2bd65a3a6"
+    },
+    {
+      "name": "out_part_005",
+      "size": 47185920,
+      "sha256": "193a7d5e557447f5fc53411d4d29bb1af77118c0de37ec6fe328c3257a412729"
+    },
+    {
+      "name": "out_part_006",
+      "size": 47185920,
+      "sha256": "813d5287a3963e5fad1188be11c2c38fb7b7d6a9c2939ac20c1e69461a7d3c82"
+    },
+    {
+      "name": "out_part_007",
+      "size": 47185920,
+      "sha256": "70729b61f34724daca5dd8417f97f3a82bc0d4ea3de22c2816b1bda3029b4b76"
+    },
+    {
+      "name": "out_part_008",
+      "size": 47185920,
+      "sha256": "d8c0f93a38894a1062d258e5d786b41b6597cefeb4d8f70004a8c0102a83cd3b"
+    },
+    {
+      "name": "out_part_009",
+      "size": 47185920,
+      "sha256": "18c241001e94e82793c0cefc2415cc73a5ab246afae05f749b4c2e69273149d0"
+    },
+    {
+      "name": "out_part_010",
+      "size": 47185920,
+      "sha256": "e312a5d2ce092418bf10cbaf32c054ff63088bee17cc7f522690a8f63d60023a"
+    },
+    {
+      "name": "out_part_011",
+      "size": 47185920,
+      "sha256": "5f2ff4f58a3a64c9d9a3fa35b82aec2ba4f0feab2cbf599406246ed6712a8f71"
+    },
+    {
+      "name": "out_part_012",
+      "size": 47185920,
+      "sha256": "aa1ecb84372aa3d7d8bc7445463b12a3fef937ea4946eada1d0092a098ca62e3"
+    },
+    {
+      "name": "out_part_013",
+      "size": 47185920,
+      "sha256": "2d596e1a34c76f46b8a5be56cf965e21c733139b5ff5983194230e688d0d6807"
+    },
+    {
+      "name": "out_part_014",
+      "size": 47185920,
+      "sha256": "550bcc57ea9c34c6f9a8fcf099cb7fdd65d4df170aca8c86c5b230d50d5d2729"
+    },
+    {
+      "name": "out_part_015",
+      "size": 47185920,
+      "sha256": "a9dd628be4075f251903c0b4d15a8069822ae666020feb581f9b367faf9a009f"
+    },
+    {
+      "name": "out_part_016",
+      "size": 47185920,
+      "sha256": "df15b09f5d34e2cb7a05868865fe0cef089283e53d52ed668ac714e2a04988f6"
+    },
+    {
+      "name": "out_part_017",
+      "size": 47185920,
+      "sha256": "8a7e66a90a2946347bfa5d90632e4bc7ecfec99a6eba792c91df391785b9d2d4"
+    },
+    {
+      "name": "out_part_018",
+      "size": 37896973,
+      "sha256": "df4a16bedf8251a6de90f67969447d3581601922fb6d65e6c24bd70a92787b9a"
+    }
+  ]
+}

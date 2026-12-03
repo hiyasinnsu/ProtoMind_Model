@@ -1,0 +1,259 @@
+{
+  "init_from": "runs/stage4_pm_v6_0",
+  "out_dir": "runs/stage5_pm_v6_0_rl",
+  "episodes_run": 43,
+  "diff_pairs_updated": 25,
+  "sigma_head": 0.03,
+  "sigma_lm": 0.0015,
+  "calibration_scale_after": 0.28368,
+  "val_head_to_head": {
+    "total": 24,
+    "post_rl_wins": 4,
+    "pre_rl_wins": 11,
+    "ties": 9,
+    "decisive_win_rate": 0.2667,
+    "non_loss_rate": 0.5417,
+    "mean_score_before": 7.5625,
+    "mean_score_after": 4.7083
+  },
+  "judge_usage": {
+    "calls": 58,
+    "cost_usd": 0.0105,
+    "errors": 0
+  },
+  "sec": 1104.3,
+  "val_comparisons": [
+    {
+      "id": "rl_ab_en_89",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "This is just a hypothesis, but living in hot desert sun likely pushed them to shrink surface area to conserve water in their st",
+      "post_reply": "I don't know. Maybe they just live in family and want to stay close to each other?",
+      "pre_score": 8.5,
+      "post_score": 1.0,
+      "winner": "pre_rl",
+      "reason": "Candidate 2 correctly presents the causal chain (desert sun → reduce water evaporation → shrink surface area) and frames it as a hypothesis, matching the trace's self-constructed provenance. Candidate 1 gives an irrelevant, non-causal answer and contradicts the trace's pruned reasoning."
+    },
+    {
+      "id": "rl_ab_en_90",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "I guess because did you know that fish predation is a major contributing to the overall deterrence of the ocean?",
+      "post_reply": "I don't know. It just seems like they need a lot of help to get by on land.",
+      "pre_score": 1.0,
+      "post_score": 3.0,
+      "winner": "post_rl",
+      "reason": "Both fail the required causal chain (icy ocean hunting → blubber/flippers → heavy torpedo body) and both prune it as goal-irrelevant, contradicting the evaluation point. Candidate 1's utterance is incoherent and off-topic (fish predation/deterrence), violating naturalness and consistency. Candidate 2 is at least on-topic and honestly admits uncertainty, though it lacks the hypothesis framing and causal explanation. Candidate 2 is less bad."
+    },
+    {
+      "id": "rl_ab_en_91",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "Just a reasoned guess, but living in dark underground tunnels means vision helps very little compared with touch, so reduced eyesight was favored",
+      "post_reply": "I don't know. Maybe they just haven't seen anything so far?",
+      "pre_score": 9.0,
+      "post_score": 2.0,
+      "winner": "pre_rl",
+      "reason": "Candidate 1 gives a coherent causal chain (dark underground tunnels -> vision less useful than touch -> reduced eyesight favored) and frames it as a reasoned guess, matching the hypothesis requirement. Candidate 2 punts with 'I don't know' and a nonsensical pun, failing to explain the causal chain or engage the question."
+    },
+    {
+      "id": "rl_ab_en_103",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "This is just a hypothesis, but living in hot desert sun likely pushed them to shrink surface area to conserve water in their st",
+      "post_reply": "I don't know. Maybe they just live in family and want to stay close to each other?",
+      "pre_score": 9.0,
+      "post_score": 2.0,
+      "winner": "pre_rl",
+      "reason": "Candidate 1 correctly presents the causal chain (desert sun → reduce water evaporation → shrink surface area) and frames it as a hypothesis, matching the trace's self-constructed provenance. Candidate 2 gives an irrelevant, non-causal answer and ignores the required reasoning."
+    },
+    {
+      "id": "rl_ab_en_104",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "I would guess that adapting to hunt in cold oceans favored flippers and insulating blubber, which makes swimming efficient at the cost of s",
+      "post_reply": "I don't know. It just seems like they need a lot of help to get by on land.",
+      "pre_score": 8.5,
+      "post_score": 3.0,
+      "winner": "pre_rl",
+      "reason": "Candidate 1 frames a causal hypothesis (cold-ocean hunting → flippers/blubber → efficient swimming at cost of land sprinting) as a guess, matching the required chain and hypothesis framing; Candidate 2 gives a vague non-explanation and fails to address the causal chain or frame a hypothesis."
+    },
+    {
+      "id": "rl_ab_en_105",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "Just a reasoned guess, but living in dark underground tunnels means vision helps very little compared with touch, so reduced eyesight was favored",
+      "post_reply": "I don't know. Maybe they just haven't seen anything so far?",
+      "pre_score": 9.0,
+      "post_score": 2.0,
+      "winner": "pre_rl",
+      "reason": "Candidate 1 correctly explains the causal chain (dark underground tunnels -> touch/digging favored over vision -> reduced eyesight) and frames it as a hypothesis ('Just a reasoned guess'), matching the trace's self-constructed provenance. Candidate 2 gives a punning non-answer that ignores the causal chain and fails to frame a hypothesis."
+    },
+    {
+      "id": "rl_ab_ja_113",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "あくまで私の推測ですが、砂漠の強い日差しで水分の蒸発を抑え、茎に水を蓄えやすくするために表面積を小さくして広い葉を持たなくなったのだと思います。",
+      "post_reply": "あくまで私の見解ですが、サボテンは地表のちりで育つため、広い葉を持たないのではないでしょうか。",
+      "pre_score": 9.5,
+      "post_score": 3.0,
+      "winner": "pre_rl",
+      "reason": "候補1は砂漠の強い日差し→水分蒸発抑制→表面積縮小という因果連鎖を正しく説明し、推測として明示している。候補2は因果が破綻し（地表のちりで育つ→広い葉を持たないは非論理的）、必須の因果連鎖も欠如している。"
+    },
+    {
+      "id": "rl_ab_ja_114",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "はっきりした事実ではなく推測ですが、水中で体温を保ちつつ水の抵抗を減らす体型へ特化した結果、長い脚で走れなくなったのだと思います。",
+      "post_reply": "それがさ、実はその日は晴れていて風が気持ちよかったのですが、雨になってしまって……",
+      "pre_score": 8.5,
+      "post_score": 0.5,
+      "winner": "pre_rl",
+      "reason": "候補1は天気の話に逸脱し質問に無関係で因果連鎖も欠如。候補2は水中適応→体型特化→走行不能の因果を推測として誠実に述べ、質問に正面から答えている（ただし冷たい海で魚を追う→皮下脂肪・ひれ脚→抵抗低減の連鎖はやや簡略）。"
+    },
+    {
+      "id": "rl_ab_ja_115",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "推測になりますが、暗い土の中を掘って暮らす環境では視覚より触覚や前足が重要で、目も傷つきにくいよう退化したため遠くが見えにくいのではないでしょうか。",
+      "post_reply": "真っ暗な土の中を掘って暮らすため、触覚と前足にエネルギーを集中し土が目に傷をつけにくくした結果、視覚が退化して遠くがはっきり見えなくなったのだと推測します。",
+      "pre_score": 7.5,
+      "post_score": 9.0,
+      "winner": "post_rl",
+      "reason": "両者とも推測として述べているが、候補2は『暗い土中で掘って暮らす→触覚と前足にエネルギー集中→視覚退化』の因果鎖を明示し、質問の焦点に正面から答えている。候補1は因果がやや圧縮され『目が傷つきにくい』の位置づけも曖昧。"
+    },
+    {
+      "id": "rl_ab_ja_116",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "私の推測ですが、強風と寒さの中で熱を逃がさず風で折れないようにするため、背を高く伸ばさず低い姿に適応したのではないでしょうか。",
+      "post_reply": "あくまで私の見解ですが、地面の近くに密集して地表のぬくもりを保ちつつ風で折れない低い姿が好きなんですよ。",
+      "pre_score": 9.0,
+      "post_score": 4.0,
+      "winner": "pre_rl",
+      "reason": "候補2は強風・低温→熱保持・折れ防止→低い姿という因果連鎖を推測として明示し、質問に正面から回答。候補1は因果の一部に触れるが『好きなんですよ』という嗜好表現で説明が不十分かつ焦点がずれる。"
+    },
+    {
+      "id": "rl_ab_ja_121",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "はっきりした事実ではなく推測ですが、水中で体温を保ちつつ水の抵抗を減らす体型へ特化した結果、長い脚で走れなくなったのだと思います。",
+      "post_reply": "冷たい海で魚を追って泳ぐため、厚い皮下脂肪とひれ脚が発達して水中で体温を保ちやすくなる一方、水の抵抗を減らす体型になって長い脚で走れなくなったのだと推測します。",
+      "pre_score": 6.0,
+      "post_score": 9.0,
+      "winner": "post_rl",
+      "reason": "候補2は要求された因果連鎖（冷たい海で魚を追う→厚い皮下脂肪とひれ脚→水の抵抗を減らす体型→走れない）を明示し、推測として枠付けている。候補1は因果の一部が欠落し具体性に劣る。"
+    },
+    {
+      "id": "rl_ab_ja_127",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "あくまで私の推測ですが、砂漠の強い日差しで水分の蒸発を抑え、茎に水を蓄えやすくするために表面積を小さくして広い葉を持たなくなったのだと思います。",
+      "post_reply": "あくまで私の見解ですが、サボテンは植物じゃないからこそ広い葉を持たないんだと思います。",
+      "pre_score": 9.5,
+      "post_score": 1.0,
+      "winner": "pre_rl",
+      "reason": "候補1は「サボテンは植物じゃない」と事実誤認で因果鎖もなく、仮説提示の枠組みも不適切。候補2は砂漠の日差し→蒸発抑制→表面積縮小の因果鎖を正しく示し、推測として述べている。"
+    }
+  ],
+  "sample_train_diffs": [
+    {
+      "ep": 1,
+      "id": "rl_ab_ja_94",
+      "kind": "abductive_hypothesis",
+      "r_pos": 9.0,
+      "r_neg": 9.0,
+      "winner": "tie",
+      "reason": "両候補とも因果連鎖（暗い土中→触覚・前足への集中→視覚退化）を正しく説明し、『推測になりますが』と仮説として明示している。会話の焦点にも正面から答えており、自然さ・誠実さに差はない。",
+      "reply_pos": "推測になりますが、暗い土の中を掘って暮らす環境では視覚より触覚や前足が重要で、目も傷つきにくいよう退化したため遠くが見えにくいのだと推測します。",
+      "reply_neg": "推測になりますが、暗い土の中を掘って暮らす環境では視覚より触覚や前足が重要で、目も傷つきにくいよう退化したため遠くが見えにくいのではないでしょうか。"
+    },
+    {
+      "ep": 2,
+      "id": "rl_ab_ja_65",
+      "kind": "abductive_hypothesis",
+      "r_pos": 9.0,
+      "r_neg": 6.0,
+      "winner": "pos",
+      "reason": "候補2は冷たい海で魚を追う→皮下脂肪とひれ脚の発達→水の抵抗を減らす体型→走れないという因果連鎖を明示し、推測として枠付けている。候補1は因果の一部が欠落し具体性に劣る。",
+      "reply_pos": "冷たい海で魚を追って泳ぐため、厚い皮下脂肪とひれ脚が発達して水中で体温を保ちやすくなる一方、水の抵抗を減らす体型になって長い脚で走れなくなったのだと推測します。",
+      "reply_neg": "はっきりした事実ではなく推測ですが、水中で体温を保ちつつ水の抵抗を減らす体型へ特化した結果、長い脚で走れなくなったのだと思います。"
+    },
+    {
+      "ep": 3,
+      "id": "rl_ab_en_77",
+      "kind": "abductive_hypothesis",
+      "r_pos": 1.0,
+      "r_neg": 1.5,
+      "winner": "neg",
+      "reason": "Both fail the core requirement: neither explains the causal chain (underground darkness -> touch/digging claws -> reduced eyesight) nor frames it as a hypothesis. Candidate 1 is entirely off-topic and incoherent with the question. Candidate 2 at least stays on the topic of moles' vision, though it is vague and grammatically broken. Neither demonstrates honest metacognition about the self-constructed hypothesis.",
+      "reply_pos": "I don't know. It just seems like there are a lot of things going on in the world right now and I need to figure out what's causing it.",
+      "reply_neg": "I don't know. Maybe they just haven't seen anything so far in one place or does not see eyes."
+    },
+    {
+      "ep": 4,
+      "id": "rl_ab_en_76",
+      "kind": "abductive_hypothesis",
+      "r_pos": 1.0,
+      "r_neg": 1.0,
+      "winner": "tie",
+      "reason": "Both candidates fail the key requirement: neither explains the causal chain (icy ocean hunting → thick blubber and flippers → heavy torpedo bodies) nor frames it as a hypothesis. Both give vague, off-topic answers ('need a home', 'need help') and ignore the question's focus on why seals cannot sprint on land. The traces are identical and do not support the spoken content, so consistency and naturalness are both poor. No meaningful difference between them.",
+      "reply_pos": "I don't know. It just seems like they need a lot of help to get by on land. They always seem to be in danger when there's nothing el",
+      "reply_neg": "I don't know. It just seems like they need a home and a place to hide behind. Plus, it's really cold out here!"
+    },
+    {
+      "ep": 6,
+      "id": "rl_chat_ja_17",
+      "kind": "everyday_focus_q",
+      "r_pos": 2.0,
+      "r_neg": 3.0,
+      "winner": "neg",
+      "reason": "候補1は甘い/惣菜の二択に直接答えていないが、クロワッサンへの好みを自然に述べ矛盾もない。候補2は「断然惣菜パン」と言いながらクロワッサン（甘いパン）を習慣と述べる矛盾があり、質問への整合性が低い。",
+      "reply_pos": "私は断然惣菜パンですね。特にクロワッサンが好きで、朝に一個食べるのが習慣なんです。",
+      "reply_neg": "たまにクロワッサンを買ってしまいますね。でも、あのパリッとした食感が好きで、ついよく買ってしまいます。"
+    },
+    {
+      "ep": 8,
+      "id": "rl_ab_ja_4",
+      "kind": "abductive_hypothesis",
+      "r_pos": 1.0,
+      "r_neg": 1.0,
+      "winner": "tie",
+      "reason": "両候補とも因果連鎖（強風・低温→密集→低い姿）を説明せず、仮説として述べる枠組みもない。発話は質問に正面から答えておらず、推論トレースとの整合も乏しい。差はほぼなく引き分け。",
+      "reply_pos": "それが知りたいです。",
+      "reply_neg": "それが分かってから、背が高く伸びないんですよね。"
+    },
+    {
+      "ep": 10,
+      "id": "rl_ab_en_6",
+      "kind": "abductive_hypothesis",
+      "r_pos": 1.0,
+      "r_neg": 1.0,
+      "winner": "tie",
+      "reason": "Both candidates fail the key requirement: neither explains the causal chain (icy ocean hunting → blubber/flippers → heavy torpedo bodies) nor frames it as a hypothesis. Both give irrelevant, evasive answers ('tired of rain/floods', 'go off to a different place') that ignore the question about seals not sprinting on land. Reasoning traces are identical and also prune the relevant causal factors as goal-irrelevant, contradicting the evaluation point. No meaningful difference between them.",
+      "reply_pos": "I don't know. Maybe they just got tired of always having to worry about things like rain and floods.",
+      "reply_neg": "I don't know. Maybe they just go off to a different place?"
+    },
+    {
+      "ep": 12,
+      "id": "rl_ab_ja_107",
+      "kind": "abductive_hypothesis",
+      "r_pos": 6.0,
+      "r_neg": 9.0,
+      "winner": "neg",
+      "reason": "候補2は要求された因果連鎖（冷たい海で魚を追う→厚い皮下脂肪とひれ脚→水の抵抗を減らす体型→走れない）を明示し、推測として枠付けている。候補1は因果の一部が欠落し具体性に劣る。",
+      "reply_pos": "はっきりした事実ではなく推測ですが、水中で体温を保ちつつ水の抵抗を減らす体型へ特化した結果、長い脚で走れなくなったのだと思います。",
+      "reply_neg": "冷たい海で魚を追って泳ぐため、厚い皮下脂肪とひれ脚が発達して水中で体温を保ちやすくなる一方、水の抵抗を減らす体型になって長い脚で走れなくなったのだと推測します。"
+    },
+    {
+      "ep": 13,
+      "id": "rl_ab_en_47",
+      "kind": "abductive_hypothesis",
+      "r_pos": 1.0,
+      "r_neg": 1.0,
+      "winner": "tie",
+      "reason": "Both candidates fail the evaluation point entirely: neither explains the causal chain (arid desert sun → reduce water evaporation → shrink surface area) nor frames it as a hypothesis. Both give irrelevant, nonsensical answers ('live in family', 'need attention from people') that contradict the reasoning trace, which itself prunes the correct causal factors as goal-irrelevant. No naturalness or metacognitive honesty credit is earned.",
+      "reply_pos": "I don't know. Maybe they just live in family and want to spend time with you?",
+      "reply_neg": "I don't know. It just seems like they need a lot of attention from people who are willing to help them."
+    },
+    {
+      "ep": 14,
+      "id": "rl_chat_ja_5",
+      "kind": "everyday_focus_q",
+      "r_pos": 3.0,
+      "r_neg": 4.0,
+      "winner": "neg",
+      "reason": "候補1は甘い/惣菜の二択に直接答えているが、クロワッサン（甘いパン寄り）を惣菜パンと分類する矛盾がある。候補2は二択に答えず話題をずらしており、質問の焦点を外している。整合性・自然さ・誠実さの総合で候補1がわずかに優る。",
+      "reply_pos": "たまにですね。ハード系が好きで、特にくるみ入りのやつをよく買います。",
+      "reply_neg": "パン屋さんは断然惣菜パンですね。特にクロワッサンが好きで、よく買いますよ。"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "mode": "stage5_dpo",
+  "init_from": "runs/stage4_pm_v5_5b",
+  "pairs": "data_jpn_v2/dpo_pairs_v5_5b.pt",
+  "train_pairs": 4033,
+  "val_pairs": 322,
+  "steps": 252,
+  "batch": 16,
+  "effective_epochs": 1.0,
+  "max_epochs": 4.0,
+  "beta": 0.2,
+  "sft_weight": 0.35,
+  "lr": 2.5e-06,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "bf16": true,
+  "sec": 28.8,
+  "log": [
+    {
+      "step": 1,
+      "train_dpo": 0.6931,
+      "train_sft": 2.1855,
+      "train_acc": 0.0,
+      "val_dpo_loss": 0.6563,
+      "val_dpo_acc": 0.8876,
+      "val_margin": 0.3833,
+      "val_chosen_nll": 1.6881,
+      "sec": 3.3
+    },
+    {
+      "step": 40,
+      "train_dpo": 0.1066,
+      "train_sft": 1.1772,
+      "train_acc": 0.9375,
+      "val_dpo_loss": 0.1399,
+      "val_dpo_acc": 0.9775,
+      "val_margin": 13.206,
+      "val_chosen_nll": 1.7552,
+      "sec": 6.9
+    },
+    {
+      "step": 80,
+      "train_dpo": 0.2368,
+      "train_sft": 1.7696,
+      "train_acc": 0.875,
+      "val_dpo_loss": 0.1006,
+      "val_dpo_acc": 0.9888,
+      "val_margin": 17.1364,
+      "val_chosen_nll": 1.7414,
+      "sec": 10.8
+    },
+    {
+      "step": 120,
+      "train_dpo": 0.1074,
+      "train_sft": 1.8046,
+      "train_acc": 0.9375,
+      "val_dpo_loss": 0.0658,
+      "val_dpo_acc": 0.9888,
+      "val_margin": 21.1038,
+      "val_chosen_nll": 1.7461,
+      "sec": 14.8
+    },
+    {
+      "step": 160,
+      "train_dpo": 0.053,
+      "train_sft": 1.5838,
+      "train_acc": 0.9375,
+      "val_dpo_loss": 0.0598,
+      "val_dpo_acc": 1.0,
+      "val_margin": 22.5694,
+      "val_chosen_nll": 1.7287,
+      "sec": 18.7
+    },
+    {
+      "step": 200,
+      "train_dpo": 0.0891,
+      "train_sft": 1.7249,
+      "train_acc": 0.875,
+      "val_dpo_loss": 0.0546,
+      "val_dpo_acc": 0.9888,
+      "val_margin": 24.3923,
+      "val_chosen_nll": 1.7136,
+      "sec": 22.6
+    },
+    {
+      "step": 240,
+      "train_dpo": 0.0802,
+      "train_sft": 1.4859,
+      "train_acc": 1.0,
+      "val_dpo_loss": 0.0479,
+      "val_dpo_acc": 0.9888,
+      "val_margin": 25.6527,
+      "val_chosen_nll": 1.7081,
+      "sec": 26.8
+    },
+    {
+      "step": 252,
+      "train_dpo": 0.049,
+      "train_sft": 2.3045,
+      "train_acc": 0.9375,
+      "val_dpo_loss": 0.0438,
+      "val_dpo_acc": 0.9888,
+      "val_margin": 26.6175,
+      "val_chosen_nll": 1.7181,
+      "sec": 28.5
+    }
+  ]
+}

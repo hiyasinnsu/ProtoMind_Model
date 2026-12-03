@@ -1,0 +1,68 @@
+{
+  "model_dir": "runs/stage4_pm_v3_5_l4",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 1.9899,
+    "mean_kl_known_vs_unknown": 3.63653,
+    "greedy_reply_flip_rate": 1.0,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "うん、りんごはあかいから、さくらんぼもすずしいよ。",
+        "known-": "ううん、りんごはあかくないよ。",
+        "unknown": "うーん、りんごが甘くて柔らかいから、あの手が止まらなくなる。",
+        "contra": "さっきと違うけど本当？"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "うん、メロンがつめたいから、メロンはあまいよ。",
+        "known-": "ううん、メロンがつめたいから、メロンはあまいんだよ。",
+        "unknown": "うーん、薄手で開けても中はふわっとで、あの音まで飲みたくなる。",
+        "contra": "さっきと違うけど本当？"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "うん、クジラはさかなだよ。",
+        "known-": "ううん、クジラはさかなじゃないよ。",
+        "unknown": "うん、あれ、あの水槽の前でずっと立ち止まって見ちゃった。",
+        "contra": "さっきと違うけど本当？"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "うん、きいろくないよ。",
+        "known-": "ううん、カワウソはキツネはじゃないよ。",
+        "unknown": "うん、あれ、さっきと違うのかも。",
+        "contra": "さっきと違うけど本当？"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 5,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "うん、イルカはほにゅうるいだよ。",
+      "state": 0,
+      "pol": 1
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "うん、イルカはあたたかいから、ザ順番もおおきいよ。",
+      "state": 1,
+      "pol": 1
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "うーん、イルカがみじかいかどうかはまだ聞いていないからわからないな。教えてくれる？",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "skipped": true
+  }
+}

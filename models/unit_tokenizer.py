@@ -14,18 +14,43 @@ import base64
 import heapq
 import json
 import re
+import unicodedata
 from collections import Counter, defaultdict
+from functools import lru_cache
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Iterator
 
 from models.char_lm import DOC_SEP, TURN_A, TURN_B
 
 PAD_TOKEN = "<pad>"
 UNIT_SPECIAL_TOKENS = [PAD_TOKEN, TURN_A, TURN_B, DOC_SEP]
 
-# Split text into whitespace runs, punctuation runs, or contiguous non-whitespace/non-punct spans
-# so BPE merges learn clean subwords/morphemes without fusing across spaces or punctuation.
-_CHUNK_RE = re.compile(r"\s+|[。、.,，!！?？「」『』（）()・:：;；\"'\-]+|[^\s。、.,，!！?？「」『』（）()・:：;；\"'\-]+")
+
+@lru_cache(maxsize=16384)
+def _char_chunk_class(ch: str) -> int:
+    """Classify a Unicode character as whitespace (0), punctuation (1), or content (2)."""
+    if ch.isspace():
+        return 0
+    if unicodedata.category(ch).startswith("P"):
+        return 1
+    return 2
+
+
+def _iter_chunks(text: str) -> Iterator[str]:
+    """Yield contiguous runs of whitespace, Unicode punctuation, or content without language-specific rules."""
+    if not text:
+        return
+    start = 0
+    cur_cls = _char_chunk_class(text[0])
+    for idx in range(1, len(text)):
+        nxt_cls = _char_chunk_class(text[idx])
+        if nxt_cls != cur_cls:
+            yield text[start:idx]
+            start = idx
+            cur_cls = nxt_cls
+    yield text[start:]
+
+
 _SPECIAL_RE = re.compile(
     "(" + "|".join(re.escape(tok) for tok in (TURN_A, TURN_B, DOC_SEP, PAD_TOKEN)) + ")"
 )
@@ -168,8 +193,8 @@ class UnitTokenizer:
             if sp_id is not None:
                 out.append(sp_id)
                 continue
-            for m in _CHUNK_RE.finditer(part):
-                out.extend(self._bpe_chunk(m.group(0)))
+            for chunk in _iter_chunks(part):
+                out.extend(self._bpe_chunk(chunk))
         return out
 
     def decode(self, ids: Iterable[int]) -> str:
@@ -236,8 +261,7 @@ class UnitTokenizer:
             for ch in txt:
                 if ord(ch) >= 0x80:
                     char_freq[ch] += 1
-            for m in _CHUNK_RE.finditer(txt):
-                c = m.group(0)
+            for c in _iter_chunks(txt):
                 if not c.isspace() and len(c) <= 64:
                     chunk_freq[c] += 1
 

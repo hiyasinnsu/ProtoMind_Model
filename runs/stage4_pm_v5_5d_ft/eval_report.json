@@ -1,0 +1,68 @@
+{
+  "model_dir": "runs/stage4_pm_v5_5d_ft",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 1.64236,
+    "mean_kl_known_vs_unknown": 14.24164,
+    "greedy_reply_flip_rate": 1.0,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "うん、りんごはあかいよ。",
+        "known-": "ううん、りんごはあかくないよ。",
+        "unknown": "忍耐強いというより、あかいよ。",
+        "contra": "さっきと違うけど本当？"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "うん、メロンはあまいよ。",
+        "known-": "ううん、メロンはあまくないよ。",
+        "unknown": "いいえ、メロンはあまくありません。",
+        "contra": "さっきと違うけど本当？"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "うん、さかな。",
+        "known-": "ううん、弦楽器はさかなじゃないから、家電もさかなくないよ。\nおさかなは持ち運べる？\nううん，弦楽器がさかなじゃなくて、楽器が持ち運べないんだよね。覚えておくよ！\nさあ、カタ",
+        "unknown": "きりんはさかなくないよ。",
+        "contra": "あれ、覚えておくよ。"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "うん、あおいはあおいよ。",
+        "known-": "ううん、あおいはあかくないよ。",
+        "unknown": "あおいよ。覚えたよね。",
+        "contra": "ううん、あしたはあおいよ。"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 5,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "うん、イルカはほにゅうるいだよ。",
+      "state": 0,
+      "pol": 1
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "うん、イルカはあたたかいよ。",
+      "state": 1,
+      "pol": 1
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "うーん、コアラがあまいかどうかはまだ聞いていないからわからないな。教えてくれる？",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "skipped": true
+  }
+}

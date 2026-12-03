@@ -201,7 +201,7 @@ def main() -> None:
     verdicts_by_mode: dict[str, list[str]] = {"free": [], "probe": [], "all": []}
 
     for mode, idx, sys_prompt in sessions_cfg:
-        agent.reset_conversation()
+        agent.reset_conversation(clear_memory=True)
         msgs = [{"role": "system", "content": sys_prompt}, {"role": "user", "content": "（会話を始めてください）"}]
         hist_pairs: list[tuple[str, str]] = []
         turn_logs: list[dict] = []

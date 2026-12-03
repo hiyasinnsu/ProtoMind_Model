@@ -45,9 +45,15 @@ scratch/
 runs/first_step/*.txt
 runs/first_step/eval_sets*.json
 runs/smoke_v2_data/
+# 公開コーパスを単位の番号に直したもの（大きく、作り方は scripts/prepare_open_corpus.py と open_manifest.json にある）
+data_open_v*/*.bin
+
+# Colab への転送の作業場所（束・鍵・起動用の小さなスクリプト）
+_tmp_*/
 
 # 学習した状態そのもの（重みと同じ扱い）・Python の保存形式
 runs/p12_baby_dialogue_brain.json
+runs/**/core/
 *.pkl
 
 # 画面への出力の記録（作業した場所の名前が入る。結果は json と md に残す）

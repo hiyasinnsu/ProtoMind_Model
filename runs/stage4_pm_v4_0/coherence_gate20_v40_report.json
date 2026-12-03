@@ -1,0 +1,76 @@
+{
+  "model_dir": "runs/stage4_pm_v4_0",
+  "tag": "gate20_v40",
+  "turns_per_session": 10,
+  "overall": {
+    "total_turns": 20,
+    "judged_valid": 20,
+    "counts": {
+      "自然に通る": 12,
+      "部分的に通る": 5,
+      "意味が通らない": 3,
+      "判定不能": 0
+    },
+    "strict_rate": 0.6,
+    "broad_rate": 0.85
+  },
+  "free": {
+    "total_turns": 20,
+    "judged_valid": 20,
+    "counts": {
+      "自然に通る": 12,
+      "部分的に通る": 5,
+      "意味が通らない": 3,
+      "判定不能": 0
+    },
+    "strict_rate": 0.6,
+    "broad_rate": 0.85
+  },
+  "probe": {
+    "total_turns": 0,
+    "judged_valid": 0,
+    "counts": {
+      "自然に通る": 0,
+      "部分的に通る": 0,
+      "意味が通らない": 0,
+      "判定不能": 0
+    },
+    "strict_rate": null,
+    "broad_rate": null
+  },
+  "sessions": [
+    {
+      "mode": "free",
+      "session_index": 1,
+      "summary": {
+        "total_turns": 10,
+        "judged_valid": 10,
+        "counts": {
+          "自然に通る": 7,
+          "部分的に通る": 2,
+          "意味が通らない": 1,
+          "判定不能": 0
+        },
+        "strict_rate": 0.7,
+        "broad_rate": 0.9
+      }
+    },
+    {
+      "mode": "free",
+      "session_index": 2,
+      "summary": {
+        "total_turns": 10,
+        "judged_valid": 10,
+        "counts": {
+          "自然に通る": 5,
+          "部分的に通る": 3,
+          "意味が通らない": 2,
+          "判定不能": 0
+        },
+        "strict_rate": 0.5,
+        "broad_rate": 0.8
+      }
+    }
+  ],
+  "cost_usd": 0.0036
+}

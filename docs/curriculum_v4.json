@@ -1,0 +1,101 @@
+{
+ "note": "7-stage epoch-safe developmental -> general reading -> human-dialogue-first curriculum for ProtoMind v4.0 (MinimalSubstitutionTokenizer vocab=32,504, ~110.4M params, 25,000 steps = 409.6M toks).",
+ "stages": [
+  {
+   "name": "s1_childes",
+   "note": "幼児初期：親子会話（月齢順）",
+   "steps_frac": 0.03,
+   "lr_mult": 1.0,
+   "weights": {
+    "childes_early": 0.55,
+    "childes_late": 0.45
+   }
+  },
+  {
+   "name": "b56",
+   "note": "5〜6歳：物語と初期会話",
+   "steps_frac": 0.05,
+   "lr_mult": 1.0,
+   "weights": {
+    "tinystories": 0.60,
+    "childes_late": 0.22,
+    "childes_early": 0.14,
+    "synth_dialogue": 0.04
+   }
+  },
+  {
+   "name": "g1",
+   "note": "小1：基礎読み物と会話",
+   "steps_frac": 0.04,
+   "lr_mult": 0.95,
+   "weights": {
+    "aozora_g1": 0.35,
+    "tinystories": 0.35,
+    "childes_late": 0.22,
+    "school_g1": 0.05,
+    "synth_dialogue": 0.03
+   }
+  },
+  {
+   "name": "g2",
+   "note": "小2：読解語彙の拡張と復習",
+   "steps_frac": 0.04,
+   "lr_mult": 0.90,
+   "weights": {
+    "aozora_g2": 0.40,
+    "tinystories": 0.28,
+    "aozora_g1": 0.12,
+    "childes_late": 0.14,
+    "school_g2": 0.04,
+    "school_g1": 0.02
+   }
+  },
+  {
+   "name": "g3",
+   "note": "小3：児童文学と自然な対話への橋渡し",
+   "steps_frac": 0.06,
+   "lr_mult": 0.85,
+   "weights": {
+    "aozora_g3": 0.38,
+    "tinystories_ext": 0.28,
+    "aozora_g2": 0.14,
+    "real_persona_chat": 0.12,
+    "childes_late": 0.05,
+    "school_g3": 0.03
+   }
+  },
+  {
+   "name": "general_reading",
+   "note": "一般知識・読書段階：Wikipedia + 一般文学 + 物語拡張 + 自然対話",
+   "steps_frac": 0.36,
+   "lr_mult": 0.80,
+   "weights": {
+    "jawiki": 0.42,
+    "aozora_adult": 0.23,
+    "tinystories_ext": 0.16,
+    "real_persona_chat": 0.115,
+    "natural_topic_chat": 0.03,
+    "nucc": 0.025,
+    "natural_everyday": 0.02
+   }
+  },
+  {
+   "name": "adult_dialogue",
+   "note": "成熟段階：多様な日常自然対話 + 一般知識保持 + 多様思考連動（旧合成テンプレート除外）",
+   "steps_frac": 0.42,
+   "lr_mult": 0.50,
+   "weights": {
+    "real_persona_chat": 0.30,
+    "jawiki": 0.28,
+    "aozora_adult": 0.165,
+    "natural_topic_chat": 0.095,
+    "natural_everyday": 0.065,
+    "nucc": 0.055,
+    "jmultiwoz": 0.025,
+    "diverse_epistemic": 0.006,
+    "natural_epistemic": 0.006,
+    "school_g3": 0.003
+   }
+  }
+ ]
+}

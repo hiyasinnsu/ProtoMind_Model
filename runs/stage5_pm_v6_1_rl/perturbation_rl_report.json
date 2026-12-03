@@ -1,0 +1,40 @@
+{
+  "init_from": "runs/stage4_pm_v6_1",
+  "out_dir": "runs/stage5_pm_v6_1_rl",
+  "episodes_run": 1,
+  "diff_pairs_updated": 0,
+  "sigma_mc": 0.14,
+  "sigma_slot": 0.06,
+  "calibration_scale_after": 0.25527,
+  "val_head_to_head": {
+    "total": 24,
+    "post_rl_wins": 0,
+    "pre_rl_wins": 0,
+    "ties": 24,
+    "decisive_win_rate": 0.0,
+    "non_loss_rate": 1.0,
+    "mean_score_before": 7.5,
+    "mean_score_after": 7.5
+  },
+  "judge_usage": {
+    "calls": 1,
+    "cost_usd": 0.0002,
+    "errors": 0
+  },
+  "sec": 2918.2,
+  "val_comparisons": [],
+  "sample_train_diffs": [
+    {
+      "ep": 5,
+      "id": "rl_ab_ja_101",
+      "kind": "abductive_hypothesis",
+      "r_pos": 1.0,
+      "r_neg": 1.0,
+      "updated": false,
+      "winner": "tie",
+      "reason": "両候補ともモグラの質問に対し土中生活→触覚/前足への集中→視覚退化という因果連鎖を述べず、無関係な内容（海・脂肪/強風・毛質）で焦点を外している。仮説として述べる姿勢はあるが、必須の因果説明を欠き整合性・自然さとも低い。",
+      "reply_pos": "冷たい海で暮らすため、厚い皮下脂肪とひれ脚が発達して水中で体温を保ちやすくなる一方、水の抵抗を減らす体型になって長い進化につながった結果、視覚も変わったと推測します。",
+      "reply_neg": "確かな知識ではなく仮説ですが、強風と寒さの中で視覚をつかさどる毛質が変化し、遠くが見えにくくなったのだと思います。"
+    }
+  ]
+}

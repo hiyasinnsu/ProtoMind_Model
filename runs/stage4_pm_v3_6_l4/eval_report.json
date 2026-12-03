@@ -1,0 +1,68 @@
+{
+  "model_dir": "runs/stage4_pm_v3_6_l4",
+  "counterfactual": {
+    "n_probes": 20,
+    "mean_next_tok_logit_diff": 1.47769,
+    "mean_kl_known_vs_unknown": 0.94803,
+    "greedy_reply_flip_rate": 1.0,
+    "examples": [
+      {
+        "prompt": "りんごはあかい？",
+        "known+": "うん、りんごがあかいかどうかはまだ聞いていないから知らないな。",
+        "known-": "ううん、りんごはあざわないから、りんごはつめたくないよ。",
+        "unknown": "そうそう、りんごが甘くて柔らかいから、皮ごと食べられるんだよ。",
+        "contra": "ううん、りんごがあくないよ。"
+      },
+      {
+        "prompt": "メロンはあまい？",
+        "known+": "メロンはあまい？",
+        "known-": "メロンはつめたいから、メロンがつめたいんだよ。",
+        "unknown": "そうそう、メロンはあまいからメロンがはやいんだよ。",
+        "contra": "ううん、メロンはあまいじゃないよ。"
+      },
+      {
+        "prompt": "クジラはさかな？",
+        "known+": "クジラはくろだよ。",
+        "known-": "ううん、クジラはくろじゃないよ。",
+        "unknown": "うん、クジラはクジラの仲間で、クジラの餌やりの時間帯に並んでたよ。",
+        "contra": "うん、クジラはすっぱくないよ。"
+      },
+      {
+        "prompt": "そらはあおい？",
+        "known+": "うん、綿あめ。",
+        "known-": "ううん、ピリカがおおきいかどうかはまだ聞いていないから知らないな。",
+        "unknown": "そうそう、朝の光が当たった瞬間に空気がひんやりしてて、思わず声出ちゃった。",
+        "contra": "うん、ノアがしろいかどうかはまだ聞いていないから知らないな。教えて？"
+      }
+    ]
+  },
+  "document_reading": {
+    "ingest": {
+      "doc_id": "wiki:sample",
+      "accepted": 5,
+      "contradictions_held": 0
+    },
+    "desk_untouched_after_reading": true,
+    "direct_query": {
+      "q": "イルカはほにゅうるい？",
+      "reply": "うん、ほにゅうるい。",
+      "state": 0,
+      "pol": 1
+    },
+    "derived_query": {
+      "q": "イルカはあたたかい？",
+      "reply": "うん、イルカはあたたかいよ。",
+      "state": 1,
+      "pol": 1
+    },
+    "unknown_query": {
+      "q": "コアラはあまい？",
+      "reply": "うーん、コアラがしろいかどうかはまだ聞いていないから知らないな。教えて？",
+      "state": 2,
+      "pol": 0
+    }
+  },
+  "deepseek_talks": {
+    "skipped": true
+  }
+}

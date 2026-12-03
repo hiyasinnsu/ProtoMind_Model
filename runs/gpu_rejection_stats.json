@@ -1,0 +1,1045 @@
+{
+  "cumulative_total_rejections": 197,
+  "cumulative_by_gpu": {
+    "H100": 82,
+    "G4": 93,
+    "vram_under_68gb": 0,
+    "A100": 8,
+    "L4": 14
+  },
+  "cumulative_by_reason": {
+    "H100:503_pool_congested": 81,
+    "G4:503_pool_congested": 90,
+    "H100:400_entitlement_or_pool_closed": 1,
+    "G4:412_capacity_or_limit": 2,
+    "G4:400_entitlement_or_pool_closed": 1,
+    "A100:503_pool_congested": 8,
+    "L4:503_pool_congested": 14
+  },
+  "segments": [
+    {
+      "started_at": "2026-11-30 15:56:59",
+      "waves_tried": 53,
+      "total_rejections": 105,
+      "by_gpu": {
+        "H100": 53,
+        "G4": 52,
+        "vram_under_68gb": 0
+      },
+      "by_reason": {
+        "H100:503_pool_congested": 52,
+        "G4:503_pool_congested": 50,
+        "H100:400_entitlement_or_pool_closed": 1,
+        "G4:412_capacity_or_limit": 1,
+        "G4:400_entitlement_or_pool_closed": 1
+      },
+      "events": [
+        {
+          "ts": "15:57:33",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "33f7454c........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "15:58:06",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "b3186478........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "15:59:28",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "9813df60........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:00:01",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "1e4c02d3........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:01:22",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "19630c44........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:01:55",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "6386ff37........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:03:16",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "c93a8821........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:03:50",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "3fb050a8........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:05:11",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "b046a865........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:05:43",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "45de2459........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:07:04",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "1cbc9336........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:07:37",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "0c6d9ba5........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:08:58",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "dc71a0cb........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:09:31",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "2bffb2bc........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:10:52",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "2cf29698........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:11:25",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "5de0bad6........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:12:46",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "0205cade........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:13:19",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "68cc7257........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:14:40",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "cdad1672........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:15:13",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "c35aacba........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:16:34",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "4a79c9e8........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:17:06",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "9e803ffc........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:18:27",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "c5868be8........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:19:01",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "b71525fa........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:20:22",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "04b3ad55........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:20:55",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "34aefcd4........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:22:16",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "7fdd9132........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:22:48",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "23cdcbaf........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:24:09",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "1153c1b9........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:24:42",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "4dda8513........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:26:03",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "eb62700b........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:26:36",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "26b26eb0........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:27:57",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "3f836598........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:28:30",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "178023b6........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:29:52",
+          "gpu": "H100",
+          "reason": "400_entitlement_or_pool_closed",
+          "detail": "90b8e05d........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:30:24",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "5a855582........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:31:45",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "bb527c30........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:32:18",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "4766749a........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:33:39",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "f0cffe2a........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:34:12",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "3d389dd0........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:35:33",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "3580d3ba........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:36:06",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "d07043d9........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:37:27",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "415d86a7........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:38:00",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "d39bd3c3........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:39:21",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "be666d62........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:39:54",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "9724b5d5........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:41:16",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "0cb035fb........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:41:49",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "bb366284........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:43:09",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "4e368955........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:43:42",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "6517ee81........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:45:03",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "dd117fa5........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:45:36",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "38ea6d57........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:46:57",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "2ec4d902........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:47:30",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "d8defbae........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:48:51",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "7754309f........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:49:24",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "80e2531b........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:50:46",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "cddca47f........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:51:19",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "8a09e5bd........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:52:40",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "f3b66507........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:53:13",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "5a8e90dc........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:54:34",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "f5772b97........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:55:07",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "3c1fad7e........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:56:28",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "816a0e67........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:57:00",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "3a131426........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "16:58:21",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "95862fa3........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "16:58:54",
+          "gpu": "G4",
+          "reason": "412_capacity_or_limit",
+          "detail": "6e89892e........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:00:15",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "84a27b2c........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:00:48",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "9e43657a........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:02:09",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "54d487cd........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:02:42",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "d669c1d4........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:04:03",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "7e6870d2........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:04:36",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "ae60cd00........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:05:57",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "5cee316f........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:06:30",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "68e03c6b........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:07:51",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "fb040ff3........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:08:24",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "3108c4bc........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:09:45",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "b70d042b........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:10:18",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "9fe12290........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:11:39",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "87ef466f........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:12:12",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "4503ede7........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:13:34",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "ef7a79ed........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:14:07",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "d8758585........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:15:28",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "d0e75f0a........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:16:02",
+          "gpu": "G4",
+          "reason": "400_entitlement_or_pool_closed",
+          "detail": "c4e9f05e........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:17:23",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "fb9dc1f1........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:17:56",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "2cb3ffb9........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:19:18",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "f964b874........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:19:51",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "654a8d9c........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:21:12",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "e9e41d61........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:21:45",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "e1648aa7........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:23:06",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "615a6471........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:23:38",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "dce96a81........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:24:59",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "ec8cc5bd........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:25:32",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "44d84aba........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:26:53",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "ca85c613........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:27:26",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "b9ac6144........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:28:46",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "4e60d140........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:29:19",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "952d236e........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:30:41",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "a799145e........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:31:14",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "668474e3........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:32:35",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "db7b2b26........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:33:07",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "d391c75e........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:34:28",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "4b4b6f45........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "17:35:01",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "be26ddee........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "17:36:22",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "b9c86066........&variant=GPU&accelerator=H100: Service Unavailable"
+        }
+      ],
+      "allocated": "G4 (NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB)",
+      "allocated_at": "2026-11-30 17:36:31"
+    },
+    {
+      "started_at": "2026-12-01 05:44:35",
+      "waves_tried": 13,
+      "total_rejections": 25,
+      "by_gpu": {
+        "H100": 13,
+        "G4": 12,
+        "vram_under_68gb": 0
+      },
+      "by_reason": {
+        "H100:503_pool_congested": 13,
+        "G4:503_pool_congested": 12
+      },
+      "events": [
+        {
+          "ts": "05:45:10",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "5d8e0d6f........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "05:45:43",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "1ebc4059........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "05:47:05",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "baf850c4........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "05:47:38",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "89d005fc........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "05:48:59",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "5e5bbbb7........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "05:49:31",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "b3cbc46c........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "05:50:52",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "3891f257........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "05:51:24",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "a458fcd8........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "05:52:45",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "5d286f51........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "05:53:18",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "9d5d84d9........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "05:54:39",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "b246a916........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "05:55:12",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "a5eb2bd1........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "05:56:33",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "7a362f71........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "05:57:05",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "f803b623........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "05:58:26",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "c1b16981........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "05:58:59",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "e1e961cf........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "06:00:20",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "5b4a759d........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "06:00:52",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "1ecde1b8........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "06:02:13",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "e865a33e........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "06:02:46",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "f4cde218........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "06:04:06",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "4fb44791........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "06:04:39",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "3bd24366........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "06:06:00",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "f4dd0ff4........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "06:06:33",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "6083e43c........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "06:07:54",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "89ac9033........&variant=GPU&accelerator=H100: Service Unavailable"
+        }
+      ],
+      "allocated": "G4 (NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB)",
+      "allocated_at": "2026-12-01 06:08:02"
+    },
+    {
+      "started_at": "2026-12-01 18:11:26",
+      "waves_tried": 16,
+      "total_rejections": 31,
+      "by_gpu": {
+        "H100": 16,
+        "G4": 15,
+        "vram_under_68gb": 0
+      },
+      "by_reason": {
+        "H100:503_pool_congested": 16,
+        "G4:503_pool_congested": 14,
+        "G4:412_capacity_or_limit": 1
+      },
+      "events": [
+        {
+          "ts": "18:12:01",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "6d0882e2........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:12:33",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "f1e7f3f7........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:13:54",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "f251f525........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:14:27",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "406d480a........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:15:48",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "84b016a6........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:16:20",
+          "gpu": "G4",
+          "reason": "412_capacity_or_limit",
+          "detail": "de6b049d........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:17:41",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "366581ad........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:18:14",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "7bf4d23a........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:19:35",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "45dbb96c........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:20:08",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "92441736........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:21:30",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "c248cf46........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:22:02",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "ddc4077a........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:23:23",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "cf035672........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:23:56",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "0df4b5dc........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:25:16",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "d8b99392........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:25:49",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "a8e9fba1........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:27:10",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "e7be8e4f........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:27:43",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "f944efd4........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:29:03",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "21438fb0........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:29:36",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "b37fe1f2........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:30:57",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "42312f87........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:31:30",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "708613e8........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:32:51",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "beb2f1a2........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:33:24",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "34353510........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:34:45",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "64f82e97........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:35:18",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "fd0a1759........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:36:39",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "d0d8a5cf........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:37:12",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "dc3ff065........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:38:33",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "e555421a........&variant=GPU&accelerator=H100: Service Unavailable"
+        },
+        {
+          "ts": "18:39:06",
+          "gpu": "G4",
+          "reason": "503_pool_congested",
+          "detail": "37dee094........&variant=GPU&accelerator=G4: Service Unavailable"
+        },
+        {
+          "ts": "18:40:26",
+          "gpu": "H100",
+          "reason": "503_pool_congested",
+          "detail": "0d582ea1........&variant=GPU&accelerator=H100: Service Unavailable"
+        }
+      ],
+      "allocated": "G4 (NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB)",
+      "allocated_at": "2026-12-01 18:40:36"
+    }
+  ]
+}

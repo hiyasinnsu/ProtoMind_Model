@@ -315,7 +315,7 @@ def test_pos_weight_init_and_prefix_slots_zero():
     emb = ThoughtBoxEmbedder(d_model=32, n_prefix=4)
     assert float(lm.pos.weight[:lm.ctx].std().item()) <= 0.05
     assert float(lm.pos.weight[lm.ctx:].abs().max().item()) == 0.0
-    assert abs(float(emb.gate.item()) - 0.05) < 1e-6
+    assert abs(float(emb.gate.item()) - 0.10) < 1e-6
 
 
 def test_intra_turn_repetition_penalty_and_mmi_multilingual():
@@ -449,12 +449,12 @@ def test_near_duplicate_containment_penalty_multilingual():
 
 def test_stage4_epistemic_unknown_separation_multilingual():
     from models.char_lm import SPECIAL_TOKENS, CharVocab
-    from models.protomind_core import STATE_SOCIAL, STATE_UNKNOWN
+    from models.protomind_core import DESK_ANSWER, DESK_EMPTY
     from train_stage4_dialogue import build_stage4_examples
 
     cases = [
         {
-            "stats": UnsupervisedLanguageStats(connectors=["は", "が"], topic_connectors=["は"], rel_connectors=["が"]),
+            "stats": UnsupervisedLanguageStats(connectors=["は", "が"], topic_connectors=["は"], rel_connectors=["が"], copula_endings=["よ", "だよ"]),
             "casual": [
                 {"doc_id": "c1", "speaker": "0", "text": "駅前にラーメン屋ができたよ。"},
                 {"doc_id": "c1", "speaker": "1", "text": "そうなんだ、行ってみたいね。"},
@@ -500,9 +500,9 @@ def test_stage4_epistemic_unknown_separation_multilingual():
         )
         assert ex["casual_src"], "Expected casual examples"
         assert all(not r["epistemic_unknown"] for r in ex["casual_src"])
-        assert all(r["state_id"] != STATE_UNKNOWN for r in ex["casual_src"])
-        assert any(r["state_id"] == STATE_SOCIAL for r in ex["casual_src"])
-        assert any(r["epistemic_unknown"] and r["state_id"] == STATE_UNKNOWN for r in ex["ep_src"])
+        assert all(r["desk_sig"] == DESK_EMPTY and not r["desk_ent_ids"] and not r["desk_el_ids"] for r in ex["casual_src"])
+        assert any(r["desk_sig"] == DESK_ANSWER and r["desk_ent_ids"] and r["desk_el_ids"] for r in ex["ep_src"])
+        assert any(r["epistemic_unknown"] and r["desk_sig"] == DESK_EMPTY for r in ex["ep_src"])
 
 
     # Unused SPECIAL_TOKENS check kept cleanly for CharVocab baseline compatibility
@@ -598,3 +598,485 @@ def test_unsupervised_inflection_negation_stem_parity_multilingual(tmp_path):
     en_ext = WorkspaceExtractor(UnsupervisedLanguageStats(neg_units=["not"], connectors=["is"]), GrowingUnitTree(), ConceptRegistry(), tokenizer=None)
     assert en_ext.canonical_element_stem("sweet") == ("sweet", 1)
     assert en_ext.canonical_element_stem("not sweet") == ("sweet", -1)
+
+
+def test_unit_tokenizer_unicode_punctuation_language_agnostic():
+    from models.unit_tokenizer import _iter_chunks
+
+    samples = [
+        "こんにちは！りんごは「あかい」ですね、きっと。",
+        "Wait... What?! \"An apple,\" she said, (is red).",
+        "¿Cómo estás? ¡Muy bien!",
+        "«Bonjour, ça va ?» — Très bien.",
+        "مرحبا، كيف حالك؟",
+    ]
+    for s in samples:
+        chunks = list(_iter_chunks(s))
+        assert "".join(chunks) == s
+    # Verify non-ASCII punctuation splits cleanly without being glued to adjacent words
+    assert "¿" in list(_iter_chunks("¿Cómo estás?"))
+    assert "؟" in list(_iter_chunks("حالك؟"))
+
+    tok = UnitTokenizer.fit(samples * 6, vocab_size=500, min_freq=2)
+    for s in samples:
+        ids = tok.encode(s)
+        assert tok.decode(ids) == s
+        assert "".join(tok.tokenize_units(s)) == s
+        # Punctuation must not be merged into word chunks during fit()
+        for piece in tok.token_bytes:
+            try:
+                ps = piece.decode("utf-8")
+            except UnicodeDecodeError:
+                continue
+            if len(ps) >= 2:
+                has_p = any(ch in "¿¡«»؟،。、「」!?" for ch in ps)
+                has_l = any(ch.isalpha() for ch in ps)
+                assert not (has_p and has_l), f"Spurious punct+letter merge: {ps!r}"
+
+
+def test_slot_separated_thought_embedder_concept_sensitivity_multilingual():
+    from models.char_lm import SPECIAL_TOKENS, CharVocab
+    from models.protomind_core import UNKNOWN_MISSING_PROPERTY, UNKNOWN_UNVERIFIED_IDENTITY
+    from models.thought_lm import ProtoMindLM, ThoughtBoxEmbedder
+
+    torch.manual_seed(11)
+    chars = sorted(set("イルカコアラあまいあたたかいdolphin koala sweet warm\n") | set(SPECIAL_TOKENS))
+    vocab = CharVocab(chars)
+    lm = ProtoMindLM(len(vocab), d_model=32, n_layers=1, n_heads=2, ctx=32, dropout=0.0, n_prefix=4).eval()
+    emb = ThoughtBoxEmbedder(d_model=32, n_prefix=4, slot_separated=True).eval()
+    with torch.no_grad():
+        emb.gate.fill_(1.0)
+        emb.mlp[-1].weight.normal_(std=0.2)
+
+    def _pool(txt: str) -> torch.Tensor:
+        ids = vocab.encode(txt)
+        x = torch.tensor([ids], dtype=torch.long)
+        v, has_v = lm.pool_slot_embeddings(x, torch.ones_like(x, dtype=torch.bool))
+        assert bool(has_v.item())
+        return v
+
+    for ent_a, ent_b, el_a, el_b in (
+        ("イルカ", "コアラ", "あたたかい", "あまい"),
+        ("dolphin", "koala", "warm", "sweet"),
+    ):
+        va, vb = _pool(ent_a), _pool(ent_b)
+        ea, eb = _pool(el_a), _pool(el_b)
+        st = torch.tensor([STATE_UNKNOWN])
+        ac = torch.tensor([ACT_ASK_YN])
+        po = torch.tensor([1])
+        u0 = torch.tensor([UNKNOWN_MISSING_PROPERTY])
+        u1 = torch.tensor([UNKNOWN_UNVERIFIED_IDENTITY])
+
+        p_aa = emb(st, ac, po, entity_vec=va, element_vec=ea, unk_kind_ids=u0)
+        p_ba = emb(st, ac, po, entity_vec=vb, element_vec=ea, unk_kind_ids=u0)
+        p_ab = emb(st, ac, po, entity_vec=va, element_vec=eb, unk_kind_ids=u0)
+        p_uk = emb(st, ac, po, entity_vec=va, element_vec=ea, unk_kind_ids=u1)
+
+        assert p_aa.shape == (1, 4, 32)
+        # Slot 0 (state+act) stays invariant while slot 2 (entity), slot 3 (element), slot 1 (unk_kind) respond
+        assert (p_aa[0, 0] - p_ba[0, 0]).abs().max().item() < 1e-6
+        assert (p_aa[0, 2] - p_ba[0, 2]).abs().max().item() > 1e-3
+        assert (p_aa[0, 0] - p_ab[0, 0]).abs().max().item() < 1e-6
+        assert (p_aa[0, 3] - p_ab[0, 3]).abs().max().item() > 1e-3
+        assert (p_aa[0, 0] - p_uk[0, 0]).abs().max().item() < 1e-6
+        assert (p_aa[0, 1] - p_uk[0, 1]).abs().max().item() > 1e-3
+
+    # Backward compatibility: legacy fused checkpoint loads cleanly via from_state_dict()
+    legacy = ThoughtBoxEmbedder(d_model=32, n_prefix=4, slot_separated=False)
+    loaded_legacy = ThoughtBoxEmbedder.from_state_dict(legacy.state_dict(), d_model=32, n_prefix=4)
+    assert not loaded_legacy.slot_separated
+    loaded_new = ThoughtBoxEmbedder.from_state_dict(emb.state_dict(), d_model=32, n_prefix=4)
+    assert loaded_new.slot_separated
+
+
+def test_working_desk_content_alignment_penalizes_stale_echo_multilingual():
+    from models.char_lm import SPECIAL_TOKENS, CharVocab
+    from models.thought_lm import ProtoMindLM, ThoughtBoxEmbedder, WorkspaceProjector
+    from models.unified_agent import UnifiedProtoMindChat
+
+    cases = [
+        {
+            "stats": UnsupervisedLanguageStats(connectors=["は", "が"], topic_connectors=["は"], rel_connectors=["が"], neg_units=["ない", "くない"], neg_base="ない", inflection_suffixes=["い"], copula_endings=["よ", "だよ"]),
+            "doc": "イルカはほにゅうるいだよ。ほにゅうるいはあたたかいよ。",
+            "q1": "イルカはほにゅうるい？",
+            "q2": "コアラはあまい？",
+            "stale": "うーん、イルカはあたたかいかどうかまだわからないな。",
+            "aligned": "うーん、コアラはあまいかどうかまだわからないな。",
+        },
+        {
+            "stats": UnsupervisedLanguageStats(connectors=["is", "are"], topic_connectors=["is"], rel_connectors=["are"], neg_units=["not"], neg_base="not"),
+            "doc": "A dolphin is a mammal. A mammal is warm.",
+            "q1": "Is a dolphin a mammal?",
+            "q2": "Is a koala sweet?",
+            "stale": "Hmm, I do not know if a dolphin is warm yet.",
+            "aligned": "Hmm, I do not know if a koala is sweet yet.",
+        },
+    ]
+    for case in cases:
+        chars = sorted(set(case["doc"] + case["q1"] + case["q2"] + case["stale"] + case["aligned"] + "\n") | set(SPECIAL_TOKENS))
+        vocab = CharVocab(chars)
+        lm = ProtoMindLM(len(vocab), d_model=16, n_layers=1, n_heads=2, ctx=128, dropout=0.0)
+        emb = ThoughtBoxEmbedder(d_model=16, n_prefix=4)
+        proj = WorkspaceProjector(d_model=16)
+        agent = UnifiedProtoMindChat(vocab, lm, emb, proj, ProtoMindCore(), GrowingUnitTree(), case["stats"], device=torch.device("cpu"))
+        agent.read_document(case["doc"], doc_id="wiki:1")
+
+        # Turn 1 populates desk with dolphin / mammal
+        agent.respond(case["q1"], n_candidates=1, max_new_tokens=12)
+
+        c_stale = vocab.encode(case["stale"] + "\n")
+        c_aligned = vocab.encode(case["aligned"] + "\n")
+        calls = [0]
+
+        def _fake_gen(*args, **kwargs):
+            calls[0] += 1
+            return c_stale if calls[0] % 2 == 1 else c_aligned
+
+        def _fake_score(p_ids, out_ids, device, thought_prefix=None):
+            # Give stale entity echo a higher raw LM score so alignment bonus/penalty is decisive
+            return -1.0 if out_ids == c_stale else -1.5
+
+        lm.generate = _fake_gen  # type: ignore[method-assign]
+        lm.score_continuation = _fake_score  # type: ignore[method-assign]
+        reply, tb = agent.respond(case["q2"], n_candidates=2, max_new_tokens=32)
+        assert tb.epistemic_state == STATE_UNKNOWN
+        assert reply == case["aligned"], f"Expected entity/element-aligned reply {case['aligned']!r}, got {reply!r}"
+
+
+def test_stage4_concept_slot_collation_multilingual():
+    from models.char_lm import SPECIAL_TOKENS, CharVocab
+    from models.protomind_core import DESK_ANSWER, DESK_EMPTY
+    from models.thought_lm import ProtoMindLM, ThoughtBoxEmbedder
+    from train_stage4_dialogue import _compute_slot_vecs, build_stage4_examples
+
+    cases = [
+        (
+            UnsupervisedLanguageStats(connectors=["は"], topic_connectors=["は"], copula_endings=["よ", "だよ"]),
+            [{"doc_id": "d1", "speaker": "0", "text": "こんにちは！"}, {"doc_id": "d1", "speaker": "1", "text": "こんにちは！"}],
+            [
+                {"doc_id": "e1", "speaker": "0", "text": "メロンはあまいよ。"},
+                {"doc_id": "e1", "speaker": "1", "text": "覚えておくよ。"},
+                {"doc_id": "e1", "speaker": "0", "text": "メロンはあまい？"},
+                {"doc_id": "e1", "speaker": "1", "text": "うん、メロンはあまいよ。"},
+                {"doc_id": "e1", "speaker": "0", "text": "コアラはあまい？"},
+                {"doc_id": "e1", "speaker": "1", "text": "わからないな。"},
+            ],
+        ),
+        (
+            UnsupervisedLanguageStats(connectors=["is"], topic_connectors=["is"]),
+            [{"doc_id": "d2", "speaker": "0", "text": "Hello!"}, {"doc_id": "d2", "speaker": "1", "text": "Hi there!"}],
+            [
+                {"doc_id": "e2", "speaker": "0", "text": "A melon is sweet."},
+                {"doc_id": "e2", "speaker": "1", "text": "Got it."},
+                {"doc_id": "e2", "speaker": "0", "text": "Is a melon sweet?"},
+                {"doc_id": "e2", "speaker": "1", "text": "Yes, a melon is sweet."},
+                {"doc_id": "e2", "speaker": "0", "text": "Is a koala sweet?"},
+                {"doc_id": "e2", "speaker": "1", "text": "I do not know."},
+            ],
+        ),
+    ]
+    for stats, cas, ep in cases:
+        txt = "".join(r["text"] + "\n" for r in cas + ep)
+        vocab = CharVocab(sorted(set(txt)) + SPECIAL_TOKENS)
+        ex = build_stage4_examples({"cas": [cas], "ep": [ep]}, vocab, GrowingUnitTree(), stats, ctx=128)
+        assert all(r["desk_sig"] == DESK_EMPTY and not r["desk_ent_ids"] and not r["desk_el_ids"] and r["desk_unk_kind"] == 0 for r in ex["cas"])
+        ep_ans = [r for r in ex["ep"] if r["desk_sig"] == DESK_ANSWER]
+        assert len(ep_ans) >= 1 and ep_ans[-1]["desk_ent_ids"] and ep_ans[-1]["desk_el_ids"]
+
+        # Mixed casual + epistemic batch compiles cleanly through pool_slot_embeddings + ThoughtBoxEmbedder(desk_mode=True)
+        batch = collate_stage4_batch(
+            [ex["cas"][0], ep_ans[-1]], pad_id=0, ctx=128, device=torch.device("cpu"), drop_prob=0.0, rng=random.Random(0), desk_mode=True
+        )
+        lm = ProtoMindLM(len(vocab), d_model=16, n_layers=1, n_heads=2, ctx=128, dropout=0.0)
+        emb = ThoughtBoxEmbedder(d_model=16, n_prefix=4, desk_mode=True)
+        ent_v, has_ent, el_v, has_el = _compute_slot_vecs(lm, batch)
+        assert not bool(has_ent[0].item()) and bool(has_ent[1].item())
+        assert not bool(has_el[0].item()) and bool(has_el[1].item())
+        pref = emb(
+            batch["desk_sig"], batch["act_id"], batch["desk_pol_idx"],
+            entity_vec=ent_v, element_vec=el_v, unk_kind_ids=batch["desk_unk_kind"],
+            has_entity=has_ent, has_element=has_el,
+        )
+        assert pref.shape == (2, 4, 16)
+
+
+def test_token_level_10slot_thought_embedder_and_resize_multilingual():
+    from models.char_lm import SPECIAL_TOKENS, CharVocab
+    from models.thought_lm import ProtoMindLM, ThoughtBoxEmbedder
+
+    torch.manual_seed(21)
+    chars = sorted(set("コアライルカあまいあたたかいkoaladolphinsweetwarm\n") | set(SPECIAL_TOKENS))
+    vocab = CharVocab(chars)
+    lm = ProtoMindLM(len(vocab), d_model=32, n_layers=1, n_heads=2, ctx=32, dropout=0.0, n_prefix=4)
+    orig_ctx_pos = lm.pos.weight[:lm.ctx].detach().clone()
+    lm.resize_prefix_positions(10)
+    assert lm.n_prefix == 10 and lm.pos.weight.shape == (42, 32)
+    assert torch.allclose(lm.pos.weight[:lm.ctx], orig_ctx_pos)
+    assert float(lm.pos.weight[lm.ctx:].abs().max().item()) == 0.0
+
+    emb10 = ThoughtBoxEmbedder(d_model=32, n_prefix=10, slot_separated=True).eval()
+    assert emb10.token_slots and emb10.n_ent_slots == 4 and emb10.n_el_slots == 4
+    with torch.no_grad():
+        emb10.gate.fill_(1.0)
+        emb10.mlp[-1].weight.normal_(std=0.2)
+
+    for w1, w2, el1, el2 in (
+        ("コアラ", "コアイ", "あまい", "あたたかい"),
+        ("koa", "koi", "sweet", "warm"),
+    ):
+        i1 = torch.tensor([vocab.encode(w1)], dtype=torch.long)
+        i2 = torch.tensor([vocab.encode(w2)], dtype=torch.long)
+        e1_v, e1_m = lm.slot_token_embeddings(i1, torch.ones_like(i1, dtype=torch.bool), max_slots=4)
+        e2_v, e2_m = lm.slot_token_embeddings(i2, torch.ones_like(i2, dtype=torch.bool), max_slots=4)
+
+        l1 = torch.tensor([vocab.encode(el1)], dtype=torch.long)
+        l2 = torch.tensor([vocab.encode(el2)], dtype=torch.long)
+        p1_v, p1_m = lm.slot_token_embeddings(l1, torch.ones_like(l1, dtype=torch.bool), max_slots=4)
+        p2_v, p2_m = lm.slot_token_embeddings(l2, torch.ones_like(l2, dtype=torch.bool), max_slots=4)
+
+        st = torch.tensor([STATE_UNKNOWN])
+        ac = torch.tensor([ACT_ASK_YN])
+        po = torch.tensor([1])
+        out_a = emb10(st, ac, po, entity_vec=e1_v, element_vec=p1_v, has_entity=e1_m, has_element=p1_m)
+        out_b = emb10(st, ac, po, entity_vec=e2_v, element_vec=p1_v, has_entity=e2_m, has_element=p1_m)
+        out_c = emb10(st, ac, po, entity_vec=e1_v, element_vec=p2_v, has_entity=e1_m, has_element=p2_m)
+
+        assert out_a.shape == (1, 10, 32)
+        # Slot 0 (state+act) and element slots (6..9) stay identical when only entity changes
+        assert (out_a[0, 0] - out_b[0, 0]).abs().max().item() < 1e-6
+        assert (out_a[0, 6:] - out_b[0, 6:]).abs().max().item() < 1e-6
+        # Entity slot changes at differing token position (`ラ`/`イ` or `a`/`i`)
+        assert (out_a[0, 2:6] - out_b[0, 2:6]).abs().max().item() > 1e-3
+        # Element slots (6..9) change cleanly when predicate changes while entity slots stay intact
+        assert (out_a[0, 2:6] - out_c[0, 2:6]).abs().max().item() < 1e-6
+        assert (out_a[0, 6:] - out_c[0, 6:]).abs().max().item() > 1e-3
+
+    # All 3 formats round-trip cleanly through from_state_dict()
+    for np_c, ss_c in ((4, False), (4, True), (10, True)):
+        m = ThoughtBoxEmbedder(d_model=32, n_prefix=np_c, slot_separated=ss_c)
+        loaded = ThoughtBoxEmbedder.from_state_dict(m.state_dict(), d_model=32, n_prefix=4)
+        assert loaded.n_prefix == np_c and loaded.slot_separated == ss_c
+
+
+def test_stage4_distractor_history_augmentation_multilingual():
+    rng = random.Random(7)
+    base_ep = {
+        "u_ids": [4, 5],
+        "ids_full": [1, 10, 11, 12, 13, 14],
+        "mask_full": [0, 0, 0, 1, 1, 1],
+        "ids_drop": [2, 20, 21],
+        "mask_drop": [0, 1, 1],
+        "state_id": STATE_UNKNOWN,
+        "act_id": ACT_ASK_YN,
+        "pol_idx": 1,
+        "epistemic_unknown": True,
+        "ent_ids": [30, 31],
+        "el_ids": [40],
+        "unk_kind_id": 1,
+    }
+    other_ep = {
+        **base_ep,
+        "ids_drop": [2, 50, 51, 52],
+        "mask_drop": [0, 1, 1, 1],
+        "ent_ids": [60, 61],
+    }
+    casual_item = {
+        "u_ids": [4, 5],
+        "ids_full": [1, 70, 71, 72],
+        "mask_full": [0, 0, 1, 1],
+        "ids_drop": [2, 71, 72],
+        "mask_drop": [0, 1, 1],
+        "state_id": STATE_SOCIAL,
+        "act_id": 3,
+        "pol_idx": 1,
+        "epistemic_unknown": False,
+        "ent_ids": [],
+        "el_ids": [],
+        "unk_kind_id": 0,
+    }
+    batch = collate_stage4_batch(
+        [base_ep, other_ep, casual_item],
+        pad_id=0,
+        ctx=64,
+        device=torch.device("cpu"),
+        drop_prob=0.0,
+        rng=rng,
+        distractor_prob=1.0,
+    )
+    # Epistemic item 0 now begins with distractor tokens [2, 50, 51, 52] all masked 0, followed by its own [2, 20, 21]
+    assert int(batch["x"][0, 0].item()) == 2 and int(batch["x"][0, 1].item()) in (50, 71)
+    assert int(batch["loss_mask"][0].sum().item()) == 2
+    # Casual item 2 keeps its untouched ids_full [1, 70, 71, 72]
+    assert batch["x"][2, :4].tolist() == [1, 70, 71, 72]
+
+
+def test_working_desk_focused_candidate_and_long_token_stutter_guard_multilingual():
+    from models.char_lm import SPECIAL_TOKENS, CharVocab
+    from models.thought_lm import ProtoMindLM, ThoughtBoxEmbedder, WorkspaceProjector
+    from models.unified_agent import UnifiedProtoMindChat
+
+    torch.manual_seed(3)
+    vocab_small = CharVocab(list("abc\n") + SPECIAL_TOKENS)
+    lm_s = ProtoMindLM(len(vocab_small), d_model=16, n_layers=1, n_heads=2, ctx=16, dropout=0.0)
+    a_id = vocab_small.stoi["a"]
+    out = lm_s.generate([vocab_small.stoi["b"]], torch.device("cpu"), max_new_tokens=4, temperature=0.0,
+                        no_repeat_ngram_size=2, no_immediate_repeat_ids={a_id}, stop_ids=set())
+    for j in range(1, len(out)):
+        assert not (out[j] == a_id and out[j - 1] == a_id)
+
+    for prev_q, prev_a, cur_q, stale_r, fresh_r, stats in (
+        (
+            "イルカはほにゅうるい？", "うん、イルカはほにゅうるいだよ。", "コアラはあまい？",
+            "うーん、イルカはあたたかいかどうかまだわからないな。",
+            "うーん、コアラはあまいかどうかまだ聞いていないからわからないな。",
+            UnsupervisedLanguageStats(connectors=["は"], topic_connectors=["は"], neg_units=["ない", "くない"], neg_base="ない", inflection_suffixes=["い"], copula_endings=["だよ", "よ"]),
+        ),
+        (
+            "Is a dolphin a mammal?", "Yes, a dolphin is a mammal.", "Is a koala sweet?",
+            "I do not know if a dolphin is warm.",
+            "I have not heard yet if a koala is sweet.",
+            UnsupervisedLanguageStats(connectors=["is"], topic_connectors=["is"], neg_units=["not"], neg_base="not"),
+        ),
+    ):
+        txt = "".join([prev_q, prev_a, cur_q, stale_r, fresh_r, "\n"])
+        vocab = CharVocab(sorted(set(txt)) + SPECIAL_TOKENS)
+        lm = ProtoMindLM(len(vocab), d_model=16, n_layers=1, n_heads=2, ctx=256, dropout=0.0, n_prefix=10)
+        emb = ThoughtBoxEmbedder(d_model=16, n_prefix=10, slot_separated=True)
+        proj = WorkspaceProjector(d_model=16)
+        agent = UnifiedProtoMindChat(vocab, lm, emb, proj, ProtoMindCore(), GrowingUnitTree(), stats, device=torch.device("cpu"))
+        agent.read_document(prev_a, doc_id="wiki:1")
+        agent.history_turns = [(0, prev_q), (1, prev_a)]
+
+        seen_prompts: list[int] = []
+        c_stale = vocab.encode(stale_r + "\n")
+        c_fresh = vocab.encode(fresh_r + "\n")
+
+        def _fake_gen(prompt_ids_in, *args, **kwargs):
+            seen_prompts.append(len(prompt_ids_in))
+            # Short desk-focused prompt yields fresh_r; long full-history prompt yields stale_r
+            return c_fresh if len(prompt_ids_in) < len(vocab.encode(prev_q + prev_a + cur_q)) else c_stale
+
+        def _fake_score(p_ids, out_ids, *args, **kwargs):
+            return -1.0 if out_ids == c_stale else -1.5
+
+        lm.generate = _fake_gen  # type: ignore[method-assign]
+        lm.score_continuation = _fake_score  # type: ignore[method-assign]
+        reply, tb = agent.respond(cur_q, n_candidates=2, max_new_tokens=32)
+        assert tb.epistemic_state == STATE_UNKNOWN
+        assert len(seen_prompts) >= 2 and min(seen_prompts) < max(seen_prompts)
+        assert reply == fresh_r, f"Expected desk-focused reply {fresh_r!r}, got {reply!r}"
+
+
+def test_full_surface_element_preservation_and_override_multilingual():
+    from models.char_lm import SPECIAL_TOKENS, CharVocab
+    from models.protomind_core import ACT_ASSERT, ACT_ASK_YN, META_AMBIGUOUS, STATE_UNKNOWN, ThoughtBox
+    from models.thought_lm import ProtoMindLM, ThoughtBoxEmbedder, WorkspaceProjector
+    from models.unified_agent import UnifiedProtoMindChat, _resolve_thought_slot_strings
+
+    ja_stats = UnsupervisedLanguageStats(
+        connectors=["は"], topic_connectors=["は"], neg_units=["ない", "くない"], neg_base="ない",
+        inflection_suffixes=["い"], copula_endings=["だよ", "よ"],
+    )
+    en_stats = UnsupervisedLanguageStats(
+        connectors=["is"], topic_connectors=["is"], neg_units=["not"], neg_base="not",
+        leading_determiners=["a", "an", "the"],
+    )
+
+    for stats, pos_s, neg_s, q_s, exp_stem, exp_surf in (
+        (ja_stats, "りんごはあまいよ。", "りんごはあまくないよ。", "コアラはあまい？", "あま", "あまい"),
+        (en_stats, "An apple is sweet.", "An apple is not sweet.", "Is a koala sweet?", "sweet", "sweet"),
+    ):
+        core = ProtoMindCore()
+        ext = WorkspaceExtractor(stats, GrowingUnitTree(), core.registry, tokenizer=None)
+        p_pos = ext.extract_propositions(pos_s, speaker_id=0, turn_id=1)[0]
+        p_neg = ext.extract_propositions(neg_s, speaker_id=0, turn_id=2)[0]
+        assert p_pos.element_id == p_neg.element_id
+        assert core.registry.element_name(p_pos.element_id) == exp_stem
+        assert core.registry.element_surface(p_pos.element_id) == exp_surf
+
+        tb_q = core.step(ext.extract_propositions(q_s, speaker_id=0, turn_id=3)[0])
+        _, el_s = _resolve_thought_slot_strings(tb_q, core.registry)
+        assert el_s == exp_surf
+
+        # Round-trip dict & Core save/load preserves element_surfaces
+        reg_rt = core.registry.from_dict(core.registry.to_dict())
+        assert reg_rt.element_surface(p_pos.element_id) == exp_surf
+
+        # override_thought in respond() inherits full surface_element and missing_property unknown_kind
+        chars = sorted(set(pos_s + neg_s + q_s + "\n") | set(SPECIAL_TOKENS))
+        vocab = CharVocab(chars)
+        lm = ProtoMindLM(len(vocab), d_model=16, n_layers=1, n_heads=2, ctx=64, dropout=0.0, n_prefix=10)
+        emb = ThoughtBoxEmbedder(d_model=16, n_prefix=10, slot_separated=True)
+        proj = WorkspaceProjector(d_model=16)
+        agent = UnifiedProtoMindChat(vocab, lm, emb, proj, core, GrowingUnitTree(), stats, device=torch.device("cpu"))
+        ov = ThoughtBox(ACT_ASK_YN, STATE_UNKNOWN, META_AMBIGUOUS, polarity=0)
+        _, tb_ov = agent.respond(q_s, override_thought=ov, n_candidates=1, max_new_tokens=8)
+        assert tb_ov.surface_element == exp_surf
+        assert tb_ov.unknown_kind == "missing_property"
+        _, el_ov = _resolve_thought_slot_strings(tb_ov, agent.core.registry)
+        assert el_ov == exp_surf
+
+
+def test_build_stage4_examples_per_speaker_isolation_multilingual():
+    from models.char_lm import SPECIAL_TOKENS, CharVocab
+    from models.protomind_core import DESK_EMPTY
+    from train_stage4_dialogue import build_stage4_examples
+
+    ja_docs = {
+        "ep_ja": [[
+            {"source": "ep_ja", "doc_id": "d1", "turn": 0, "speaker": "0", "text": "イルカはほにゅうるいだよ。"},
+            {"source": "ep_ja", "doc_id": "d1", "turn": 1, "speaker": "1", "text": "なるほど、イルカはほにゅうるいなんだね。"},
+            {"source": "ep_ja", "doc_id": "d1", "turn": 2, "speaker": "0", "text": "イルカはほにゅうるい？"},
+            {"source": "ep_ja", "doc_id": "d1", "turn": 3, "speaker": "1", "text": "うん、イルカはほにゅうるいだよ。"},
+            {"source": "ep_ja", "doc_id": "d1", "turn": 4, "speaker": "0", "text": "コアラはあまい？"},
+            {"source": "ep_ja", "doc_id": "d1", "turn": 5, "speaker": "1", "text": "うーん、コアラがあまいかどうかはまだ聞いていないな。"},
+        ]],
+        "soc_ja": [[
+            {"source": "soc_ja", "doc_id": "s1", "turn": 0, "speaker": "0", "text": "こんにちは、いい天気ですね。"},
+            {"source": "soc_ja", "doc_id": "s1", "turn": 1, "speaker": "1", "text": "ほんと、お散歩日和だね。"},
+            {"source": "soc_ja", "doc_id": "s1", "turn": 2, "speaker": "0", "text": "公園に行こうかな。"},
+        ]],
+    }
+    en_docs = {
+        "ep_en": [[
+            {"source": "ep_en", "doc_id": "e1", "turn": 0, "speaker": "0", "text": "A dolphin is warm."},
+            {"source": "ep_en", "doc_id": "e1", "turn": 1, "speaker": "1", "text": "Got it, a dolphin is warm."},
+            {"source": "ep_en", "doc_id": "e1", "turn": 2, "speaker": "0", "text": "Is a dolphin warm?"},
+            {"source": "ep_en", "doc_id": "e1", "turn": 3, "speaker": "1", "text": "Yes, a dolphin is warm."},
+            {"source": "ep_en", "doc_id": "e1", "turn": 4, "speaker": "0", "text": "Is a koala sweet?"},
+            {"source": "ep_en", "doc_id": "e1", "turn": 5, "speaker": "1", "text": "I have not heard if a koala is sweet."},
+        ]],
+        "soc_en": [[
+            {"source": "soc_en", "doc_id": "s2", "turn": 0, "speaker": "0", "text": "Hello, nice weather today."},
+            {"source": "soc_en", "doc_id": "s2", "turn": 1, "speaker": "1", "text": "Yes, great day for a walk."},
+            {"source": "soc_en", "doc_id": "s2", "turn": 2, "speaker": "0", "text": "Maybe I will visit the park."},
+        ]],
+    }
+    ja_stats = UnsupervisedLanguageStats(
+        connectors=["は"], topic_connectors=["は"], neg_units=["ない", "くない"], neg_base="ない",
+        inflection_suffixes=["い"], copula_endings=["だよ", "よ"],
+    )
+    en_stats = UnsupervisedLanguageStats(
+        connectors=["is"], topic_connectors=["is"], neg_units=["not"], neg_base="not",
+        leading_determiners=["a", "an", "the"],
+    )
+
+    for docs, stats, ep_key, soc_key, exp_unk_el in (
+        (ja_docs, ja_stats, "ep_ja", "soc_ja", "あまい"),
+        (en_docs, en_stats, "ep_en", "soc_en", "sweet"),
+    ):
+        txt = "".join(t["text"] for dlist in docs.values() for d in dlist for t in d) + "\n"
+        vocab = CharVocab(sorted(set(txt)) + SPECIAL_TOKENS)
+        exs = build_stage4_examples(docs, vocab, GrowingUnitTree(), stats, ctx=128)
+
+        # Asymmetric teaching dialogue: ONLY Learner's 3 responses (ACCEPT, KNOWN, UNKNOWN) emitted
+        ep_exs = exs[ep_key]
+        assert [e["state_id"] for e in ep_exs] == [STATE_ACCEPT, STATE_KNOWN, STATE_UNKNOWN], ep_exs
+        assert ep_exs[1]["pol_idx"] == 2
+        assert ep_exs[2]["epistemic_unknown"] is True and ep_exs[2]["unk_kind_id"] == 1
+        assert vocab.decode(ep_exs[2]["el_ids"]) == exp_unk_el
+
+        # Symmetric casual dialogue keeps both speakers as DESK_EMPTY with empty desk slots
+        soc_exs = exs[soc_key]
+        assert len(soc_exs) == 2
+        assert all(e["desk_sig"] == DESK_EMPTY and e["desk_el_ids"] == [] and e["desk_ent_ids"] == [] and e["desk_unk_kind"] == 0 for e in soc_exs)

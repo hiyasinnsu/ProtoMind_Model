@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "gpu": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "batch": 16,
+    "grad_accum": 2,
+    "started_at": 1795915042.6050577
+  },
+  "stage2_sec": 13843.3,
+  "stage4_sec": 1650.3,
+  "bundle_sha256": "e77fbbd54ff5f7fbe26a5990e2563927e0669bd194c4274f6c908ba1439744dd",
+  "bundle_size": 846757774,
+  "file_hashes": {
+    "runs/stage2_pm_v5_0/dynamic_unit_tokenizer.json": "b4859ab86f78f4c263f47ea55679d91605f632804601279b0c5fb28e06a6effa",
+    "runs/stage2_pm_v5_0/model.pt": "0814052f7ec6597e1e505da338f1946dd14e47ea367465042fb7078cb7f0ce15",
+    "runs/stage2_pm_v5_0/model_config.json": "1925e31cc94e8e18878a6d774a9108c9e9f79632d57e13e105fd40eecf37f744",
+    "runs/stage2_pm_v5_0/train_info.json": "bd1696c9a60e065de57a9b2c8ae7487a2bcd11dac98f49326b6c93f560cac6de",
+    "runs/stage4_pm_v5_0/dynamic_unit_tokenizer.json": "b4859ab86f78f4c263f47ea55679d91605f632804601279b0c5fb28e06a6effa",
+    "runs/stage4_pm_v5_0/embedder.pt": "98b2e1430892ec023864f4730e1f4ec71c8e1ccbd3d10c68a35980c3881a76eb",
+    "runs/stage4_pm_v5_0/lang_stats.json": "3a0d38a589ee3adfaeecc9805ca877399202d146acded0aa49de87500d1623e8",
+    "runs/stage4_pm_v5_0/model.pt": "85da43b7f33c33822c5de9140882fb68b395293ed392ec60da394d2a78f101f1",
+    "runs/stage4_pm_v5_0/model_config.json": "a98461149a5ed6ea8e0223ee0a5a721c1afbce35fe380ba0ddfe18a34d125cb2",
+    "runs/stage4_pm_v5_0/projector.pt": "ce34a5e3d58afc5a120688984b7a2412d4211f198ca6bc6222f6c96d5e1a18ec",
+    "runs/stage4_pm_v5_0/train_info.json": "a2d55bcfc9714b7498bc22a514a919bd0aa215497200203cd2239c9e72007d6c"
+  },
+  "chunks": [
+    {
+      "name": "out_part_000",
+      "size": 47185920,
+      "sha256": "62aae1040acf75cf50993a8235e1c3d9def32983ddbe118aff1ad8e5b574b2cf"
+    },
+    {
+      "name": "out_part_001",
+      "size": 47185920,
+      "sha256": "51d2e26f960909f16645dad5e2c929e2816276c3b41f0117cf4cadc23be54db3"
+    },
+    {
+      "name": "out_part_002",
+      "size": 47185920,
+      "sha256": "0c8ca192f45b1a709cc999b0d5a8640480c15d8798046380ab8bf3987815fabd"
+    },
+    {
+      "name": "out_part_003",
+      "size": 47185920,
+      "sha256": "ba7687e0ecead1b400dd83bda57d1b982839d3b3455e939fcbeec16f223af03e"
+    },
+    {
+      "name": "out_part_004",
+      "size": 47185920,
+      "sha256": "2dd6fdf7557abe26ca2412faee88f136f385ca2204aad858eef214b4634aed43"
+    },
+    {
+      "name": "out_part_005",
+      "size": 47185920,
+      "sha256": "29cad987c2d492ea8409ab15fc15d5320fb9653e4137153bae10b3ec3270be85"
+    },
+    {
+      "name": "out_part_006",
+      "size": 47185920,
+      "sha256": "2cf7baf489c7869dfa585c74e7b1451f7c0a9f57da11bcc0328e215c640a4333"
+    },
+    {
+      "name": "out_part_007",
+      "size": 47185920,
+      "sha256": "43a7ce45dd503168bc8000de101a6c203aa23a13c983673dc75b3556d9a43abf"
+    },
+    {
+      "name": "out_part_008",
+      "size": 47185920,
+      "sha256": "3f46064920a02ff510b3eb6f61af78a8840ab2c486078c92d95759b58907b1dc"
+    },
+    {
+      "name": "out_part_009",
+      "size": 47185920,
+      "sha256": "20063888377e9418651591591184b749a5cf2d6f113849063bfca95f7bc2c90a"
+    },
+    {
+      "name": "out_part_010",
+      "size": 47185920,
+      "sha256": "784c021292ab89bff9c7c5fc6086abfc3b74731600b129a2eb9b08547d3f557f"
+    },
+    {
+      "name": "out_part_011",
+      "size": 47185920,
+      "sha256": "af4596b4a452ea7d7e3a38933432574bfb129c9e7c64ff37010eabbef6d86b7e"
+    },
+    {
+      "name": "out_part_012",
+      "size": 47185920,
+      "sha256": "9a6fe3f65b91cb0baf4e5d3338ac3f92bede1e8f449a3cacd3a49d63101175f0"
+    },
+    {
+      "name": "out_part_013",
+      "size": 47185920,
+      "sha256": "ba998b24748fed10156db1e296071fcf2e0e4ece192137a4df4ba7169f78fa54"
+    },
+    {
+      "name": "out_part_014",
+      "size": 47185920,
+      "sha256": "a74e8d3490f528251ecfa1ad6626e2925721ee6405df976241c3dbf753dc9968"
+    },
+    {
+      "name": "out_part_015",
+      "size": 47185920,
+      "sha256": "bc8b129af1b4f2a0cc94130b0f40805699738f87125c929b0ef2c3cc2106c5b6"
+    },
+    {
+      "name": "out_part_016",
+      "size": 47185920,
+      "sha256": "5fbb4e031d131843fbf2f7b783cce5f2bd8d32d2e6f031089223278d4809b81b"
+    },
+    {
+      "name": "out_part_017",
+      "size": 44597134,
+      "sha256": "fce4b3020b5c833dffb8696abd19f3b436d8abdf6d27b48be595049c3cfbd17b"
+    }
+  ]
+}

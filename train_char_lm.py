@@ -25,7 +25,9 @@ import torch
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+from models.branching_units import GrowingUnitTree  # noqa: E402
 from models.char_lm import DOC_SEP, SPECIAL_TOKENS, TURN_A, TURN_B, CharLM, CharVocab  # noqa: E402
+from models.dynamic_unit_tokenizer import MinimalSubstitutionTokenizer  # noqa: E402
 from models.thought_lm import ProtoMindLM  # noqa: E402
 from models.unit_tokenizer import UnitTokenizer  # noqa: E402
 
@@ -104,7 +106,7 @@ def _row_train_loss(r: dict, source: str) -> int:
 def _encode_doc(
     turns: list[dict],
     source: str,
-    vocab: CharVocab | UnitTokenizer,
+    vocab: CharVocab | UnitTokenizer | MinimalSubstitutionTokenizer,
     *,
     reverse: bool,
 ) -> tuple[list[int], list[int]]:
@@ -172,7 +174,7 @@ def _discover_extra_jsonl(data_dir: Path, split: str) -> list[tuple[Path, str]]:
 
 def _stream_jsonl_docs(
     path: Path,
-    vocab: CharVocab | UnitTokenizer,
+    vocab: CharVocab | UnitTokenizer | MinimalSubstitutionTokenizer,
     *,
     reverse: bool,
     split_childes: bool,
@@ -219,20 +221,21 @@ def _stream_jsonl_docs(
 
 def build_curriculum_buckets(
     path: Path,
-    vocab: CharVocab | UnitTokenizer | None = None,
+    vocab: CharVocab | UnitTokenizer | MinimalSubstitutionTokenizer | None = None,
     *,
     split_childes: bool = True,
     reverse: bool = False,
     tokenizer_mode: str = "char",
     vocab_size: int = 8192,
-) -> tuple[CharVocab | UnitTokenizer, dict[str, tuple[torch.Tensor, torch.Tensor]]]:
+    tree: GrowingUnitTree | None = None,
+) -> tuple[CharVocab | UnitTokenizer | MinimalSubstitutionTokenizer, dict[str, tuple[torch.Tensor, torch.Tensor]]]:
     """Stream corpus/heldout JSONL (plus standalone split JSONLs) into per-bucket tensors."""
     data_dir = path.parent
     split = "heldout" if "heldout" in path.stem else "train"
     extra_files = _discover_extra_jsonl(data_dir, split)
 
     if vocab is None:
-        if tokenizer_mode == "unit":
+        if tokenizer_mode in ("unit", "dynamic_unit"):
             # Balanced sample across all sources (main + standalone JSONLs, max 25k lines/source)
             by_src: dict[str, list[str]] = {}
             for src_path in [path] + [ep for ep, _ in extra_files]:
@@ -250,12 +253,21 @@ def build_curriculum_buckets(
                             if len(lst) < 25000:
                                 lst.append(txt)
             sample_texts = [t for lst in by_src.values() for t in lst]
-            vocab = UnitTokenizer.fit(
-                sample_texts,
-                vocab_size=vocab_size,
-                max_unique_chunks=250_000,
-                max_piece_bytes=18,
-            )
+            if tokenizer_mode == "dynamic_unit":
+                vocab = MinimalSubstitutionTokenizer.fit(
+                    sample_texts,
+                    vocab_size=vocab_size,
+                    max_unique_chunks=250_000,
+                    max_piece_bytes=18,
+                    tree=tree,
+                )
+            else:
+                vocab = UnitTokenizer.fit(
+                    sample_texts,
+                    vocab_size=vocab_size,
+                    max_unique_chunks=250_000,
+                    max_piece_bytes=18,
+                )
         else:
             chars: set[str] = set(SPECIAL_TOKENS) | {"\n"}
             for src_path in [path] + [ep for ep, _ in extra_files]:
@@ -370,13 +382,31 @@ def run_curriculum(args: argparse.Namespace) -> None:
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     t0 = time.time()
-    pre_tok: UnitTokenizer | CharVocab | None = None
-    tok_p = _resolve_root_path(args.tokenizer_path) if args.tokenizer_path else (data_dir / "unit_tokenizer.json")
-    if args.tokenizer == "unit" and tok_p.exists():
+    tree_obj: GrowingUnitTree | None = None
+    if getattr(args, "tree", ""):
+        tp = _resolve_root_path(args.tree)
+        if tp.exists():
+            tree_obj = GrowingUnitTree.load(tp)
+            print(f"Loaded GrowingUnitTree from {tp}", flush=True)
+
+    pre_tok: UnitTokenizer | MinimalSubstitutionTokenizer | CharVocab | None = None
+    default_tok_name = "dynamic_unit_tokenizer.json" if args.tokenizer == "dynamic_unit" else "unit_tokenizer.json"
+    tok_p = _resolve_root_path(args.tokenizer_path) if args.tokenizer_path else (data_dir / default_tok_name)
+    if args.tokenizer == "dynamic_unit" and tok_p.exists():
+        print(f"Loading pre-trained MinimalSubstitutionTokenizer from {tok_p}", flush=True)
+        pre_tok = MinimalSubstitutionTokenizer.load(tok_p)
+    elif args.tokenizer == "unit" and tok_p.exists():
         print(f"Loading pre-trained UnitTokenizer from {tok_p}", flush=True)
         pre_tok = UnitTokenizer.load(tok_p)
 
-    bcache_p = _resolve_root_path(args.buckets_cache) if args.buckets_cache else (data_dir / f"buckets_unit{args.vocab_size}.pt" if args.tokenizer == "unit" else None)
+    if args.buckets_cache:
+        bcache_p = _resolve_root_path(args.buckets_cache)
+    elif args.tokenizer == "dynamic_unit":
+        bcache_p = data_dir / f"buckets_dyn{args.vocab_size}.pt"
+    elif args.tokenizer == "unit":
+        bcache_p = data_dir / f"buckets_unit{args.vocab_size}.pt"
+    else:
+        bcache_p = None
     if bcache_p is not None and bcache_p.exists() and not args.prepare_only and pre_tok is not None and not args.reverse:
         print(f"Loading pre-tokenized buckets from {bcache_p}...", flush=True)
         blob = torch.load(bcache_p, map_location="cpu", weights_only=True)
@@ -392,10 +422,11 @@ def run_curriculum(args: argparse.Namespace) -> None:
             reverse=args.reverse,
             tokenizer_mode=args.tokenizer,
             vocab_size=args.vocab_size,
+            tree=tree_obj,
         )
-        if isinstance(vocab, UnitTokenizer) and not tok_p.exists():
+        if isinstance(vocab, (UnitTokenizer, MinimalSubstitutionTokenizer)) and not tok_p.exists():
             vocab.save(tok_p)
-            print(f"Saved newly fitted UnitTokenizer (vocab={len(vocab)}) to {tok_p}", flush=True)
+            print(f"Saved newly fitted {type(vocab).__name__} (vocab={len(vocab)}) to {tok_p}", flush=True)
         _, val_buckets = build_curriculum_buckets(
             data_dir / "heldout.jsonl",
             vocab=vocab,
@@ -403,6 +434,7 @@ def run_curriculum(args: argparse.Namespace) -> None:
             reverse=args.reverse,
             tokenizer_mode=args.tokenizer,
             vocab_size=args.vocab_size,
+            tree=tree_obj,
         )
         print(f"Tokenized {data_dir.name} ({args.tokenizer}, vocab={len(vocab)}) in {time.time() - t0:.1f}s; train buckets={len(train_buckets)}", flush=True)
         if bcache_p is not None and (args.prepare_only or args.buckets_cache):
@@ -467,7 +499,9 @@ def run_curriculum(args: argparse.Namespace) -> None:
         "bf16": use_bf16,
         "stages": [],
     }
-    if isinstance(vocab, UnitTokenizer):
+    if isinstance(vocab, MinimalSubstitutionTokenizer):
+        vocab.save(out / "dynamic_unit_tokenizer.json")
+    elif isinstance(vocab, UnitTokenizer):
         vocab.save(out / "unit_tokenizer.json")
     else:
         (out / "vocab.json").write_text(json.dumps(vocab.itos, ensure_ascii=False), encoding="utf-8")
@@ -538,8 +572,9 @@ def main() -> None:
     ap.add_argument("--curriculum", default="", help="path to curriculum JSON")
     ap.add_argument("--init-from", default="", help="optional pretrained Stage 2 model directory")
     ap.add_argument("--data-dir", default="data_jpn_llm_g3")
-    ap.add_argument("--tokenizer", default="char", choices=["char", "unit"])
+    ap.add_argument("--tokenizer", default="char", choices=["char", "unit", "dynamic_unit"])
     ap.add_argument("--tokenizer-path", default="")
+    ap.add_argument("--tree", default="", help="optional GrowingUnitTree JSON for dynamic_unit fitting")
     ap.add_argument("--buckets-cache", default="")
     ap.add_argument("--prepare-only", action="store_true")
     ap.add_argument("--vocab-size", type=int, default=8192)

@@ -1,0 +1,61 @@
+{
+  "name": "v5_7_stepC_modern_1059m",
+  "description": "Gemini-style 2-stage continued over-train curriculum for Step C Modern ProtoMindLM (1,059.16M params expanded L=11->22 x +11.80B = 23.59B cumulative tokens, disjoint split_mod=2/rem=1, cumulative Step B+C <= 4.0 ep/source)",
+  "total_steps": 90000,
+  "tokens_per_step": 131072,
+  "max_epochs_per_source": 4.0,
+  "open_split_mod": 2,
+  "open_split_rem": 1,
+  "stages": [
+    {
+      "name": "foundation_broad_ja_en",
+      "fraction": 0.85,
+      "weights": {
+        "fw2_edu_ja": 0.4150,
+        "fw2_web_ja": 0.2550,
+        "wiki_ja": 0.0850,
+        "fw_edu_en": 0.1550,
+        "wiki_en": 0.0550,
+        "soda_en": 0.0250,
+        "jawiki": 0.0045,
+        "aozora_adult": 0.0025,
+        "tinystories_ext": 0.0020,
+        "tinystories": 0.0010
+      }
+    },
+    {
+      "name": "anneal_dialogue_knowledge",
+      "fraction": 0.15,
+      "weights": {
+        "fw2_edu_ja": 0.372177,
+        "fw2_web_ja": 0.215000,
+        "wiki_ja": 0.110000,
+        "fw_edu_en": 0.145000,
+        "wiki_en": 0.065000,
+        "soda_en": 0.040000,
+        "jawiki": 0.015000,
+        "aozora_adult": 0.007500,
+        "tinystories_ext": 0.007000,
+        "real_persona_chat": 0.006200,
+        "tinystories": 0.003000,
+        "aozora_g3": 0.003200,
+        "natural_topic_chat": 0.001800,
+        "aozora_g2": 0.001500,
+        "nucc": 0.001300,
+        "natural_everyday": 0.001250,
+        "childes_late": 0.001100,
+        "childes_early": 0.001000,
+        "jmultiwoz": 0.001000,
+        "aozora_g1": 0.001000,
+        "natural_epistemic": 0.000250,
+        "synth_dialogue": 0.000140,
+        "school_g3": 0.000135,
+        "school_g1": 0.000120,
+        "school_g2": 0.000105,
+        "diverse_epistemic": 0.000105,
+        "epistemic_synth": 0.000095,
+        "grounded_epistemic": 0.000023
+      }
+    }
+  ]
+}

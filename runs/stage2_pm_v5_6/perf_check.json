@@ -1,0 +1,22 @@
+{
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "vram_gb": 94.97,
+  "target": {
+    "n_layers": 11,
+    "mb": 128,
+    "ga": 2,
+    "grad_checkpoint": false,
+    "s_per_step": 1.505,
+    "tok_per_s": 87111,
+    "vram_gb": 60.99
+  },
+  "stepC_probe": {
+    "n_layers": 22,
+    "mb": 64,
+    "ga": 4,
+    "grad_checkpoint": false,
+    "s_per_step": 2.887,
+    "tok_per_s": 45405,
+    "vram_gb": 66.56
+  }
+}

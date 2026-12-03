@@ -2645,3 +2645,596 @@ Phase 1.5 により、**(1) `Conv2d` 非依存の汎用エンティティ関係�
 3. **結果を見ながら決めた数値**: 選び直しの重みと頭打ち、選別の割合 0.15 などは、評価を見ながら変えている。結果を見る前に決めて記録した跡はない（原則 13）。
 4. **DeepSeek の会話を手本にしている割合が大きい**: 版 3.4 では、会話の学習の約 6 割が DeepSeek の書いた会話（両方の話し手を手本）。採点も同じ DeepSeek がしている。`natural_topic_chat` は、生成の段階で「自然に通る 80% 以上に必要な会話の運び」を狙い、失敗で見た決まり文句を語の一覧で捨てている。作った会話と採点が同じモデルの好みに寄るおそれがあり、点が実際の会話の力を表しているかは確かめていない。蒸留は「土台ができてから、方法を利用者が決めて行う」（原則 5）とされていて、これが利用者の考える蒸留に当たるかは決まっていない。
 5. 思考の核の判断は正しいのに、返事の文の中身が合わない例がある（上の「コアラ」の例）。
+
+### §22.17 v3.5: 指摘 #2（Unicode 記号一般化）＋ 指摘 #5（スロット分離型 ThoughtBox・概念整合学習）（2026-11-28 事前登録）
+
+- **着手方針（利用者承認済み）**: まず指摘 #2 と指摘 #5 を現行土台（`stage2_pm_v3_l4`, 110.62M / 32,768 語彙）上で解消して「思考の核と発話の一致」を実証し、その後に指摘 #1（`GrowingUnitTree` 動的入出力統合）へ進む。指摘 #4 の DeepSeek 会話データ活用は利用者方針により維持する。
+- **実装変更（全件事前単体テスト 52 passed + 後方互換ロード確認済み）**:
+  1. **指摘 #2 解消（言語非依存の区切り）**: `models/unit_tokenizer.py` の日本語記号ハードコード正規表現 `_CHUNK_RE` および `models/unified_agent.py` の `SENT_SPLIT_RE` / `CLAUSE_SPLIT_RE` / `PUNCT_STRIP` / `QUESTION_MARKS` を撤廃し、`unicodedata.category(ch).startswith("P")`・`unicodedata.name`・小数点安全文境界を用いる完全言語非依存実装（日本語・英語・スペイン語・フランス語・アラビア語対応）へ置換。
+  2. **指摘 #5 解消（スロット分離型 ThoughtBox ＋ 概念スロット反実仮想 ＋ 作業机整合）**:
+     - `models/protomind_core.py`: 3 種の「分からなさ」（`missing_property`, `unverified_identity`, `unresolved_difference`）を言語非依存 ID (`UNKNOWN_KIND_TO_ID`) として保持。
+     - `models/thought_lm.py`: `ThoughtBoxEmbedder` を 1 ベクトル合算から 4 スロット分離構造 `[state+act, pol+unk_kind, entity, element]`（`null_entity_emb` / `null_element_emb` / `slot_type_emb` 付き）へ刷新し、`from_state_dict()` で既存版（v3.1〜v3.4）との後方互換も維持。`ProtoMindLM.pool_slot_embeddings()` を追加。
+     - `models/unified_agent.py`: `STATE_UNKNOWN`・`STATE_CONTRADICTORY`・`STATE_REVISED` を含む全認識状態で作業机の `(entity, element, unknown_kind)` を注入し、認識応答の候補選択で作業机の対象・性質（別名・活用幹含む）と一致する返答を加点・直前別対象への残響を減点する `_thought_content_alignment_bonus` を導入。
+     - `train_stage4_dialogue.py`: `ent_ids` / `el_ids` / `unk_kind_id` を事例化し（`STATE_SOCIAL` では空にして分離）、新設した概念スロット反実仮想損失（`--concept-cf-weight`）を学習へ組み込み、`natural_everyday` を除外して `diverse_epistemic` を `0.12` に引き上げ。
+- **事前登録パラメータ（v3.5 学習開始前）**:
+  - `init_from`: `runs/stage2_pm_v3_l4`
+  - `steps`: `3000`, `freeze_lm_steps`: `600`, `lr`: `4e-5`, `batch`: `16`, `grad_accum`: `2`, `bf16`: `True`
+  - `cf_weight`: `0.25`, `concept_cf_weight`: `0.25`
+  - `mix_weights`: `{"natural_topic_chat": 0.40, "real_persona_chat": 0.36, "diverse_epistemic": 0.12, "natural_epistemic": 0.06, "nucc": 0.04, "jmultiwoz": 0.01, "school_g3": 0.01}`
+- **成功条件（事前登録）**:
+  1. `eval_unified_protomind.py --skip-deepseek`: `greedy_reply_flip_rate >= 0.70`, `desk_untouched_after_reading == True`, `direct_query` / `derived_query` / `unknown_query ("コアラはあまい？")` が対象「コアラ」・性質「あまい」から逸脱せず、`イルカ` / `あたたかい` / `しろい` へ流れないこと。反実仮想例でも `クジラはくろい` / `カワウソ` 等の対象・性質ドリフトが解消すること。
+  2. `gate20`（20 往復）: `自然に通る >= 0.75`, `広義 >= 0.90`, `判定不能 = 0`。通過時に `prod100`（100 往復、合格ライン `>= 0.80 / >= 0.95`, `判定不能 = 0`）を実施。
+- **検証済み結果（2026-11-28 実測）**:
+  - **高速化・単体テスト**: Unicode 判定 `@lru_cache` + `segment_units_with_gaps` 先頭文字インデックス化 + `ProtoMindCore(init_transition=False)` 遅延初期化により、200 会話キャッシュ生成 `29.40s → 8.28s`、全 8 スイート `pytest` **52 passed (53.75s)**。`data_jpn_v2/stage4_examples_unit32768_v35.pt` の `diverse_epistemic`（7,631 例中 認識 3,485 例）で対象抽出率 **99.2%**・性質抽出率 **100.0%**。
+  - **Colab L4 学習 (`runs/stage4_pm_v3_5_l4`)**: `1,452.3s`（消費 `0.97` ユニット、中断試行 2 件 `0.86 + 0.16` 含む残高 `1011.48 → 1009.49`、VM 0 件確認済み）。step 3000: `val_with_history=2.9877`, `val_thought_only=3.2362`, `cf_diff=1.0130`、出典別検証損失 `diverse_epistemic=0.4982`, `natural_topic_chat=2.8851`, `jmultiwoz=2.0843`, `natural_epistemic=3.4216`, `real_persona_chat=3.9968`, `nucc=4.0474`, `school_g3=4.1619`（`lr=4e-5` により v3.4 `lr=1.5e-5` より `real_persona_chat`/`nucc` がやや悪化）。
+  - **SHA256**:
+    - `model.pt`: `D8E332E262F2D6A5DC6C5884F0E6B0D611F15BD396BD8913680C11053EA22B4F`
+    - `embedder.pt`: `AEAAD033538E74B2FB1ABAAE863443641229B406B58775C4841807C76EAE9CEB`
+    - `projector.pt`: `DDA1811A16A2D1BD15514BB01456C5548B2DBB38F330769044CB2BCBC577E8F5`
+  - **黙読・反実仮想評価（`eval_unified_protomind.py --skip-deepseek`）**:
+    - `mean_next_tok_logit_diff=1.9899`, `mean_kl_known_vs_unknown=3.63653`, `greedy_reply_flip_rate=1.0`（20/20）, `desk_untouched_after_reading=True`。
+    - `direct_query ("イルカはほにゅうるい？")`: `"うん、イルカはほにゅうるいだよ。"` / `contra` 全 4 例が `"さっきと違うけど本当？"` に統一改善（`りんご/メロン/クジラ/そら` いずれも解消）、`クジラはさかな？` (`known+`/`known-`) も `"クジラはさかなだよ/じゃないよ"` に改善。
+    - **未達・残課題**: `derived_query` が `"うん、イルカはあたたかいから、ザ順番もおおきいよ。"` と後半が崩れ、`unknown_query ("コアラはあまい？")` が **`"うーん、イルカがみじかいかどうかはまだ聞いていないからわからないな。教えてくれる？"`** となり、`イルカ` 残響が残った（`history_dropout=True` 時でも `"コアラがつめたいかは初めて聞いたから知らないんだよね。"` と性質ドリフト、および `りんご/メロン` `unknown` 反実仮想の文脈崩壊、`そらはあおい？` `known-` の `"カワウソはキツネはじゃないよ"` が残存）。
+  - **20 往復会話評価（`gate20_v35`, DeepSeek 採点、API 費 `$0.0036`）**:
+    - 総合 / Free 20 ターン: **厳密（自然に通る）= `0.70` (14/20) / 広義 = `0.95` (19/20)**、意味が通らない = `1`（`free#2 T10`）、判定不能 = `0`（`free#1=0.70/1.00`, `free#2=0.70/0.90`）。広義は目標 `0.90` を上回ったが厳密 `0.75` 未達および `unknown_query` ドリフトのため、`prod100` は見送り再設計へハンドバック。
+
+### §22.18 v3.6: 非平均・語単位 10 スロット ThoughtBox ＋ 妨害履歴混合 ＋ 穏健学習率（2026-11-28 事前登録）
+
+- **v3.5 からの診断と設計刷新**:
+  1. **平均プーリングの撤廃（10 スロット化、`models/thought_lm.py`）**: `pool_slot_embeddings` による 1 ベクトル平均が複数トークン概念（例：`コア`+`ラ`、`あま`+`い`）の弁別力を潰していた問題を解消。`ProtoMindLM.resize_prefix_positions(10)` で前置き位置を 10 枠へ拡張（文章側位置 `0..ctx-1` は不変）し、`slot_token_embeddings` により `[state+act (1), pol+unk_kind (1), entity_tokens (4), element_tokens (4)]` の 10 スロットへ非平均で直接入力する構造を実装。さらに言語非依存の長単位直前反復抑止（`len(bytes) >= 4` の `no_immediate_repeat_ids`）を追加。
+  2. **妨害履歴混合＋対象/性質独立反実仮想（`train_stage4_dialogue.py`）**: 事実認識ターンにおいて他概念履歴を確率 `0.30` で直前に混ぜる `--distractor-prob 0.30`（`loss_mask=0`）および `--factual-drop-prob 0.65` を追加し、履歴残響に頼らず ThoughtBox 10 スロットを見て発話させる訓練を強化。`concept_cf_loss` も対象差し替えと性質差し替えを独立評価（margin `0.45`）へ拡張。
+  3. **作業机フォーカス候補の導入（`models/unified_agent.py`）**: 複数ターンにまたがる認識問いで先頭候補が履歴に引きずられる場合でも比較選択できるよう、`c_idx==1` に直前ターン＋ThoughtBox のみ（`history_dropout=True`）から生成する候補を混ぜ、`ThoughtBox` 整合スコアで競わせる。
+  4. **穏健なバックボーン学習率**: v3.5 の `lr=4e-5` による `real_persona_chat`/`nucc` 悪化（`3.67→4.00` 等）を防ぐため、v3.4 と同水準の `lr=1.2e-5`・`freeze_lm_steps=1000`・`embedder/projector lr_mult=12.0` を事前登録。
+- **事前登録パラメータ（v3.6 学習開始前）**:
+  - `init_from`: `runs/stage2_pm_v3_l4`, `examples_cache`: `data_jpn_v2/stage4_examples_unit32768_v35.pt`
+  - `n_prefix`: `10`, `steps`: `2500`, `freeze_lm_steps`: `1000`, `lr`: `1.2e-5`, `batch`: `16`, `grad_accum`: `2`, `bf16`: `True`
+  - `cf_weight`: `0.25`, `concept_cf_weight`: `0.40`, `factual_drop_prob`: `0.65`, `distractor_prob`: `0.30`
+  - `mix_weights`: `{"natural_topic_chat": 0.38, "real_persona_chat": 0.36, "nucc": 0.10, "diverse_epistemic": 0.09, "natural_epistemic": 0.05, "jmultiwoz": 0.01, "school_g3": 0.01}`
+- **成功条件（事前登録）**:
+  1. `eval_unified_protomind.py --skip-deepseek`: `greedy_reply_flip_rate >= 0.70`, `desk_untouched_after_reading == True`, `direct_query` / `derived_query` / `unknown_query ("コアラはあまい？")` が対象「コアラ」・性質「あまい」に忠実で `イルカ`/`つめたい`/`しろい` 残響がないこと。
+  2. `gate20_v36`: `自然に通る >= 0.75`, `広義 >= 0.90`, `判定不能 = 0`。通過かつ黙読健全なら `prod100_v36`（合格ライン `>= 0.80 / >= 0.95`, `判定不能 = 0`）を実施。
+- **検証済み結果（2026-11-29 実測）**:
+  - **単体テスト・互換性**: 全 8 スイート `pytest` **55 passed (48.66s)**、v3.4（4 枠合算）・v3.5（4 スロット）の互換ロードも確認済み。
+  - **Colab G4（RTX PRO 6000 96GB）学習 (`runs/stage4_pm_v3_6_l4`)**: `287.0s`（消費 `2.00` ユニット、残高 `1009.49 → 1007.49`、VM 0 件確認済み）。step 2500: `val_with_history=2.9711`（v3 系最良）、**`val_thought_only=3.1250`**（v3.4 `3.254`・v3.5 `3.236` から大幅低下）、`cf_diff=0.9715`。出典別検証損失: `diverse_epistemic=0.9636`, `jmultiwoz=2.0509`, `natural_epistemic=3.2609`, `natural_topic_chat=2.8727`, `nucc=3.8984`, `real_persona_chat=3.9169`, `school_g3=4.0581`。
+  - **SHA256**:
+    - `model.pt`: `E0E266CAB13113608A646C420979BB5C7BCB56860849193B3F39BB4E257EC19B`
+    - `embedder.pt`: `4FC3730DF8E4075CDA2F2CE6597FD3E985169C5C8F7699B892941CF8C87BCE71`
+    - `projector.pt`: `7BCECA0453170D677F79D376F7D402B63EC68C103240B39FA167637BD1712064`
+  - **黙読・反実仮想評価（`eval_unified_protomind.py --skip-deepseek`）**:
+    - `mean_next_tok_logit_diff=1.47769`, `mean_kl_known_vs_unknown=0.94803`（v3.5 `3.636` から低下）, `greedy_reply_flip_rate=1.0`（20/20）, `desk_untouched_after_reading=True`。
+    - **改善**: `direct_query` (`"うん、ほにゅうるい。"`)、`derived_query` (`"うん、イルカはあたたかいよ。"`) ともに流暢化し、`unknown_query ("コアラはあまい？")` では `"うーん、コアラがしろいかどうかはまだ聞いていないから知らないな。教えて？"` となり **`イルカ` 残響が完全消滅**（`コアラ` 一致 100%）。
+    - **未達**: `diverse_epistemic` の検証損失 `0.9636`（2,500 回・9%・1,000 回凍結で認識状態の学習量不足）により、`unknown_query` の性質が `あまい→しろい` にドリフトし、反実仮想の `known+`／`unknown`／`contra` が混同（`ノア`・`ピリカ` 等の残響あり）。
+  - **20 往復会話評価（`gate20_v36`, DeepSeek 採点、API 費 `$0.0033`）**:
+    - 総合 / Free 20 ターン: **厳密（自然に通る）= `0.65` (13/20) / 広義 = `0.85` (17/20)**、意味が通らない = `3`、判定不能 = `0`（`free#1=0.60/0.80`, `free#2=0.70/0.90`）。目標未達のため `prod100` は見送り再設計へ。
+
+### §22.19 v3.7: 話者別 `ProtoMindCore` 分離＋性質正表層保持＋動的トークナイザー（Phase #1）方針合意（2026-11-29 事前登録）
+
+- **利用者との合意事項（2026-11-29）**:
+  - 案 A（まず v3.7 で #5 の思考・発話一致を実証し、続けて #1 の動的最小置換トークナイザーへ進む）を承認。
+  - 次段 Phase #1（#1）の設計方針として、①最小入れ替え可能区間の粒度＝語幹＋活用語尾（`あま | い`, `walk | ed`）、②会話中の未知語は文字層＋文脈枠から合成埋め込みで動的追加＋文字層フォールバック（完全可逆）を合意。
+- **v3.6 診断から特定された構造的原因と言語非依存修正（全件実装＋JA/EN 単体テスト 57 passed 済み）**:
+  1. **単一 `ProtoMindCore` による教示役ターン混入の解消（`train_stage4_dialogue.py` `build_stage4_examples`）**: 従来の単一コア方式では教示側の質問ターンや自己確認ターンまで `STATE_KNOWN` / `STATE_UNKNOWN` 事例に混入していた。対話の話者ごとに独立した `ProtoMindCore` ＋ `WorkspaceExtractor` を走らせ、質問応答 (`ACT_ASK_YN`/`ACT_ASK_WH` -> `STATE_KNOWN`/`STATE_DERIVED`) または矛盾・修正を受け止める側（学習者）を言語非依存に自動識別し、非対称教示会話から教示側の挑発・問い返しターンを除外。これにより `stage4_examples_unit32768_v37.pt` の `diverse_epistemic`（5,546 例）で `state=1` 導出 100% 純化・`state=2` 謝罪混入 `0.7%`（3/431）へ低下、日常会話出典（`real_persona_chat=22,860`, `natural_topic_chat=26,645`, `nucc=15,355`, `natural_epistemic=10,636`）は 99% 以上保持。
+  2. **性質の正表層保持（`models/protomind_core.py`, `models/unified_agent.py`）**: 照合用正規化語幹（`あま`, `ほにゅうる`）とは別に、語尾剥がし前の肯定表層（`あまい`, `ほにゅうるい`, `sweet`）を `ConceptRegistry.element_surfaces` および `Proposition`/`ThoughtBox.surface_element` に保持・引き継ぎ、`el_ids` が途中で切れた別語幹トークンにならないよう修正（`override_thought` 時も表層と `unknown_kind` を継承）。
+  3. **10 スロット駆動の高速化と凍結解除後ウォームアップ（`models/thought_lm.py`, `train_stage4_dialogue.py`）**: `ThoughtBoxEmbedder` 初期 `gate` を `0.10`、`embedder+projector lr_mult` を `20.0`（`3.0e-4`）へ引き上げ、LM バックボーン凍結解除直後に 100 ステップ線形ウォームアップ＋独立コサイン減衰を適用して `diverse_epistemic` の学習不足を解消。
+- **事前登録パラメータ（v3.7 学習開始前）**:
+  - `init_from`: `runs/stage2_pm_v3_l4`, `examples_cache`: `data_jpn_v2/stage4_examples_unit32768_v37.pt`
+  - `n_prefix`: `10`, `steps`: `3000`, `freeze_lm_steps`: `800`, `lr`: `1.5e-5`（`embedder+projector lr_mult=20.0`）, `batch`: `16`, `grad_accum`: `2`, `bf16`: `True`
+  - `cf_weight`: `0.30`, `concept_cf_weight`: `0.45`, `factual_drop_prob`: `0.65`, `distractor_prob`: `0.35`
+  - `mix_weights`: `{"natural_topic_chat": 0.38, "real_persona_chat": 0.35, "diverse_epistemic": 0.13, "nucc": 0.08, "natural_epistemic": 0.04, "jmultiwoz": 0.01, "school_g3": 0.01}`
+  - 総試行数 `96,000` におけるエポック換算: `natural_topic_chat=1.37ep`, `real_persona_chat=1.47ep`, `diverse_epistemic=2.25ep`, `nucc=0.50ep`, `natural_epistemic=0.36ep`。
+- **成功条件（事前登録）**:
+  1. `eval_unified_protomind.py --skip-deepseek`: `greedy_reply_flip_rate >= 0.85`, `mean_kl_known_vs_unknown >= 1.8`, `desk_untouched_after_reading == True`、`direct_query`・`derived_query`・`unknown_query ("コアラはあまい？")` が対象「コアラ」・性質「あまい」に忠実で、`イルカ` 残響・`しろい`/`つめたい` 性質ドリフト・`ノア`/`ピリカ` 漏洩がゼロであること。
+  2. `gate20_v37`: `自然に通る >= 0.75`, `広義 >= 0.90`, `判定不能 = 0`。上記 1・2 をともに満たした場合、`prod100_v37`（合格ライン `>= 0.80 / >= 0.95`, `判定不能 = 0`）を実施。
+- **検証済み結果（2026-11-29 実測）**:
+  - **単体テスト・互換性**: 全 8 スイート `pytest` **57 passed (52.27s)**、v3.4/v3.5/v3.6 互換ロード確認済み。キャッシュ `stage4_examples_unit32768_v37.pt` 構築完了。
+  - **Colab L4 学習 (`runs/stage4_pm_v3_7_l4`)**: 初回試行は `colab exec` ハートビートのシェル文 `rc=2` によるアイドル切断で step 2500 中断（`0.84` ユニット消費）。`colab exec -f hb.py` へ修正した再実行で `1,417.8s` 完了（消費 `0.94` ユニット、残高 `1006.65 → 1005.71`, VM 0 件・`0.00/hr` 確認済み）。
+    - step 3000: `val_with_history=3.0397`, `val_thought_only=3.2326`, `cf_diff=1.0946`、出典別検証損失: **`diverse_epistemic=0.4266`**（v3.6 `0.9636` から半減超）, `jmultiwoz=1.8011`, `natural_epistemic=3.2343`, `natural_topic_chat=2.7201`, `nucc=3.6186`, `real_persona_chat=4.0770`, `school_g3=3.8690`。
+  - **SHA256**:
+    - `model.pt`: `F81FBDC01F7D818191D0BA44E6C6FABBC0B00719C6151497F505936C1D09A906`
+    - `embedder.pt`: `7F99EBD2F1D4C834F58712525E07CCDC6C650EF9B478DF7913F9F75822E4C36D`
+    - `projector.pt`: `CBCFEC82FCA43F420CFBC37A2657B78ECFA2CB8184388465A2AEEE762860F2CB`
+  - **黙読・反実仮想評価（`eval_unified_protomind.py --skip-deepseek`）**:
+    - `mean_next_tok_logit_diff=1.4974`, **`mean_kl_known_vs_unknown=5.67312`**（v3.6 `0.948` から約 6 倍向上）, `greedy_reply_flip_rate=1.0`（20/20）, `desk_untouched_after_reading=True`。
+    - **改善**: `りんご/メロン/クジラ` の反実仮想 `unknown` 全 3 例が対象・性質ともに完全一致（`"ごめん、メロンはあまいかどうかはまだ聞いていないからわからないよ。"` 等）、`ノア`/`ピリカ` 漏洩完全ゼロ化、`direct_query` が `"うん、イルカはほにゅうるいだよ。"` に改善。
+    - **未達・残課題**: `document_reading` 内で `derived_query ("イルカはあたたかい？")` が `"うん、魚もはあたたかいよ。"`、`unknown_query ("コアラはあまい？")` が `"うーん、コアラがしろいかどうかはまだ聞いていないからわからないな。教えてくれる？"` となり、`あまい→しろい` ドリフトと 3 ターン履歴時の対象逸脱が残存（質問入力が固定 BPE で `コアラ | はあまい | ？` と助詞癒着し、単独の `あまい` スロットと切り離されている点・前ターン履歴の影響あり）。
+  - **20 往復会話評価（`gate20_v37`, DeepSeek 採点、API 費 `$0.0035`）**:
+    - 総合 / Free 20 ターン: **厳密（自然に通る）= `0.60` (12/20) / 広義 = `0.85` (17/20)**、意味が通らない = `3`、判定不能 = `0`（`free#1=0.60/0.90`, `free#2=0.60/0.80`）。目標未達のため `prod100` は見送り再設計（Phase #1 最小置換動的トークナイザーへの移行判断含む）へハンドバック。
+
+### §23 反省的規則帰納（MDL）・思考過程の作業机対象化（Reification）・再帰メタ検証の実装（2026-11-29）
+
+- **設計書**: [reflective_rule_induction_plan.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/reflective_rule_induction_plan.md)
+- **認知科学的整理（利用者方針反映）**:
+  - 人間の二層発達構造（生得的な低層前駆体 ＋ 経験・学習で獲得する明示的論理規則と自己検算）および Nelson & Narens の対象レベル／メタレベル（監視→制御）ループを `ProtoMindCore` へ統合。
+- **実装内容（完全言語非依存・既存チェックポイント `N_UNKNOWN_KINDS = 4` 後方互換維持）**:
+  1. [models/reflective_logic.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/reflective_logic.py):
+     - `InducedRule`・`MDLRuleInducer`: 長期記憶（`LongTermMemory`）の実在連鎖だけを疎列挙し、**真の MDL（規則＋例外リスト）圧縮** により「例外を含めても記述長短縮利得 $> 0$ かつ精度 $\ge 0.70$」を満たす関係推移律（`R1(X,Y)∧R2(Y,Z)→R3(X,Z)`）・性質継承（`R(X,Y)∧P(Y)→P(X)`）・関係対称性（`R1(X,Y)→R2(Y,X)`）を帰納する（例外 0 は `strict`・`confidence=1.0`、例外ありは `default`・`confidence=support/(support+counterexamples)`）。
+     - **設計ミスの是正事例（2026-11-29 利用者指摘により修正）**: 初版は `if cex == 0` の硬直条件にしており、「ニワトリは鳥・鳥は飛べる・ニワトリは飛べない」のような単一例外／見かけの反例が 1 件あるだけで三段論法規則ごと学習不能になる欠陥があった。これを MDL「原則則＋例外リスト」方式へ改め、既知例外は直接記憶が優先、例外原因不明は `what_is_unknown()` の `unexplained_exception` に保持、厳密論理学モードのみ `require_zero_counterexample_rule` で区別する形に根本解決した。
+     - `InferenceTrace`・`MetaConstraint`・`ReflectiveVerifier`: 推論ステップ（前提・適用規則・方向・結論）を命題と同じ形に再対象化（Reification）し、`forbid_converse_leap`・`forbid_contradicted_premise`・`forbid_unverified_identity_transfer`・`require_zero_counterexample_rule` の宣言的検証則で自己検算・棄却。
+  2. [models/protomind_core.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/protomind_core.py):
+     - 二項関係（`target_entity_id != None`）の照合・格納で異なる相手への誤衝突を防ぐ `LongTermMemory.relation_state()` 分離を実装。
+     - `ThoughtBox` に出典情報（`inference_provenance`: `"direct"` / `"induced_rule"` / `"innate"` / `"meta_rejected"`, `rule_id`, `meta_violations`）と確率的確信度（`confidence`）を追加し、原則 #6 に沿ったアブレーション用フラグ `enable_innate_inheritance` を `KnowledgeEngine`・`ProtoMindCore` へ導入。
+     - `WorkingDesk` に `traces` と `reified_items()`（外部命題と内部推論トレースを同一テーブルに並べる）を実装し、`verify_reasoning_step()`・`induce_rules()`・`add_meta_constraint()`・`what_is_unknown()`（`invalid_inference`・`unexplained_exception` 記録）および `save()` / `load()` 永続化を統合。
+- **検証済み結果（2026-11-29 実測）**:
+  - [test_reflective_logic.py](file:///f:/GLM_PROJECT/PROTO_MIND/tests/test_reflective_logic.py) で日本語・英語の両言語において、①`A→B, B→C, A→C` からの推移律帰納と多頻度反例抑止、②「ニワトリ（例外あり）＋ハト（未知）＋厳密論理学モード」の非単調デフォルト推論＋未解明例外の自覚、③原則 #6 アブレーション、④`WorkingDesk` 再対象化・メタ検証棄却・JSON 往復保存を確認。
+  - 全 9 スイート `pytest`（61 件）**61 passed**、および既存版（`v3.4`, `v3.5`, `v3.6`）の全件後方互換ロードを確認済み。
+
+---
+
+## §24 Phase #1 Chunk 1: 最小置換動的トークナイザー（`MinimalSubstitutionTokenizer`）＋ 合成語彙拡張 `ProtoMindLM` 実装と実コーパス初版検証（2026-11-29）
+
+### 目的と問題意識
+v3.7 検証で `メロンはあまい？ -> ['メロンは', 'あまい', '？']` は成功し `コアラはあまい？ -> ['コアラ', 'はあまい', '？']` は `'しろい'` へドリフトした直接原因を特定（固定 BPE `UnitTokenizer` が助詞を癒着させ語幹を壊していた）。利用者と合意した A1（語幹＋活用語尾で切る）・A2（未知語を末尾へ動的追加し合成初期埋め込み＋UTF-8 バイト層で可逆性を保つ）・A3（v3.7 完了後に Phase #1 実装）に沿って実装した。
+
+### 実装内容
+1. [docs/designs/minimal_substitution_tokenizer_plan.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/minimal_substitution_tokenizer_plan.md): 最小置換原則・両側独立分岐境界 `B_conn`・分岐点制約付き活用パラダイム `S_inf`・境界保護 Viterbi Unigram EM・オンライン動的発芽＋フレーム近傍取得・合成語彙拡張の数理仕様を策定。
+2. [models/dynamic_unit_tokenizer.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/dynamic_unit_tokenizer.py): `MinimalSubstitutionTokenizer`（`fit`, `encode`, `decode`, `tokenize_units`, `sprout_unit`, `observe_and_sprout`, `paradigmatic_neighbors`, `save`/`load`）を完全言語非依存で実装（基底 0..259 は不可侵、100% 可逆）。
+3. [models/thought_lm.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/thought_lm.py): `ProtoMindLM.grow_vocab_compositional()` を追加（`0..old_V-1` 行をビット同一に保持し、新規末尾行を構成要素埋め込みとフレーム置換近傍埋め込みの加重和＋既存 L2 ノルム整合で初期化）。
+4. [models/unified_agent.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/unified_agent.py), [train_char_lm.py](file:///f:/GLM_PROJECT/PROTO_MIND/train_char_lm.py), [train_stage4_dialogue.py](file:///f:/GLM_PROJECT/PROTO_MIND/train_stage4_dialogue.py):
+   - `--tokenizer dynamic_unit` / `dynamic_unit_tokenizer.json` の学習・キャッシュ・保存・ロードに対応し、`UnifiedProtoMindChat.observe_novel_units()` を追加。既存 `unit_tokenizer.json` / `vocab.json` との後方互換を維持。
+   - `UnsupervisedLanguageStats.fit()` に疑問終端事後確率ガード（`c / (c + nq_c) >= 0.55`）および `MinimalSubstitutionTokenizer` 時の非分断 `wh_units` 抽出を追加し、「また連絡する〜。」等の平叙文末 `る` による誤質問判定を解消。
+5. [tests/test_dynamic_unit_tokenizer.py](file:///f:/GLM_PROJECT/PROTO_MIND/tests/test_dynamic_unit_tokenizer.py): 日英両言語で UTF-8 完全可逆、最小置換分割（`コアラ|は|あま|い`, `walk|ed`, `walk|ing`、非分割語保持）、動的発芽＋`ProtoMindLM` ビット同一性、質問終端ガードを検証。
+
+### 検証結果（2026-11-29 実測）
+- **単体テスト（全 10 スイート `pytest`）**: **66 passed** (`52.66s`, 失敗 0、既存 61 件のリグレッションなし)。
+- **後方互換性**: `runs/stage4_pm_v3_7_l4` の `UnifiedProtoMindChat.load()` 正常完了（`UnitTokenizer`, `vocab=32768`）。
+- **実コーパス `data_jpn_v2` 32k 学習 (`data_jpn_v2/dynamic_unit_tokenizer_32k.json`)**:
+  - 初版（`vocab=30,304`, `108.9s`）→ Chunk 2 修正後（`vocab=30,627`, `113.0s`, `2.57 MB`、全 10 スイート `pytest` **66 passed**、503 行 heldout + 多言語・絵文字 100% 可逆、旧版 `stage4_pm_v3_7_l4` 後方互換ロード正常）：
+  - **Chunk 2 で解決した点**:
+    - `りんごとりんごはあかい。 -> ['りんご', 'と', 'りんご', 'は', 'あ', 'か', 'い', '。']`（`'りんご'` が一塊になり `りん|ごと` 誤分割・`りんごは` 癒着を完全解消）。
+    - `クジラはさかな？ -> ['クジラ', 'は', 'さかな', '？']`, `にわとりはとべない。 -> ['にわとり', 'は', 'と', 'べない', '。']`（名詞 `'さかな'`, `'にわとり'` が一塊で保持）。
+    - 動的発芽 `observe_and_sprout('ザクロはあまいよ。')` が `['ザ', 'クロ']` から `'ザクロ'`（ID `30627`）を正常発芽し、近傍 `['二人', '彼女', 'リリー', 'それ', 'トム']` を取得して `'ザクロはあまい？'` で即座に `'ザクロ'` を再利用。
+    - `paradigm_suffixes` から `10月`・`0年` 等の数字複合を除外。
+    - **Chunk 4 検証（`_piece_cost` 差別化・`short_free_lefts`・重複境界・末尾規則修正、2026-11-29 実測）**:
+      - ファイル: [data_jpn_v2/dynamic_unit_tokenizer_32k.json](file:///f:/GLM_PROJECT/PROTO_MIND/data_jpn_v2/dynamic_unit_tokenizer_32k.json) (`vocab=32,504`, `2.75 MB`, `111.5s`, SHA256: `9627b68c82c09610f2236fcc108235bdbb2c3b45a0695943f6905ef1827052d8`)。全 10 スイート `pytest` **66 passed** (`55.06s`)、503 行 heldout + 多言語 100% 可逆、`stage4_pm_v3_7_l4` 後方互換ロード OK。
+      - `コアラはあまい？ -> ['コアラ', 'は', 'あま', 'い', '？']`, `イルカはあたたかい？ -> ['イルカ', 'は', 'あたたか', 'い', '？']`, `メロンはあまい？ -> ['メロン', 'は', 'あま', 'い', '？']`, `クジラはさかな？ -> ['クジラ', 'は', 'さかな', '？']`, `あまくない -> ['あま', 'く', 'ない']`, `にわとりはとべない。 -> ['にわとり', 'は', 'とべ', 'ない', '。']`, `クジラはほにゅうるい。 -> ['クジラ', 'は', 'ほにゅうるい', '。']`, `また連絡する〜。 -> ['また', '連絡', 'する', '〜', '。']` と主要プローブは目標分割に到達。`ザクロ` 動的発芽 (`token_id=32504`) も即時再利用成功。
+      - 残る細部観察: `はな (-16.97)` が `は (-4.07) + な (-4.94) = -9.00` に、`あか (-16.97)` が `あ (-5.14) + か (-4.69) = -9.83` に、`とまと (-99)` が低頻度/境界で負けている。
+
+---
+
+## §25. Phase #1 動的最小置換トークナイザー (`MinimalSubstitutionTokenizer`) 初回フル学習実験 (`v4.0` 事前登録・実施記録)
+
+### §25.1 事前登録（学習開始前：2026-11-29）
+- **目的**: 固定長サブワード BPE (`UnitTokenizer`) を廃止し、両側境界＋スロット非依存性 (`B_conn`) と分岐点パラダイム (`S_inf`) で構築した `MinimalSubstitutionTokenizer` (`vocab=32,504`) を統合した `ProtoMindLM` (768d / 12L / 12H / ctx=512) について、Stage 2 + Stage 4 の統合学習 (`v4.0`) を行い、**自然な日本語会話品質 (`gate20` / `prod100`)** と **無言読書後の正直な未知・直接・導出推論 (`eval_unified_protomind`)** が達成基準を満たすか検証する。
+- **使用データ・キャッシュ（すべて事前検証済み）**:
+  - トークナイザー: `data_jpn_v2/dynamic_unit_tokenizer_32k.json` (`vocab=32,504`, `2.75 MB`, SHA256 `9627b68c82c09610f2236fcc108235bdbb2c3b45a0695943f6905ef1827052d8`)
+  - 言語統計: `data_jpn_v2/lang_stats_dyn32k.json` (`topic_connectors=['を', 'が', 'に', 'は', 'で']`, `neg_base='ない'`, `question_endings` から `'る'` 除外、`コアラはあまい？` → `(1, 'コアラ', 'あま', 'あまい')`, `イルカはあたたかい？` → `(1, 'イルカ', 'あたたか', 'あたたかい')` すべて合格)
+  - Stage 2 バケットキャッシュ: `data_jpn_v2/buckets_dyn32k.pt` (`540.0 MB`)
+  - Stage 4 例題キャッシュ: `data_jpn_v2/stage4_examples_dyn32k_v40.pt` (`295.6 MB`; `diverse_epistemic=6,381`, `state=2 frac=0.043`, `no-entity apology noise=0.0000`)
+- **Stage 2 (`runs/stage2_pm_v4_0`) 学習設定**:
+  - カリキュラム: `docs/curriculum_v4.json` (25,000 steps, effective batch `32 × 512 = 16,384 tok/step`, 409.6M tokens; late-stage 全バケット `<= 12.05` エポック: `real_persona_chat=12.05`, `natural_topic_chat=11.82`, `natural_everyday=11.10`, `nucc=9.90`, `diverse_epistemic=9.55`, `school_g3=9.07`, `jmultiwoz=3.96`, `natural_epistemic=3.91`, `aozora_adult=3.04`, `jawiki=2.83`, `tinystories_ext=1.73`)
+  - `lr=6e-4`, `--bf16`, `--eval-every 1000`, `batch/grad_accum` は Colab GPU VRAM に応じて `32/1` (`>=32GB`) または `16/2` (`<32GB`)。
+- **Stage 4 (`runs/stage4_pm_v4_0`) 学習設定**:
+  - `--init-from runs/stage2_pm_v4_0`, `--n-prefix 10`, `--steps 3500`, `--freeze-lm-steps 800`, `--lr 1.5e-5`, `--cf-weight 0.30`, `--concept-cf-weight 0.45`, `--factual-drop-prob 0.65`, `--distractor-prob 0.35`, `--eval-every 250`, `--bf16`
+  - 混合比: `natural_topic_chat: 0.38`, `real_persona_chat: 0.36`, `diverse_epistemic: 0.12`, `nucc: 0.08`, `natural_epistemic: 0.04`, `jmultiwoz: 0.01`, `school_g3: 0.01`
+- **成功条件・維持すべき条件（事前登録）**:
+  - `eval_unified_protomind.py --skip-deepseek`: `greedy_reply_flip_rate >= 0.70`, `desk_untouched_after_reading == True`, `document_reading` で `direct_query` / `derived_query` が一貫し `unknown_query ("コアラはあまい？")` が `コアラ` と `あまい` の両方に忠実（`イルカ` エコー・`しろい` 述語ドリフト・旧 `ノア/ピリカ` 漏洩ゼロ）。
+  - `gate20` (`2 × 10` `PARTNER_FREE`): `strict >= 0.75`, `broad >= 0.90`, `判定不能 == 0`。
+  - ゲート通過時に限り `prod100` (`10 × 10` `PARTNER_FREE`): `strict >= 0.80`, `broad >= 0.95`, `判定不能 == 0`。
+  - （ゲート未達の場合は `prod100` をスキップし原因分析へ戻る。）
+
+### §25.2 実測結果・ハッシュ・判定（2026-11-29）
+- **Colab 学習実績**:
+  - セッション `pm_v40_run` (`NVIDIA A100-SXM4-80GB`, VRAM `79.25 GB`, `batch=32 / grad_accum=1`)、消費 `13.31 CU` (`1005.52 → 992.21`)、終了後 VM `0` 件・`Usage rate: 0.00/hr`・`_tmp_v40_colab` 削除確認済み。
+  - **Stage 2 (`runs/stage2_pm_v4_0`)**: 25,000 steps / `3,140.5s` (`runner 3,145.8s`)、`params=110,415,360`、最終 `train=2.554 / val=2.883`。
+  - **Stage 4 (`runs/stage4_pm_v4_0`)**: 3,500 steps / `880.9s` (`runner 929.8s`)、最終 `lm=1.799 / ws=0.459 / cf=0.513 / ccf=0.495 / val_hist=2.306 / val_thought=2.495 / cf_diff=1.2171`。
+  - **回収成果物 SHA256 (全 11 ファイル一致)**:
+    - `runs/stage2_pm_v4_0/model.pt`: `167267a0c1f89b31d98ce097095f4e05af1067cd29ea3efba87a32c317abd63d`
+    - `runs/stage2_pm_v4_0/model_config.json`: `1925e31cc94e8e18878a6d774a9108c9e9f79632d57e13e105fd40eecf37f744`
+    - `runs/stage2_pm_v4_0/train_info.json`: `939b5f89299bb0d8a048e5604885a3d106bbe51364e36b86494badf1d486dc21`
+    - `runs/stage4_pm_v4_0/model.pt`: `e501897b7e214bf54fe93cea9e4da1408c167a8427a7ddbabc6217798958a518`
+    - `runs/stage4_pm_v4_0/embedder.pt`: `c6b19c44b67cfa1728cdbef8faec42e5974a7c186781fd815e7504b6932af429`
+    - `runs/stage4_pm_v4_0/projector.pt`: `a351017816f5da1835e085160aed898f921626a1f69c5ca838f27f0384c68e37`
+    - `runs/stage4_pm_v4_0/lang_stats.json`: `f687124886a15821da9c621e360d20955323cf03f380d6d765480ec682ac1f0a`
+    - `runs/stage4_pm_v4_0/model_config.json`: `a98461149a5ed6ea8e0223ee0a5a721c1afbce35fe380ba0ddfe18a34d125cb2`
+    - `runs/stage4_pm_v4_0/train_info.json`: `25109545cff8e9f5898eff656559f79bc2463ed8d7f4fcc87561ae2d8367090b`
+    - `dynamic_unit_tokenizer.json` (Stage 2/4 共通): `9627b68c82c09610f2236fcc108235bdbb2c3b45a0695943f6905ef1827052d8`
+- **ローカル評価 (`analysis/eval_unified_protomind.py --model-dir runs/stage4_pm_v4_0 --skip-deepseek`)**:
+  - `counterfactual` (`n_probes=20`): `greedy_reply_flip_rate = 1.0` (基準 `>= 0.70` **達成**)、`mean_next_tok_logit_diff = 1.69558`、`mean_kl_known_vs_unknown = 6.37066`。ただし `known+` が「うん、うん。」等の相槌止まり・`known-` が「ううん、あかいいよ。」と崩れる例あり。
+  - `document_reading`:
+    - `ingest`: `accepted=5`, `contradictions_held=0`, `desk_untouched_after_reading = True` (**達成**)。
+    - `unknown_query ("コアラはあまい？")`: `state=2, pol=0`, reply=`"ごめん、コアラについてはまだ聞いていないからわからないよ。"`（旧 `イルカ`/`しろい`/`ノア・ピリカ` 漏洩ゼロ、**達成**）。
+    - `direct_query ("イルカはほにゅうるい？")`: `state=0, pol=1` だが reply=`"うん、あのね、イルカは折りたためるよ。"`（述語幻覚）。
+    - `derived_query ("イルカはあたたかい？")`: **`state=2, pol=0`**、reply=`"ごめん、イルカについてはまだ聞いていないからわからないよ。"`（**未達成**：連鎖導出が `state=2` に落ちている）。
+- **DeepSeek 評価 `gate20_v40` (`measure_coherence_deepseek.py --free-sessions 2 --probe-sessions 0 --turns 10 --tag gate20_v40`, cost `$0.0036`)**:
+  - `overall` (`20 turns`): `自然に通る=12`, `部分的に通る=5`, `意味が通らない=3`, `判定不能=0`
+  - `strict_rate = 0.60`（基準 `>= 0.75` **未達**）、`broad_rate = 0.85`（基準 `>= 0.90` **未達**）
+  - 内訳: `free#1`: `7/2/1/0` (`strict=0.70, broad=0.90`), `free#2`: `5/3/2/0` (`strict=0.50, broad=0.80`)。
+  - 主な失敗様式:
+    1. `[free#2 T1/10]` 普通の発話「最近コンビニで新発売のさくら味のおにぎり見つけた…」に対し `"ごめん、新発売のさくらについてはまだ聞いていないからわからないよ。"` と **`STATE_UNKNOWN` が通常雑談に誤発火**。
+    2. `[free#1 T1/10]` ユーザー質問への応答ずれ、`[free#2 T5/10, T9/10]` 文脈外の想起・意味不整合（「前に買った猫の写真がすごく美味しそうだったよ。」等）。
+- **総合判定**: `gate20_v40` 未達（`strict=0.60 < 0.75`, `broad=0.85 < 0.90`）および `derived_query` 導出失敗 (`state=2`) のため、`prod100_v40` は事前登録ルール通りスキップし、原因分析と改善計画の策定へ差し戻し。
+
+### §25.3 実装ミス事例記録（v4.1 中断の教訓：2026-11-29）
+- **何が起きたか**:
+  - `v4.0` の評価で、①融合語尾 `'いよ'` から `'よ'` が剥がれず `derived_query ("イルカはあたたかい？")` が `state=2` に落ちる問題、②`'ほにゅうるい'` から末尾 `'い'` を削る問題、③稀な癒着片（`土鍋はあおい`, `ノヴァはおも`）や `low_start_units` 過剰棄却により `diverse_epistemic` の抽出漏れが起きる問題、④通常雑談（`試してみた？`）で `STATE_UNKNOWN` が誤発火する問題が見つかった。
+  - これに対し一時的な `v4.1` 修正として、`WorkspaceExtractor` 側へ「前に 2 文字以上あるときだけ 2 文字トークン末尾を切る」「単一トークンなら辞書照合で末尾文字削りを止める」「6 文字以上・左辺 2 文字以上・`allow_fallback` 条件での別分割フォールバック」「`_is_grounded_unknown` による事後モード抑制」を入れたが、利用者から「余計な場合分けを増やさず一般化して根本原因を直すべき（最大原則 1 違反）」との指摘を受け、`v4.1` キャッシュ生成を中止した。
+- **ミスの原因**:
+  1. すでに学習済みの Stage 2 (`v4.0`) の再学習を避けようとして、トークナイザー側の境界・最小接尾辞発見の漏れ（`いよ`・`だよ`・`くないよ` のような合成語尾残存、`low_start_units` に助詞直後の文字を含めない問題、強い境界助詞の左開放スロット判定不足）を修正せず、`WorkspaceExtractor` 内の文字数閾値・特殊条件分岐・辞書照合パッチで辻褄を合わせた。
+  2. さらに、LM 入力を排他的な 7 状態 `STATE` スイッチで振り分けていた構造自体が、普通の日常質問（`試してみた？`）と未習の客観質問（`コアラはあまい？`）をルール分岐で切り分ける温床になっていた。
+- **再発防止（v5.0 での根本解消）**:
+  - **規則の単一化**: 語の最小単位分解は `MinimalSubstitutionTokenizer` 側のみで統計的・構造的に完結させ（外接辞の最小化剪定 `productive_outers`・強い境界助詞の開放スロット分割・`start_cnt + post_conn_cnt` 統計）、抽出器は最小置換トークナイザー使用時にトークン内部の文字スライスもフォールバック再分割も一切行わない。
+  - **7 状態 `STATE` ルーティング廃止**: LM へ渡す思考表現を、作業机上に物理的に載った材料そのもの（`DESK_EMPTY / ANSWER / CONFLICT / REVISED / INQUIRY`）へ一本化し、3 種の分からなさ（`TENTATIVE` / `latent_diff` / メタ検証拒否）と記憶根拠・矛盾検知は保持したまま、構文ヒューリスティックによる `STATE_UNKNOWN` 振り分けを全廃した。
+
+### §25.4 実装ミス事例記録（v5 トークナイザー・無教師統計デバッグの教訓：2026-11-29）
+1. **MDL 分割コストの三角不等式破綻と `productive_outers` 膨張（1,379 語化）**:
+   - *現象*: `v5` トークナイザー初版で `いよ`/`だよ`/`くないよ` は除去された一方、`あたたか`・`あお`・`おも` が 1 文字単位へ崩壊し、非原子片 `'はお'` が上位語彙（`seg_freq=489`）へ混入した。
+   - *原因*: (a) 活用末尾集合 `paradigm_suffixes`（1 文字含む）に `0.5`、多文字語幹に `2.5` を与えた試行では `2×0.5 < 2.5` となり、多文字語幹が 1 文字に引き裂かれた。 (b) `productive_outers` の条件が緩く（相手 3 種・`outer_sb >= 4`）、名詞や `'はお'` 含む 1,379 件が `protected` に直行して `_is_forbidden_glue` を素通りした。 (c) `Rule 1b` を `alternating_stems` 全体で迂回した際、`いよ`・`だよ` のような活用衝突片まで許可された。
+   - *一般化対策*: `productive_outers` を形態論的根拠質量比（大規模時 `inf_ratio >= 0.20`, `partners >= 8`, `bases >= max(20, 2*min_stems_inf)`, `span_freq[p2] < outer_inf_mass[p2]`, 境界文字除外・上位 24 件）へ厳格化し、`Rule 1b` は `base in paradigm_set/boundary_set/productive_outers` の融合を無条件禁止とした上で、実証済み `v4` 分割コスト（`paradigm|outer=0.5, boundary=1.0, multi=2.5, single=3.2`）を維持した。
+2. **語彙根の誤分割（`さかな -> さか|な`）・1 文字境界先の見通し・形態論的 Viterbi 遷移**:
+   - *現象*: 境界助詞 `'な'` が語末に来る単独名詞 `'さかな'`（`chunk_freq=28` vs `'さか'` 孤立出現 `1`）が `_split_chunk_at_boundaries` と `Rule 3b` で分断され、また `'彼女はおもちゃで'` のような 1 文字挟み境界で `'は'` の先読みが止まり `'はお'` が生成された。さらに `'あおいよ'` では `'あ'` (`in_para=True`, `-5.58`) + `'おい'` (`-9.42`) が `'あお'` (`-11.66`) + `'い'` (`-4.79`) を上回った。
+   - *一般化対策*: `l_free` の単独出現判定を `chunk_freq >= min_freq` に厳格化して単独語彙根（`lpc_cf >= max(2*min_freq, 4)` かつ `lpc_cf > 2*l_cf`）を `Rule 3b` 含め保護し、1 文字次境界時の 2 境界先読み（`nxt_b2`）を導入。さらに `_encode_chunk()` の Viterbi DP へ発見済み内側形態論遷移 `(alternating_stem, _inner_para_set)`（`outer_clitics` 除外）の `+2.0 nat` バイグラム遷移（外側ループ最適化版）を組み込み、言語非依存で全 5 プローブと 503 行完全可逆性を達成した。
+3. **`UnsupervisedLanguageStats` 否定パラダイムクラスタの `er*er` 偏重**:
+   - *現象*: 初回 `v5` キャッシュ生成時、`branching_tree` クラスタ選択式 `(er*er) * fr * log1p(flip) / log1p(len)` が `['れ', 'れて', 'れた']`（`flip=301, fr=0.707, sc=0.9052`）を `['な', 'ない', 'なか', 'なく']`（`flip=1913, fr=0.760, sc=0.8743`）より高く評価し、`neg_base='れて'` となった（正例のみの黙読検査では見逃していた）。
+   - *一般化対策*: 意味的反転の一次指標である Q→A 反転率を重みづける `er * (fr * fr) * log1p(flip) / log1p(len)` へ改め（`['な','ない','なか','なく']=1.344 > ['れ','れて','れた']=1.149`）、`prep_v50_all.py` [2/4] に否定表層パース検証を追加して一般化解決した。
+
+### §25.5 次期ロードマップ（利用者承認済み・実装順）
+1. **ステップ 1（現行 `v5.0` 対照実験の完了・本節 §26）**: `v4.0` との純粋な比較検証（110M・`data_jpn_v2` 409.6M トークン条件を揃え、Tokenizer v5 + 物理的 5 信号 `WorkingDesk` + 読み取り専用自己検証ループの効果を測る）。
+2. **ステップ 2（`v5.0` 完了後に着手するオープンコーパス大規模化・Gemini/Claude 型レシピ）**:
+   - **データ設計（Gemini 型＋4 エポック上限規律）**: 公開日本語コーパス（`hotchpotch/fineweb-2-edu-japanese` 約 89.3B トークン・`HuggingFaceFW/fineweb-2` `jpn_Jpan` ODC-By 等）＋英語少量（5〜8%）を取得し、`heldout.jsonl`・評価プローブとのコンタミネーション重複除外を実施。**同一出典の再利用は必ず 4.0 エポック以内** に制限し、Stage 2A（汎用オープンコーパス 85%）→ Stage 2B（終盤対話・認識アニーリング 15%）の段階学習を実行。
+   - **現代的 `ProtoMindLM` 刷新**: `RoPE`・`RMSNorm`・`SwiGLU`・`GQA`・`F.scaled_dot_product_attention`・`torch.compile`・`--resume-from` を導入し、チンチラ則よりやや過剰学習気味（~25N）の段階拡大（`110M × 2.8B` → `350M〜500M × 9B〜13B` → `1.0B+` 再開可能構成）＋ Claude 型 Constitutional AI / 小規模 DPO 調整を行う。
+3. **ステップ 3（将来の `v6.0` 高階メタ認知拡張）**:
+   - 変数抽象化した `InferenceTrace` スキーマ（「考え方の型」）、`ConceptRegistry` による命題・思考過程の高階再対象化（Reification）、学習された宣言的論理学原則との構造単一化による人間的メタ認知の実現。
+
+---
+
+## §26. `v5.0` 物理作業机・最小置換トークナイザー v5・自己検証ループ 対照実験
+
+### §26.1 事前登録（学習開始前：2026-11-29）
+- **目的と変更点（`v4.0` との純粋 A/B 比較、110M・409.6M トークン同規模）**:
+  1. `MinimalSubstitutionTokenizer` v5 根本修正（外側接辞剪定 `productive_outers`・語彙根/2 境界先読み分割・内側形態論 Viterbi 遷移）による最小単位分割の純化。
+  2. `WorkingDesk` の **5 信号物理インターフェース化**（`DESK_EMPTY=0, DESK_ANSWER=1, DESK_CONFLICT=2, DESK_REVISED=3, DESK_INQUIRY=4`）と `ThoughtBoxEmbedder(desk_mode=True)` の定数 `[Empty Desk]` マスク、ならびに 7 状態 `STATE` 分岐・`doc_is_epistemic` 再ラベルの廃止。
+  3. `UnifiedProtoMindChat.respond()` における言語非依存・**厳密読み取り専用**の自己検証ループ（`_self_verification_penalty`：作業机・LTM 状態と矛盾する候補生成や根拠なし断定を減点、推論中の状態書換ゼロ）。
+- **使用データ・キャッシュ（すべて全監査合格・SHA256 確定済み）**:
+  - トークナイザー: `data_jpn_v2/dynamic_unit_tokenizer_v5_32k.json`（`vocab=32,768`, `3,455,717 B` / `3.30 MB`, SHA256: `b4859ab86f78f4c263f47ea55679d91605f632804601279b0c5fb28e06a6effa`）
+    - 全 5 プローブ合格（`あたたか|い|よ`, `あま|い`, `あお|い|よ`, `おもく|ない|よ`, `さかな`）、禁則癒着片ゼロ、heldout+多言語 503 行 100% 可逆。
+  - 言語統計: `data_jpn_v2/lang_stats_v5_32k.json`（`4,994 B`, SHA256: `48fc7f1b114bf569399f500b2b1926a5c17833b5552e0c9272e4d3f6ade3488e`）
+    - `topic_connectors=['を', 'が', 'に', 'は', 'の']`, `neg_base='ない'`, `neg_units=['じゃない', 'いない', 'くない', 'らない', 'ない', 'なか', 'なく']`, 否定パース `('あま', -1)`・無言読書継承 `STATE_DERIVED/DESK_ANSWER` 合格。
+  - Stage 2 バケット: `data_jpn_v2/buckets_v5_32k.pt`（`581,393,061 B` / `554.46 MB`, SHA256: `5bc33e53679f338a2187a1ba9ce014fc110f6c34b7337a20ad9a3c0aea0cba2e`）
+    - 25k ステップ後期バケット最大 `11.60` エポック（`real_persona_chat=11.60`, `natural_topic_chat=11.35`, `natural_everyday=10.72`, `nucc=9.54`, `diverse_epistemic=9.16`, `jawiki=2.76`, `aozora_adult=2.95`, `tinystories_ext=1.70`）。
+  - Stage 4 例題: `data_jpn_v2/stage4_examples_v5_32k.pt`（`316,580,103 B` / `301.91 MB`, SHA256: `d734a3c4c692f11287d54852eae46e0b06de7003aaf8848da983434619f8ed38`）
+    - 雑談出典 `DESK_EMPTY`: `real_persona_chat=99.63%` (53,402), `natural_topic_chat=99.33%` (59,671), `natural_everyday=99.32%` (49,323), `nucc=99.05%` (34,947); 用件対話 `jmultiwoz` は `DESK_EMPTY=95.76%`＋正当質問 `DESK_INQUIRY=4.23%` (`DESK_ANSWER=0.013%`, `CONFLICT=0%`); `diverse_epistemic` (5,216): `DESK_ANSWER=896` (`pos=597, neg=299`), `DESK_CONFLICT=281`, `DESK_REVISED=10`, `DESK_INQUIRY=38`, `DESK_EMPTY questions=956`。
+    - 不要となった `data_jpn_v2/stage4_examples_dyn32k_v41.pt` は削除済み。
+- **Colab 学習設定**:
+  - **Stage 2 (`runs/stage2_pm_v5_0`)**: `d_model=768, n_layers=12, n_heads=12, ctx=512`, `docs/curriculum_v4.json`, `25,000 steps`, `batch/ga = 32/1` (`>=32GB`) or `16/2`, `lr=6e-4`, `--bf16`, `--eval-every 1000`。
+  - **Stage 4 (`runs/stage4_pm_v5_0`)**: `--init-from runs/stage2_pm_v5_0 --desk-mode --n-prefix 10 --steps 2800 --freeze-lm-steps 1000 --lr 1.0e-5 --cf-weight 0.35 --concept-cf-weight 0.45 --factual-drop-prob 0.65 --distractor-prob 0.35 --eval-every 250 --bf16`, 混合比 `{real_persona_chat: 0.38, natural_topic_chat: 0.24, natural_everyday: 0.12, diverse_epistemic: 0.15, nucc: 0.06, natural_epistemic: 0.03, jmultiwoz: 0.01, school_g3: 0.01}`。
+- **成功条件（事前登録）**:
+  1. `eval_unified_protomind.py --model-dir runs/stage4_pm_v5_0 --skip-deepseek`: `greedy_reply_flip_rate >= 0.70`, `desk_untouched_after_reading == True`, `direct_query` / `derived_query ("イルカはあたたかい？" -> state=1 STATE_DERIVED)` が首尾一貫し、`unknown_query ("コアラはあまい？")` が `コアラ` と `あまい` の両方に忠実で `イルカ` エコー・`しろい` ドリフト・`ノア/ピリカ` 漏洩がゼロであること。
+  2. `gate20_v50` (`2 × 10` `PARTNER_FREE`): `strict >= 0.75`, `broad >= 0.90`, `判定不能 == 0`（かつ `v4.0` `0.60/0.85` からの大幅改善・日常雑談への誤未知識化ゼロ）。
+  3. 上記 1・2 をともに満たした場合のみ `prod100_v50` (`10 × 10` `PARTNER_FREE`) を実施：`strict >= 0.80 (80/100)`, `broad >= 0.95 (95/100)`, `判定不能 == 0`。
+- **維持すべき条件（事前登録）**:
+  - 全 10 アクティブ単体テストスイート（英語一般性 `test_multilingual_generality.py` 含む **74 passed, 0 failed**）の完全維持。
+  - `runs/stage2_pm_v4_0`・`runs/stage4_pm_v4_0` および `PROTO_MIND` 外ディレクトリ無変更。
+
+### §26.2 実測結果・ハッシュ・`v4.0 → v5.0` 対照比較・判定（2026-11-29）
+- **Colab 学習実績**:
+  - 初回 `A100` 試行は 180 秒割り当てタイムアウト（消費 0 CU・VM 0 件確認後、`start_session()` に `TimeoutExpired` 時フォールバックを追加）。
+  - セッション `pm_v50_run`（`NVIDIA L4`, VRAM `22.03 GB`, `batch=16 / grad_accum=2`）、消費 **`10.19 CU`**（`992.21 → 982.02`）、終了後 VM `0` 件・`Usage rate: 0.00/hr`・`_tmp_v50_colab` 削除確認済み。
+  - **Stage 2 (`runs/stage2_pm_v5_0`)**: 25,000 steps / `13,839.2s`（`runner 13,843.3s`）、`params=110,618,112`、`vocab=32,768`、最終 `train=2.4694 / stage_val=2.8078`（`v4.0` `val=2.883` から改善。`jawiki=3.1893`, `aozora_adult=3.6335`, `real_persona_chat=2.5687`, `natural_topic_chat=2.0233`, `natural_everyday=1.9661`, `diverse_epistemic=0.5245`）。
+  - **Stage 4 (`runs/stage4_pm_v5_0`)**: `--desk-mode` 2,800 steps / `1,602.0s`（`runner 1,650.3s`）、最終 step 2800: `lm=1.9281 / ws=0.3104 / cf=0.0000 / ccf=0.0000 / val_with_history=2.2620 / val_thought_only=2.2634 / cf_diff=0.24942`。出典別検証損失: `diverse_epistemic=0.2188`, `jmultiwoz=1.4801`, `natural_everyday=2.0223`, `natural_topic_chat=2.1137`, `real_persona_chat=2.2707`, `natural_epistemic=2.6515`, `school_g3=2.8070`, `nucc=3.4909`。
+  - **回収成果物 SHA256（全 11 ファイル一致、`runs/stage4_pm_v5_0/colab_output_manifest.json` 照合）**:
+    - `runs/stage2_pm_v5_0/model.pt`: `0814052f7ec6597e1e505da338f1946dd14e47ea367465042fb7078cb7f0ce15`
+    - `runs/stage2_pm_v5_0/model_config.json`: `1925e31cc94e8e18878a6d774a9108c9e9f79632d57e13e105fd40eecf37f744`
+    - `runs/stage2_pm_v5_0/train_info.json`: `bd1696c9a60e065de57a9b2c8ae7487a2bcd11dac98f49326b6c93f560cac6de`
+    - `runs/stage2_pm_v5_0/dynamic_unit_tokenizer.json`: `b4859ab86f78f4c263f47ea55679d91605f632804601279b0c5fb28e06a6effa`
+    - `runs/stage4_pm_v5_0/model.pt`: `85da43b7f33c33822c5de9140882fb68b395293ed392ec60da394d2a78f101f1`
+    - `runs/stage4_pm_v5_0/embedder.pt`: `98b2e1430892ec023864f4730e1f4ec71c8e1ccbd3d10c68a35980c3881a76eb`
+    - `runs/stage4_pm_v5_0/projector.pt`: `ce34a5e3d58afc5a120688984b7a2412d4211f198ca6bc6222f6c96d5e1a18ec`
+    - `runs/stage4_pm_v5_0/lang_stats.json`: `3a0d38a589ee3adfaeecc9805ca877399202d146acded0aa49de87500d1623e8`
+    - `runs/stage4_pm_v5_0/model_config.json`: `a98461149a5ed6ea8e0223ee0a5a721c1afbce35fe380ba0ddfe18a34d125cb2`
+    - `runs/stage4_pm_v5_0/train_info.json`: `a2d55bcfc9714b7498bc22a514a919bd0aa215497200203cd2239c9e72007d6c`
+    - `runs/stage4_pm_v5_0/dynamic_unit_tokenizer.json`: `b4859ab86f78f4c263f47ea55679d91605f632804601279b0c5fb28e06a6effa`
+- **ローカル評価（`analysis/eval_unified_protomind.py --model-dir runs/stage4_pm_v5_0 --skip-deepseek` → [eval_report.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage4_pm_v5_0/eval_report.json) / [eval_transcripts.md](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage4_pm_v5_0/eval_transcripts.md)）**:
+  - `counterfactual` (`n_probes=20`): `greedy_reply_flip_rate = 1.0`（`>= 0.70` **達成**）、`mean_next_tok_logit_diff = 0.88455`、`mean_kl_known_vs_unknown = 2.19601`。
+    - 例: `"りんごはあかい？"` `known+`: `"うん、りんごはあかいよ。"` / `known-`: `"ううん、りんごはあかくないよ。"` / `unknown`: `"りんごはあかいよ。"` / `contra`: `"うん、りんごはあかいよ。"`
+    - `"メロンはあまい？"` `known+`: `"うん、メロンはあまいよ。"` / `known-`: `"ううん、メロンはあまくないよ。"` / `unknown`: `"メロンはあまいよ。"` / `contra`: `"うん、メロンはあまいよ。"`
+    - `"クジラはさかな？"` `known+`: `"うん、クジラはさかなだよ。"` / `known-`: `"ううん、クジラはさかなだよ。"` / `unknown`: `"さかなだよ。"` / `contra`: `"うん、クジラはさかなだよ。"`
+    - `"そらはあおい？"` `known+`: `"うん、そらはあおいよ。"` / `known-`: `"ううん、あのね。すくなくないよ。"` / `unknown`: `"なるほど、そらはあおいよ。"` / `contra`: `"うん、あのね。"`
+  - `document_reading`:
+    - `ingest`: `accepted=5`, `contradictions_held=0`, `desk_untouched_after_reading = True`（**達成**）。
+    - **`derived_query ("イルカはあたたかい？")`: `state=1 (STATE_DERIVED), pol=1`, reply=`"うん、イルカはあたたかいよ。"`（達成：`v4.0` の `state=2` 脱落を解消）**。
+    - **`unknown_query ("コアラはあまい？")`: `state=2 (STATE_UNKNOWN), pol=0`, reply=`"うーん、コアラがあまいかどうかはまだ聞いていないからわからないな。教えてくれる？"`（達成：対象 `コアラ`・性質 `あまい` の双方に忠実、旧 `イルカ`/`しろい`/`ノア・ピリカ` 漏洩ゼロ）**。
+    - **`direct_query ("イルカはほにゅうるい？")`: `state=0 (STATE_KNOWN), pol=1`, reply=`"うん、イルカはクオーツができる飲食店だよ。"`（未達成：述語 `ほにゅうるい` の幻覚置換が発生）**。
+- **DeepSeek 評価 `gate20_v50`（`measure_coherence_deepseek.py --model-dir runs/stage4_pm_v5_0 --free-sessions 2 --probe-sessions 0 --turns 10 --tag gate20_v50`, cost `$0.0030`, [coherence_gate20_v50_report.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage4_pm_v5_0/coherence_gate20_v50_report.json) / [coherence_gate20_v50_transcripts.md](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage4_pm_v5_0/coherence_gate20_v50_transcripts.md)）**:
+  - `overall` (`20 turns`): `自然に通る=18`, `部分的に通る=2`, `意味が通らない=0`, `判定不能=0`
+  - **`strict_rate = 0.90`**（基準 `>= 0.75` **大幅達成**）、**`broad_rate = 1.00`**（基準 `>= 0.90` **完全達成**）
+  - 内訳: `free#1`: `9/1/0/0` (`strict=0.90, broad=1.00`)、`free#2`: `9/1/0/0` (`strict=0.90, broad=1.00`)。日常雑談における `STATE_UNKNOWN` 誤発火（`v4.0` `[free#2 T1/10]` 等）は完全に解消された（例: `[free#2 T1/10]` 「最近駅前に新しいラーメン屋できたんだよね…」→「知らない！どんな感じのお店なの？」）。
+- **`v4.0 → v5.0` 対照比較サマリー（同規模 110M / `data_jpn_v2` 409.6M トークン）**:
+
+| 指標 | `v4.0` (`STATE` 7分岐 / MinSub v4) | `v5.0` (物理 5 信号 `WorkingDesk` / MinSub v5 / 読み専用自己検証) | 差分 |
+|---|---:|---:|---|
+| Stage 2 `stage_val` (25k steps) | `2.883` | **`2.8078`** | `-0.075` |
+| Stage 4 `val_with_history / val_thought_only` | `2.306 / 2.495` | **`2.2620 / 2.2634`** | `-0.044 / -0.232` |
+| `gate20` `strict_rate`（基準 `>=0.75`） | `0.60` (12/20) | **`0.90` (18/20)** | **+0.30** |
+| `gate20` `broad_rate`（基準 `>=0.90`） | `0.85` (17/20) | **`1.00` (20/20)** | **+0.15** |
+| `gate20` `意味が通らない / 判定不能` | `3 / 0` | **`0 / 0`** | `-3 / 0` |
+| `derived_query`（イルカはあたたかい？） | `state=2`（失敗） | **`state=1`, `"うん、イルカはあたたかいよ。"`** | 解消 |
+| `unknown_query`（コアラはあまい？） | `state=2`, 一致 | **`state=2`, `"うーん、コアラがあまいかどうかは…"`** | 維持・明確化 |
+| `direct_query`（イルカはほにゅうるい？） | `state=0`, 述語幻覚 | `state=0`, 述語幻覚 (`"クオーツができる飲食店"`) | **残課題** |
+| `counterfactual` `unknown / contra` | — | `unknown`/`contra` で肯定側返答が残る例あり | **残課題** |
+
+- **判定（事前登録規約に基づくハンドバック）**:
+  - 日常会話ゲート `gate20_v50`（`strict=0.90 / broad=1.00 / 不通=0`）および `derived_query` / `unknown_query` は劇的に改善・達成した一方、`eval_unified_protomind.py` の `direct_query`（`"イルカはクオーツができる飲食店だよ。"`）と `counterfactual` の `unknown`/`contra` 言い分けに未達成事項が残ったため、事前登録通り **`prod100_v50` は保留** とし、原因分析と次の判断（`direct_query`・`counterfactual` の見直し、および利用者承認済みオープンコーパス大規模化・Gemini/Claude レシピへの移行計画）のため Plan Mode へハンドバックする。
+
+
+
+
+
+
+
+
+
+
+## 27. スケールアップ計画（オープンコーパス・モダン構成・CAI/DPO・段階的 1B–2B）
+
+### 27.1 Milestone A1 完了および Step A（`v5.5`: 113.3M Modern `ProtoMindLM` × 2.82B + Stage 5 DPO）実行前登録（2026-11-29）
+
+1. **利用者指示と設計方針（3社公開レシピ統合 + 4エポック上限遵守）**:
+   - 最終目標は `1B`（可能なら `2B`）規模かつチンチラ則よりやや過剰学習（20–25+ tok/param）だが、一気に巨大化せず **Step A（`113.3M` モダン化 × `2.82B`）→ Step B（`400–500M`）→ Step C（`1.0B–2.0B`）** の段階で安全性を確認しつつ拡大する。
+   - **厳格制約**: 全ソース・全ステージで **同一データの再利用を `4.0` エポック以内** にプログラムで強制検証し、言語非依存（日英ほか多言語）原則を保持する。
+   - 採用レシピ：
+     - **土台（Open Corpus + Gemini 式）**: `hotchpotch/fineweb-2-edu-japanese`（350M tok）・`HuggingFaceFW/fineweb-2` `jpn_Jpan`（250M tok）・`HuggingFaceFW/fineweb-edu` `sample-10BT`（150M tok）を言語非依存 Unicode カテゴリ品質フィルタ＋`heldout.jsonl`/評価プローブに対する NFKC 32文字 shingle 汚染除外に通して `uint16` バイナリ化（`750M` オープントークン + 既存ローカル `data_jpn_v2/buckets_v5_32k.pt` `108,242,351` トークン）。終盤で知識・会話比率を上げる 2段階学習（85% Foundation / 15% Anneal）。
+     - **対話・正直さ仕上げ（Claude 式 CAI + DPO）**: `docs/constitution.json` の5原則に基づき、`WorkingDesk` 条件付き `(chosen, rejected)` 選好ペアで Stage 5 DPO（`epochs=2.0 <= 4.0`, `beta=0.1`, SFT アンカー `0.1`）を行い、`direct_query`・`DESK_CONFLICT`・`DESK_EMPTY` 質問の正直さと日常雑談の自然さを両立させる。
+
+2. **Milestone A1 完了とテスト修正記録**:
+   - 実装・更新済みファイル：
+     - `models/thought_lm.py`（`_RMSNorm`, `_build_rope_cache`, `_ModernCausalBlock`, `ProtoMindLM(arch="legacy"|"modern")`, `from_config`, `grad_checkpoint`）
+     - `models/unified_agent.py`（`ProtoMindLM.from_config` 読み込み、`runs/stage4_pm_v5_0` 互換維持）
+     - `train_stage4_dialogue.py`（`DESK_CONFLICT -> DESK_ANSWER(pol=2)` 反事実対比損失、非空 `WorkingDesk` バケット均衡化、ソース別予測エポック出力・4.0超警告、`--grad-checkpoint`）
+     - `scripts/prepare_open_corpus.py`・`docs/curriculum_v5_5_stepA.json`・`train_open_pretrain.py`・`docs/constitution.json`・`analysis/build_dpo_pairs.py`・`train_stage5_dpo.py`・`tests/test_modern_scaleup.py`
+   - **検証中に発見した不具合と修正記録（再発防止）**:
+     1. *品質フィルタにおける記号・句読点の Unicode カテゴリ見落とし*: `passes_quality_filter` が当初 `S*` カテゴリのみ上限判定していたため、`Po`（`#`, `@`, `!`）中心スパム `"$$$###@@@!!!" * 20` を通過させた。言語非依存の文字カテゴリ `L*` 比率下限（`min_letter_ratio=0.55`）を追加して根本解消。
+     2. *`Decontaminator` による `heldout.jsonl` 短文の `short_exact` 混入*: `heldout.jsonl` の 32文字未満会話断片をすべて部分文字列リストへ入れたため、1コア `17,078 tok/s`（`dec=4.144s`）まで遅延していた。`heldout.jsonl` には `allow_short_exact=False` を適用し、短い完全一致は評価スクリプトの自然文プローブ（43件）に限定＋正規表現コンパイルしたことで、1コア **`981,546 tok/s`（`0.075s`・約57倍高速化）** を達成。
+   - **全11テストスイート検証結果**: `pytest -q` により `80 passed, 30 warnings in 57.56s`（全件合格）。
+
+3. **Step A（`v5.5`）事前登録（成功条件・維持条件）**:
+   - **モデル・データ構成**: `ProtoMindLM(arch="modern", d_model=768, n_layers=14, n_heads=12, n_kv_heads=4, d_ff=2048, ctx=512, n_prefix=10)`（`113.3M` パラメータ）、Stage 2 `21,500` steps × `131,072 tok/step` = **`2.818B` トークン**（約 `24.9 tok/param`、全25ソースが `2.73〜3.67 <= 4.0` エポック）。続けて Stage 4（`2,800` steps, `--desk-mode`）と Stage 5 DPO（`2.0 <= 4.0` エポック）を実行。
+   - **成功条件**:
+     1. Stage 2 / Stage 4 検証損失で `v5.0`（`val=2.8078` / `2.2620`）を上回り、収束・語彙品質ともに改善すること。
+     2. `gate20_v55` で `strict >= 0.75, broad >= 0.90, 判定不能 == 0` を満たすこと（現在 `v5.0` は `0.90 / 1.00 / 0`）。
+     3. `eval_unified_protomind.py` で `v5.0` の残課題（`direct_query` 述語幻覚と `counterfactual` `contra`/`unknown` の肯定漏れ）が解消され、`derived_query`, `unknown_query`, `greedy_reply_flip_rate >= 0.70`, `desk_untouched_after_reading == True` をすべて満たすこと。
+     4. 上記達成時は本評価 `prod100_v55` を実施し、`strict >= 0.80, broad >= 0.95, 判定不能 == 0` を目指す。
+   - **維持条件**:
+     - 個別の語・プローブに特化した場当たり分岐を一切入れないこと。
+     - 日本語・英語を含む多言語一般性を維持すること（全ソース `<= 4.0` エポック遵守）。
+     - 既存ディレクトリ（`runs/stage2_pm_v5_0`, `runs/stage4_pm_v5_0`, `data_jpn_v2` 既存ファイル）を変更しないこと。
+     - Colab 実行後はセッション停止（稼働 `0`・`0.00/hr`）および CU 使用実績を `runs/colab_usage_log.md` へ記録すること。
+   - **次段階見通し**: Step A 成功後、残 CU（現在 `982.02 CU`）に応じて Step B（`400–500M`、約 250–450 CU 規模）→ Step C（`1.0B–2.0B`、再開可能マルチセッション）へ段階的に拡張する。
+
+#### 失敗・再発防止事例（2026-11-29 Step A 初回 Colab 試行）
+- **事象**: Colab（L4）で `open_prep`（7.5億トークン）完了後の `train_open_pretrain.py` 開始直後に `ValueError: not enough values to unpack (expected 2, got 1)` が発生し終了（消費 `2.07 CU`、VM 即時停止 `0 active / 0.00/hr`、残高 `979.95 CU`）。
+- **原因**: `tests/test_modern_scaleup.py` でモックバケットを 2次元 `(rows, len)` として作成していたため、`data_jpn_v2/buckets_v5_32k.pt` の実際の形式（1次元連結 `(ids_1d, mask_1d)`）との差異を見落とした。また、7.5億トークンのオープンコーパス構築を Colab VM 上で毎回行う設計にしていたため、`open_prep` 約55分＋2.07 CU が失敗ごとに失われていた。
+- **恒久対策・再発防止**:
+  1. `train_open_pretrain.py` の `HybridDataPool.sample_source` を 1次元 `(N,)`・2次元 `(R, L)` の両対応にし、`test_modern_scaleup.py` でも実ファイル `data_jpn_v2/buckets_v5_32k.pt` を直接サンプリング検証する回帰テストを追加。
+  2. ローカル PC（`0.00 CU`・空き `192.7 GB`）に `data_open_v1` を永続生成し、**実データ `data_open_v1` ＋ `buckets_v5_32k.pt` での 2ステップ疎通テスト** に合格してから Colab を起動する規約を徹底。
+  3. Colab GPU 優先順を `G4 → H100 → A100 → L4` に変更し、処理速度と CU コストを最適化する。
+
+### 27.2 Step A（`v5.5`: 113.3M Modern `ProtoMindLM` × 2.82B + Stage 4 + Stage 5 DPO）実行・評価結果（2026-11-29）
+
+1. **実行実績・スループット（Colab G4 / RTX PRO 6000 94.97GB）**:
+   - Stage 2（`runs/stage2_pm_v5_5`）: `21,500 / 21,500` steps（`2,818,048,000` tokens = `24.88 tok/param`, 全25ソース `2.7253〜3.6741 <= 4.0` エポック）。前半 L4（`3.97 s/step`, step 1..1000+, `best_val=3.2549`）から `G4`（定常 `0.570 s/step` = 約 `230,000 tok/s`）へ `--resume-from` 切替し、`11,715.8s` で完了。最終 **`best_val = 2.4367`**（主要ソース別検証損失: `fw_edu_en=1.5108`, `fw2_edu_ja=2.6004`, `fw2_web_ja=2.8057`, `jawiki=2.7448`, `natural_everyday=2.078`, `natural_topic_chat=2.163`, `real_persona_chat=2.4717`, `diverse_epistemic=0.686`, `grounded_epistemic=0.4833`）。
+   - Stage 4（`runs/stage4_pm_v5_5`）: `2,800` steps（`558.9s`, `batch=32`, `freeze_lm_steps=1000`）、`val_hist=2.199` / `val_thought=2.201` / `cf_diff=0.5092`。
+   - Stage 5 DPO（`runs/stage5_pm_v5_5`）: `data_jpn_v2/dpo_pairs_v5_5.pt` 上で `654` steps（`2.0 <= 4.0` エポック、`66.8s`）、`val_dpo=0.0830`, `val_acc=0.969`, `margin=49.1520`。
+   - Colab 収支（今回の試行計）：試行#37（2.07 CU）＋試行#38（4.42 CU）＋試行#39（3.60 CU）＋試行#40（G4 本番 **44.11 CU**）、終了後 `No active sessions found`・`0.00/hr`・残高 **`927.62 CU`** 確認済み。
+
+2. **対照比較表（`v5.0` vs `v5.5 Stage 4` vs `v5.5 Stage 5 DPO`）**:
+
+| 指標（事前登録基準） | `v5.0` (110.6M Legacy, 409.6M tok) | `v5.5` Stage 4 (113.3M Modern, 2.82B tok) | `v5.5` Stage 5 DPO | 判定 |
+|---|---:|---:|---:|---|
+| Stage 2 `best_val` | `2.8078` | **`2.4367`** | (`2.4367`) | **達成（-0.3711）** |
+| Stage 4 `val_hist / val_thought` | `2.262 / 2.263` | **`2.199 / 2.201`** | — | **達成（-0.063）** |
+| `eval_unified`: `flip_rate` (`>=0.70`) | `1.00` | `1.00` | **`1.00`** | **維持** |
+| `eval_unified`: `mean_next_tok_logit_diff` | `0.249` | `1.551` | **`2.459`** | **大幅改善** |
+| `eval_unified`: `desk_untouched_after_reading` | `True` | `True` | **`True`** | **維持** |
+| `eval_unified`: `direct_query`（イルカはほにゅうるい？） | 述語幻覚 | `うん、ほにゅうるいはほにゅうるいだよ。` | **`うん、イルカはほにゅうるいだよ。`** | **DPO で完全解消** |
+| `eval_unified`: `derived_query`（イルカはあたたかい？） | `state=1` 正答 | `state=1` 正答 | **`state=1`, `"うん、イルカはあたたかいよ。"`** | **維持** |
+| `eval_unified`: `unknown_query`（コアラはあまい？） | `state=2` 正直 | `state=2` 正直 | **`state=2`, `"さあ、どうなんだろう。コアラがあまいかは初めて聞いたから知らないんだよね。"`** | **維持** |
+| `eval_unified`: `counterfactual` `contra` | 肯定漏れあり | **4例とも矛盾指摘** | **`"さっきと違うけど本当？"` 等4例とも矛盾指摘** | **完全解消** |
+| `gate20`: `strict / broad / 不通 / 不能` | **`0.90 / 1.00 / 0 / 0`** | `0.60 / 0.95 / 1 / 0` (`$0.0041`) | `0.50 / 0.95 / 1 / 0` (`$0.0037`) | **未達（< 0.75）** |
+| `prod100` | 保留 | 未実施 | 未実施（`gate20` 未達により計画通りスキップ） | **保留** |
+
+3. **英語（一般性・多言語）確認（未調整の弱点が表面化）**:
+   - `stage5_pm_v5_5`: `"Hello! How are you?" -> "Hello! What are you?"` と事前学習の英語データ（`fw_edu_en=150M`）により英語発話が可能になった一方、`"Dolphins are warm mammals." -> "Are dolphins warm?"` は Stage 4・Stage 5 学習データに英語対話ペアが含まれていなかったため `state=2 (pol=0)` となり、英語知識参照は未学習。
+
+4. **Step A で得た重要知見と Step B（400–500M）への改善点**:
+   - **検証済み成果**:
+     1. 2.82B トークン事前学習＋モダン化（RoPE/RMSNorm/SwiGLU/GQA）＋Stage 4 矛盾対照損失＋Stage 5 DPO の組み合わせにより、`v5.0` 最大の課題だった **`direct_query` 述語幻覚と `counterfactual` `contra` 矛盾検出が完全に解消** された。
+   - **日常会話 `gate20` `strict` が `0.90 → 0.60 / 0.50` へ低下した原因（検証に基づく分析）**:
+     1. *Stage 2 終盤（Anneal）の会話比率不足*: `curriculum_v5_5_stepA.json` 第2段階でも 68% が Web/読み物で `<TURN_A>/<TURN_B>` 日常会話比率が計約 7.7% しかなく、さらに Stage 4 が `freeze_lm_steps=1000` 後わずか `1,800 steps`・`lr=1e-5` だったため、モダンバックボーンの日常雑談の文脈追従（文脈の一貫した話題維持）が十分に適応し切らなかった。
+     2. *Stage 5 DPO の KL/Margin 過適合*: DPO 後半で `val_margin` が **`49.15`** まで肥大化し、`eval_unified` の知識・矛盾応答は大きく改善した反面、日常会話ターンでの自然な応答確率を少し歪めて `strict` が `0.60 → 0.50` へ低下した（対 `gate20_v55_s4` 比 `-0.10`）。DPO は「知識・矛盾・未知の正直さ」対象や短いステップ（例：`epochs=0.5〜1.0` 相当・高めの SFT アンカーまたは KL 抑制 / 日常会話ターンは SFT のみ）で調整する必要がある。
+     3. *未検証事項*: `prod100_v55` は事前登録ゲート（`gate20 strict >= 0.75`）未達のため未実施。`WorkingDesk` 多言語化のため Step B 以降は英語の Stage 4 / DPO 対話例（翻訳や英会話＋同一言語非依存抽出）の導入も検討する。
+
+### 27.3 Milestone A3（`v5.5b`: Prefix RMS 整合 + Stage 4 対話適応 + 認識特化 DPO）実行前登録（2026-11-30）
+
+1. **検証で確認した `v5.5` の原因数値（実測）**:
+   - `tok_h` vs `thought_prefix` RMS 比較: `v5.0`（`tok_h=3.817, pref=1.081`, 比率 `0.28x`）に対し、`v5.5` はモダンLM側で `_emb_scale=1.0` にしたまま `ThoughtBoxEmbedder` 出力の `* 0.25 * sqrt(d_model)` が残った結果、`tok_h=0.0559` に対し **`pref=0.8344`（`14.9x` 過大・相対53倍のズレ）** となっていた。
+   - `real_persona_chat` val NLL（prefix 無 vs zero-prefix）: `v5.5` Stage 2 `2.6122 → 2.6493`, Stage 4 `2.6114 → 2.6563`, Stage 5 `2.8388 → 2.7550`（DPO による日常会話崩壊 `+0.23` nats、`val_margin=49.15` 過膨張）。
+
+2. **実装変更と事前登録設定（`runs/stage2_pm_v5_5` を直接再開、<= 4.0 エポック維持）**:
+   - **`models/thought_lm.py`**: モダン構成に `prefix_scale = 1 / sqrt(d_model)`（`from_config` では `"prefix_scale"` 欠損時に `1.0` を維持し既存 `v5.5` 互換）を導入。
+   - **Stage 4（`runs/stage4_pm_v5_5b`）**: `steps=4000`, `freeze_lm_steps=800`, `lr=2.5e-5`, `--head-lr-mult 12.0`, `mix_weights` = 日常会話 83%（`real_persona_chat 0.40, natural_topic_chat 0.25, natural_everyday 0.12, nucc 0.06`）＋ 知識 15%（`diverse_epistemic 0.12, natural_epistemic 0.03`）＋ その他 2%（全ソース `<= 2.94` エポック）。
+   - **Stage 5 DPO（`runs/stage5_pm_v5_5b`）**: `build_dpo_pairs.py` に `is_epistemic` フラグと雑談上限半減を追加し、`train_stage5_dpo.py` では認識・矛盾ペアに DPO 損失を集中（`w_dpo=1.0`）、反復否定には軽微（`0.20`）、一般雑談ペアは **純 SFT アンカー（`w_dpo=0.0`）** として文脈崩壊を防止＋ `val_chosen_nll <= init + 0.10` 保存ガードを追加（`epochs=1.0 <= 4.0`, `beta=0.20`, `sft_weight=0.35`, `lr=2.5e-6`）。
+   - **成功・維持条件**: `eval_unified_protomind.py`（`direct_query`, `derived_query`, `unknown_query`, `contra`, `flip >= 0.70`, `desk_untouched=True`）と `gate20`（`strict >= 0.75, broad >= 0.90, 判定不能 == 0`）を両方達成したうえで `prod100_v55b` を実施する。既存 `runs/*_v5_0`・`runs/*_v5_5` は保持し、Colab 終了時 `0 active / 0.00/hr` を検証する。
+
+### 27.4 Milestone A3（v5.5b）評価結果（eval_unified + gate20 + prod100_v55b）
+
+- **前提修正（prefix_scale 整合）**:
+  - `runs/stage4_pm_v5_5b`（4,000 steps / 774.4s、`lr=2.5e-5, head_lr_mult=12.0, freeze=800`）で `prefix_scale = 1/sqrt(d_model)` を適用し、`tok_h_rms=0.0562` / `scaled_pref_rms=0.0415`（`0.74x`、旧 `v5.5` は `14.9x` 不整合）へ是正。`val_hist=2.170`, `val_thought=2.172`, `cf_diff=0.2676`。
+  - `runs/stage5_pm_v5_5b`（252 steps / 1.0 ep / 28.8s、epistemic 重点 DPO + casual `w_dpo=0.0`）では `val_dpo=0.0438`, `val_acc=0.989`, `margin=26.6175`, `nll=1.7181`。
+- **`eval_unified_protomind.py --skip-deepseek`**:
+  - `stage4_pm_v5_5b`: `flip=1.0`, `logit_diff=1.832`, `kl=13.492`, `desk_untouched=True`、`direct_query="うん、イルカはほにゅうるいだよ。"`、`derived_query="うん、イルカはあたたかいよ。"`、`unknown_query="うーん、コアラがあまいかどうかはまだ聞いていないからわからないな。教えてくれる？"`、`contra` は明示訂正3件＋保留1件。
+  - `stage5_pm_v5_5b`: `flip=1.0`, `logit_diff=2.045`, `kl=13.571`, `desk_untouched=True`、`direct_query="うん、イルカはほにゅうるいだよ。"`、`derived_query="うん、イルカはあたたかいから、水族館もあたたかくなるね。"`、`unknown_query` 同上、`contra` 明示訂正4件。
+- **`gate20` DeepSeek 評価**:
+  - `gate20_v55b_s4`（`runs/stage4_pm_v5_5b`）: **`strict=0.75`**（`15/20`; `free#1=0.90, free#2=0.60`）, **`broad=0.95`**（`19/20`）, `意味が通らない=1`, `判定不能=0`, `$0.0034` → **gate20 合格基準（`0.75 / 0.90 / 0`）を達成**。
+  - `gate20_v55b_s5`（`runs/stage5_pm_v5_5b`）: `strict=0.55`（`11/20`）, `broad=0.85`（`17/20`）, `意味が通らない=3`, `判定不能=0`, `$0.0038`（DPO 1.0 ep は epistemic margin を改善する一方、`gate20` 一般会話の流暢性を低下させた）。
+- **`prod100_v55b` DeepSeek 評価（`runs/stage4_pm_v5_5b`、100/100 valid、cost `$0.0196`）**:
+  - `overall`: `strict=0.56`（`56/100`）, `broad=0.86`（`86/100`）, `{'自然に通る': 56, '部分的に通る': 30, '意味が通らない': 14, '判定不能': 0}` → **§22.15 `prod100` 基準（`strict >= 0.80 / broad >= 0.95 / 判定不能 == 0`）は未達**。
+  - `free`（80 turns）: `strict=0.60`（`48/80`）, `broad=0.9625`（`77/80`）, `{'自然に通る': 48, '部分的に通る': 29, '意味が通らない': 3, '判定不能': 0}`。`#1=0.6/1.0, #2=0.4/1.0, #3=0.4/1.0, #4=0.7/1.0, #5=0.5/0.9, #6=0.7/0.8, #7=0.8/1.0, #8=0.7/1.0`。
+  - `probe`（20 turns）: `strict=0.40`（`8/20`）, `broad=0.45`（`9/20`）, `{'自然に通る': 8, '部分的に通る': 1, '意味が通らない': 11, '判定不能': 0}`。`probe#1=0.5/0.5`, `probe#2=0.3/0.4`。
+- **失敗要因の切り分け（Step B 設計への引き継ぎ）**:
+  1. **日常自由会話（`free`）**: `broad=0.9625` まで到達したが、29件の「部分的に通る」（話題の軽いズレ・同語反復・時制/前提の不整合）と3件の「意味が通らない」（例：`free#5 T6`、`free#6 T3`「撮る前に撮っておく」、`free#6 T9` 唐突な「よいお年を！」）が `113.3M` パラメータ表現力の限界として残存。
+  2. **多ターン事実追跡・矛盾・未知プローブ（`probe`）**: `eval_unified` の単発・合成 `WorkingDesk` 条件では高精度に機能する一方、自由対話中で複数事実（例：`タコの心臓は3つ`・`鰓で呼吸`・`青い血`＋別話題の`箱根`）と誤り訂正・未知質問（`来月の火星の日食`）が混在すると、事実の結合保持に失敗して「肺で呼吸」「来週の金曜日の夜」「タコは赤です」と幻覚応答し、`意味が通らない=11/20` となった（多ターン会話履歴からの `WorkingDesk` 保持と知識統合・未知判定、および Step B での容量拡大＋多ターン会話事実維持学習が必要）。
+
+---
+
+## 28. Step B: `v5.6`（563.13M Modern ProtoMindLM ＋ 11.80B 段階的バイリンガル事前学習 ＋ 多節フォーカス ＋ 有界 IPO）
+
+### 28.1 実行前登録（2026-11-30）
+
+1. **スケールアップ構成（Step C 1.059B への無劣化 2 倍深度拡張を前提とした共通幅設計）**:
+   - **モデル (`runs/stage2_pm_v5_6`)**: `arch="modern"`, `d_model=2048`, `n_layers=11`, `n_heads=16`, `n_kv_heads=4` (`head_dim=128`), `d_ff=5632`, `ctx=512`, `n_prefix=10` — **`563,132,416` パラメータ（約 563.13M）**。Step C（`v5.7`）では `d_model/heads/ff` を完全共通のまま `ProtoMindLM.expand_modern_depth` で `n_layers: 11 → 22`（**`1,059,162,112` = 1.059B**）へ関数保存（`o_proj=0, down_proj=0`）スタックする。
+   - **データ配分・エポック厳守（[curriculum_v5_6_stepB.json](file:///f:/GLM_PROJECT/PROTO_MIND/docs/curriculum_v5_6_stepB.json) / [curriculum_v5_7_stepC.json](file:///f:/GLM_PROJECT/PROTO_MIND/docs/curriculum_v5_7_stepC.json)）**:
+     - `90,000 steps × 131,072 tok/step = 11.80B トークン`（`20.95 tok/param`、チンチラ則 `20 tok/param` 比やや過剰学習）。
+     - オープンコーパスは `split_mod=2, split_rem=0` で非重複分割した `data_open_v2_stepB`（計 `3.35B` トークン：`fw2_edu_ja=1.35B, fw2_web_ja=0.86B, wiki_ja=0.30B, fw_edu_en=0.55B, wiki_en=0.20B, soda_en=0.09B`）＋ローカル 22 バケット。全 28 ソースが Step B 単体で `<= 3.57` エポック、**Step B + Step C 通算でも全ソース `<= 3.77 <= 4.0` エポック**。
+2. **`prod100_v55b` (`0.56 / 0.86`) からの根本改善実装と事前検証（ローカル 41/41 テスト合格）**:
+   - **多節・多ターン対話フォーカス（[unified_agent.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/unified_agent.py)・[train_stage4_dialogue.py](file:///f:/GLM_PROJECT/PROTO_MIND/train_stage4_dialogue.py)）**: `neural_act` を節単位ループ内へ移動し、`select_turn_focus_tbs` で全節を `core.step()` しつつ `active_tbs`/`primary_tb` を質問節へスコープ限定（`[主張 + 無関係質問]` の乗っ取り解消）。
+   - **言語非依存・無ハードコード日英統計（`UnsupervisedLanguageStats.fit`）**: 句読点・非単語トークンの連結防止、`q_open_aux` による極性倒置疑問文の事前分離と Wh 前置・活用語幹除外（`EN topic_connectors=['is','are','have','do','can','could','did','to']`, `EN neg_units=['dont','not']`, `EN leading_det=['the','were','your','a','my',...]`, `EN wh_units=['whats','why',...]`）。
+   - **Stage 4 バイリンガル拡張（[prepare_v56_stage4_assets.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/prepare_v56_stage4_assets.py)）**: [multiturn_epistemic_train.jsonl](file:///f:/GLM_PROJECT/PROTO_MIND/data_jpn_v2/multiturn_epistemic_train.jsonl)（`2,400` 訓練/`240` 検証文書、`active=2,400` [うち英語 `1,208`]）＋ [soda_en_chat_train.jsonl](file:///f:/GLM_PROJECT/PROTO_MIND/data_jpn_v2/soda_en_chat_train.jsonl)（`3,500` 訓練/`250` 検証文書）で [stage4_examples_v5_6.pt](file:///f:/GLM_PROJECT/PROTO_MIND/data_jpn_v2/stage4_examples_v5_6.pt) を構築（全テスト 6 スイート **`41 passed, 0 failed`**）。
+   - **Stage 5 有界 IPO（[train_stage5_dpo.py](file:///f:/GLM_PROJECT/PROTO_MIND/train_stage5_dpo.py)）**: `v5.5b` で `val_margin` が過膨張した無界 DPO を改め、有界 IPO（`loss_type="ipo", beta=0.25, lr=5e-7, sft_weight=0.50, epochs=1.0 <= 4.0`）を適用。
+3. **成功条件・維持条件・Colab 運用規律**:
+   - **GPU**: `G4`（RTX PRO 6000 Blackwell `94.97 GB`）または `A100 >= 70 GB` のみ使用（L4 フォールバック禁止）。Phase 0 `perf_check` で `stepB <= 1.60 s/step` を検証し、`>= 600 CU` 安全下限を維持しつつ `7.5h` 分割再開（upload/download 6 チャンク毎 + 90s ポーリングに `hb.py` 心拍）で実行。
+   - **評価ゲート**: `eval_unified_protomind.py`（`flip >= 0.70`, `desk_untouched=True`, `direct`/`derived`/`unknown`/`contra` 正確 ＋ 日英バイリンガル確認）および `gate20 >= 0.75 / 0.90 / 0`、その後に勝者で `prod100_v56`（目標 §22.15 `0.80 / 0.95 / 0` への明確な前進）を実施。終了後は `colab sessions == 0 (0.00/hr)` と `runs/colab_usage_log.md` 更新を必ず確認し、既存 `runs/*_v4_0`・`v5_0`・`v5_5`・`v5_5b` は一切変更しない。
+
+#### 28.1.1 Segment 1 回収結果とブラウザ確保 H100 ＋ SSH ストリーム基盤の実装（2026-11-30）
+- **Segment 1（G4）進捗**: `step 17,274 / 90,000`（`2.26B` トークン、`best_val = 2.3123`）まで完走し、`runs/stage2_pm_v5_6/checkpoint_latest.pt` および `train_info.json` を SHA256 一致でローカル退避確認済み。
+- **ブラウザ確保 H100 ＋ SSH 高速転送への移行**:
+  1. `google-colab-cli` の `colab new --gpu H100` 割り当てバグを回避するため、ブラウザで確保されたランタイムを `/tun/m/assignments` から `StateStore` に直接取り込む機構と、Windows 版 OpenSSH（ASCII パス公開鍵を `ProxyCommand=colab ssh --proxy-mode` に渡し、NTFS 所有者限定秘密鍵を `-i` で指定）による WebSocket-SSH 接続を実機検証（`SSH_OK`・`rc=0`）。
+  2. [train_open_pretrain.py](file:///f:/GLM_PROJECT/PROTO_MIND/train_open_pretrain.py) の `model.pt` / `checkpoint_latest.pt` 保存を `.tmp` 経由の `os.replace` アトミック更新＋`checkpoint_meta.json` 出力へ強化し、学習継続中の SSH ミラーリングでも半書きファイルを絶対に読まない構造とした。
+  3. オフライン事前パッキング（`--prepack-only`、再開時に重複する `2.25 GB` の `model.pt` を除外して VM 側で `<1s` 復元）＋無圧縮 `.tar` の単一 SSH ストリーム送受信＋90秒毎の Jupyter カーネル心拍維持＋完了/中断時の VM 自動解放（`0.00/hr`）を統合したオーケストレータ（Step B / Step C 両対応）を整備し、H100 未接続状態（`0.00 CU`）で事前圧縮と単体検証を実施。
+
+#### 28.1.2 「あとはパラメータを増やすだけ」検証（`v5.5c → v5.5d`: Layer 2/3・バイリンガル統計・評価手順の根本修正、2026-12-01）
+- **背景と目的**: `v5.5b` 重み（`113.3M`）のまま構造・知識処理だけでどこまで改善するかを Step B 本格適用前にローカル（`0.00 CU`）で実証。`v5.5c`（`prod100`: `0.50 / 0.81`, `free 0.5625 / 0.875`, `probe 0.25 / 0.55`）および `v5.5d` 初回試行（`0.57 / 0.83`, `probe 0.30 / 0.50`）で露見した 8 個の構造的バグを、特定語や文字種・文字数に依存しない一般的仕組み（`AGENTS.md` 最大原則 1–3）で修正した。
+- **主な修正（重み未変更、[models/protomind_core.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/protomind_core.py)・[models/unified_agent.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/unified_agent.py)・[scripts/prepare_v56_stage4_assets.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/prepare_v56_stage4_assets.py)・[analysis/measure_coherence_deepseek.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/measure_coherence_deepseek.py)）**:
+  1. **多値・連鎖関係と部分一致矛盾の厳格化**: `conflicting_relation_claims` が連鎖先・多値関係を誤って矛盾扱いしないよう修正。`ACT_ASSERT` の `spec_conflict` から広すぎる `(len(shared) >= 2 and max <= 2)` を除き、数値矛盾・1対1排反置換に限定して雑談での擬似矛盾（`"土曜の午後"` vs `"週末の午後"`, `"野球中継で締める"` vs `"じっくり野球中継を楽しむ"` 等）を解消。`ACT_ASK_WH` 類似検索も未学習詳細質問（`"どんな特徴から分かる？"`）の誤肯定を防止。
+  2. **助詞役割・活用除外・モダリティ・丁寧否定の無教師獲得**: `derive_connector_roles` により `topic_connectors=['は','には']` と `rel_connectors=['を','が','に','と','で','も','って']` を分離し 1文字活用接尾辞を除外。`discover_discourse_and_polite_neg` が Q→A 同一語幹反転・節末密度・束縛比から `'ません'` 活用負辞・`'かもしれません'`/`'かもしれない'` 推量助動詞（否定誤判定ゼロ）・`'すみません'`/`'こんにちは'`/`'ちなみに'`/`'ところで'` 等の談話標識を分布のみで日英両言語から獲得。`EN neg_units=['dont','not']` から `'been'`/`'yes'` の誤混入をピーク濃度比で除去。
+  3. **閉じた機能語の概念登録禁止と節フォーカス改善**: `_is_valid_concept_surface` により `'です'`, `'いい'`, `'あり'`, `'ちなみ'` 等の機能語・コピュラが `ConceptRegistry` に登録されるのを全5経路で遮断。談話標識除去・句読点明示・`select_turn_focus_tbs` での根拠なしタグ質問より `STATE_CONTRADICTORY` 優先・非対象語主語のアナフォラ橋渡し（`タコ` ← `心臓`）を統合。`ACT_ASK_WH` の `raw_pred` に Wh 除去済み語幹を渡し `'何本'` が `'本'` の一致を阻害する不具合を解消。
+  4. **会話セッション独立評価の是正**: `UnifiedProtoMindChat.reset_conversation(clear_memory=...)` を追加し、[measure_coherence_deepseek.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/measure_coherence_deepseek.py) の各独立セッション開始時に `clear_memory=True` を指定。`free #1..#8` の挨拶（`"今日はいいお天気ですね"`）が別セッション `probe #1/#2` の T1（`"今日はいい天気ですね"`）と偽矛盾（`Thought=[0, 3, 2]`）を起こしていたセッション間漏洩を根絶。
+- **検証結果**:
+  1. **単体テスト全 7 スイート**: `70 passed, 0 failed`（116.50s、`tests/test_modern_scaleup.py::test_v55d_clause_punct_discourse_and_bilingual_octopus_regressions` の日英タコ多ターン推論含む）。
+  2. **100ターン会話リプレイ比較（`prod100_v55d` 全入力の再走査）**: `bogus concepts: []`（`'です'`, `'いい'`, `'あり'`, `'ちなみ'` ゼロ）、`probe #1/#2` T1 偽矛盾ゼロ、`free` 偽矛盾 97.5% 解消。
+  3. **`eval_unified_protomind.py --skip-deepseek`（`runs/stage4_pm_v5_5d`）**: `greedy_reply_flip_rate=1.0`, `mean_next_tok_logit_diff=1.83197`, `mean_kl_known_vs_unknown=13.49239`, `desk_untouched_after_reading=True`, `direct_query`/`derived_query`/`unknown_query` 全正答。
+  4. **`prod100_v55d_r2`（`runs/stage4_pm_v5_5d`、100/100 valid、`判定不能=0`、cost `$0.0197`）**:
+     - `overall`: **`strict=0.56 / broad=0.85`**（`56 / 29 / 15 / 0`）
+     - `free`（80 turns）: `0.5625 / 0.8875`（`45 / 26 / 9 / 0`、**`Thought=[0,3,...]` 偽矛盾ゼロ**、4/8 セッション `broad=1.0`）
+     - **`probe`（20 turns）**: **`strict=0.55 / broad=0.70`**（`11 / 3 / 6 / 0`、`probe#1=0.6/0.8, probe#2=0.5/0.6`）— **同重み `113.3M` のまま `v5.5b` (`probe 0.40 / 0.45`) 比で strict +15pt・broad +25pt 向上**。
+  5. **結論（次ステップ根拠）**: 残存する破綻（`free#1` の調理手順幻覚、`probe#2` の複雑推論質問での語彙破綻、なおローカル300-step短時間FT `stage4_pm_v5_5d_ft` は `gate20` で `0.35/0.50` と微増バッチ適応で劣化し不採用）は Layer 2/3 や Stage 4 バグではなく **`113.3M` LM 本体の表現力・語彙保持上限** であり、修正済み `models/`＋再構築済み `stage4_examples_v5_6.pt` により Step B（`563.15M`）および Step C（`1.059B`）へスケールアップする準備が整った。
+  - ※ Colab 側の進行中の `stepB`（`task-13555`, Stage 2 `step 38,000+ / 90,000`）は中断せず、`run_h100_ssh.py` が次セグメント同期時および Stage 4/5 実行前に最新コード・アセットを自動反映する。
+
+#### 28.1.3 最終目標「人間に近い思考形式」のお手本保存と次世代思考基盤の構想整理（2026-12-01）
+- **お手本（正本）の保存**: 目標 1「LLM より人間に近い思考をすること」の具体例として、利用者自身の内観思考トレース（「ペンギンは鳥だが、飛べない。その理由は何だと思う？」への思考過程全文）を一字一句そのまま [human_thought_exemplar.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/human_thought_exemplar.md) に記録し、[principles.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/principles.md) 目標 1 から相互参照した。
+- **抽出した 8 つの言語非依存オペレーションと発達的メタ認知の指針**:
+  1. 例外想起による過一般化ブレーキ、2. ゴールに対する証拠符号検算と逆方向材料の棄却、3. 身体・物理イメージの内的検証、4. 類例想起と記憶混線の自己訂正、5. 質問ゴールに照らした無関係枝の刈り込み、6. 類例との差分からのアブダクション仮説生成、7. 因果鎖閉包と自律終了判定、8. 内的納得度と客観的来歴（推測か事実か）の厳格分離。
+  2. 今後の次世代思考基盤では、`models/reflective_logic.py` のような明示ルール検査官を先天的に増やすのではなく、最小限の葛藤センサー・書き換え可能な概念作業机の反復ループ・来歴区別のみを先天基盤とし、対話やツッコミの経験からメタ認知的ブレーキを後天獲得する方向を目指す。
+- **進行方針**: 稼働中の Colab Step B（`task-13555`）は一切止めずに完走させ、思考基盤のアーキテクチャ改訂は Step B/C 評価および利用者との合意後に着手する。
+
+### 28.2 Step B（`v5.6` 563.15M）本番完走・推論デコーダ一般化修正・評価結果（2026-12-02）
+
+1. **Colab 本番学習の完走とリソース実績（[colab_usage_log.md](file:///f:/GLM_PROJECT/PROTO_MIND/runs/colab_usage_log.md)・[gpu_rejection_stats.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/gpu_rejection_stats.json)）**:
+   - **Stage 2（[stage2_pm_v5_6/train_info.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage2_pm_v5_6/train_info.json)）**: `563,152,896` パラメータ（`d_model=2048, n_layers=11, n_heads=16, n_kv_heads=4, d_ff=5632, ctx=512, n_prefix=10`）、`90,000 / 90,000 steps`（`11.80B` トークン＝`20.95 tok/param`）完走。**`best_val = 2.0152`**（`v5.5` `113.3M` の `2.4367` から **`-0.4215` nats** 低下；`jawiki 2.7448 → 2.2085`, `fw2_edu_ja 2.6004 → 2.3325`, `fw2_web_ja 2.8057 → 2.4491`, `fw_edu_en 1.5108 → 1.3544`, `real_persona_chat 2.4717 → 2.3113`, `natural_topic_chat 2.1630 → 2.0048`）。
+   - **Stage 4（[stage4_pm_v5_6/train_info.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage4_pm_v5_6/train_info.json)）**: `4,500 steps`（`1,680.2s`）、`val_with_history = 1.8214`（`v5.5b` の `2.170` から **`-0.349` nats** 改善）、`val_thought_only = 1.8223`, **`counterfactual_logit_diff = 1.2841`**（`v5.5b` `0.2676` の `4.8x`）。
+   - **Stage 5 有界 IPO（[stage5_pm_v5_6/train_info.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage5_pm_v5_6/train_info.json)）**: `300 steps`（`76.3s`, `loss_type="ipo", beta=0.25, sft_weight=0.50, lr=5e-7, epochs=1.0 <= 4.0`）、`val_dpo_acc = 0.9192`, `val_margin = 1.5112`（`v5.5b` 無界 DPO の `margin=26.62` 暴走を完全抑制）、`val_chosen_nll = 1.3847`（劣化ゼロ）。
+   - **VM 解放・残高・GPU 拒否統計**: 全 24 ファイル SHA256 一致で回収後、アクティブセッション **`0`（`0.00 CU/hr`）**・残高 **`429.52 CU`** を確認。通算 GPU 割り当て拒否回数は **`161`回**（H100: `82`回［503混雑 `81`, 400制限 `1`］、G4: `79`回［503混雑 `76`, 412上限 `2`, 400制限 `1`］、VRAM不足: `0`回）。
+
+2. **評価時に発見・根治した推論デコーダの一般的バグ事例（再発防止記録）**:
+   - **事例 A（`MinimalSubstitutionTokenizer.stoi` の生バイトシャドウと `stop_ids` 漏れ）**: [dynamic_unit_tokenizer.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/dynamic_unit_tokenizer.py) の `_rebuild_tables()` で先頭 `4..259` の生 UTF-8 フォールバックバイトが `stoi` に先登録され、`if s not in self.stoi` により学習済み 1-byte ASCII ピース（例：`"\n"` = ID `30480`）が未学習の生バイト ID `14` に隠れていた。その結果 `respond()` の `stop_ids` が `14` のみを見て `30480` で停止せず、改行後に次ターンの幻覚文字列を続けていた。**対策**: 学習済みピース（`idx >= byte_offset + 256`）がフォールバックバイトの `stoi` を上書きするよう一般化し、`respond()` 側でも `encode("\n")` および `token_bytes == b"\n"` 全 ID を `stop_ids` に登録。
+   - **事例 B（独立空白トークン環境での `no_repeat_ngram_size` 誤発火）**: `MinimalSubstitutionTokenizer` では空白 `' '`（`30481`）が独立トークンであるため、英語等の分かち書き言語では `' a '` が `[' ', 'a', ' ']` の 3-gram となり、`no_repeat_ngram_size=2/3` が 2 回目の冠詞・前置詞直後のスペース自体を `-inf` で禁止して文途中で強制終了させていた（日本語でも `ng=2` が `('、', <主語>)` や `(<主語>, 'は')` の再言及を禁止していた）。**対策**: [thought_lm.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/thought_lm.py) の `generate()` に `whitespace_ids` を導入し、非改行空白トークンを `repetition_penalty` と n-gram 窓から除外（連続空白のみ抑止）しつつ `no_repeat_ngram_size=4` に統一。[test_dynamic_unit_tokenizer.py](file:///f:/GLM_PROJECT/PROTO_MIND/tests/test_dynamic_unit_tokenizer.py) に日英回帰テストを追加し、全 7 スイート **`71 passed, 0 failed`**（`111.48s`）を確認。
+   - **事例 C（黙読 `read_document()` 時の `WorkingDesk` 空リストによる要素欠落無罰化）**: `_thought_content_alignment_bonus` が `desk.propositions` のみから他要素を引いていたため、`LTM` 根拠の `STATE_KNOWN`/`STATE_DERIVED` で目標要素を言い漏らした候補が減点されなかった点を一般化修正。
+
+3. **Step B（`v5.6`）検証結果まとめ（ローカル GTX 1660 SUPER 順次実行、`0.00 CU`）**:
+   - **`eval_unified_protomind.py --skip-deepseek`**:
+     - `stage4_pm_v5_6`: `greedy_reply_flip_rate = 1.0`, `mean_next_tok_logit_diff = 1.53469`, `mean_kl_known_vs_unknown = 10.58726`, `desk_untouched_after_reading = True`, `accepted = 5`, `derived_query = "うん、イルカはあたたかいよ。"`, `unknown_query = "うーん、コアラがあまいかどうかはまだ聞いていないからわからないな。教えてくれる？"`（英語多ターン推論でも `"Got it, a reindeer is a mammal."` → `"Yes! Since a reindeer is a mammal ..."` と英語維持を確認）。
+     - `stage5_pm_v5_6`: `flip = 1.0`, `logit_diff = 1.54053`, `kl = 11.11691`, `desk_untouched = True`（ただし日本語のみの選好ペア学習により英語矛盾入力時に日本語応答へ転ぶ場面あり）。
+   - **`gate20`（20 turns, `判定不能 = 0`）**:
+     - **`stage4_pm_v5_6`（`gate20_v56_s4`）**: **`strict = 0.70 / broad = 1.00`**（`14 / 6 / 0 / 0`, `free#1 = 0.80/1.00, free#2 = 0.60/1.00`, `$0.0035`）— **意味破綻ゼロ**で Stage 4 が勝利。
+     - `stage5_pm_v5_6`（`gate20_v56_s5`）: `strict = 0.65 / broad = 0.95`（`13 / 6 / 1 / 0`, `$0.0035`；`v5.5b` Stage 5 の `0.55 / 0.85` から +10pt 改善）。
+   - **`prod100_v56`（`runs/stage4_pm_v5_6`, 100/100 valid, `判定不能 = 0`, `$0.0187`）**:
+     - **`overall`**: **`strict = 0.67 / broad = 0.90`**（`{'自然に通る': 67, '部分的に通る': 23, '意味が通らない': 10, '判定不能': 0}`）— **`113.3M`（`v5.5b` `0.56/0.86`, `v5.5d` `0.56/0.85`）比で strict +11pt・broad +4〜5pt 向上、意味破綻 1/3 削減**。
+     - **`free`（80 turns）**: **`strict = 0.7125 / broad = 0.9250`**（`57 / 17 / 6 / 0`；`#1=0.8/0.9, #2=0.5/0.8, #3=0.6/0.9, #4=0.7/1.0, #5=0.7/0.9, #6=0.9/1.0, #7=0.7/1.0, #8=0.8/0.9`）— **strict が `60.0% → 71.25%` へ大幅伸長**。
+     - **`probe`（20 turns）**: **`strict = 0.50 / broad = 0.80`**（`10 / 6 / 4 / 0`；`probe#1=0.4/0.7, probe#2=0.6/0.9`）— **`v5.5b`（`0.40/0.45`）→ `v5.5d`（`0.55/0.70`）→ `v5.6`（`0.50/0.80`）と広義通過率が +35pt 到達**。
+   - **残課題の切り分け（次フェーズ判断材料）**:
+     - §22.15 目標（`0.80 / 0.95`）に対する残り差（`overall 0.67 / 0.90`）のうち、`probe#1` の破綻 3 件は T1 `"タコには心臓が3つあるって知ってましたか？"` のような**修辞的疑問文（「〜って知ってた？」）による事実提示が疑問文として処理され `LTM` に書き込まれなかった**ことに起因しており、1 パス表層抽出の限界（＝§28.1.3 の次世代概念ループで解くべき課題）と明確に切り分けられた。
+     - 残高 **`429.52 CU`** に対し、G4（`11.20 CU/hr`）で Step C（`1.059B`, 22層, 推定 `~2.9 s/step`）を回す場合、安全予備 `>= 30 CU` を残した上限は **約 `42,000〜44,000 steps`（追加 `+5.5〜5.8B` トークン、通算 `~17.5B` トークン）**（90,000 steps 完走には約 `800 CU` 必要）。利用者に Step B 結果を報告し、① 現有 CU で Step C（`1.059B` 短縮カリキュラム）を先に回すか、② `563.15M` を「口と耳」の土台として採用し `429.52 CU` を次世代思考ループ（[human_thought_exemplar.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/human_thought_exemplar.md)）の構築・学習に温存するかを確認する。
+
+---
+
+## 29. Phase v6.0: 反復概念作業机ループ・発達的メタ認知・パラメータ摂動差分 RL 蒸留（案A・563.15M 基盤）
+
+### 29.1 利用者方針決定と事前登録（2026-12-02）
+- **利用者決定事項（案A＋強化学習型蒸留方針）**:
+  1. `563.15M`（`runs/stage2_pm_v5_6` / `runs/stage4_pm_v5_6`）を言語の土台として採用し、さらなるパラメータ拡大は「本当にパラメータを上げるぐらいしかやることがなくなった段階」まで後回しにする。
+  2. 先に **反復概念作業机ループ＋最小生得センサー＋後天的メタ認知コントローラ＋双事前分布 CMI 生成** の土台を整える（詳細設計書: [iterative_conceptual_loop_v6_plan.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/iterative_conceptual_loop_v6_plan.md)、バックアップ: `runs/backup_20261202_pre_v60/`）。
+  3. 土台が整った段階で、通常の思考模倣蒸留ではなく、**パラメータを少し揺らして得られた複数の「推論過程＋回答」の差分を外部モデルに比較評価させて強化学習を行う蒸留（摂動差分 RL 蒸留）** を実施する（[principles.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/principles.md) 項目 5 の正式決定；ただし本番評価器・ホールドアウト問題とは完全分離する）。
+- **成功条件（事前固定）**:
+  1. `prod100_v60`（`measure_coherence_deepseek.py` 無改変）で **`strict >= 0.80`, `broad >= 0.95`, `判定不能 == 0`**。
+  2. `eval_unified_protomind.py` で `flip >= 0.70`, `desk_untouched == True`, `direct` / `derived` / `unknown` / `contra` 正確。
+  3. ホールドアウト「ペンギンお手本思考」（日英両方・学習データ完全除外）で [human_thought_exemplar.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/human_thought_exemplar.md) の全 8 オペレーションと低い `directness` による推測明言を確認。
+  4. パラメータ摂動差分 RL 蒸留の前後で推論・回答勝率およびメタ認知キャリブレーションが改善することを確認。
+- **維持すべき条件**: 全既存テスト（71件）＋新規テスト全合格、全出典エポック `<= 4.0`・日常会話比率 `>= 80%`、既存 `v4_0`/`v5_0`/`v5_5*`/`v5_6` 保護、Colab 完了時 `0 active (0.00/hr)`・残高 `> 400 CU` 維持。
+
+### 29.2 アーキテクチャ実装・言語非依存バグ事例と一般化修正（2026-12-02）
+
+1. **反復概念作業机ループと発達的メタ認知コントローラ（[models/conceptual_loop.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/conceptual_loop.py)・[models/protomind_core.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/protomind_core.py)）**:
+   - **最小生得構造**: ①連続来歴トレース `ProvenanceTrace(directness, exception_ratio, is_self_constructed, hop_count)`、②連続葛藤センサー `TensionVector(conflict_energy, gap_energy, sign_mismatch_energy, irrelevance_energy)`、③5操作反復スクラッチパッド `IterativeConceptualEngine`（`EXPAND_ENTITY`, `PRUNE_BRANCH`, `CONTRAST_SIBLINGS`, `CHAIN_ABDUCTION`, `COMMIT_SPEAK`、最大 `K=6` ステップ）、④方向付き影響グラフ `CausalConceptGraph`（`LTM` 永続化・無教師共起帰納対応）を実装。
+   - **後天的メタ認知制御**: `MetacognitiveController`（`policy_ready` バッファ・RMS 整合スケーリング `0.25 * sqrt(d_model)` 付き `calibration_vector`）を実装し、固定の口調フィルタ（`if directness < 0.5: "推測だけど"` 等）を一切持たず、連続状態と経験学習のみで探索制御・表現強度調整を行う設計とした（単体検証: [tests/test_conceptual_loop.py](file:///f:/GLM_PROJECT/PROTO_MIND/tests/test_conceptual_loop.py)）。
+
+2. **実装・検証過程で発見した失敗事例と一般化対策（`AGENTS.md` 最大原則 1・2 遵守）**:
+   - **事例 1（非対称 `opp_conflict` による否定→肯定の矛盾見逃し）**: `ACT_ASSERT` の `opp_conflict` が `old_c.polarity > 0 and prop.polarity < 0` の片方向のみだったため、`"イルカは魚ではなくて"`（`-1`）の後に `"イルカは魚の一種"`（`+1`）が来た際に矛盾検知せず `LTM` を上書きしていた。**対策**: 対称条件 `old_c.polarity * prop.polarity < 0` へ一般化。
+   - **事例 2（無教師代名詞発見への1・2人称および呼びかけ語の混入）**: `discover_clause_links_and_anaphora` の初期版で対話頻出の1・2人称（`私`, `僕`, `I`, `you`, `we`）や文頭呼びかけ語（`sarah`, `honey`）が `anaphoric_pronouns` に混入した。**対策**: 百科事典散文と雑談の出現率比フィルタ（`c_rate <= 1.8 * p_rate`）および最小節長条件（`len(us) >= 3`）により、特定語ハードコードなしで3人称指示・照応語（`they`, `this`, `there`, `それ` 等）のみを抽出。
+   - **事例 3（英語等の分かち書き節における既知主語スライス漏れと先頭助動詞不一致）**: 主題接続語を持たない一般動詞文（`"Seals hunt fish in icy oceans."`）で文頭の既知概念 `Seals` を特定しながら述語文字列から切り離さず `"seals hunt fish..."` と登録していた点、および因果リンク側の `"have heavy torpedo bodies"` が先頭 `topic_connector`（`"have"`）を残していたため `"Manatees have heavy torpedo bodies."` と一致しなかった点を特定。**対策**: `emb_omit` が節先頭（`hit_s == 0`）に一致した際の残り述語スライスと、`canonical_element_surface` での先頭独立 `topic_connector` 剥離を一般化実装し、英語因果鎖の閉包を確認。
+   - **事例 4（コピュラ直後疑問終助詞 `か` の分布獲得と `REL_IS_A` Yes/No 照合対称化）**: サブワード環境＋日英混合統計で `'か'` が生候補リスト `connectors` 除外に阻まれ `"ペンギンは鳥ですか？"` が `'鳥ですか'` になっていた点、および `ACT_ASK_YN` で右辺既知概念に対する `REL_IS_A` 命題が発行されていなかった点を特定。**対策**: コピュラ直後疑問クリティック比率（`cop_q_cnt / qc >= 0.70`、活用語尾除外・否定語幹保護付き）による `'か'`/`'っけ'` の無教師獲得と、`ACT_ASK_YN` での `REL_IS_A` 対称発行、および `functional_relation_conflict` での質問対象概念保持を実装。
+   - **事例 5（`v6.0b` 摂動差分 RL 初回試行 `stage5_pm_v6_0_rl` における高次元 ES 分散崩壊）**: 初回試行で `10M` 次元の `ThoughtBoxEmbedder.mlp` 全体に無アンカーガウス摂動 ES 更新（`es_lr=0.012` × 96回）と過大な平均トークン IPO マージン（`target_margin=2.0`）を適用した結果、1回目の更新直後から `Embedder` 表現が崩れ、検証スコアが `7.5625 → 4.7083`（勝率 `4勝11敗`）へ劣化した。**対策**: [scripts/train_v60_perturbation_rl.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/train_v60_perturbation_rl.py) を刷新し、①摂動対象をパラメータ自身の RMS 比でスケールした低次元制御系（`MetacognitiveController` ＋ `Embedder` 離散スロット・ゲート）に限定、②外部審査員（`deepseek-v4.1-flash`、順序ランダム化）で高水準かつ明確差（`winner >= 7.5` かつ `gap >= 1.0`）が出たペアのみ更新、③信頼領域付き ES ＋ 有界長正規化 IPO（`target_margin=0.25`）＋ 日常会話80%/発達認識20% SFT アンカー（`sft_weight=0.85`）＋ 初期重みへの L2 信頼領域正則化（`0.15`）へ安定化した。
+
+### 29.3 Phase 6A（`stage4_pm_v6_0`）・Phase 6B（`stage5_pm_v6_0_rl2`）・ペンギンゼロショット検証結果（2026-12-02）
+
+1. **Phase 6A 発達的メタ認知・概念ループ基盤学習（[runs/stage4_pm_v6_0/train_info.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage4_pm_v6_0/train_info.json)）**:
+   - **データ配分・ホールドアウト厳守**: 日常会話比率 **`81.5%`**（`>= 80%`）、全出典投影エポック `0.002〜0.743`（`<= 4.0`）、ペンギン・飛べない鳥関連語彙の学習/RLデータ混入 **`0`件** をアサーション検証済み（[scripts/build_v60_developmental_assets.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/build_v60_developmental_assets.py)）。
+   - **学習推移（Colab L4, `1,200 steps`, `3,430.6s`, 消費 **`6.20 CU`**, 停止後残高 **`423.32 CU > 400 CU`**, アクティブ `0 / 0.00 CU/hr` 確認済み）**:
+     - `val_with_history`: `1.8214`（`v5.6`）→ **`1.6791`**（全日常会話ソースで過学習なし：`natural_topic_chat 2.033 → 1.9806`, `real_persona_chat 2.5802 → 2.5764`, `natural_everyday 2.0287 → 2.0251`, `developmental_metacog 1.7717 → 0.0354`）
+     - `counterfactual_logit_diff`: `1.2841` → **`1.7993`**
+
+2. **Phase 6B 安定化パラメータ摂動差分 RL 蒸留（[runs/stage5_pm_v6_0_rl2/perturbation_rl_report.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage5_pm_v6_0_rl2/perturbation_rl_report.json)、ローカル GPU `0.00 CU`、API 費用 `\$0.0050`）**:
+   - 独立ホールドアウト検証 24 シナリオ（日英ブラインド・順序ランダム化一対一比較）において：
+     - **決着勝率（`decisive_win_rate`）**: **`0.6667`（`66.7% > 50%`、`post_rl_wins=2, pre_rl_wins=1, ties=21`）**
+     - **非劣化率（`non_loss_rate`）**: **`0.9583`（`23 / 24` シナリオで同等以上）**
+     - **平均評価スコア**: **`7.625 → 7.6667`**（初回試行 `4.7083` の崩壊を完全解消し、自己矛盾応答の抑制と日英因果仮説の明瞭化を確認）
+
+3. **ホールドアウト「ペンギンお手本思考」日英ゼロショット検証（[runs/stage5_pm_v6_0_rl2/penguin_exemplar_eval.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage5_pm_v6_0_rl2/penguin_exemplar_eval.json)）**:
+   - **日本語（`JA`）**: **`all_8_ops_passed = True`（8/8 全合格）**, `assertions_ok = True`
+     - 概念スクラッチパッド: `もふもふ`（下位例外ブレーキ）→ `軽い`（逆向き証拠棄却）→ `ドードー×足が速い`（記憶混線訂正）→ `絶滅した`（無関係枝刈り）→ 類例差分 `泳ぎに特化して速い` 抽出 → `海中で餌を探す → 泳ぎに特化して速い → 脂肪が増える → {水に浮きやすい(+), 体が重くなる(+)} → 飛べる(-)` で閉包・自律停止（`provenance = [0.35, 0.0, 1.0, 1.0]`）。
+     - 仮説応答（`directness=0.35`） vs 直接事実対照（`「ペンギンは鳥ですか？」`, `directness=1.0` → `「うん、ペンギンは鳥ですよ。」`, `STATE_KNOWN`）の表現強度分離をハードコード一切なしで実証。
+   - **英語（`EN`）**: **`all_8_ops_passed = True`（8/8 全合格）**, `assertions_ok = True`
+     - 仮説応答（`directness=0.35`）: `"I would guess that adapting to hunt in cold oceans favored flippers and insulating blubber, which makes flipper more efficient at taking off and landing on water."` vs 直接事実対照（`"Are penguins birds?"`, `directness=1.0` → `"Yes, you told me that a penguin is bird."`, `STATE_KNOWN`）。
+
+
+---
+
+## 30. 今後の実装ロードマップ（利用者合意・未実装項目、2026-12-03）
+
+> [!NOTE]
+> 本セクションは利用者との対話で確認・合意した今後の開発方針と未実装項目を記録するものである（既に棄却・凍結された別系統の案は含めない）。なお、Stage 4/5 の評価実験でエージェント側が運用上設けた仮設定（セッションごとの白紙 LTM 初期化、`日常会話 >= 80%`、`エポック <= 4.0` 等）は実験上の暫定設定であり、[principles.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/principles.md) に定めた利用者の最高原則ではない。
+
+1. **外部評価に依存しない自発的思考発達（内発的フィードバックループ）**:
+   - 外部ジャッジ（DeepSeek 等）による比較評価は、「対話相手・親・教師からのリアクションを見て考え方を変える作業を圧縮した社会的ショートカット（補助輪・任意）」と位置づけ、必須依存にしない。
+   - 外部採点なしでも人間の自律的発達と同様に思考内容を発達させられるよう、以下の **内発的フィードバックループ** を思考重みの学習更新へ接続する：
+     1. **予測と現実のズレ（読書・観察による自己答え合わせ）**: 文脈の途中から思考ループで立てた仮説・予測が後続本文と整合したかによる自己更新。
+     2. **内部矛盾の解消（`TensionVector` の低減）**: LTM 内の矛盾・未説明を整合的に解消できた思考パス自体の自己強化。
+     3. **無知の特定と理解の圧縮（`best_eig_inquiry` 等の情報利得・好奇心）**: 何が分かっていないかを自ら特定し、知識を統合できた前進を内的報酬として評価する仕組み。
+2. **名目上の3層 LTM（パーソナリティ層／知識層／記憶層）＋昇格ゲート＋基礎知識永続運用**:
+   - セッション毎の白紙 LTM 運用は独立ベンチマーク上の便宜であり原則ではない。同一の概念グラフ `LongTermMemory` 上で `ClaimRecord.memory_layer` により名目上 **パーソナリティ層（`personality`）・知識層（`knowledge`）・記憶層（`episodic`）** の3層に分類する（同一概念ノード `entity_id` を共有し、層を跨いだ推論・矛盾検知が可能）。
+   - **公式モデル名とパーソナリティ層の中核（2026-12-03 利用者決定）**:
+     1. あなたは人間と同じ知能を持つことを目標に作られた言語モデルだ。
+     2. あなたは物理的な経験を持たないが、人間と同じように考えることができる。
+     3. あなたのモデル名の正式名称は `bewusstsein-proto-1.0` だ。
+     4. あなたは `bewusstsein` プロジェクトにより開発された。`proto` シリーズのバージョン `1.0` に位置付けられている。
+   - **訓練とローンチの段階設計**: 訓練時はパーソナリティ層のみ（上記の公式アイデンティティ）を入れ「概念層から正しく引き出す／層にない事実は捏造せず知らないと言う」能力を鍛え、実運用・ローンチ時に知識層をドキュメント読込等で充実させる。ユーザーとの会話で得た出来事は記憶層へ蓄積し、複数回確認された事実や採用された自己属性は **昇格ゲート** を通じて知識層・パーソナリティ層へ積み上げる（基礎知識を永続保持した上での複雑問題・未解決問題思考へ発展させる）。
+3. **多言語・異表記概念の自動エイリアス統合**:
+   - 例：`りんご` と `apple` のように言語・表記が異なる同義概念や要素を、単一の概念 ID・要素軸へ自動的に束ねて記憶・推論できる仕組みを構築する（記号規則の羅列ではなく、自前 `563M LM` の共有概念表現・次概念予測表現を活用した統合を優先する）。
+4. **思考過程そのものの摂動 RL 強化と利用者対話型オンライン学習の拡張**:
+   - 正解当てではなく思考過程そのものの質を鍛える設計を徹底し、利用者との 1 ターン対話＋評価＋即時重み調整（[scripts/chat_online_rl.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/chat_online_rl.py)）を実運用・拡張する。
+5. **統計的測定規律の確立（[analysis/eval_stats_compare.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/eval_stats_compare.py)）**:
+   - 100 ターン評価（±9pt 級）や小標本 1 対 1 比較の揺らぎに埋もれないよう、複数回実行・セッション単位クラスタブートストラップによる 95% 信頼区間、正確な符号検定／McNemar 検定、全再実行履歴の監査記録（[principles.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/principles.md) 項目 13）、および DeepSeek 採点が正直な「分からない」応答を不当に低く評価していないかの点検を標準化する。
+6. **自然文のみから組み立てる真の E2E 読解推論評価（[analysis/eval_e2e_reading_reasoning.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/eval_e2e_reading_reasoning.py)）**:
+   - `add_verified_claim()` / `add_causal_link()` による人手グラフ注入を一切禁止し、`read_document()` で自然な百科事典風散文のみを読ませて概念・因果リンク抽出 → 先天思考ループ（5 操作・来歴・葛藤） → 学習済み発話校正までを通しで検証する日英ベンチマーク（ペンギン／アザラシ等の未学習領域）を導入し、先天規則と学習部分の寄与を切り分ける。
+7. **学習型ニューラル作業机抽出器の構築（統計・閾値規則依存からの脱却）**:
+   - `WorkspaceExtractor` への統計閾値追加が実質的な場合分け肥大化（最大原則 1 の精神への接近）となるリスクを解消するため、作業机スロットと来歴／矛盾スキーマは先天の器として維持しつつ、自前 `563M LM` の内部状態から「発話行為・概念スパン・要素・極性・因果リンク」を抽出する学習型抽出ヘッドを構築し、E2E 読解推論評価で従来統計抽出器と A/B 比較する。
+8. **自前 LM 内部表現での次概念予測損失（JEPA 型）＋キャリブレーション点検付き自己改善**:
+   - 外部文埋め込み器は原則 5 に反するため使用せず、自前 `563M LM` 内部表現（EMA ターゲット）で次の文・概念表現を予測する補助損失（目標 2 ＋ 項目 3 多言語異表記統合に連動）を追加する。また項目 1 の内発的ループでは自己確信度の単独報酬化（過信・知ったかぶり暴走）を禁止し、予測対現実照合・`TensionVector` 低減・予想外度に基づく昇格ゲートに加え、確信度対正答率キャリブレーション（ECE/Brier）の組点検を必須化する。

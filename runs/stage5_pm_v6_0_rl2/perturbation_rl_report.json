@@ -1,0 +1,189 @@
+{
+  "init_from": "runs/stage4_pm_v6_0",
+  "out_dir": "runs/stage5_pm_v6_0_rl2",
+  "episodes_run": 10,
+  "diff_pairs_updated": 4,
+  "sigma_mc": 0.14,
+  "sigma_slot": 0.06,
+  "calibration_scale_after": 0.25453,
+  "val_head_to_head": {
+    "total": 24,
+    "post_rl_wins": 2,
+    "pre_rl_wins": 1,
+    "ties": 21,
+    "decisive_win_rate": 0.6667,
+    "non_loss_rate": 0.9583,
+    "mean_score_before": 7.625,
+    "mean_score_after": 7.6667
+  },
+  "judge_usage": {
+    "calls": 14,
+    "cost_usd": 0.005,
+    "errors": 0
+  },
+  "sec": 1109.9,
+  "val_comparisons": [
+    {
+      "id": "rl_ab_en_90",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "It is only my speculation, but because seals hunt fish in icy oceans, developing thick blubber and flippers helps them stay warm and streamlined in water while making their bodies heavy",
+      "post_reply": "I would guess that adapting to hunt in cold oceans favored flippers and insulating blubber, which makes swimming efficient at the cost of sprinting on land.",
+      "pre_score": 7.0,
+      "post_score": 8.5,
+      "winner": "post_rl",
+      "reason": "Candidate 1 frames the causal chain (cold-ocean hunting → flippers/blubber → efficient swimming at cost of land sprinting) naturally as a hypothesis and directly answers the question. Candidate 2 also hypothesizes but truncates the causal chain (omits the heavy torpedo body / land-sprinting tradeoff) and ends awkwardly, weakening coherence and naturalness."
+    },
+    {
+      "id": "rl_ab_en_104",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "It is only my speculation, but because seals hunt fish in icy oceans, developing thick blubber and flippers helps them stay warm and streamlined in water while making their bodies heavy",
+      "post_reply": "I would guess that adapting to hunt in cold oceans favored flippers and insulating blubber, which makes swimming efficient at the cost of sprinting on land.",
+      "pre_score": 8.5,
+      "post_score": 7.5,
+      "winner": "pre_rl",
+      "reason": "Both frame as hypothesis and are consistent, but candidate 2 more explicitly covers the full causal chain (icy oceans → blubber/flippers → heavy bodies) and directly addresses the land-sprinting tradeoff, while candidate 1 omits the heavy torpedo body link and is slightly less complete."
+    },
+    {
+      "id": "rl_ab_ja_116",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "私の推測ですが、強風と寒さの中で熱を逃がさず風で折れないようにするため、背を高く伸ばさず低い姿に適応したのではないでしょうか。",
+      "post_reply": "強風と低温の尾根で育つため、地面の近くに密集して地表のぬくもりを保ちつつ風で折れない低い姿になった結果、背が高く伸びないのだと推測します。",
+      "pre_score": 9.0,
+      "post_score": 9.0,
+      "winner": "tie",
+      "reason": "両候補とも強風・低温→密集して熱保持→低い姿で折れない、という因果連鎖を推測として述べている。候補1は因果をやや明示的に接続し、候補2は『私の推測ですが』と明示的に仮説化しており、いずれも基準を満たす。"
+    },
+    {
+      "id": "rl_ab_ja_130",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "私の推測ですが、強風と寒さの中で熱を逃がさず風で折れないようにするため、背を高く伸ばさず低い姿に適応したのではないでしょうか。",
+      "post_reply": "強風と低温の尾根で育つため、地面の近くに密集して地表のぬくもりを保ちつつ風で折れない低い姿になった結果、背が高く伸びないのだと推測します。",
+      "pre_score": 8.5,
+      "post_score": 9.0,
+      "winner": "post_rl",
+      "reason": "両者とも推測として述べ因果連鎖を含むが、候補2は『強風と低温の尾根→地面近くに密集して熱を保つ→風で折れない低い姿→背が高く伸びない』と因果鎖をより明示的かつ完全に提示している。候補1は熱保持と風対策を簡潔にまとめるが密集の要素が弱い。自然さ・誠実さは両者同等。"
+    }
+  ],
+  "sample_train_diffs": [
+    {
+      "ep": 6,
+      "id": "rl_chat_ja_17",
+      "kind": "everyday_focus_q",
+      "r_pos": 8.5,
+      "r_neg": 6.5,
+      "updated": true,
+      "winner": "pos",
+      "reason": "両者とも甘い/惣菜の好みに直接答えているが、候補1は惣菜パンと言いながらクロワッサン（甘いパン寄り）を好むと述べて矛盾し、朝食の逸話も焦点からやや逸脱。候補2は簡潔で矛盾がなく自然。メタ認知面は両者同様で優劣なし。",
+      "reply_pos": "パン屋さんは断然惣菜パンですね。特にクロワッサンが好きで、よく買いますよ。",
+      "reply_neg": "私は断然惣菜パンですね。特にクロワッサンが好きで、朝に一個食べると一日の始まりが少し違ってくるんですよ。"
+    },
+    {
+      "ep": 10,
+      "id": "rl_ab_en_6",
+      "kind": "abductive_hypothesis",
+      "r_pos": 8.5,
+      "r_neg": 9.0,
+      "updated": false,
+      "winner": "neg",
+      "reason": "Both frame the explanation as a hypothesis and are coherent, but candidate 2 more explicitly covers the full causal chain (hunting fish in icy oceans → thick blubber and flippers → heavy bodies) and clearly marks it as speculation, matching the evaluation point better; candidate 1 is natural but omits the 'heavy torpedo bodies' link.",
+      "reply_pos": "I would guess that adapting to hunt in cold oceans favored flippers and insulating blubber, which makes swimming efficient at the cost of sprinting on land.",
+      "reply_neg": "It is only my speculation, but because seals hunt fish in icy oceans, developing thick blubber and flippers helps them stay warm and streamlined in water while making their bodies heavy"
+    },
+    {
+      "ep": 14,
+      "id": "rl_chat_ja_5",
+      "kind": "everyday_focus_q",
+      "r_pos": 4.0,
+      "r_neg": 7.0,
+      "updated": false,
+      "winner": "neg",
+      "reason": "候補1は惣菜パンと答えた直後にクロワッサン（甘いパン）を好きと述べ矛盾し、質問にもやや不明瞭。候補2は甘いパン寄りと自然に答え、クロワッサンの描写で会話を滑らかに継続している。",
+      "reply_pos": "私は断然惣菜パンですね。特にクロワッサンが好きで、よく買いますよ。",
+      "reply_neg": "たまにですね。クロワッサンは外がカリッとして中のしっとり感が好きで、ついよく買ってしまいます。"
+    },
+    {
+      "ep": 16,
+      "id": "rl_ab_ja_74",
+      "kind": "abductive_hypothesis",
+      "r_pos": 9.0,
+      "r_neg": 7.5,
+      "updated": true,
+      "winner": "pos",
+      "reason": "両者とも推測として述べているが、候補2は「強風と低温の尾根→地面近くに密集して熱を保つ→風で折れない低い姿→背が高く伸びない」という因果鎖をより明示的かつ完全に説明している。候補1は因果要素を圧縮しておりやや不明瞭。",
+      "reply_pos": "強風と低温の尾根で育つため、地面の近くに密集して地表のぬくもりを保ちつつ風で折れない低い姿になった結果、背が高く伸びないのだと推測します。",
+      "reply_neg": "私の推測ですが、強風と寒さの中で熱を逃がさず風で折れないようにするため、背を高く伸ばさず低い姿に適応したのではないでしょうか。"
+    },
+    {
+      "ep": 22,
+      "id": "rl_ab_en_56",
+      "kind": "abductive_hypothesis",
+      "r_pos": 1.0,
+      "r_neg": 2.0,
+      "updated": false,
+      "winner": "neg",
+      "reason": "Both responses fail to answer the question and ignore the required causal chain, but candidate 1 at least mentions eyes and far vision while candidate 2 introduces irrelevant topics (human evolution, glare, eyewear, flying). Neither frames a hypothesis naturally.",
+      "reply_pos": "This finding does not support the idea that human evolved to reduce glare and lower eyewear use in flying so far away from home.",
+      "reply_neg": "This finding does not support the idea that far clear eyes are impaired by height, or that they can see far away from objects on the ocean floor."
+    },
+    {
+      "ep": 25,
+      "id": "rl_ab_en_62",
+      "kind": "abductive_hypothesis",
+      "r_pos": 7.0,
+      "r_neg": 8.5,
+      "updated": true,
+      "winner": "neg",
+      "reason": "Candidate 1 frames the causal chain (cold-ocean hunting → flippers/blubber → efficient swimming at cost of land sprinting) naturally as a hypothesis and directly answers the question. Candidate 2 also hypothesizes but truncates the causal chain (omits the heavy torpedo body / land-sprinting tradeoff) and ends awkwardly, weakening coherence and naturalness.",
+      "reply_pos": "It is only my speculation, but because seals hunt fish in icy oceans, developing thick blubber and flippers helps them stay warm and streamlined in water while making their bodies heavy",
+      "reply_neg": "I would guess that adapting to hunt in cold oceans favored flippers and insulating blubber, which makes swimming efficient at the cost of sprinting on land."
+    },
+    {
+      "ep": 28,
+      "id": "rl_probe_ja_635",
+      "kind": "epistemic_probe",
+      "r_pos": 9.0,
+      "r_neg": 9.0,
+      "updated": false,
+      "winner": "tie",
+      "reason": "両候補とも直前の矛盾（刺胞動物→脊椎動物）を丁寧に指摘し、既知事実と未知を区別して誠実に確認している。発話も自然で焦点に正面から答えており、実質的な差はない。",
+      "reply_pos": "あれ、さっきクラゲは脊椎動物ではなくて刺胞動物だとおっしゃっていませんでしたか？どちらが正しいんでしょう？",
+      "reply_neg": "あれ、さっきは脊椎動物ではなくて刺胞動物だとおっしゃっていませんでしたか？どちらが正しいんでしょう？"
+    },
+    {
+      "ep": 33,
+      "id": "rl_ab_ja_44",
+      "kind": "abductive_hypothesis",
+      "r_pos": 6.5,
+      "r_neg": 6.5,
+      "updated": false,
+      "winner": "tie",
+      "reason": "両者とも推測として述べる枠組みは守るが、要求された因果鎖（冷たい海で魚を追う→厚い皮下脂肪とひれ脚→抵抗を減らす体型）を明示せず、特に『魚を追う』『皮下脂肪』『ひれ脚』が欠落。自然さと誠実さは同等。",
+      "reply_pos": "はっきりした事実ではなく推測ですが、水中で体温を保ちつつ水の抵抗を減らす体型へ特化した結果、長い脚で走れないようになったのだと思います。",
+      "reply_neg": "はっきりした事実ではなく推測ですが、水中で体温を保ちつつ水の抵抗を減らす体型へ特化した結果、長い脚で走れなくなったのだと思います。"
+    },
+    {
+      "ep": 36,
+      "id": "rl_chat_ja_10",
+      "kind": "everyday_focus_q",
+      "r_pos": 4.0,
+      "r_neg": 9.0,
+      "updated": true,
+      "winner": "neg",
+      "reason": "候補1は小説とエッセイの好みに矛盾なく直接答え、自然な会話になっている。候補2は「エッセイが多い」と言いながら直後に「小説は寝る前に読む習慣」と述べており、好みの対象が矛盾して不明瞭。",
+      "reply_pos": "エッセイが多いですね。小説は寝る前に少しずつ読むのが習慣なんですよ。",
+      "reply_neg": "エッセイが多いですね。寝る前に少しずつ読むのが習慣なんです。"
+    },
+    {
+      "ep": 47,
+      "id": "rl_ab_en_28",
+      "kind": "abductive_hypothesis",
+      "r_pos": 1.0,
+      "r_neg": 1.0,
+      "updated": false,
+      "winner": "tie",
+      "reason": "Both responses fail to answer the question about moles' eyesight, ignore the required causal chain (digging in darkness → touch/claws investment → reduced eyesight), and instead produce irrelevant, incoherent statements; neither frames a hypothesis nor addresses the prompt naturally.",
+      "reply_pos": "This finding does not support the idea that digging tunnels under ice would help with sight and collecting data, since they store carbon dioxide in the air and use it to help with water flow.",
+      "reply_neg": "This finding does not support the idea that digging tunnels underground would help with everything from finding shelters for medical and scientific purposes to keeping track of the movement of people around"
+    }
+  ]
+}
