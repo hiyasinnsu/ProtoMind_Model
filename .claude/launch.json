@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "thought-viewer",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["tools/thought_viewer/server.py"],
+      "port": 8765
+    }
+  ]
+}

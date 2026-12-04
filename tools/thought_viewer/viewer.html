@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProtoMind 思考ビューア</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #1d2330; --sub: #5d6677; --line: #dde1e8;
+  --accent: #2f6fdb; --accent-soft: #e6eefc; --me: #2f6fdb; --me-ink: #ffffff; --bot: #eef0f4;
+  --known: #1f8a4c; --derived: #2f6fdb; --unknown: #8a8f99; --contra: #c9302c;
+  --accept: #b7791f; --revised: #7b4fc9; --social: #6b7280;
+  --pos: #1f8a4c; --neg: #c9302c; --hl: #e0a800; --tip: #1d2330; --tip-ink: #f6f7f9;
+  --mono: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --panel: #1c2028; --ink: #e6e9ef; --sub: #9aa3b2; --line: #2e3440;
+    --accent: #6ea0ff; --accent-soft: #23314d; --me: #3d6fd1; --me-ink: #ffffff; --bot: #262b35;
+    --known: #4cc07f; --derived: #6ea0ff; --unknown: #9aa3b2; --contra: #ff6b66;
+    --accept: #e3a74a; --revised: #a98bff; --social: #9aa3b2;
+    --pos: #4cc07f; --neg: #ff6b66; --hl: #f2c230; --tip: #e6e9ef; --tip-ink: #14171c;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.55 "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; display: flex; flex-direction: column; }
+header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header h1 { font-size: 16px; margin: 0 8px 0 0; }
+header .load { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+input[type=text], textarea, select { background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; }
+button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+button:disabled { opacity: .5; cursor: wait; }
+#status { color: var(--sub); font-size: 13px; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr) minmax(0, 0.85fr); gap: 12px; padding: 12px 16px; }
+/* 狭い画面では、画面全体を縦に流して読む */
+@media (max-width: 1200px) {
+  body { display: block; height: auto; }
+  main { grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); }
+  #chatPanel { height: 80vh; position: sticky; top: 8px; }
+  #detailPanel, #graphPanel { overflow: visible; }
+  #graphPanel { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) { main { grid-template-columns: 1fr; padding: 12px; } #chatPanel { height: 75vh; position: static; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-width: 0; min-height: 0; }
+.panel h2 { font-size: 14px; margin: 0 0 8px; }
+#chatPanel { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+#chatHead { display: flex; gap: 6px; align-items: center; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+#chatHead b { font-size: 14px; }
+#chatLog { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 88%; padding: 7px 11px; border-radius: 14px; cursor: pointer; border: 2px solid transparent; overflow-wrap: anywhere; }
+.msg.me { align-self: flex-end; background: var(--me); color: var(--me-ink); border-bottom-right-radius: 4px; }
+.msg.bot { align-self: flex-start; background: var(--bot); border-bottom-left-radius: 4px; }
+.msg.doc { align-self: stretch; max-width: 100%; background: transparent; border: 1px dashed var(--line); border-radius: 8px; font-size: 13px; }
+.msg.sel { border-color: var(--hl); }
+.msg .meta { font-size: 11px; opacity: .8; margin-top: 2px; }
+.msg.pending { opacity: .6; cursor: default; }
+#chatInput { border-top: 1px solid var(--line); padding: 8px 10px; }
+.modes { display: flex; gap: 4px; margin-bottom: 6px; }
+.modes button { background: transparent; color: var(--sub); border: 1px solid var(--line); padding: 3px 10px; font-size: 13px; }
+.modes button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+#msgText { width: 100%; min-height: 42px; max-height: 180px; resize: vertical; }
+.small { font-size: 12px; color: var(--sub); }
+.row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+#detailPanel, #graphPanel { overflow-y: auto; }
+.tabs { display: flex; gap: 4px; margin-bottom: 10px; flex-wrap: wrap; }
+.tabs button { background: transparent; color: var(--sub); border: 1px solid var(--line); }
+.tabs button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.stage { border-left: 4px solid var(--accent); padding: 8px 10px; margin-bottom: 10px; background: var(--bg); border-radius: 0 8px 8px 0; }
+.stage h3 { margin: 0 0 6px; font-size: 14px; }
+.stage .n { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; text-align: center; font-size: 12px; line-height: 20px; margin-right: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { color: var(--sub); font-weight: 600; font-size: 12px; }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; color: #fff; white-space: nowrap; }
+.st-既知 { background: var(--known); } .st-導出 { background: var(--derived); } .st-不明 { background: var(--unknown); }
+.st-矛盾 { background: var(--contra); } .st-受け入れ { background: var(--accept); } .st-修正 { background: var(--revised); } .st-社交 { background: var(--social); }
+.pol-1 { color: var(--pos); font-weight: 700; } .pol--1 { color: var(--neg); font-weight: 700; } .pol-0 { color: var(--sub); }
+.act { display: inline-block; padding: 2px 8px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; margin: 2px; font-size: 12px; }
+.arrow { color: var(--sub); margin: 0 2px; }
+.empty { color: var(--sub); font-style: italic; }
+.reply { font-size: 15px; padding: 8px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
+.bar { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.bar i { display: inline-block; height: 8px; background: var(--accent); border-radius: 4px; }
+.tree { font-size: 13px; }
+.tree details { margin-left: 14px; border-left: 1px dashed var(--line); padding-left: 6px; }
+.tree summary { cursor: pointer; }
+.tree .tag { font-size: 11px; padding: 0 6px; border-radius: 3px; background: var(--accent-soft); color: var(--accent); margin-right: 4px; }
+.tree .ms { color: var(--sub); font-size: 11px; }
+pre { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px; max-height: 320px; overflow: auto; margin: 4px 0; }
+#graph { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.legend span { margin-right: 10px; font-size: 12px; }
+.warn { color: var(--contra); font-size: 12px; }
+.term { border-bottom: 1px dotted var(--sub); cursor: help; }
+.term .orig { color: var(--sub); font-size: 11px; margin-left: 2px; }
+.code { border-bottom: 1px dotted var(--sub); cursor: help; }
+#tip { position: fixed; z-index: 50; max-width: 340px; background: var(--tip); color: var(--tip-ink); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.5; pointer-events: none; display: none; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+#tip b { font-size: 13px; }
+#tip .h { opacity: .7; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ProtoMind 思考ビューア</h1>
+  <div class="load">
+    <input id="modelDir" type="text" size="30" value="runs/stage8_pm_v7_2_s2c" aria-label="重みのフォルダ">
+    <select id="mode" aria-label="抜き出し部分の方式">
+      <option value="hybrid">混合（hybrid）</option><option value="statistical">統計（statistical）</option><option value="neural">ニューラル（neural）</option><option value="">既定</option>
+    </select>
+    <button id="btnLoad">読み込む</button>
+  </div>
+  <span id="status">状態を確かめています…</span>
+</header>
+
+<main>
+  <section class="panel" id="chatPanel">
+    <div id="chatHead">
+      <b>ProtoMind と話す</b>
+      <span>
+        <button class="ghost" id="btnReset" title="会話の流れだけ消します。記憶は残ります">会話をやり直す</button>
+        <button class="ghost" id="btnResetAll" title="記憶も含めて最初からやり直します">記憶も消す</button>
+      </span>
+    </div>
+    <div id="chatLog"><div class="empty small" id="chatEmpty">下の欄から話しかけてください。「文章を読ませる」に切り替えると、先に知識を教えられます。吹き出しを押すと、そのときの思考が真ん中に出ます。</div></div>
+    <div id="chatInput">
+      <div class="modes" id="modes">
+        <button data-m="chat" class="on">話しかける</button>
+        <button data-m="read">文章を読ませる</button>
+      </div>
+      <textarea id="msgText" placeholder="例：ペンギンは空を飛べますか？"></textarea>
+      <div class="row" style="justify-content:space-between">
+        <span class="small" id="sendHint">Enter で送信、Shift+Enter で改行</span>
+        <button id="btnSend">送る</button>
+      </div>
+      <details class="small" style="margin-top:4px"><summary>生成の設定</summary>
+        <div class="row">候補の数 <input id="nCand" type="text" size="2" value="1"> 温度 <input id="temp" type="text" size="3" value="0.0"> 最大トークン <input id="maxTok" type="text" size="3" value="64"></div>
+        <div>既定は合格判定と同じ設定（候補1・温度0・64トークン）です。</div>
+      </details>
+      <div class="row"><label class="small">保存した記録を開く <input id="fileOpen" type="file" accept=".json" multiple></label></div>
+    </div>
+  </section>
+
+  <section class="panel" id="detailPanel">
+    <div class="tabs" id="tabs">
+      <button data-tab="flow" class="on">思考の流れ</button>
+      <button data-tab="tree">呼び出しの木</button>
+      <button data-tab="memory">記憶の一覧</button>
+      <button data-tab="json">生の記録</button>
+    </div>
+    <div id="detail"><div class="empty">吹き出しを押すと、そのときの思考がここに出ます。</div></div>
+  </section>
+
+  <section class="panel" id="graphPanel">
+    <h2>記憶の地図</h2>
+    <div class="legend small">
+      <span><b style="color:var(--pos)">―</b> 肯定の性質</span><span><b style="color:var(--neg)">―</b> 否定の性質</span>
+      <span><b style="color:var(--derived)">―</b> 一種</span><span><b style="color:var(--accept)">―</b> 因果</span>
+      <span><b style="color:var(--hl)">●</b> この思考で触れたもの</span>
+    </div>
+    <div id="graph"></div>
+    <div class="small" id="graphNote"></div>
+  </section>
+</main>
+<div id="tip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let turns = [];
+let selected = -1;
+let tab = "flow";
+let inputMode = "chat";
+let cy = null;
+
+/* ================= 日本語の表示 ================= */
+// 本体の内部名（英語）→ 日本語。カーソルを当てると元の名前が出る
+const CODE_JA = {
+  // 使った規則
+  direct_lookup: "記憶をそのまま引いた", content_token_match: "内容の語が一致した", content_specifier_mismatch: "内容の限定が食い違った",
+  functional_relation_conflict: "一つしか取れない関係が食い違った", innate_is_a_inheritance: "上位の概念から受け継いだ（生まれつきの規則）",
+  iterative_conceptual_loop: "思考ループで組み立てた",
+  // 不明の種類
+  missing_property: "その性質の記憶がない", unresolved_difference: "種類によって違い、決められない", unverified_identity: "同じものか確かめられていない",
+  invalid_inference: "推論が検証で退けられた",
+  // 推論の出どころ
+  direct: "直接の記憶", induced_rules: "帰納した規則", innate: "生まれつきの規則", abductive_hypothesis: "仮説（自分で組み立てた）", meta_rejected: "検証で退けた",
+  // 記憶の層
+  knowledge: "知識", episodic: "出来事", personality: "人格", chat: "会話",
+  // 思考ループの操作
+  expand_entity: "広げる", prune_branch: "絞る", contrast_siblings: "仲間と比べる", chain_abduction: "離れたものをつなぐ", commit_speak: "話す",
+  // 作業用の紙の種類
+  goal: "目標", recalled_attr: "思い出した性質", sibling_shared: "仲間と共通", sibling_delta: "仲間との違い", hypothesis_chain: "仮説の連鎖", conflict_fix: "食い違いの修正",
+};
+// 記憶の関数名 → 日本語
+const FN_JA = {
+  active_claims: "有効な記憶を取り出す", belief_state: "信じている状態を調べる", match_content_claims: "内容が合う記憶を探す",
+  derive_inherited: "上位の概念から受け継げるか調べる", derive_by_induced_rules: "帰納した規則で導けるか調べる",
+  derive_relation_by_induced_rules: "帰納した規則で関係を導けるか調べる", lookup_wh: "疑問詞の答えを探す", best_eig_inquiry: "一番聞く価値のある問いを選ぶ",
+  candidate_concepts_for_element: "その性質を持つ概念の候補を探す", detect_identity_ambiguity: "同じものか曖昧かを調べる",
+  record_unknown_query: "分からなかった問いを書き留める", consolidate_episodic: "出来事の記憶を知識へ格上げする", add_verified_claim: "記憶に書き込む",
+  supersede_claim: "古い記憶を取り消す", promote_claim: "記憶を格上げする", relation_state: "関係の状態を調べる",
+  conflicting_relation_claims: "食い違う関係を探す", induce_rules: "規則を帰納する", add_meta_constraint: "検証の制約を足す",
+};
+function codeJa(raw) {
+  if (raw === null || raw === undefined || raw === "") return "";
+  const s = String(raw);
+  let ja = CODE_JA[s];
+  if (!ja) {
+    const m = s.match(/^(prop_transfer|rel_chain|rel_symmetry):(.*)$/);
+    if (m) ja = { prop_transfer: "帰納した規則：性質の受け渡し", rel_chain: "帰納した規則：関係の連鎖", rel_symmetry: "帰納した規則：関係の対称" }[m[1]] + "（" + m[2] + "）";
+  }
+  return ja ? `<span class="code" data-code="${esc(s)}">${esc(ja)}</span>` : esc(s);
+}
+function fnJa(name) {
+  const raw = String(name).replace(/^記憶\./, "");
+  return FN_JA[raw] ? `<span class="code" data-code="${esc(raw)}">${esc(FN_JA[raw])}</span>` : esc(raw);
+}
+
+// 日本語の文字を含むか（画面の表示を選ぶためだけに使う）
+const hasJa = (s) => /[぀-ヿ㐀-鿿]/.test(String(s || ""));
+function curNames() { const t = turns[selected]; return (t && t.names) || {}; }
+// 名前の表示：日本語の別名があればそれを出し、カーソルで同義語の一覧を出す
+function nm(s, kind = "c") {
+  if (s === null || s === undefined || s === "") return '<span class="empty">（なし）</span>';
+  s = String(s);
+  if (s === "IS_A" || s.startsWith("IS_A")) return `<span class="code" data-code="IS_A">～の一種</span>`;
+  const info = curNames()[`${kind}:${s}`];
+  let label = s, extra = "";
+  if (info && !hasJa(s)) {
+    const ja = (info["別名"] || []).find(hasJa);
+    if (ja) label = ja;
+    else {
+      const near = (info["近い"] || []).find((x) => hasJa(x["名前"]) && x["近さ"] >= 0.8);
+      if (near) extra = `<span class="orig">≈${esc(near["名前"])}</span>`;
+    }
+  }
+  const orig = label !== s ? `<span class="orig">（${esc(s)}）</span>` : "";
+  return `<span class="term" data-k="${kind}" data-s="${esc(s)}">${esc(label)}${orig}${extra}</span>`;
+}
+
+const tip = $("tip");
+function showTip(ev, html) { tip.innerHTML = html; tip.style.display = "block"; moveTip(ev); }
+function moveTip(ev) {
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w > window.innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + h > window.innerHeight - 8) y = ev.clientY - h - pad;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function termTip(kind, s) {
+  const info = curNames()[`${kind}:${s}`];
+  let h = `<b>${esc(s)}</b> <span class="h">${kind === "c" ? "概念" : "性質"}</span>`;
+  if (!info) return h + '<div class="h">同義語の情報はありません</div>';
+  const al = info["別名"] || [];
+  h += `<div class="h">登録済みの別名（本体が同じものと見なしている）</div><div>${al.length ? al.map(esc).join("、") : "なし"}</div>`;
+  const mb = info["保留中の同一性"] || [];
+  if (mb.length) h += `<div class="h">同一かどうか保留中</div><div>${mb.map((x) => esc(x["名前"]) + "（" + esc(x["状態"]) + "）").join("、")}</div>`;
+  const nr = info["近い"] || [];
+  h += `<div class="h">近い${kind === "c" ? "概念" : "性質"}（ConceptJEPA の推定。本体は同じものと見なしていない）</div><div>${nr.length ? nr.map((x) => esc(x["名前"]) + " " + x["近さ"]).join("、") : "なし"}</div>`;
+  return h;
+}
+document.addEventListener("mouseover", (ev) => {
+  const t = ev.target.closest(".term, .code");
+  if (!t) return;
+  if (t.classList.contains("term")) showTip(ev, termTip(t.dataset.k, t.dataset.s));
+  else showTip(ev, `<div class="h">本体の内部での名前</div><b>${esc(t.dataset.code)}</b>`);
+});
+document.addEventListener("mousemove", (ev) => { if (tip.style.display === "block") moveTip(ev); });
+document.addEventListener("mouseout", (ev) => { if (ev.target.closest(".term, .code")) tip.style.display = "none"; });
+
+/* ================= 通信 ================= */
+async function api(path, body) {
+  const opt = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const r = await fetch(path, opt);
+  const j = await r.json();
+  if (!r.ok || j.error) throw new Error(j.error || r.statusText);
+  return j;
+}
+function setBusy(b, msg) {
+  for (const id of ["btnLoad", "btnSend", "btnReset", "btnResetAll"]) $(id).disabled = b;
+  if (msg) $("status").textContent = msg;
+}
+async function refreshStatus() {
+  try {
+    const s = await api("/api/status");
+    if (s.loaded) {
+      $("status").textContent = `読み込み済み：${s.model_dir}（方式 ${s.extractor_mode}、${s.device}${s.has_neural_extractor ? "、ニューラル抽出器あり" : ""}）`;
+      $("modelDir").value = s.model_dir;
+    } else {
+      $("status").textContent = s.loading ? "読み込み中…" : "重みが未読み込みです。フォルダを指定して「読み込む」を押してください。";
+    }
+  } catch (e) { $("status").textContent = "サーバーにつながりません：" + e.message; }
+}
+
+$("btnLoad").onclick = async () => {
+  setBusy(true, "重みを読み込んでいます（1分ほどかかります）…");
+  try { await api("/api/load", { model_dir: $("modelDir").value, extractor_mode: $("mode").value }); turns = []; selected = -1; renderChat(); renderDetail(); await loadGraph(); }
+  catch (e) { alert(e.message); }
+  setBusy(false); refreshStatus();
+};
+for (const b of $("modes").querySelectorAll("button")) b.onclick = () => {
+  inputMode = b.dataset.m;
+  for (const x of $("modes").querySelectorAll("button")) x.classList.toggle("on", x === b);
+  $("msgText").placeholder = inputMode === "chat" ? "例：ペンギンは空を飛べますか？" : "例：ペンギンは鳥です。鳥は空を飛びます。ペンギンは空を飛べません。";
+  $("msgText").style.minHeight = inputMode === "chat" ? "42px" : "110px";
+  $("sendHint").textContent = inputMode === "chat" ? "Enter で送信、Shift+Enter で改行" : "Ctrl+Enter で読ませる（文章は黙読して記憶に入ります）";
+  $("btnSend").textContent = inputMode === "chat" ? "送る" : "読ませる";
+};
+$("msgText").addEventListener("keydown", (e) => {
+  if (e.isComposing) return;
+  if (inputMode === "chat" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("btnSend").click(); }
+  if (inputMode === "read" && e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("btnSend").click(); }
+});
+$("btnSend").onclick = () => {
+  const text = $("msgText").value;
+  if (!text.trim()) return;
+  if (inputMode === "chat") runTurn("/api/respond", { text, n_candidates: +$("nCand").value || 1, temperature: +$("temp").value || 0, max_new_tokens: +$("maxTok").value || 64 });
+  else runTurn("/api/read", { text, doc_id: "文書" + (turns.filter((t) => t.kind === "read").length + 1) });
+};
+$("btnReset").onclick = () => doReset(false);
+$("btnResetAll").onclick = () => { if (confirm("記憶も消して、最初からやり直しますか？")) doReset(true); };
+
+async function doReset(clear) {
+  setBusy(true, "やり直しています…");
+  try { const r = await api("/api/reset", { clear_memory: clear }); turns = []; selected = -1; renderChat(); renderDetail(); drawGraph(r.memory, null); }
+  catch (e) { alert(e.message); }
+  setBusy(false); refreshStatus();
+}
+
+let pendingText = null;
+async function runTurn(path, body) {
+  pendingText = { kind: path.endsWith("read") ? "read" : "respond", text: body.text };
+  $("msgText").value = "";
+  renderChat();
+  setBusy(true, "考えています…");
+  try {
+    const t = await api(path, body);
+    turns.push(t); selected = turns.length - 1;
+  } catch (e) { alert(e.message); $("msgText").value = body.text; }
+  pendingText = null;
+  renderChat(); renderDetail();
+  if (turns[selected]) drawGraph(turns[selected].memory_after, turns[selected]);
+  setBusy(false); refreshStatus();
+  $("msgText").focus();
+}
+
+/* ================= チャット ================= */
+function readSummary(t) {
+  const r = t.result || {};
+  const ok = r.accepted ?? r["accepted"];
+  const held = r.contradictions_held ?? r["contradictions_held"];
+  return `記憶に入った ${ok ?? "?"} 件・矛盾として保留 ${held ?? "?"} 件・${t.ms} ms`;
+}
+function renderChat() {
+  const log = $("chatLog");
+  const parts = [];
+  turns.forEach((t, i) => {
+    const sel = i === selected ? " sel" : "";
+    if (t.kind === "read") {
+      parts.push(`<div class="msg doc${sel}" data-i="${i}"><div class="small">文章を読ませた</div>${esc(t.input)}<div class="meta">${esc(readSummary(t))}</div></div>`);
+    } else {
+      parts.push(`<div class="msg me${sel}" data-i="${i}">${esc(t.input)}</div>`);
+      const st = t.final_tb ? t.final_tb["状態"] : "";
+      parts.push(`<div class="msg bot${sel}" data-i="${i}">${esc(t.reply ?? "（応答なし）")}<div class="meta">${st ? `<span class="chip st-${esc(st)}">内部：${esc(st)}</span> ` : ""}${t.ms} ms${t.error ? ' <span class="warn">誤り</span>' : ""}</div></div>`);
+    }
+  });
+  if (pendingText) {
+    if (pendingText.kind === "read") parts.push(`<div class="msg doc pending"><div class="small">文章を読ませています…</div>${esc(pendingText.text)}</div>`);
+    else parts.push(`<div class="msg me pending">${esc(pendingText.text)}</div><div class="msg bot pending">考えています…</div>`);
+  }
+  log.innerHTML = parts.join("") || '<div class="empty small">下の欄から話しかけてください。「文章を読ませる」に切り替えると、先に知識を教えられます。吹き出しを押すと、そのときの思考が真ん中に出ます。</div>';
+  for (const el of log.querySelectorAll(".msg[data-i]")) el.onclick = () => { selected = +el.dataset.i; renderChat(); renderDetail(); drawGraph(turns[selected].memory_after, turns[selected]); };
+  log.scrollTop = log.scrollHeight;
+}
+
+for (const b of $("tabs").querySelectorAll("button")) b.onclick = () => { tab = b.dataset.tab; for (const x of $("tabs").querySelectorAll("button")) x.classList.toggle("on", x === b); renderDetail(); };
+
+/* ================= 記録の木をたどる道具 ================= */
+function walk(events, fn, depth = 0) { for (const e of events) { fn(e, depth); walk(e.children || [], fn, depth + 1); } }
+function find(t, pred) { const out = []; walk(t.events, (e, d) => { const x = Object.assign({ depth: d }, e); if (pred(x)) out.push(x); }); return out; }
+const pol = (p) => `<span class="pol-${p}">${p > 0 ? "肯定" : p < 0 ? "否定" : "－"}</span>`;
+const chip = (s) => s ? `<span class="chip st-${esc(s)}">${esc(s)}</span>` : "";
+// 「何も見つからなかった」結果（0・空・なし、またはそれだけの組）
+const isEmpty = (v) => v === null || v === undefined || v === 0 || v === false || v === ""
+  || (Array.isArray(v) && v.every(isEmpty))
+  || (typeof v === "object" && !Array.isArray(v) && Object.keys(v).length === 0);
+function short(v, n = 140) { const s = typeof v === "string" ? v : JSON.stringify(v); return s && s.length > n ? s.slice(0, n) + "…" : (s ?? ""); }
+const chainHtml = (arr) => (arr || []).map(([e, p]) => `${nm(e, "e")}${p < 0 ? "（否）" : ""}`).join('<span class="arrow">→</span>');
+
+// 記憶の検索の結果を、名前を日本語表示にして短く見せる
+function memResult(v) {
+  if (isEmpty(v)) return '<span class="empty">見つからず</span>';
+  const one = (x) => {
+    if (x && typeof x === "object" && x._type === "記憶") return `${nm(x["対象"])}／${x["相手"] ? nm(x["性質"], "e") + "→" + nm(x["相手"]) : nm(x["性質"], "e")} ${pol(x["極性"])}`;
+    return null;
+  };
+  const flat = [];
+  const visit = (x) => { const o = one(x); if (o) flat.push(o); else if (Array.isArray(x)) x.forEach(visit); };
+  visit(v);
+  if (flat.length) return flat.slice(0, 6).join("<br>") + (flat.length > 6 ? `<br><span class="small">…ほか ${flat.length - 6} 件</span>` : "");
+  return esc(short(v, 160));
+}
+function argsHtml(a) {
+  if (!a || typeof a !== "object") return esc(short(a));
+  return Object.entries(a).map(([k, v]) => {
+    let val;
+    if (v && typeof v === "object" && "概念" in v) val = nm(v["概念"], "c");
+    else if (v && typeof v === "object" && "性質" in v && "番号" in v) val = nm(v["性質"], "e");
+    else if (v && typeof v === "object" && v._type === "命題") val = `${nm(v["対象"])}／${nm(v["性質"], "e")} ${pol(v["極性"])}`;
+    else if (v === null || v === undefined) val = '<span class="empty">（なし）</span>';
+    else if (Array.isArray(v) && /概念/.test(k)) val = v.length ? v.map((x) => nm(x)).join("、") : '<span class="empty">（なし）</span>';
+    else val = esc(short(v, 80));
+    return `${esc(k)}：${val}`;
+  }).join("<br>");
+}
+
+function propRows(props) {
+  if (!Array.isArray(props) || !props.length) return '<div class="empty">何も抜き出せませんでした</div>';
+  return `<table><tr><th>種類</th><th>対象</th><th>性質</th><th>相手</th><th>極性</th><th>元の文</th></tr>${props.filter((p) => p && typeof p === "object").map((p) =>
+    `<tr><td>${esc(p["発話の種類"])}</td><td>${nm(p["対象"])}</td><td>${nm(p["性質"], "e")}</td><td>${p["相手"] ? nm(p["相手"]) : ""}</td><td>${pol(p["極性"])}</td><td class="small">${esc(p["文"])}</td></tr>`).join("")}</table>`;
+}
+const BAR_JA = { conflict: "矛盾", gap: "欠け", sign_mismatch: "符号の食い違い", irrelevance: "無関係", directness: "直接さ", exception_ratio: "例外の割合", is_self_constructed: "自作の仮説", hop_count: "段数" };
+function bars(obj) {
+  if (!obj) return "";
+  return Object.entries(obj).map(([k, v]) => `<div class="bar"><span style="width:104px">${BAR_JA[k] ? `<span class="code" data-code="${esc(k)}">${esc(BAR_JA[k])}</span>` : esc(k)}</span><i style="width:${Math.max(2, Math.min(1, Math.abs(+v)) * 120)}px"></i><span>${esc(v)}</span></div>`).join("");
+}
+function tbCard(tb) {
+  if (!tb || typeof tb !== "object") return '<span class="empty">なし</span>';
+  const meta = [
+    tb["使った規則"] && `規則：${codeJa(tb["使った規則"])}`,
+    tb["推論の出どころ"] && `出どころ：${codeJa(tb["推論の出どころ"])}`,
+    tb["不明の種類"] && `不明の理由：${codeJa(tb["不明の種類"])}`,
+    tb["答えの概念"] && `答え：${nm(tb["答えの概念"])}`,
+    (tb["根拠の文書"] || []).length && `根拠：${tb["根拠の文書"].map(codeJa).join("、")}`,
+    (tb["検証の違反"] || []).length && `<span class="warn">検証の違反：${tb["検証の違反"].map(codeJa).join("、")}</span>`,
+  ].filter(Boolean).join("　");
+  const chain = (tb["連鎖"] || []).length ? `<div class="small">連鎖：${chainHtml(tb["連鎖"])}</div>` : "";
+  return `<div>${chip(tb["状態"])} ${nm(tb["対象"])} ／ ${nm(tb["性質"], "e")} ${pol(tb["極性"])} <span class="small">確信度 ${esc(tb["確信度"])}</span></div>${meta ? `<div class="small">${meta}</div>` : ""}${chain}`;
+}
+function stage(n, title, body) { return `<div class="stage"><h3><span class="n">${n}</span>${esc(title)}</h3>${body}</div>`; }
+
+/* ================= 思考の流れ ================= */
+function renderFlow(t) {
+  const parts = [];
+  let s1 = "";
+  if (t.kind === "respond") s1 += propRows((find(t, (e) => e.name === "発話から命題を抜き出す")[0] || {}).result);
+  for (const e of find(t, (e) => e.stage === "聞き取り" && e.name !== "発話から命題を抜き出す")) {
+    const r = e.result && e.result["命題"] ? e.result["命題"] : e.result;
+    s1 += `<div class="small" style="margin-top:6px">${esc(e.name)}（${e.ms} ms）</div>` + propRows(r);
+    const cl = e.result && e.result["因果のつながり"];
+    if (Array.isArray(cl) && cl.length) s1 += `<div class="small">因果のつながり：${cl.map((c) => Array.isArray(c) ? `${nm(c[0], "e")}${c[1] < 0 ? "（否）" : ""}→${nm(c[2], "e")}${c[3] < 0 ? "（否）" : ""}` : esc(short(c))).join("、")}</div>`;
+  }
+  parts.push(stage(1, "聞き取り：文から何を抜き出したか", s1 || '<div class="empty">記録なし</div>'));
+
+  const topJudges = find(t, (e) => e.name === "思考の中心で判断する" && e.depth === 0);
+  let s2 = !topJudges.length ? '<div class="empty">思考の中心は呼ばれていません（命題を抜き出せなかった可能性）</div>'
+    : `<table><tr><th>入った命題</th><th>判断</th></tr>${topJudges.map((e) => {
+      const p = (e.args && e.args["命題"]) || {};
+      return `<tr><td>${nm(p["対象"])} ／ ${nm(p["性質"], "e")} ${pol(p["極性"])}<div class="small">${esc(p["発話の種類"])}${e.args && e.args["黙読"] ? "・黙読" : ""}</div></td><td>${tbCard(e.result)}</td></tr>`;
+    }).join("")}</table>`;
+  if (t.kind === "read") s2 += `<div class="small" style="margin-top:6px">読み終えた結果：${esc(readSummary(t))}</div>`;
+  parts.push(stage(2, "判断：思考の中心がどう判断したか", s2));
+
+  const mem = find(t, (e) => e.stage === "記憶の検索");
+  let s3 = "";
+  if (!mem.length) s3 = '<div class="empty">記憶は一度も検索されていません</div>';
+  else s3 = `<div class="small">呼び出し ${mem.length} 回。名前にカーソルを当てると同義語の一覧が出ます。</div><table><tr><th>したこと</th><th>手がかり</th><th>見つかったもの</th></tr>${mem.slice(0, 120).map((e) =>
+    `<tr><td>${fnJa(e.name)}</td><td class="small">${argsHtml(e.args)}</td><td class="small">${memResult(e.result)}</td></tr>`).join("")}</table>${mem.length > 120 ? `<div class="small">…ほか ${mem.length - 120} 回（「呼び出しの木」で全部見られます）</div>` : ""}`;
+  parts.push(stage(3, "記憶の検索：どの記憶を探したか", s3));
+
+  const loops = find(t, (e) => e.stage === "思考ループ");
+  const verifies = find(t, (e) => e.stage === "検証");
+  let s4 = loops.length ? "" : '<div class="empty">この思考では、思考ループは動いていません</div>';
+  for (const e of loops) {
+    const r = e.result || {};
+    const g = r.goal || [];
+    s4 += `<div><b>目標：</b>${nm(g[0])} ／ ${nm(g[1], "e")} ${pol(g[2])}　${r.closed_explanation ? '<span class="chip st-既知">説明がつながった</span>' : '<span class="chip st-不明">説明はつながらず</span>'}</div>`;
+    s4 += `<div class="small" style="margin-top:4px">操作の順番：</div><div>${(r.actions || []).map((a) => `<span class="act">${codeJa(a)}</span>`).join('<span class="arrow">→</span>') || '<span class="empty">なし</span>'}</div>`;
+    if ((r.active_chain || []).length) s4 += `<div class="small" style="margin-top:4px">つながった連鎖：</div><div>${chainHtml(r.active_chain)}</div>`;
+    if ((r.items || []).length) s4 += `<div class="small" style="margin-top:4px">作業用の紙に書いたもの：</div><table><tr><th>種類</th><th>対象</th><th>性質</th><th>極性</th><th>扱い</th></tr>${r.items.map((it) => `<tr><td>${codeJa(it["種類"])}</td><td>${nm(it["対象"])}</td><td>${nm(it["性質"], "e")}</td><td>${pol(it["極性"])}</td><td class="small">${it["捨てた"] ? "捨てた：" + codeJa(it["捨てた理由"]) : it["目標に届く"] ? "目標に届く" : "目標に届かない"}</td></tr>`).join("")}</table>`;
+    s4 += `<div class="compare" style="margin-top:6px"><div><div class="small">緊張（どこに引っかかりがあるか）</div>${bars(r.tension)}</div><div><div class="small">由来の手触り（どう知ったか）</div>${bars(r.provenance)}</div></div>`;
+  }
+  if (verifies.length) s4 += `<div class="small" style="margin-top:6px">推論の検証 ${verifies.length} 回：退けた ${verifies.filter((v) => v.result && v.result["合格"] === false).length} 回</div>`;
+  parts.push(stage(4, "思考ループ：広げる・絞る・比べる・つなぐ", s4));
+
+  if (t.kind === "respond") {
+    const focus = find(t, (e) => e.name === "注目する思考を選ぶ")[0];
+    const desk = find(t, (e) => e.name === "作業机の中身を言語モデルに渡す");
+    const gens = find(t, (e) => e.name === "言語モデルで文を作る");
+    let s5 = "";
+    if (focus && focus.result) s5 += `<div class="small">注目した思考：</div>${tbCard(focus.result["選ばれた思考"])}`;
+    if (desk.length) {
+      const a = desk[desk.length - 1].args || {};
+      const items = Array.isArray(a["作業机の思考"]) ? a["作業机の思考"] : [];
+      s5 += `<div class="small" style="margin-top:6px">作業机に載せたもの（言語モデルに渡した考え）：</div>${items.length ? items.map(tbCard).join("") : '<div class="empty">作業机は空でした（考えた結果を渡さずに話しています）</div>'}`;
+      if (a["表層の手がかり"]) s5 += `<div class="small">一緒に渡した語：${esc(a["表層の手がかり"])}</div>`;
+    }
+    if (gens.length) s5 += `<div class="small" style="margin-top:6px">作った候補（${gens.length}）：</div><ol>${gens.map((g) => `<li>${esc(g.result && g.result["文"])} <span class="small">温度 ${esc(g.args && g.args["温度"])}</span></li>`).join("")}</ol>`;
+    s5 += `<div class="compare" style="margin-top:6px"><div><div class="small">内部の最終判断</div>${tbCard(t.final_tb)}</div><div><div class="small">実際の発話</div><div class="reply">${esc(t.reply ?? "")}</div></div></div>`;
+    parts.push(stage(5, "発話：何を渡して、どう話したか", s5));
+  }
+  if (t.error) parts.unshift(`<div class="warn">本体で誤りが起きました：${esc(t.error)}</div>`);
+  if (t.truncated) parts.unshift('<div class="warn">記録が多すぎたため、途中から省きました（回数の表は全件数えています）</div>');
+  if (t.names_error) parts.unshift(`<div class="warn">同義語の表を作れませんでした：${esc(t.names_error)}</div>`);
+  return parts.join("");
+}
+
+/* ================= 呼び出しの木・記憶の一覧・生の記録 ================= */
+function renderTree(t) {
+  const counts = Object.entries(t.counts || {}).map(([k, v]) => `<tr><td>${k.startsWith("記憶.") ? fnJa(k) : esc(k)}</td><td>${v}</td></tr>`).join("");
+  const node = (e) => `<details><summary><span class="tag">${esc(e.stage)}</span>${e.name.startsWith("記憶.") ? fnJa(e.name) : esc(e.name)} <span class="ms">${e.ms ?? "?"} ms</span>${e.error ? ' <span class="warn">誤り</span>' : ""}</summary><div class="small">手がかり（引数）</div><pre>${esc(JSON.stringify(e.args, null, 1))}</pre><div class="small">結果</div><pre>${esc(e.error || JSON.stringify(e.result, null, 1))}</pre>${(e.children || []).map(node).join("")}</details>`;
+  return `<div class="small">呼び出しの回数（多い順）</div><table>${counts}</table><div class="tree" style="margin-top:10px">${t.events.map(node).join("") || '<div class="empty">記録なし</div>'}</div>`;
+}
+function renderMemory(t) {
+  const m = t.memory_after || {};
+  const claims = m["記憶"] || [];
+  const tc = new Set(t.touched_concepts || []);
+  const rows = claims.map((c) => `<tr style="${tc.has(c["対象"]) ? "background:var(--accent-soft)" : ""}${c["取り消し済み"] ? ";opacity:.5" : ""}"><td>${nm(c["対象"])}</td><td>${c["性質"] === "IS_A" ? "～の一種 → " + nm(c["相手"]) : nm(c["性質"], "e") + (c["相手"] ? " → " + nm(c["相手"]) : "")}</td><td>${pol(c["極性"])}</td><td class="small">${codeJa(c["層"])}・${esc(c["出どころ"])}${c["取り消し済み"] ? "・取り消し済み" : ""}</td><td class="small">${esc(c["文"])}</td></tr>`).join("");
+  const causal = (m["因果"] || []).map((c) => `<li>${nm(c["原因"], "e")}${c["原因の極性"] < 0 ? "（否）" : ""} → ${nm(c["結果"], "e")}${c["結果の極性"] < 0 ? "（否）" : ""} <span class="small">重み ${c["重み"]}</span></li>`).join("");
+  const rules = (m["帰納した規則"] || []).map((r) => `<li>${esc(short(r, 200))}</li>`).join("");
+  return `<div class="small">記憶 ${claims.length} 件（この思考で触れた対象を色付け）</div><table><tr><th>対象</th><th>性質</th><th>極性</th><th>層・出どころ</th><th>元の文</th></tr>${rows || '<tr><td colspan="5" class="empty">記憶は空です</td></tr>'}</table>
+  <h3 style="font-size:13px">因果のつながり（${(m["因果"] || []).length}）</h3><ul>${causal || '<li class="empty">なし</li>'}</ul>
+  <h3 style="font-size:13px">帰納した規則（${(m["帰納した規則"] || []).length}）</h3><ul>${rules || '<li class="empty">なし（規則を学ぶ部品は、会話の流れからは呼ばれていません）</li>'}</ul>`;
+}
+function renderDetail() {
+  const t = turns[selected];
+  if (!t) { $("detail").innerHTML = '<div class="empty">吹き出しを押すと、そのときの思考がここに出ます。</div>'; return; }
+  const head = `<div style="margin-bottom:8px"><b>${t.kind === "read" ? "黙読" : "会話"}</b>：${esc(t.input)}<div class="small">${t.ms} ms・記録 ${t.n_events} 件</div></div>`;
+  let body = "";
+  if (tab === "flow") body = renderFlow(t);
+  else if (tab === "tree") body = renderTree(t);
+  else if (tab === "memory") body = renderMemory(t);
+  else body = `<div class="row"><button class="ghost" id="btnDl">この記録を保存する</button><button class="ghost" id="btnDlAll">全部の記録を保存する</button></div><pre style="max-height:640px">${esc(JSON.stringify(t, null, 1))}</pre>`;
+  $("detail").innerHTML = head + body;
+  const save = (obj, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1)], { type: "application/json" })); a.download = name; a.click(); };
+  if ($("btnDl")) $("btnDl").onclick = () => save(t, `thought_turn_${selected + 1}.json`);
+  if ($("btnDlAll")) $("btnDlAll").onclick = () => save(turns, "thought_turns.json");
+}
+
+/* ================= 記憶の地図 ================= */
+async function loadGraph() { try { drawGraph(await api("/api/memory"), null); } catch (e) { /* 未読み込み */ } }
+function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function labelOf(s, kind) {
+  const info = curNames()[`${kind}:${s}`];
+  if (info && !hasJa(s)) { const ja = (info["別名"] || []).find(hasJa); if (ja) return ja; }
+  return s;
+}
+function drawGraph(mem, turn) {
+  if (typeof cytoscape === "undefined") { $("graphNote").textContent = "図の部品を読み込めませんでした（ネットにつながっていない可能性）。「記憶の一覧」タブで中身は見られます。"; return; }
+  mem = mem || {};
+  const touchedC = new Set(turn ? turn.touched_concepts : []);
+  const touchedE = new Set(turn ? turn.touched_elements : []);
+  const nodes = new Map(); const edges = [];
+  const addNode = (id, s, kind) => { if (!nodes.has(id)) nodes.set(id, { data: { id, s, label: labelOf(s, kind), kind, hl: (kind === "c" ? touchedC : touchedE).has(s) ? 1 : 0 } }); };
+  let n = 0;
+  for (const c of mem["記憶"] || []) {
+    if (n++ > 500) break;
+    if (c["性質"] === "IS_A" && c["相手"]) continue;
+    const src = "c:" + c["対象"]; addNode(src, c["対象"], "c");
+    const dst = "e:" + c["性質"]; addNode(dst, c["性質"], "e");
+    edges.push({ data: { id: "m" + edges.length, source: src, target: dst, kind: c["取り消し済み"] ? "old" : c["極性"] < 0 ? "neg" : "pos" } });
+  }
+  for (const r of mem["一種"] || []) { const a = "c:" + r["子"], b = "c:" + r["親"]; addNode(a, r["子"], "c"); addNode(b, r["親"], "c"); edges.push({ data: { id: "i" + edges.length, source: a, target: b, kind: "isa" } }); }
+  for (const r of mem["因果"] || []) { const a = "e:" + r["原因"], b = "e:" + r["結果"]; addNode(a, r["原因"], "e"); addNode(b, r["結果"], "e"); edges.push({ data: { id: "k" + edges.length, source: a, target: b, kind: "cause" } }); }
+  $("graphNote").textContent = `概念・性質 ${nodes.size} 個、つながり ${edges.length} 本。四角は概念、丸は性質。点にカーソルを当てると同義語が出ます。`;
+  if (cy) cy.destroy();
+  cy = cytoscape({
+    container: $("graph"),
+    elements: [...nodes.values(), ...edges],
+    style: [
+      { selector: "node", style: { label: "data(label)", "font-size": 11, color: cssVar("--ink"), "text-valign": "bottom", "text-margin-y": 3, width: 14, height: 14, "background-color": cssVar("--sub") } },
+      { selector: "node[kind='c']", style: { shape: "round-rectangle", width: 20, height: 14, "background-color": cssVar("--accent") } },
+      { selector: "node[hl=1]", style: { "border-width": 3, "border-color": cssVar("--hl"), width: 22, height: 22 } },
+      { selector: "edge", style: { width: 1.6, "curve-style": "bezier", "target-arrow-shape": "triangle", "arrow-scale": 0.7 } },
+      { selector: "edge[kind='pos']", style: { "line-color": cssVar("--pos"), "target-arrow-color": cssVar("--pos") } },
+      { selector: "edge[kind='neg']", style: { "line-color": cssVar("--neg"), "target-arrow-color": cssVar("--neg"), "line-style": "dashed" } },
+      { selector: "edge[kind='old']", style: { "line-color": cssVar("--line"), "target-arrow-color": cssVar("--line"), "line-style": "dotted" } },
+      { selector: "edge[kind='isa']", style: { "line-color": cssVar("--derived"), "target-arrow-color": cssVar("--derived"), width: 2.4 } },
+      { selector: "edge[kind='cause']", style: { "line-color": cssVar("--accept"), "target-arrow-color": cssVar("--accept") } },
+    ],
+    layout: { name: "cose", animate: false, nodeRepulsion: 9000, idealEdgeLength: 70 },
+    wheelSensitivity: 0.3,
+  });
+  cy.on("mouseover", "node", (ev) => { const d = ev.target.data(); showTip(ev.originalEvent, termTip(d.kind, d.s)); });
+  cy.on("mouseout", "node", () => { tip.style.display = "none"; });
+}
+
+$("fileOpen").onchange = async (ev) => {
+  for (const f of ev.target.files) {
+    try {
+      const j = JSON.parse(await f.text());
+      for (const t of Array.isArray(j) ? j : [j]) if (t && t.events) turns.push(t);
+    } catch (e) { alert(`${f.name} を読めません：${e.message}`); }
+  }
+  ev.target.value = "";
+  if (turns.length) { selected = turns.length - 1; renderChat(); renderDetail(); drawGraph(turns[selected].memory_after, turns[selected]); }
+};
+
+refreshStatus().then(loadGraph);
+</script>
+</body>
+</html>
