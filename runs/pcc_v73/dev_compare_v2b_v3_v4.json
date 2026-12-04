@@ -1,0 +1,116 @@
+{
+ "runs/atomic_matcher_v2b/atomic_matcher.pt": {
+  "orig": {
+   "macro_f1": 0.6048,
+   "accuracy": 0.7141,
+   "by_lang": {
+    "en": "398/558 (0.713)",
+    "ja": "476/666 (0.715)"
+   },
+   "recall": {
+    "same": 0.7176,
+    "negated": 0.6275,
+    "exclusive": 0.1397,
+    "unrelated": 0.8879
+   },
+   "other_wins": 0.0868,
+   "false_settle": 0.1936,
+   "wrong_polarity": 0.1588,
+   "runtime_correct": 0.6443
+  },
+  "with_contrast": {
+   "macro_f1": 0.5374,
+   "accuracy": 0.6069,
+   "by_lang": {
+    "en": "483/806 (0.599)",
+    "ja": "590/962 (0.613)"
+   },
+   "recall": {
+    "same": 0.7092,
+    "negated": 0.6127,
+    "exclusive": 0.0735,
+    "unrelated": 0.8897
+   },
+   "other_wins": 0.0891,
+   "false_settle": 0.1936,
+   "wrong_polarity": 0.2394,
+   "runtime_correct": 0.5576
+  }
+ },
+ "runs/atomic_matcher_v3/atomic_matcher.pt": {
+  "orig": {
+   "macro_f1": 0.6683,
+   "accuracy": 0.7239,
+   "by_lang": {
+    "en": "404/558 (0.724)",
+    "ja": "482/666 (0.724)"
+   },
+   "recall": {
+    "same": 0.5647,
+    "negated": 0.6225,
+    "exclusive": 0.3971,
+    "unrelated": 0.943
+   },
+   "other_wins": 0.1676,
+   "false_settle": 0.1569,
+   "wrong_polarity": 0.0706,
+   "runtime_correct": 0.6434
+  },
+  "with_contrast": {
+   "macro_f1": 0.5758,
+   "accuracy": 0.6035,
+   "by_lang": {
+    "en": "483/806 (0.599)",
+    "ja": "584/962 (0.607)"
+   },
+   "recall": {
+    "same": 0.5425,
+    "negated": 0.6275,
+    "exclusive": 0.2328,
+    "unrelated": 0.9412
+   },
+   "other_wins": 0.1895,
+   "false_settle": 0.1569,
+   "wrong_polarity": 0.1348,
+   "runtime_correct": 0.5263
+  }
+ },
+ "runs/atomic_matcher_v4/atomic_matcher.pt": {
+  "orig": {
+   "macro_f1": 0.6516,
+   "accuracy": 0.7075,
+   "by_lang": {
+    "en": "395/558 (0.708)",
+    "ja": "471/666 (0.707)"
+   },
+   "recall": {
+    "same": 0.4912,
+    "negated": 0.6422,
+    "exclusive": 0.4853,
+    "unrelated": 0.9228
+   },
+   "other_wins": 0.1824,
+   "false_settle": 0.1961,
+   "wrong_polarity": 0.1118,
+   "runtime_correct": 0.5993
+  },
+  "with_contrast": {
+   "macro_f1": 0.6226,
+   "accuracy": 0.6261,
+   "by_lang": {
+    "en": "506/806 (0.628)",
+    "ja": "601/962 (0.625)"
+   },
+   "recall": {
+    "same": 0.4657,
+    "negated": 0.6275,
+    "exclusive": 0.4681,
+    "unrelated": 0.9246
+   },
+   "other_wins": 0.1871,
+   "false_settle": 0.1961,
+   "wrong_polarity": 0.1528,
+   "runtime_correct": 0.5404
+  }
+ }
+}

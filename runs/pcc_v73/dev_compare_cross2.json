@@ -1,0 +1,40 @@
+{
+ "runs/cross_matcher_v2/atomic_matcher.pt": {
+  "orig": {
+   "macro_f1": 0.8213,
+   "accuracy": 0.8562,
+   "by_lang": {
+    "en": 0.8692,
+    "ja": 0.8453
+   },
+   "recall": {
+    "same": 0.8029,
+    "negated": 0.8088,
+    "exclusive": 0.7868,
+    "unrelated": 0.9246
+   },
+   "other_wins": 0.0805,
+   "false_settle": 0.1209,
+   "wrong_polarity": 0.1141,
+   "ovm_clauses": 240
+  },
+  "with_contrast": {
+   "macro_f1": 0.8136,
+   "accuracy": 0.823,
+   "by_lang": {
+    "en": 0.8226,
+    "ja": 0.8233
+   },
+   "recall": {
+    "same": 0.8072,
+    "negated": 0.8137,
+    "exclusive": 0.7181,
+    "unrelated": 0.9228
+   },
+   "other_wins": 0.1086,
+   "false_settle": 0.0923,
+   "wrong_polarity": 0.1029,
+   "ovm_clauses": 240
+  }
+ }
+}

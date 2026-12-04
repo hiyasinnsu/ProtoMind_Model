@@ -760,6 +760,10 @@ def test_v60_compound_particle_polarity_and_self_contradiction_ja_en() -> None:
 
     class _DummyGroupLM:
         def __init__(self) -> None:
+            self.arch = "legacy"
+            self._use_kv_cache = False
+            self.use_pointer_copy = False
+            self.pointer_copy = None
             self.ctx = 16
             self.training = False
             self.step_calls = 0
@@ -804,6 +808,10 @@ def test_v60_compound_particle_polarity_and_self_contradiction_ja_en() -> None:
 
     class _DummySubwordLM:
         def __init__(self) -> None:
+            self.arch = "legacy"
+            self._use_kv_cache = False
+            self.use_pointer_copy = False
+            self.pointer_copy = None
             self.ctx = 16
             self.training = False
             self.step_calls = 0

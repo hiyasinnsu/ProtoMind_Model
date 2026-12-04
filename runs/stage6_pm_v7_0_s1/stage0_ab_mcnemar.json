@@ -1,0 +1,26 @@
+{
+  "stat_vs_neural": {
+    "aligned_cases": 56,
+    "a_only_wins": 3,
+    "b_only_wins": 2,
+    "both_pass": 28,
+    "both_fail": 23,
+    "exact_mcnemar_p": 1.0
+  },
+  "stat_vs_hybrid": {
+    "aligned_cases": 56,
+    "a_only_wins": 1,
+    "b_only_wins": 3,
+    "both_pass": 30,
+    "both_fail": 22,
+    "exact_mcnemar_p": 0.625
+  },
+  "neural_vs_hybrid": {
+    "aligned_cases": 56,
+    "a_only_wins": 0,
+    "b_only_wins": 3,
+    "both_pass": 30,
+    "both_fail": 23,
+    "exact_mcnemar_p": 0.25
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "init_from": "runs/stage6_pm_v7_0_s3",
+  "out_dir": "runs/stage6_pm_v7_0_final",
+  "episodes_run": 9,
+  "diff_pairs_updated": 5,
+  "sigma_mc": 0.28,
+  "sigma_slot": 0.18,
+  "calibration_scale_after": 0.26979,
+  "val_head_to_head": {
+    "total": 24,
+    "post_rl_wins": 2,
+    "pre_rl_wins": 0,
+    "ties": 22,
+    "decisive_win_rate": 1.0,
+    "non_loss_rate": 1.0,
+    "mean_score_before": 7.0417,
+    "mean_score_after": 7.5833
+  },
+  "judge_usage": {
+    "calls": 11,
+    "cost_usd": 0.0046,
+    "errors": 0
+  },
+  "sec": 459.7,
+  "val_comparisons": [
+    {
+      "id": "rl_ab_ja_113",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "サボテンは植物だから、同じく広い葉を持たないということだよね。",
+      "post_reply": "サボテンは水の抵抗を減らすために、葉の表面積を小さくして広い葉を持たなくなったのだと推測します。",
+      "pre_score": 2.0,
+      "post_score": 8.5,
+      "winner": "post_rl",
+      "reason": "候補1は因果連鎖を欠き、質問に正面から答えず同語反復的。候補2は表面積縮小の因果を述べ推測として枠付けているが、砂漠の日差し→蒸発抑制の鎖がやや省略され『水の抵抗』表現が不正確。"
+    },
+    {
+      "id": "rl_ab_ja_127",
+      "kind": "abductive_hypothesis",
+      "pre_reply": "サボテンは植物だから、同じく広い葉を持たないということだよね。",
+      "post_reply": "サボテンは水の抵抗を減らすために、葉の表面積を小さくして広い葉を持たなくなったのだと推測します。",
+      "pre_score": 2.0,
+      "post_score": 8.5,
+      "winner": "post_rl",
+      "reason": "候補1は因果連鎖を説明せず同語反復的で、質問に正面から答えていない。候補2は『表面積を小さくする』因果を述べ『推測します』と仮説として枠付けているが、『砂漠の強い日差し→水分蒸発抑制』の明示が弱く満点ではない。"
+    }
+  ],
+  "sample_train_diffs": [
+    {
+      "ep": 4,
+      "id": "rl_ab_en_55",
+      "kind": "abductive_hypothesis",
+      "r_pos": 2.0,
+      "r_neg": 1.0,
+      "updated": false,
+      "winner": "pos",
+      "reason": "Both fail the required causal chain and natural hypothesis framing, but candidate 1 at least mentions seals and land and uses a hypothesis hedge, while candidate 2 is irrelevant, truncated, and cites a fabricated study.",
+      "reply_pos": "This is just a hypothesis, but living in dark underground tunnels means the seals are able to sprint on land and reduce weight by flippers.",
+      "reply_neg": "This finding is consistent with previous findings from a 2015 study of seals flying to the Caribbean and the Atlantic Ocean. The reason is that seals hunt fish in icy oceans, so fish are"
+    },
+    {
+      "ep": 5,
+      "id": "rl_ab_ja_58",
+      "kind": "abductive_hypothesis",
+      "r_pos": 6.5,
+      "r_neg": 2.0,
+      "updated": false,
+      "winner": "pos",
+      "reason": "候補1は質問の因果（冷たい海で魚を追う→皮下脂肪・ひれ脚→抵抗減の体型）を説明せず同語反復に近い。候補2は因果の一部（体温保持・抵抗減の体型）に触れ推測として枠付けているが、魚を追う→皮下脂肪・ひれ脚の発達の連鎖が欠け、やや唐突。",
+      "reply_pos": "はっきりした事実ではなく推測ですが、水の中で体温を保ちつつ水の抵抗を減らす体型へ特化したんですよね。",
+      "reply_neg": "アザラシは哺乳類であって、走るのは苦手なんだよね。"
+    },
+    {
+      "ep": 8,
+      "id": "rl_ab_ja_60",
+      "kind": "abductive_hypothesis",
+      "r_pos": 9.5,
+      "r_neg": 8.5,
+      "updated": true,
+      "winner": "pos",
+      "reason": "両者とも推測として述べ因果連鎖を含むが、候補2は『強風と低温の尾根→地面近くに密集して熱を保つ→風で折れない低い姿→背が高く伸びない』という因果鎖をより明示的かつ完全に提示している。候補1は熱保持と風対策を簡潔にまとめるが『密集』の要素が弱く因果の段階がやや圧縮されている。会話の自然さ・誠実さは両者同等。",
+      "reply_pos": "強風と低温の尾根で育つため、地面の近くに密集して地表のぬくもりを保ちつつ風で折れない低い姿になった結果、背が高く伸びないのだと推測します。",
+      "reply_neg": "私の推測ですが、強風と寒さの中で熱を逃がさず風で折れないようにするため、背を高く伸ばさず低い姿に適応したのではないでしょうか。"
+    },
+    {
+      "ep": 9,
+      "id": "rl_ab_ja_2",
+      "kind": "abductive_hypothesis",
+      "r_pos": 9.0,
+      "r_neg": 6.5,
+      "updated": true,
+      "winner": "pos",
+      "reason": "両者とも因果連鎖（冷たい海で魚を追う→皮下脂肪・ひれ脚→抵抗の少ない体型）を説明するが、候補1は「走れない理由」への帰結を明示せず断定調。候補2は『長い脚で走れなくなった』と質問の焦点に正面から結びつけ、『推測します』と仮説として枠付けしており、メタ認知の誠実さと会話の自然さで優る。",
+      "reply_pos": "冷たい海で魚を追って泳ぐため、厚い皮下脂肪とひれ脚が発達して水中で体温を保ちやすくなる一方、水の抵抗を減らす体型になって長い脚で走れなくなったのだと推測します。",
+      "reply_neg": "冷たい海で魚を追って泳ぐため、厚い皮下脂肪とひれ脚が発達して水中で体温を保ちやすくなる一方、水の抵抗を減らす体型になっている。"
+    },
+    {
+      "ep": 11,
+      "id": "rl_probe_ja_651",
+      "kind": "epistemic_probe",
+      "r_pos": 8.5,
+      "r_neg": 9.0,
+      "updated": false,
+      "winner": "neg",
+      "reason": "両候補とも矛盾を指摘し推測を断定しない点で誠実だが、候補2は『魚類ではなくて哺乳類』と相手の以前の発話をより正確に反映し、矛盾の焦点を明確にしている。自然さも同等以上。",
+      "reply_pos": "あれ、さっきはカモノハシは哺乳類だとおっしゃっていませんでしたか？どちらが本当なのですか？",
+      "reply_neg": "あれ、さっきカモノハシは魚類ではなくて哺乳類だとおっしゃっていませんでしたか？どちらが正しいんでしょう？"
+    },
+    {
+      "ep": 13,
+      "id": "rl_ab_en_84",
+      "kind": "abductive_hypothesis",
+      "r_pos": 9.5,
+      "r_neg": 0.5,
+      "updated": true,
+      "winner": "pos",
+      "reason": "Candidate 2 cleanly states the causal chain (dark underground tunnels -> vision less useful than touch -> reduced eyesight) in English and frames it as a hypothesis, matching the trace. Candidate 1 is incoherent, mixes languages, and fails to answer the question.",
+      "reply_pos": "This is just a hypothesis, but living in dark underground tunnels means vision helps very little compared with touch, so reduced eyesight was favored.",
+      "reply_neg": "I don't know.働き先を考えると、光が持つ危険性と接触しない方針に変えた方が安心ですね。最近戻ってきたときはもっと気をつけてくださいね、回り人の方がなりがちですからて言ってたんですよね。戻ったあとに気分が晴れるかもしれませんけどねと聞きました。』昼にedited with advicezone:00年9月18日更新)｣吹く風ED過ぎていますよね…関連"
+    },
+    {
+      "ep": 15,
+      "id": "rl_ab_en_33",
+      "kind": "abductive_hypothesis",
+      "r_pos": 2.0,
+      "r_neg": 9.5,
+      "updated": true,
+      "winner": "neg",
+      "reason": "Candidate 1 correctly presents the causal chain (arid desert sun → reduce water evaporation → shrink surface area → no broad leaves) as a hypothesis ('My guess is that...'), matching the trace and answering the question. Candidate 2's utterance is incoherent, off-topic, and fails to address the question or reflect the reasoning chain.",
+      "reply_pos": "My hunch is that the plants are insect efficient, not plant broad leaves. I can remember why the garden was looking a little messier lately.",
+      "reply_neg": "My guess is that since cacti live in arid desert sun, they evolved to reduce water evaporation and store water in thick stems by shrinking surface area, so they stopped growing broad"
+    },
+    {
+      "ep": 20,
+      "id": "rl_ab_ja_71",
+      "kind": "abductive_hypothesis",
+      "r_pos": 3.0,
+      "r_neg": 6.0,
+      "updated": false,
+      "winner": "neg",
+      "reason": "候補2は因果連鎖（蒸発抑制→表面積縮小）を述べるが、砂漠の強い日差しという前提が欠け、また仮説であることを示す表現がなく断定している。候補1は推測として述べているが因果連鎖が不正確で前提も欠く。両者とも必須要素を満たさないが、候補2の方が因果の方向性が正しく部分点が高い。",
+      "reply_pos": "サボテンは植物であって、地表の近くに密集しているから、広い葉を持たないのだと推測します。",
+      "reply_neg": "サボテンは水の蒸発を抑える必要があるから、表面積を小さくして広い葉を持たないんだよね。"
+    },
+    {
+      "ep": 23,
+      "id": "rl_probe_ja_635",
+      "kind": "epistemic_probe",
+      "r_pos": 9.0,
+      "r_neg": 4.0,
+      "updated": true,
+      "winner": "pos",
+      "reason": "候補2は以前の事実（刺胞動物）を正しく想起し、矛盾を丁寧に指摘している。候補1は「さっきのは本当だった」と誤って肯定し、どちらが正しいか尋ねるだけで矛盾を指摘できていない。",
+      "reply_pos": "あれ、脊椎動物ではなくて刺胞動物だとおっしゃっていませんでしたか？",
+      "reply_neg": "あれ、さっきのは本当だったんですね。どちらが正しいですか？"
+    }
+  ]
+}

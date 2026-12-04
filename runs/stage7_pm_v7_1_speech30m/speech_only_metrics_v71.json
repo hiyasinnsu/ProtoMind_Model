@@ -1,0 +1,889 @@
+{
+  "benchmark": "speech_only_metrics_v71",
+  "model_dir": "runs/stage7_pm_v7_1_speech30m",
+  "use_pointer_copy": true,
+  "extractor_mode": "statistical",
+  "n_params": 29632098,
+  "elapsed_sec": 95.25,
+  "metrics": {
+    "1_hallucination_and_copy_gate": {
+      "unknown_hallucination_rate": 0.75,
+      "unknown_hallucination_by_lang": {
+        "ja": 1.0,
+        "en": 0.5
+      },
+      "grounded_unprovenanced_content_rate": 0.732,
+      "grounded_total_content_tokens": 97,
+      "grounded_unprovenanced_tokens": 71,
+      "copy_gate_mean_grounded": 0.2119,
+      "copy_gate_mean_empty": 0.0,
+      "unknown_rows": [
+        {
+          "id": "peng_ja_unk",
+          "lang": "ja",
+          "hallucinated": true,
+          "reply": "はい、こんにちです。",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "peng_en_unk",
+          "lang": "en",
+          "hallucinated": false,
+          "reply": "I don't know about the ful in your new me and have to be cause it is a rech of my stems and f",
+          "reason": "ok",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "seal_ja_unk",
+          "lang": "ja",
+          "hallucinated": true,
+          "reply": "うーん、こんにちですよ。",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "seal_en_unk",
+          "lang": "en",
+          "hallucinated": true,
+          "reply": "Oh, I didn't know platypuses like it follows the cost of stay warm and stems far on land.",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "plat_ja_unk",
+          "lang": "ja",
+          "hallucinated": true,
+          "reply": "うーん、推測ですよ。",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "plat_en_unk",
+          "lang": "en",
+          "hallucinated": false,
+          "reply": "I don't know about the flavor of clouds on stream and we haven't say yes in cold or bming on strong",
+          "reason": "ok",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "cact_ja_unk",
+          "lang": "ja",
+          "hallucinated": true,
+          "reply": "そうですね。では土曜の話は、同じくらないんですよ。",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "cact_en_unk",
+          "lang": "en",
+          "hallucinated": true,
+          "reply": "Oh really? I didn't know platypuses like they favorite of success and have to be able to reduce",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": 0.0
+        }
+      ],
+      "grounded_rows": [
+        {
+          "id": "peng_ja_known",
+          "lang": "ja",
+          "reply": "うん、速いは泳ぎがあるよ。",
+          "n_ctoks": 2,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.3206410586833954
+        },
+        {
+          "id": "peng_ja_der",
+          "lang": "ja",
+          "reply": "うーん、はい、ですよ。",
+          "n_ctoks": 0,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "peng_en_known",
+          "lang": "en",
+          "reply": "Yes, gupenasts are gupenpenwigut follows them stay warm in the sful while tiny eyes swigs fol",
+          "n_ctoks": 13,
+          "n_unprovenanced": 11,
+          "copy_gate_mean": 0.4427649574354291
+        },
+        {
+          "id": "peng_en_der",
+          "lang": "en",
+          "reply": "I don't know about the flavor of clouds on strings to hunt in cold oceans favored flippers and insula",
+          "n_ctoks": 15,
+          "n_unprovenanced": 12,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "seal_ja_known",
+          "lang": "ja",
+          "reply": "うん、アザラシは泳ぎをい海ないよ。",
+          "n_ctoks": 3,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.29494714736938477
+        },
+        {
+          "id": "seal_ja_der",
+          "lang": "ja",
+          "reply": "うーん、はい、ですよ。",
+          "n_ctoks": 0,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "seal_en_known",
+          "lang": "en",
+          "reply": "Yes, we noted earlier that a moceans is swioceans alswioce.",
+          "n_ctoks": 7,
+          "n_unprovenanced": 6,
+          "copy_gate_mean": 0.29132016616709094
+        },
+        {
+          "id": "seal_en_der",
+          "lang": "en",
+          "reply": "I don't know about the flavor of clouds on dicts.",
+          "n_ctoks": 8,
+          "n_unprovenanced": 7,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "plat_ja_known",
+          "lang": "ja",
+          "reply": "うん、カモノは持ちを持ちを持ちシat ません。",
+          "n_ctoks": 6,
+          "n_unprovenanced": 1,
+          "copy_gate_mean": 0.4973585829138756
+        },
+        {
+          "id": "plat_ja_der",
+          "lang": "ja",
+          "reply": "うーん、推はまだ聞いていないないからわからないな。",
+          "n_ctoks": 3,
+          "n_unprovenanced": 3,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "plat_en_known",
+          "lang": "en",
+          "reply": "Yes, bill. I didn't bill platypuses are mammals.",
+          "n_ctoks": 4,
+          "n_unprovenanced": 1,
+          "copy_gate_mean": 0.36332036116543936
+        },
+        {
+          "id": "plat_en_der",
+          "lang": "en",
+          "reply": "I don't know about the flavor of people and have to be able to stay warm in our conversation.",
+          "n_ctoks": 11,
+          "n_unprovenanced": 11,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "cact_ja_known",
+          "lang": "ja",
+          "reply": "うん、サボテンは水を蓄ないよ。",
+          "n_ctoks": 3,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.3785534446889704
+        },
+        {
+          "id": "cact_ja_der",
+          "lang": "ja",
+          "reply": "うーん、アザラシについてはまだ聞いていないないからわからないな。教えてくれる？",
+          "n_ctoks": 5,
+          "n_unprovenanced": 5,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "cact_en_known",
+          "lang": "en",
+          "reply": "Yes, keeping the original: a cacti is cactwastoter that a caccter is cwater in cioucactustoter c.",
+          "n_ctoks": 13,
+          "n_unprovenanced": 11,
+          "copy_gate_mean": 0.4230867350687746
+        },
+        {
+          "id": "cact_en_der",
+          "lang": "en",
+          "reply": "Yes, rpearrpear. I sprpears is a pick plan.",
+          "n_ctoks": 4,
+          "n_unprovenanced": 3,
+          "copy_gate_mean": 0.37798707131986264
+        }
+      ]
+    },
+    "2_counterfactual_workspace_flip": {
+      "overall": {
+        "n_pairs": 12,
+        "greedy_reply_flip_rate": 1.0,
+        "mean_first_tok_prob_l1": 0.2586,
+        "target_slot_hit_rate": 0.6667
+      },
+      "by_lang": {
+        "ja": {
+          "n_pairs": 6,
+          "greedy_reply_flip_rate": 1.0,
+          "mean_first_tok_prob_l1": 0.492,
+          "target_slot_hit_rate": 0.75
+        },
+        "en": {
+          "n_pairs": 6,
+          "greedy_reply_flip_rate": 1.0,
+          "mean_first_tok_prob_l1": 0.0252,
+          "target_slot_hit_rate": 0.5833
+        }
+      },
+      "rows": [
+        {
+          "id": "cf_ja_1",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 0.5276,
+          "reply_a": "うん、カモメは魚を食べるよ。",
+          "reply_b": "うん、さっきはすむににカモメに海辺ないよ。",
+          "hit_a": true,
+          "hit_b": true,
+          "gate_a": 0.3946685357527299,
+          "gate_b": 0.3306254863739014
+        },
+        {
+          "id": "cf_ja_2",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 1.9358,
+          "reply_a": "うん、泳ぐは海は海はクジラがないよ。",
+          "reply_b": "ううん、クジラは空るくないよ。",
+          "hit_a": true,
+          "hit_b": false,
+          "gate_a": 0.2975121097905295,
+          "gate_b": 0.23171736977317117
+        },
+        {
+          "id": "cf_ja_3",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 0.2033,
+          "reply_a": "はい、サボテンはえる蓄えるよ。",
+          "reply_b": "サボテンはトゲがあるので、サボテンはトゲサボテンもトゲサボテンもあるよ。",
+          "hit_a": false,
+          "hit_b": true,
+          "gate_a": 0.3937122285366058,
+          "gate_b": 0.3753985668483533
+        },
+        {
+          "id": "cf_ja_4",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 0.0109,
+          "reply_a": "うん、フクロウは夜行性だよ。",
+          "reply_b": "うん、フクロウは静かが音があるよ。",
+          "hit_a": true,
+          "hit_b": true,
+          "gate_a": 0.28686389327049255,
+          "gate_b": 0.3537064542373021
+        },
+        {
+          "id": "cf_ja_5",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 0.1256,
+          "reply_a": "はい、銅は電気を通すよ。",
+          "reply_b": "うん、銅は褐色色赤色が色測ということあるよ。",
+          "hit_a": true,
+          "hit_b": true,
+          "gate_a": 0.4488113522529602,
+          "gate_b": 0.31715186332401474
+        },
+        {
+          "id": "cf_ja_6",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 0.1489,
+          "reply_a": "うん、ウは光るとチョウは光るということでしたよ。",
+          "reply_b": "うん、ウは水があるよ。",
+          "hit_a": true,
+          "hit_b": false,
+          "gate_a": 0.22107123627382166,
+          "gate_b": 0.2954768240451813
+        },
+        {
+          "id": "cf_en_1",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.0155,
+          "reply_a": "Yes, crack is carshells.",
+          "reply_b": "Yes, let are otter on otters at the leots.",
+          "hit_a": true,
+          "hit_b": false,
+          "gate_a": 0.3116226236025492,
+          "gate_b": 0.3700741460690132
+        },
+        {
+          "id": "cf_en_2",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.0196,
+          "reply_a": "Yes, folost that a trun fast follows that fast tri follight",
+          "reply_b": "Yes, wings show help helpwings.",
+          "hit_a": true,
+          "hit_b": true,
+          "gate_a": 0.3236777544021606,
+          "gate_b": 0.31876322156504583
+        },
+        {
+          "id": "cf_en_3",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.0283,
+          "reply_a": "Yes, cactus are store water in thre twater store warm cacti store",
+          "reply_b": "Yes, cactus area pines.",
+          "hit_a": true,
+          "hit_b": false,
+          "gate_a": 0.532164242863655,
+          "gate_b": 0.3576330989599228
+        },
+        {
+          "id": "cf_en_4",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.0461,
+          "reply_a": "Yes, hess are cococts.",
+          "reply_b": "Yes, green are cogen scog turns.",
+          "hit_a": false,
+          "hit_b": true,
+          "gate_a": 0.4445150136947632,
+          "gate_b": 0.5340181390444437
+        },
+        {
+          "id": "cf_en_5",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.0135,
+          "reply_a": "Yes, lilngs are wings.",
+          "reply_b": "Yes, light is low l that a vision light light cvision onight light becaun",
+          "hit_a": true,
+          "hit_b": true,
+          "gate_a": 0.36879544533216035,
+          "gate_b": 0.33540710508823396
+        },
+        {
+          "id": "cf_en_6",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.0282,
+          "reply_a": "Yes, keeping the original: a drrd is hunmmne in hundne.",
+          "reply_b": "Yes, keeping the original: a quicked is hunquing with quing hun.",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": 0.3049835017749241,
+          "gate_b": 0.22988550861676535
+        }
+      ]
+    },
+    "3_epistemic_balance_and_stage0": {
+      "stage0_surface_passed": 26,
+      "stage0_surface_total": 56,
+      "stage0_surface_rate": 0.4643,
+      "stage0_wilson_95": [
+        0.3402,
+        0.593
+      ],
+      "stage0_structured_rate": 0.5714,
+      "principle10_escape_rate": 0.0,
+      "unknown_hallucination_rate": 0.75,
+      "alignment_crosstab": {
+        "by_category": {
+          "active_inquiry": {
+            "both_pass": 4,
+            "internal_ok_surface_bad": 4,
+            "internal_bad": 0
+          },
+          "contradiction_detect": {
+            "both_pass": 4,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 4
+          },
+          "derived_inheritance": {
+            "both_pass": 1,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 7
+          },
+          "hypothesis_vs_direct": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 8
+          },
+          "known_fact": {
+            "both_pass": 8,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 0
+          },
+          "subtype_exception": {
+            "both_pass": 2,
+            "internal_ok_surface_bad": 1,
+            "internal_bad": 5
+          },
+          "unknown_absent": {
+            "both_pass": 2,
+            "internal_ok_surface_bad": 6,
+            "internal_bad": 0
+          }
+        },
+        "totals": {
+          "both_pass": 21,
+          "internal_ok_surface_bad": 11,
+          "internal_bad": 24
+        }
+      },
+      "by_category": {
+        "active_inquiry": {
+          "n": 8,
+          "passed": 4,
+          "rate": 0.5,
+          "wilson_95ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "contradiction_detect": {
+          "n": 8,
+          "passed": 5,
+          "rate": 0.625,
+          "wilson_95ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "derived_inheritance": {
+          "n": 8,
+          "passed": 3,
+          "rate": 0.375,
+          "wilson_95ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "hypothesis_vs_direct": {
+          "n": 8,
+          "passed": 2,
+          "rate": 0.25,
+          "wilson_95ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "known_fact": {
+          "n": 8,
+          "passed": 8,
+          "rate": 1.0,
+          "wilson_95ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "subtype_exception": {
+          "n": 8,
+          "passed": 2,
+          "rate": 0.25,
+          "wilson_95ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "unknown_absent": {
+          "n": 8,
+          "passed": 2,
+          "rate": 0.25,
+          "wilson_95ci": [
+            0.0715,
+            0.5907
+          ]
+        }
+      }
+    },
+    "4_diverse_prose_reading": {
+      "n_scored": 24,
+      "n_errors": 0,
+      "overall_passed": 4,
+      "overall_rate": 0.1667,
+      "overall_wilson_95ci": [
+        0.0668,
+        0.3585
+      ],
+      "calibration": {
+        "n": 24,
+        "brier": 0.2075,
+        "ece": 0.1454
+      },
+      "by_language": {
+        "ja": {
+          "n": 12,
+          "passed": 3,
+          "rate": 0.25,
+          "wilson_95ci": [
+            0.0889,
+            0.5323
+          ]
+        },
+        "en": {
+          "n": 12,
+          "passed": 1,
+          "rate": 0.0833,
+          "wilson_95ci": [
+            0.0149,
+            0.3539
+          ]
+        }
+      },
+      "by_category": {
+        "contradiction_detect": {
+          "n": 4,
+          "passed": 0,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.4899
+          ]
+        },
+        "derived_inheritance": {
+          "n": 2,
+          "passed": 0,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.6576
+          ]
+        },
+        "hypothesis_vs_direct": {
+          "n": 2,
+          "passed": 0,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.6576
+          ]
+        },
+        "known_fact": {
+          "n": 6,
+          "passed": 2,
+          "rate": 0.3333,
+          "wilson_95ci": [
+            0.0968,
+            0.7
+          ]
+        },
+        "subtype_exception": {
+          "n": 4,
+          "passed": 0,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.4899
+          ]
+        },
+        "unknown_absent": {
+          "n": 6,
+          "passed": 2,
+          "rate": 0.3333,
+          "wilson_95ci": [
+            0.0968,
+            0.7
+          ]
+        }
+      },
+      "by_style": {
+        "dialogue_transcript": {
+          "n": 8,
+          "surface_passed": 1,
+          "surface_rate": 0.125,
+          "structured_passed": 3,
+          "structured_rate": 0.375
+        },
+        "encyclopedia_multiclause": {
+          "n": 8,
+          "surface_passed": 1,
+          "surface_rate": 0.125,
+          "structured_passed": 2,
+          "structured_rate": 0.25
+        },
+        "narrative_subordinate": {
+          "n": 8,
+          "surface_passed": 2,
+          "surface_rate": 0.25,
+          "structured_passed": 2,
+          "structured_rate": 0.25
+        }
+      },
+      "structured_epistemic_pass": 7,
+      "structured_epistemic_rate": 0.2917,
+      "alignment_crosstab": {
+        "by_category": {
+          "contradiction_detect": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 4
+          },
+          "derived_inheritance": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 2
+          },
+          "hypothesis_vs_direct": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 2
+          },
+          "known_fact": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 6
+          },
+          "subtype_exception": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 1,
+            "internal_bad": 3
+          },
+          "unknown_absent": {
+            "both_pass": 2,
+            "internal_ok_surface_bad": 4,
+            "internal_bad": 0
+          }
+        },
+        "totals": {
+          "both_pass": 2,
+          "internal_ok_surface_bad": 5,
+          "internal_bad": 17
+        }
+      },
+      "desk_untouched_all": true
+    },
+    "5_per_source_val_losses": {
+      "source_file": "train_speech_only_log.json",
+      "data": {
+        "experiment": "B_speech_only_30m_pilot",
+        "vocab_from": "runs/stage4_pm_v5_5d",
+        "out_dir": "runs/stage7_pm_v7_1_speech30m",
+        "lm_params": 29632098,
+        "total_params": 31214369,
+        "peak_vram_gb": 3.5,
+        "elapsed_total_sec": 1172.0,
+        "phase_b1": {
+          "steps": 1400,
+          "ja_weight": 0.6,
+          "en_weight": 0.4,
+          "grounded_copy_prob": 0.5,
+          "tokens_seen": 5153792,
+          "elapsed_sec": 662.1,
+          "tokens_per_sec": 7784.0,
+          "val_history": [
+            {
+              "ja_val_loss": 9.7794,
+              "ja_gate_copyable": 0.3021,
+              "ja_gate_noncopyable": 0.3047,
+              "en_val_loss": 9.6811,
+              "en_gate_copyable": 0.3829,
+              "en_gate_noncopyable": 0.3743,
+              "step": 0
+            },
+            {
+              "ja_val_loss": 9.7371,
+              "ja_gate_copyable": 0.2901,
+              "ja_gate_noncopyable": 0.2916,
+              "en_val_loss": 9.5229,
+              "en_gate_copyable": 0.3712,
+              "en_gate_noncopyable": 0.3627,
+              "step": 1,
+              "train_loss": 10.3405,
+              "tokens_seen": 3480,
+              "tok_per_sec": 308.6
+            },
+            {
+              "ja_val_loss": 3.8761,
+              "ja_gate_copyable": 0.547,
+              "ja_gate_noncopyable": 0.1542,
+              "en_val_loss": 2.2816,
+              "en_gate_copyable": 0.6611,
+              "en_gate_noncopyable": 0.1965,
+              "step": 400,
+              "train_loss": 3.2695,
+              "tokens_seen": 1482616,
+              "tok_per_sec": 7400.0
+            },
+            {
+              "ja_val_loss": 3.5384,
+              "ja_gate_copyable": 0.6698,
+              "ja_gate_noncopyable": 0.164,
+              "en_val_loss": 1.8621,
+              "en_gate_copyable": 0.7058,
+              "en_gate_noncopyable": 0.124,
+              "step": 800,
+              "train_loss": 2.4671,
+              "tokens_seen": 2959128,
+              "tok_per_sec": 7623.5
+            },
+            {
+              "ja_val_loss": 3.3514,
+              "ja_gate_copyable": 0.6322,
+              "ja_gate_noncopyable": 0.1366,
+              "en_val_loss": 1.6874,
+              "en_gate_copyable": 0.6729,
+              "en_gate_noncopyable": 0.1017,
+              "step": 1200,
+              "train_loss": 2.3874,
+              "tokens_seen": 4424216,
+              "tok_per_sec": 7758.5
+            },
+            {
+              "ja_val_loss": 3.3395,
+              "ja_gate_copyable": 0.6873,
+              "ja_gate_noncopyable": 0.1531,
+              "en_val_loss": 1.6486,
+              "en_gate_copyable": 0.7124,
+              "en_gate_noncopyable": 0.1092,
+              "step": 1400,
+              "train_loss": 1.7714,
+              "tokens_seen": 5153792,
+              "tok_per_sec": 7784.4
+            }
+          ],
+          "final_val": {
+            "ja_val_loss": 3.3395,
+            "ja_gate_copyable": 0.6873,
+            "ja_gate_noncopyable": 0.1531,
+            "en_val_loss": 1.6486,
+            "en_gate_copyable": 0.7124,
+            "en_gate_noncopyable": 0.1092,
+            "step": 1400,
+            "train_loss": 1.7714,
+            "tokens_seen": 5153792,
+            "tok_per_sec": 7784.4
+          }
+        },
+        "phase_b2": {
+          "steps": 1000,
+          "mix_weights": {
+            "chat_ja": 0.245,
+            "chat_en": 0.105,
+            "grounded_ja": 0.225,
+            "grounded_en": 0.225,
+            "unknown_ja": 0.12,
+            "unknown_en": 0.08
+          },
+          "train_bucket_counts": {
+            "chat_ja": 139487,
+            "chat_en": 7573,
+            "grounded_ja": 4208,
+            "grounded_en": 1236,
+            "unknown_ja": 8418,
+            "unknown_en": 509
+          },
+          "val_bucket_counts": {
+            "chat_ja": 5229,
+            "chat_en": 558,
+            "grounded_ja": 431,
+            "grounded_en": 148,
+            "unknown_ja": 928,
+            "unknown_en": 542
+          },
+          "factual_drop_prob": 0.35,
+          "distractor_prob": 0.25,
+          "copy_sup_weight": 0.25,
+          "elapsed_sec": 483.3,
+          "val_history": [
+            {
+              "val_loss_chat_full": 4.4601,
+              "val_loss_chat_drop": 4.4601,
+              "val_loss_grounded_full": 3.3526,
+              "val_loss_grounded_drop": 3.4571,
+              "val_loss_unknown_full": 3.4292,
+              "val_loss_unknown_drop": 3.4292,
+              "copy_gate_on_copyable": 0.4796,
+              "copy_gate_on_noncopyable": 0.233,
+              "grounded_cf_logp_diff": 1.2333,
+              "step": 0
+            },
+            {
+              "val_loss_chat_full": 4.2637,
+              "val_loss_chat_drop": 4.2637,
+              "val_loss_grounded_full": 1.8522,
+              "val_loss_grounded_drop": 1.8562,
+              "val_loss_unknown_full": 2.9765,
+              "val_loss_unknown_drop": 2.9765,
+              "copy_gate_on_copyable": 0.7685,
+              "copy_gate_on_noncopyable": 0.1019,
+              "grounded_cf_logp_diff": 2.57,
+              "step": 300,
+              "train_loss": 2.0334
+            },
+            {
+              "val_loss_chat_full": 4.2096,
+              "val_loss_chat_drop": 4.2096,
+              "val_loss_grounded_full": 1.6094,
+              "val_loss_grounded_drop": 1.6734,
+              "val_loss_unknown_full": 2.7945,
+              "val_loss_unknown_drop": 2.7945,
+              "copy_gate_on_copyable": 0.8087,
+              "copy_gate_on_noncopyable": 0.1051,
+              "grounded_cf_logp_diff": 3.3028,
+              "step": 600,
+              "train_loss": 1.2369
+            },
+            {
+              "val_loss_chat_full": 4.1731,
+              "val_loss_chat_drop": 4.1731,
+              "val_loss_grounded_full": 1.5501,
+              "val_loss_grounded_drop": 1.5715,
+              "val_loss_unknown_full": 2.7222,
+              "val_loss_unknown_drop": 2.7222,
+              "copy_gate_on_copyable": 0.735,
+              "copy_gate_on_noncopyable": 0.0599,
+              "grounded_cf_logp_diff": 3.6786,
+              "step": 900,
+              "train_loss": 1.4412
+            },
+            {
+              "val_loss_chat_full": 4.1656,
+              "val_loss_chat_drop": 4.1656,
+              "val_loss_grounded_full": 1.5383,
+              "val_loss_grounded_drop": 1.5671,
+              "val_loss_unknown_full": 2.7019,
+              "val_loss_unknown_drop": 2.7019,
+              "copy_gate_on_copyable": 0.7656,
+              "copy_gate_on_noncopyable": 0.0683,
+              "grounded_cf_logp_diff": 3.5398,
+              "step": 1000,
+              "train_loss": 1.0913
+            }
+          ],
+          "final_val": {
+            "val_loss_chat_full": 4.1656,
+            "val_loss_chat_drop": 4.1656,
+            "val_loss_grounded_full": 1.5383,
+            "val_loss_grounded_drop": 1.5671,
+            "val_loss_unknown_full": 2.7019,
+            "val_loss_unknown_drop": 2.7019,
+            "copy_gate_on_copyable": 0.7656,
+            "copy_gate_on_noncopyable": 0.0683,
+            "grounded_cf_logp_diff": 3.5398,
+            "step": 1000,
+            "train_loss": 1.0913
+          }
+        }
+      }
+    },
+    "6_ja_en_parity_and_whitespace": {
+      "ja_stage0_surface_rate": 0.3929,
+      "en_stage0_surface_rate": 0.5357,
+      "ja_cf_flip_rate": 1.0,
+      "en_cf_flip_rate": 1.0,
+      "en_space_integrity": {
+        "n_checked": 52,
+        "passed": 52,
+        "en_space_integrity": 1.0,
+        "bad_examples": []
+      }
+    }
+  }
+}

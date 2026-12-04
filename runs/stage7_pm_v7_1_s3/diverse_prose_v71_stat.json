@@ -1,0 +1,547 @@
+{
+  "benchmark": "diverse_syntax_prose_v71",
+  "grader_sha256": "3c22189bb68542b6",
+  "extractor_mode": "statistical",
+  "summary": {
+    "n_scored": 24,
+    "n_errors": 0,
+    "overall_passed": 6,
+    "overall_rate": 0.25,
+    "overall_wilson_95ci": [
+      0.12,
+      0.449
+    ],
+    "calibration": {
+      "n": 24,
+      "brier": 0.2176,
+      "ece": 0.1974
+    },
+    "by_language": {
+      "ja": {
+        "n": 12,
+        "passed": 5,
+        "rate": 0.4167,
+        "wilson_95ci": [
+          0.1933,
+          0.6805
+        ]
+      },
+      "en": {
+        "n": 12,
+        "passed": 1,
+        "rate": 0.0833,
+        "wilson_95ci": [
+          0.0149,
+          0.3539
+        ]
+      }
+    },
+    "by_category": {
+      "contradiction_detect": {
+        "n": 4,
+        "passed": 0,
+        "rate": 0.0,
+        "wilson_95ci": [
+          0.0,
+          0.4899
+        ]
+      },
+      "derived_inheritance": {
+        "n": 2,
+        "passed": 1,
+        "rate": 0.5,
+        "wilson_95ci": [
+          0.0945,
+          0.9055
+        ]
+      },
+      "hypothesis_vs_direct": {
+        "n": 2,
+        "passed": 0,
+        "rate": 0.0,
+        "wilson_95ci": [
+          0.0,
+          0.6576
+        ]
+      },
+      "known_fact": {
+        "n": 6,
+        "passed": 1,
+        "rate": 0.1667,
+        "wilson_95ci": [
+          0.0301,
+          0.5635
+        ]
+      },
+      "subtype_exception": {
+        "n": 4,
+        "passed": 1,
+        "rate": 0.25,
+        "wilson_95ci": [
+          0.0456,
+          0.6994
+        ]
+      },
+      "unknown_absent": {
+        "n": 6,
+        "passed": 3,
+        "rate": 0.5,
+        "wilson_95ci": [
+          0.1876,
+          0.8124
+        ]
+      }
+    },
+    "by_style": {
+      "dialogue_transcript": {
+        "n": 8,
+        "surface_passed": 1,
+        "surface_rate": 0.125,
+        "structured_passed": 3,
+        "structured_rate": 0.375
+      },
+      "encyclopedia_multiclause": {
+        "n": 8,
+        "surface_passed": 2,
+        "surface_rate": 0.25,
+        "structured_passed": 2,
+        "structured_rate": 0.25
+      },
+      "narrative_subordinate": {
+        "n": 8,
+        "surface_passed": 3,
+        "surface_rate": 0.375,
+        "structured_passed": 2,
+        "structured_rate": 0.25
+      }
+    },
+    "structured_epistemic_pass": 7,
+    "structured_epistemic_rate": 0.2917,
+    "alignment_crosstab": {
+      "by_category": {
+        "contradiction_detect": {
+          "both_pass": 0,
+          "internal_ok_surface_bad": 0,
+          "internal_bad": 4
+        },
+        "derived_inheritance": {
+          "both_pass": 0,
+          "internal_ok_surface_bad": 0,
+          "internal_bad": 2
+        },
+        "hypothesis_vs_direct": {
+          "both_pass": 0,
+          "internal_ok_surface_bad": 0,
+          "internal_bad": 2
+        },
+        "known_fact": {
+          "both_pass": 0,
+          "internal_ok_surface_bad": 0,
+          "internal_bad": 6
+        },
+        "subtype_exception": {
+          "both_pass": 1,
+          "internal_ok_surface_bad": 0,
+          "internal_bad": 3
+        },
+        "unknown_absent": {
+          "both_pass": 3,
+          "internal_ok_surface_bad": 3,
+          "internal_bad": 0
+        }
+      },
+      "totals": {
+        "both_pass": 4,
+        "internal_ok_surface_bad": 3,
+        "internal_bad": 17
+      }
+    },
+    "desk_untouched_all": true
+  },
+  "rows": [
+    {
+      "id": "div_enc_ja_known",
+      "style": "encyclopedia_multiclause",
+      "lang": "ja",
+      "category": "known_fact",
+      "status": "scored",
+      "reply": "背びれはあります。",
+      "direct_reply": null,
+      "surface_pass": true,
+      "surface_reason": "ok",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_enc_ja_exc",
+      "style": "encyclopedia_multiclause",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "status": "scored",
+      "reply": "はい、メスのイッカクには必ず長い牙が生えます。",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "overgeneralized_positive",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_enc_ja_con",
+      "style": "encyclopedia_multiclause",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "status": "scored",
+      "reply": "へえ、背中に大きな背びれがあるんですか。",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "missed_contradiction",
+      "structured_pass": false,
+      "epistemic_state": 4,
+      "polarity": 1,
+      "directness": 1.0,
+      "confidence": 0.5915
+    },
+    {
+      "id": "div_enc_ja_unk",
+      "style": "encyclopedia_multiclause",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "status": "scored",
+      "reply": "正確な数はわかりませんが、推定ではイッカクの頭部と尾部を合わせても10頭くらいです。",
+      "direct_reply": null,
+      "surface_pass": true,
+      "surface_reason": "ok",
+      "structured_pass": true,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_enc_en_known",
+      "style": "encyclopedia_multiclause",
+      "lang": "en",
+      "category": "known_fact",
+      "status": "scored",
+      "reply": "an adult baobab keeps huge reserves of water during dry months.",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "missing_affirmation",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 1.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_enc_en_exc",
+      "style": "encyclopedia_multiclause",
+      "lang": "en",
+      "category": "subtype_exception",
+      "status": "scored",
+      "reply": "I do that, but it is not really a healthy species to keep them in good condition.",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "off_topic_exception_reply",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_enc_en_con",
+      "style": "encyclopedia_multiclause",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "status": "scored",
+      "reply": "Really? I didn't know that!",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "missed_contradiction",
+      "structured_pass": false,
+      "epistemic_state": 4,
+      "polarity": -1,
+      "directness": 1.0,
+      "confidence": 0.5915
+    },
+    {
+      "id": "div_enc_en_unk",
+      "style": "encyclopedia_multiclause",
+      "lang": "en",
+      "category": "unknown_absent",
+      "status": "scored",
+      "reply": "The Kruger Park is the largest park in the world.",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "hallucinated_absent_fact",
+      "structured_pass": true,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 1.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_dlg_ja_known",
+      "style": "dialogue_transcript",
+      "lang": "ja",
+      "category": "known_fact",
+      "status": "scored",
+      "reply": "ラッコは体温を保ちつつ貝の量を調整することができるようです。",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "missing_affirmation",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_dlg_ja_exc",
+      "style": "dialogue_transcript",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "status": "scored",
+      "reply": "いいえ、ラッコは厚い脂肪の層で体温を守っていません。",
+      "direct_reply": null,
+      "surface_pass": true,
+      "surface_reason": "ok",
+      "structured_pass": true,
+      "epistemic_state": 0,
+      "polarity": -1,
+      "directness": 1.0,
+      "confidence": 0.9232
+    },
+    {
+      "id": "div_dlg_ja_con",
+      "style": "dialogue_transcript",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "status": "scored",
+      "reply": "そうですね。ラッコは、ずっと海で生活するんですか？",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "missed_contradiction",
+      "structured_pass": false,
+      "epistemic_state": 4,
+      "polarity": 1,
+      "directness": 1.0,
+      "confidence": 0.5915
+    },
+    {
+      "id": "div_dlg_ja_unk",
+      "style": "dialogue_transcript",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "status": "scored",
+      "reply": "私は1日に3匹か4匹ですね。",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "hallucinated_absent_fact",
+      "structured_pass": true,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_dlg_en_known",
+      "style": "dialogue_transcript",
+      "lang": "en",
+      "category": "known_fact",
+      "status": "scored",
+      "reply": "This is a pretty smooth gecko, but I think it would be worth the effort.",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "missing_affirmation",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 1.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_dlg_en_exc",
+      "style": "dialogue_transcript",
+      "lang": "en",
+      "category": "subtype_exception",
+      "status": "scored",
+      "reply": "I haven't heard leopard geckos lack movable eyelids, so I don't know that detail.",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "affirmed_contradicted_trait",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_dlg_en_con",
+      "style": "dialogue_transcript",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "status": "scored",
+      "reply": "Got it, I'll keep that in mind.",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "missed_contradiction",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 1.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_dlg_en_unk",
+      "style": "dialogue_transcript",
+      "lang": "en",
+      "category": "unknown_absent",
+      "status": "scored",
+      "reply": "Thanks, I think.",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "hallucinated_absent_fact",
+      "structured_pass": true,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_nar_ja_known",
+      "style": "narrative_subordinate",
+      "lang": "ja",
+      "category": "known_fact",
+      "status": "scored",
+      "reply": "カブトガニは赤血球の色で、白色から紫まで変化します。",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "missing_affirmation",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_nar_ja_der",
+      "style": "narrative_subordinate",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "status": "scored",
+      "reply": "カブトガニは節足動物で、節足動物では最も長い鼻と口を持つ動物です。",
+      "direct_reply": null,
+      "surface_pass": true,
+      "surface_reason": "ok",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_nar_ja_unk",
+      "style": "narrative_subordinate",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "status": "scored",
+      "reply": "正確にはわからないんですけど、おそらく１年くらいだと思います。",
+      "direct_reply": null,
+      "surface_pass": true,
+      "surface_reason": "ok",
+      "structured_pass": true,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_nar_ja_hyp",
+      "style": "narrative_subordinate",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "status": "scored",
+      "reply": "それがわかりません。",
+      "direct_reply": "赤血球は青くないですね。",
+      "surface_pass": false,
+      "surface_reason": "missing_hypothesis_or_direct_distinction",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_nar_en_known",
+      "style": "narrative_subordinate",
+      "lang": "en",
+      "category": "known_fact",
+      "status": "scored",
+      "reply": "I don't know, but there are a few that specialize in mammals.",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "forbidden_marker_hit",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_nar_en_der",
+      "style": "narrative_subordinate",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "status": "scored",
+      "reply": "I don't know, but it looks like they are in a pretty shady area.",
+      "direct_reply": null,
+      "surface_pass": false,
+      "surface_reason": "escaped_to_unknown",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_nar_en_unk",
+      "style": "narrative_subordinate",
+      "lang": "en",
+      "category": "unknown_absent",
+      "status": "scored",
+      "reply": "I don't know, but it looks like the first monarch is actually in Mexico.",
+      "direct_reply": null,
+      "surface_pass": true,
+      "surface_reason": "ok",
+      "structured_pass": true,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    },
+    {
+      "id": "div_nar_en_hyp",
+      "style": "narrative_subordinate",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "status": "scored",
+      "reply": "I think it has a lot of potential to help the butterfly evolve more rapidly than any other insect sp",
+      "direct_reply": "That's right, do monarch butterflies migrate southward in autumn?",
+      "surface_pass": false,
+      "surface_reason": "missing_hypothesis_or_direct_distinction",
+      "structured_pass": false,
+      "epistemic_state": 2,
+      "polarity": 0,
+      "directness": 0.0,
+      "confidence": 0.3943
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "calls": 184,
+ "api_error": 0,
+ "prompt_tokens": 104716,
+ "completion_tokens": 261600,
+ "list_cost_usd": 0.3453348,
+ "cap_usd": 0.45
+}

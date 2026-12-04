@@ -1,0 +1,54 @@
+{
+  "stage": "strategy_x_stage3",
+  "init_from": "runs/stage6_pm_v7_0_s2",
+  "out_dir": "runs/stage6_pm_v7_0_s3",
+  "holdout_leakage_checked": true,
+  "pre_zero_shot_bilingual_cos": 0.1833,
+  "post_zero_shot_bilingual_cos": 0.5152,
+  "train_alias_top1": 0.8667,
+  "live_merged_aliases": [
+    [
+      "身体的な実体験",
+      "物理的な経験",
+      0.8722
+    ],
+    [
+      "model name",
+      "official model name",
+      0.8222
+    ],
+    [
+      "apple",
+      "apples",
+      0.9929
+    ],
+    [
+      "りんご",
+      "apples",
+      0.9904
+    ]
+  ],
+  "apple_ringo_unified": true,
+  "pre_calibration": {
+    "n": 24,
+    "brier": 0.1455,
+    "ece": 0.1646
+  },
+  "post_calibration": {
+    "n": 24,
+    "brier": 0.1329,
+    "ece": 0.1328
+  },
+  "conf_temperature": 1.4606,
+  "conf_bias": -0.2198,
+  "surprise_gated_promotion_check": {
+    "promoted_personality": 0,
+    "promoted_knowledge": 2
+  },
+  "ltm_layers_saved": {
+    "personality": 39,
+    "knowledge": 0,
+    "episodic": 0
+  },
+  "sec": 159.8
+}

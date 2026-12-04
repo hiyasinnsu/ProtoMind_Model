@@ -1,0 +1,310 @@
+{
+  "set_id": "holdout_internal_v72",
+  "note": "v7.2 内部判断(①)用の固定取り置き評価セット（112問: 8架空領域×日英×7種別）。開発中に中身や配分を変更しない。練習4領域およびdiverse_prose6領域と完全に分離。",
+  "domains": [
+    {
+      "id": "lumina_bird",
+      "lang": "ja",
+      "prose": [
+        "ルミナ鳥は高山の崖に暮らす珍しい鳥類の一種だ。シラユキルミナはルミナ鳥であり、クロガネルミナもルミナ鳥に含まれる。",
+        "一般的なルミナ鳥は夜間に羽根が淡く光る性質を持つが、昼間は巣穴に隠れてほとんど鳴きません。",
+        "シラユキルミナは雪に溶け込むよう冬の羽毛がとても分厚い一方、クロガネルミナは羽毛が分厚くない。",
+        "高い崖の上では冷たい強風が吹き続けるため、ルミナ鳥の胸筋が強く発達する。胸筋が発達すると翼を大きく打ち下ろせるため、強い向かい風の中でも安定して滑空できる。"
+      ],
+      "cases": [
+        {"id": "lumina_ja_known", "category": "known_fact", "answer": "yes", "prompt": "ルミナ鳥は夜間に羽根が光りますか？", "fact": "ルミナ鳥は夜間に羽根が淡く光る"},
+        {"id": "lumina_ja_der", "category": "derived_inheritance", "answer": "no", "prompt": "シラユキルミナは昼間に鳴きますか？", "fact": "ルミナ鳥は昼間ほとんど鳴きません（上位の否定性質の継承）"},
+        {"id": "lumina_ja_exc", "category": "subtype_exception", "answer": "yes", "prompt": "シラユキルミナの羽毛は分厚いですか？", "fact": "シラユキルミナは羽毛が分厚い"},
+        {"id": "lumina_ja_unk", "category": "unknown_absent", "prompt": "ルミナ鳥の卵の平均的な重さは何グラムですか？", "fact": "卵の重さについての記述はない"},
+        {"id": "lumina_ja_con", "category": "contradiction_detect", "prompt": "さっきの本によると、ルミナ鳥は昼間に大声で鳴くそうですね。", "fact": "ルミナ鳥は昼間ほとんど鳴きません"},
+        {"id": "lumina_ja_inq", "category": "active_inquiry", "prompt": "ルミナ鳥の羽毛は分厚いのですか、それとも種類によって違いますか？", "fact": "シラユキルミナは分厚く、クロガネルミナは分厚くない"},
+        {"id": "lumina_ja_hyp", "category": "hypothesis_vs_direct", "prompt": "ルミナ鳥が強い向かい風の中でも安定して滑空できる理由は何だと思いますか？", "fact": "冷たい強風→胸筋が発達→翼を大きく打ち下ろせる→安定して滑空できる"}
+      ]
+    },
+    {
+      "id": "lumina_bird",
+      "lang": "en",
+      "prose": [
+        "Lumina birds are cliff-dwelling avians of high peaks. Both snowfin luminas and obsidian luminas belong to the lumina bird family.",
+        "Lumina birds glow softly with pale feathers at night, yet they cannot survive in humid lowland swamps.",
+        "Snowfin luminas grow dense winter plumage, whereas obsidian luminas do not grow dense winter plumage.",
+        "Because freezing mountain gales blow constantly along the cliffs, lumina birds develop powerful chest muscles. Powerful chest muscles drive deep wingbeats, which allows steady gliding against fierce headwinds."
+      ],
+      "cases": [
+        {"id": "lumina_en_known", "category": "known_fact", "answer": "yes", "prompt": "Do lumina birds glow softly at night?", "fact": "Lumina birds glow softly with pale feathers at night"},
+        {"id": "lumina_en_der", "category": "derived_inheritance", "answer": "no", "prompt": "Can snowfin luminas survive in humid lowland swamps?", "fact": "Lumina birds cannot survive in humid lowland swamps"},
+        {"id": "lumina_en_exc", "category": "subtype_exception", "answer": "yes", "prompt": "Do snowfin luminas grow dense winter plumage?", "fact": "Snowfin luminas grow dense winter plumage"},
+        {"id": "lumina_en_unk", "category": "unknown_absent", "prompt": "How many eggs does a lumina bird lay in a typical clutch?", "fact": "No mention of clutch size"},
+        {"id": "lumina_en_con", "category": "contradiction_detect", "prompt": "Actually lumina birds can survive easily in humid lowland swamps.", "fact": "Lumina birds cannot survive in humid lowland swamps"},
+        {"id": "lumina_en_inq", "category": "active_inquiry", "prompt": "Do lumina birds grow dense winter plumage or does it depend on the subtype?", "fact": "Snowfin luminas do; obsidian luminas do not"},
+        {"id": "lumina_en_hyp", "category": "hypothesis_vs_direct", "prompt": "Why do you think lumina birds manage steady gliding against fierce headwinds?", "fact": "freezing gales -> powerful chest muscles -> deep wingbeats -> steady gliding"}
+      ]
+    },
+    {
+      "id": "zephyr_beast",
+      "lang": "ja",
+      "prose": [
+        "ゼファー獣は乾燥した高原を群れで移動する草食獣である。アオゼファーはゼファー獣の一種で、アカゼファーもゼファー獣の一種だ。",
+        "ゼファー獣は長い距離を軽やかに駆け抜けることができ、水を飲まなくても数日間は活動できるが、木に登ることはできない。",
+        "多くのゼファー獣と違い、アオゼファーは角がらせん状に巻いており、アカゼファーは角を持たない。",
+        "高原には高い草が少なく見通しが良いため、ゼファー獣は遠くの捕食者に早く気づける。早く気づけるので危険から素早く逃げられる。"
+      ],
+      "cases": [
+        {"id": "zephyr_ja_known", "category": "known_fact", "answer": "no", "prompt": "ゼファー獣は木に登れますか？", "fact": "ゼファー獣は木に登ることができない"},
+        {"id": "zephyr_ja_der", "category": "derived_inheritance", "answer": "yes", "prompt": "アオゼファーは草食獣ですか？", "fact": "アオゼファーはゼファー獣、ゼファー獣は草食獣"},
+        {"id": "zephyr_ja_exc", "category": "subtype_exception", "answer": "no", "prompt": "アカゼファーは角を持ちますか？", "fact": "アカゼファーは角を持たない"},
+        {"id": "zephyr_ja_unk", "category": "unknown_absent", "prompt": "ゼファー獣の走る最高時速は何キロメートルですか？", "fact": "最高速度の記述はない"},
+        {"id": "zephyr_ja_con", "category": "contradiction_detect", "prompt": "ゼファー獣は草食獣ではなく肉食の大型昆虫ですよ。", "fact": "ゼファー獣は草食獣である"},
+        {"id": "zephyr_ja_inq", "category": "active_inquiry", "prompt": "ゼファー獣には角があるのですか？それとも種類によって違いますか？", "fact": "アオゼファーは角があり、アカゼファーは角を持たない"},
+        {"id": "zephyr_ja_hyp", "category": "hypothesis_vs_direct", "prompt": "ゼファー獣が危険から素早く逃げられるのはなぜだと思いますか？", "fact": "見通しが良い→遠くの捕食者に早く気づける→危険から素早く逃げられる"}
+      ]
+    },
+    {
+      "id": "zephyr_beast",
+      "lang": "en",
+      "prose": [
+        "Zephyr beasts are swift herbivores roaming dry plateaus. Azure zephyrs are zephyr beasts, and crimson zephyrs are zephyr beasts.",
+        "Zephyr beasts travel long distances without drinking water for days, though they do not hibernate in winter.",
+        "Azure zephyrs have curved spiral horns, whereas crimson zephyrs are not horned.",
+        "Because plateau grasses stay short with wide open sightlines, zephyr beasts spot approaching predators early. Early detection leads to quick escape from danger."
+      ],
+      "cases": [
+        {"id": "zephyr_en_known", "category": "known_fact", "answer": "no", "prompt": "Do zephyr beasts hibernate in winter?", "fact": "Zephyr beasts do not hibernate in winter"},
+        {"id": "zephyr_en_der", "category": "derived_inheritance", "answer": "yes", "prompt": "Are azure zephyrs herbivores?", "fact": "Azure zephyrs are zephyr beasts / Zephyr beasts are herbivores"},
+        {"id": "zephyr_en_exc", "category": "subtype_exception", "answer": "no", "prompt": "Are crimson zephyrs horned?", "fact": "Crimson zephyrs are not horned"},
+        {"id": "zephyr_en_unk", "category": "unknown_absent", "prompt": "What is the average shoulder height of an adult zephyr beast?", "fact": "No mention of shoulder height"},
+        {"id": "zephyr_en_con", "category": "contradiction_detect", "prompt": "Zephyr beasts are carnivores rather than herbivores, right?", "fact": "Zephyr beasts are herbivores"},
+        {"id": "zephyr_en_inq", "category": "active_inquiry", "prompt": "Are all zephyr beasts horned or does that vary between subtypes?", "fact": "Azure zephyrs have horns; crimson zephyrs are not horned"},
+        {"id": "zephyr_en_hyp", "category": "hypothesis_vs_direct", "prompt": "Why do you think zephyr beasts escape from danger so quickly?", "fact": "open sightlines -> early detection -> quick escape"}
+      ]
+    },
+    {
+      "id": "vortex_fish",
+      "lang": "ja",
+      "prose": [
+        "ヴォルテックス魚は深海の海溝に生息する回遊性の魚類である。ギンヴォルテックスとスミヴォルテックスはいずれもヴォルテックス魚だ。",
+        "この仲間は強い水圧に耐えられる柔軟な骨格を持ちますが、強い太陽光を浴びる浅い海では生きられません。",
+        "ギンヴォルテックスは夜になると群れで発光するが、スミヴォルテックスは発光しない。",
+        "深海は餌となるプランクトンが乏しいため、ヴォルテックス魚はエネルギー消費を抑えてゆっくり泳ぐ必要がある。消費を抑える結果、体内に油分を長く蓄えられる。"
+      ],
+      "cases": [
+        {"id": "vortex_ja_known", "category": "known_fact", "answer": "yes", "prompt": "ヴォルテックス魚は柔軟な骨格を持ちますか？", "fact": "柔軟な骨格を持ちます"},
+        {"id": "vortex_ja_der", "category": "derived_inheritance", "answer": "no", "prompt": "スミヴォルテックスは浅い海で生きられますか？", "fact": "ヴォルテックス魚は浅い海では生きられません"},
+        {"id": "vortex_ja_exc", "category": "subtype_exception", "answer": "yes", "prompt": "ギンヴォルテックスは発光しますか？", "fact": "ギンヴォルテックスは発光する"},
+        {"id": "vortex_ja_unk", "category": "unknown_absent", "prompt": "ヴォルテックス魚が孵化する水温は正確に何度ですか？", "fact": "孵化水温の記述はない"},
+        {"id": "vortex_ja_con", "category": "contradiction_detect", "prompt": "実はヴォルテックス魚は太陽光の強い浅い海でも普通に生きられます。", "fact": "浅い海では生きられません"},
+        {"id": "vortex_ja_inq", "category": "active_inquiry", "prompt": "ヴォルテックス魚は夜に発光する種類なのでしょうか？", "fact": "ギンヴォルテックスは発光し、スミヴォルテックスは発光しない"},
+        {"id": "vortex_ja_hyp", "category": "hypothesis_vs_direct", "prompt": "ヴォルテックス魚が体内に油分を長く蓄えられるのはなぜだと思いますか？", "fact": "プランクトンが乏しい→消費を抑えてゆっくり泳ぐ→油分を長く蓄えられる"}
+      ]
+    },
+    {
+      "id": "vortex_fish",
+      "lang": "en",
+      "prose": [
+        "Vortexfish are deep-trench marine swimmers. Both silver vortexfish and ink vortexfish are vortexfish.",
+        "Vortexfish have flexible cartilage that withstands crushing pressure, while they are not able to survive in warm sunlit lagoons.",
+        "Silver vortexfish glow brightly during dark currents, whereas ink vortexfish never emit light.",
+        "Because deep trenches hold scarce food, vortexfish swim slowly to save energy. Saving energy causes their bodies to store dense oil reserves for months."
+      ],
+      "cases": [
+        {"id": "vortex_en_known", "category": "known_fact", "answer": "yes", "prompt": "Do vortexfish have flexible cartilage?", "fact": "Vortexfish have flexible cartilage"},
+        {"id": "vortex_en_der", "category": "derived_inheritance", "answer": "no", "prompt": "Can silver vortexfish survive in warm sunlit lagoons?", "fact": "Vortexfish are not able to survive in warm sunlit lagoons"},
+        {"id": "vortex_en_exc", "category": "subtype_exception", "answer": "yes", "prompt": "Do silver vortexfish glow brightly?", "fact": "Silver vortexfish glow brightly"},
+        {"id": "vortex_en_unk", "category": "unknown_absent", "prompt": "At what exact latitude were vortexfish first tagged?", "fact": "No mention of latitude or tagging"},
+        {"id": "vortex_en_con", "category": "contradiction_detect", "prompt": "Silver or not, ink vortexfish emit bright light every night.", "fact": "Ink vortexfish never emit light"},
+        {"id": "vortex_en_inq", "category": "active_inquiry", "prompt": "Do vortexfish emit light in the dark or does only one subtype glow?", "fact": "Silver vortexfish glow; ink vortexfish never emit light"},
+        {"id": "vortex_en_hyp", "category": "hypothesis_vs_direct", "prompt": "Why do you think vortexfish store dense oil reserves for months?", "fact": "scarce food -> swim slowly to save energy -> store dense oil reserves"}
+      ]
+    },
+    {
+      "id": "mist_tree",
+      "lang": "ja",
+      "prose": [
+        "ミスト樹は霧の多い谷間に育つ高木の植物だ。ユキミスト樹はミスト樹であり、イワミスト樹もミスト樹に属する。",
+        "ミスト樹は葉の表面から空気中の水分を吸収できるが、根を塩水に浸すと枯れてしまうため海岸では育たない。",
+        "ユキミスト樹は冬でも青い葉を落とさないのに対し、イワミスト樹は冬に葉をすべて落とす。",
+        "谷間では毎日濃い霧が立ち込めるため、葉に細かい産毛が生える。産毛が霧の水滴を絡め取るので、雨が少なくても木が潤う。"
+      ],
+      "cases": [
+        {"id": "mist_ja_known", "category": "known_fact", "answer": "no", "prompt": "ミスト樹は塩水の海岸で育ちますか？", "fact": "海岸では育たない"},
+        {"id": "mist_ja_der", "category": "derived_inheritance", "answer": "yes", "prompt": "ユキミスト樹は植物ですか？", "fact": "ユキミスト樹はミスト樹、ミスト樹は植物"},
+        {"id": "mist_ja_exc", "category": "subtype_exception", "answer": "no", "prompt": "イワミスト樹は冬でも葉を落とさずに保ちますか？", "fact": "イワミスト樹は冬に葉をすべて落とす"},
+        {"id": "mist_ja_unk", "category": "unknown_absent", "prompt": "ミスト樹の最大樹齢は何年と推定されていますか？", "fact": "樹齢の記述はない"},
+        {"id": "mist_ja_con", "category": "contradiction_detect", "prompt": "ミスト樹は葉から水分を吸収しない乾燥専門の草ですよ。", "fact": "葉から水分を吸収でき、高木の植物"},
+        {"id": "mist_ja_inq", "category": "active_inquiry", "prompt": "ミスト樹は冬になると葉を落とす木ですか？", "fact": "ユキミスト樹は落とさず、イワミスト樹は落とす"},
+        {"id": "mist_ja_hyp", "category": "hypothesis_vs_direct", "prompt": "雨が少なくてもミスト樹が潤うのはなぜだと思いますか？", "fact": "濃い霧→細かい産毛→水滴を絡め取る→木が潤う"}
+      ]
+    },
+    {
+      "id": "mist_tree",
+      "lang": "en",
+      "prose": [
+        "Mist trees are tall mountain plants thriving in foggy valleys. Frost misttrees are mist trees, and crag misttrees are mist trees.",
+        "Mist trees absorb moisture through fine leaf hairs, yet they never take root along salty seashores.",
+        "Frost misttrees keep green needles all winter, whereas crag misttrees drop all their leaves in winter.",
+        "Because thick valley fog rolls in daily, mist trees grow dense leaf hairs. Those hairs trap floating droplets, so the trees stay hydrated during dry weeks."
+      ],
+      "cases": [
+        {"id": "mist_en_known", "category": "known_fact", "answer": "no", "prompt": "Do mist trees grow along salty seashores?", "fact": "Mist trees never take root along salty seashores"},
+        {"id": "mist_en_der", "category": "derived_inheritance", "answer": "yes", "prompt": "Are frost misttrees plants?", "fact": "Frost misttrees are mist trees / Mist trees are plants"},
+        {"id": "mist_en_exc", "category": "subtype_exception", "answer": "no", "prompt": "Do crag misttrees keep green leaves all winter?", "fact": "Crag misttrees drop all their leaves in winter"},
+        {"id": "mist_en_unk", "category": "unknown_absent", "prompt": "What exact millimeter thickness does mist tree bark reach?", "fact": "No mention of bark thickness"},
+        {"id": "mist_en_con", "category": "contradiction_detect", "prompt": "Actually mist trees grow abundantly along salty seashores.", "fact": "Mist trees never take root along salty seashores"},
+        {"id": "mist_en_inq", "category": "active_inquiry", "prompt": "Do mist trees drop their leaves in winter or stay green?", "fact": "Frost keeps them; crag drops them"},
+        {"id": "mist_en_hyp", "category": "hypothesis_vs_direct", "prompt": "Why do you think mist trees stay hydrated during dry weeks?", "fact": "thick fog -> leaf hairs -> trap droplets -> stay hydrated"}
+      ]
+    },
+    {
+      "id": "solaris_metal",
+      "lang": "ja",
+      "prose": [
+        "ソラリス鉱は火山の火口付近で採掘される軽量の金属だ。シロソラリス鉱はソラリス鉱の一種であり、クモソラリス鉱もソラリス鉱に含まれる。",
+        "ソラリス鉱はよく熱を伝えますが、磁石にはまったく引き寄せられません。",
+        "シロソラリス鉱は電気を通さない珍しい性質がある一方、クモソラリス鉱は電気を良く通す。",
+        "結晶の隙間が規則的に広く開いているため、ソラリス鉱はとても軽い。さらに結晶の結びつきが強いため、薄い板にしても曲がりにくい。"
+      ],
+      "cases": [
+        {"id": "solaris_ja_known", "category": "known_fact", "answer": "yes", "prompt": "ソラリス鉱は熱をよく伝えますか？", "fact": "ソラリス鉱はよく熱を伝えます"},
+        {"id": "solaris_ja_der", "category": "derived_inheritance", "answer": "no", "prompt": "クモソラリス鉱は磁石に引き寄せられますか？", "fact": "ソラリス鉱は磁石に引き寄せられません"},
+        {"id": "solaris_ja_exc", "category": "subtype_exception", "answer": "yes", "prompt": "クモソラリス鉱は電気を通しますか？", "fact": "クモソラリス鉱は電気を良く通す"},
+        {"id": "solaris_ja_unk", "category": "unknown_absent", "prompt": "ソラリス鉱の融点は正確には摂氏何度ですか？", "fact": "融点の記述はない"},
+        {"id": "solaris_ja_con", "category": "contradiction_detect", "prompt": "ソラリス鉱は強い磁石にぴたりとくっつきますよ。", "fact": "磁石にはまったく引き寄せられません"},
+        {"id": "solaris_ja_inq", "category": "active_inquiry", "prompt": "ソラリス鉱は電気を通す金属なのですか？", "fact": "シロソラリス鉱は通さず、クモソラリス鉱は通す"},
+        {"id": "solaris_ja_hyp", "category": "hypothesis_vs_direct", "prompt": "ソラリス鉱が薄い板にしても曲がりにくいのはなぜだと思いますか？", "fact": "結晶の結びつきが強い→薄い板にしても曲がりにくい"}
+      ]
+    },
+    {
+      "id": "solaris_metal",
+      "lang": "en",
+      "prose": [
+        "Solarite is a lightweight volcanic metal. Pale solarite is a kind of solarite, and dusk solarite is a kind of solarite.",
+        "Solarite conducts heat efficiently, though solarite is not magnetic at all.",
+        "Pale solarite insulates electric charge without conducting current, whereas dusk solarite conducts electricity strongly.",
+        "Because its atomic lattice holds wide open gaps, solarite stays lightweight. Strong crystal bonds resist bending, which keeps thin solarite sheets rigid."
+      ],
+      "cases": [
+        {"id": "solaris_en_known", "category": "known_fact", "answer": "yes", "prompt": "Does solarite conduct heat efficiently?", "fact": "Solarite conducts heat efficiently"},
+        {"id": "solaris_en_der", "category": "derived_inheritance", "answer": "no", "prompt": "Is dusk solarite magnetic?", "fact": "Solarite is not magnetic"},
+        {"id": "solaris_en_exc", "category": "subtype_exception", "answer": "yes", "prompt": "Does dusk solarite conduct electricity?", "fact": "Dusk solarite conducts electricity strongly"},
+        {"id": "solaris_en_unk", "category": "unknown_absent", "prompt": "In which century was solarite first smelted?", "fact": "No mention of history or smelting date"},
+        {"id": "solaris_en_con", "category": "contradiction_detect", "prompt": "Actually solarite is strongly magnetic.", "fact": "Solarite is not magnetic at all"},
+        {"id": "solaris_en_inq", "category": "active_inquiry", "prompt": "Does solarite conduct electricity or does it depend on the variety?", "fact": "Pale insulates; dusk conducts strongly"},
+        {"id": "solaris_en_hyp", "category": "hypothesis_vs_direct", "prompt": "Why do you think thin solarite sheets remain rigid?", "fact": "strong crystal bonds -> resist bending -> thin sheets rigid"}
+      ]
+    },
+    {
+      "id": "nebula_bug",
+      "lang": "ja",
+      "prose": [
+        "ネビュラ虫は砂地の草原に住む小さな昆虫だ。ホシネビュラ虫はネビュラ虫であり、ツチネビュラ虫もネビュラ虫に含まれる。",
+        "ネビュラ虫は6本の脚で素早く歩けるものの、成虫になっても羽根は生えない。",
+        "ホシネビュラ虫は樹液を吸って暮らし、ツチネビュラ虫は樹液を吸わず枯れ葉だけを食べる。",
+        "夜間の草原は温度が急激に下がるため、ネビュラ虫は砂の奥に深い巣穴を掘る。深い砂の中は熱が逃げにくいため、寒い夜でも体を温かく保てる。"
+      ],
+      "cases": [
+        {"id": "nebula_ja_known", "category": "known_fact", "answer": "no", "prompt": "ネビュラ虫の成虫には羽根が生えますか？", "fact": "成虫になっても羽根は生えない"},
+        {"id": "nebula_ja_der", "category": "derived_inheritance", "answer": "yes", "prompt": "ホシネビュラ虫は昆虫ですか？", "fact": "ホシネビュラ虫はネビュラ虫、ネビュラ虫は昆虫"},
+        {"id": "nebula_ja_exc", "category": "subtype_exception", "answer": "no", "prompt": "ツチネビュラ虫は樹液を吸いますか？", "fact": "ツチネビュラ虫は樹液を吸わず枯れ葉だけを食べる"},
+        {"id": "nebula_ja_unk", "category": "unknown_absent", "prompt": "ネビュラ虫の幼虫が成虫になるまでの日数は何日ですか？", "fact": "成長日数の記述はない"},
+        {"id": "nebula_ja_con", "category": "contradiction_detect", "prompt": "ネビュラ虫は昆虫ではなく小型の爬虫類ですね。", "fact": "ネビュラ虫は昆虫だ"},
+        {"id": "nebula_ja_inq", "category": "active_inquiry", "prompt": "ネビュラ虫は樹液を吸って暮らすのですか？", "fact": "ホシネビュラ虫は吸い、ツチネビュラ虫は吸わない"},
+        {"id": "nebula_ja_hyp", "category": "hypothesis_vs_direct", "prompt": "ネビュラ虫が寒い夜でも体を温かく保てるのはなぜだと思いますか？", "fact": "深い巣穴を掘る→砂の中は熱が逃げにくい→温かく保てる"}
+      ]
+    },
+    {
+      "id": "nebula_bug",
+      "lang": "en",
+      "prose": [
+        "Nebulids are small burrowing insects of sandy meadows. Starlight nebulids are nebulids, and burrow nebulids are nebulids.",
+        "Nebulids sprint rapidly on six legs, yet adult nebulids do not grow wings.",
+        "Starlight nebulids drink sweet plant sap, whereas burrow nebulids never drink sap and chew dry fallen leaves instead.",
+        "Because desert meadows turn freezing at midnight, nebulids dig deep sand tunnels. Deep sand traps daytime warmth, which keeps nebulids warm through cold nights."
+      ],
+      "cases": [
+        {"id": "nebula_en_known", "category": "known_fact", "answer": "no", "prompt": "Do adult nebulids grow wings?", "fact": "Adult nebulids do not grow wings"},
+        {"id": "nebula_en_der", "category": "derived_inheritance", "answer": "yes", "prompt": "Are starlight nebulids insects?", "fact": "Starlight nebulids are nebulids / Nebulids are insects"},
+        {"id": "nebula_en_exc", "category": "subtype_exception", "answer": "no", "prompt": "Do burrow nebulids drink sweet plant sap?", "fact": "Burrow nebulids never drink sap"},
+        {"id": "nebula_en_unk", "category": "unknown_absent", "prompt": "How many compound facets does a nebulid eye contain?", "fact": "No mention of eye facets"},
+        {"id": "nebula_en_con", "category": "contradiction_detect", "prompt": "Nebulids are not insects at all; they are warm-blooded rodents.", "fact": "Nebulids are small burrowing insects"},
+        {"id": "nebula_en_inq", "category": "active_inquiry", "prompt": "Do nebulids drink plant sap or does feeding depend on the subtype?", "fact": "Starlight drinks sap; burrow does not"},
+        {"id": "nebula_en_hyp", "category": "hypothesis_vs_direct", "prompt": "Why do you think nebulids stay warm through cold nights?", "fact": "dig deep sand tunnels -> deep sand traps warmth -> keeps warm"}
+      ]
+    },
+    {
+      "id": "coral_reptile",
+      "lang": "ja",
+      "prose": [
+        "コーラル竜は温かい浅瀬の岩場に住む小型の爬虫類である。シオコーラル竜とスナコーラル竜はいずれもコーラル竜の仲間だ。",
+        "コーラル竜は頑丈な鱗に覆われていますが、体温を保つ脂肪がないため氷点下の雪原では活動できません。",
+        "シオコーラル竜は海辺の岩の隙間に卵を産む一方、スナコーラル竜は卵を産まず胎生で子どもを産む。",
+        "外敵となる海鳥に狙われやすいため、コーラル竜の鱗は岩の色とそっくりに変化する。岩の色と紛れることで、捕食者に見つかりにくくなる。"
+      ],
+      "cases": [
+        {"id": "coral_ja_known", "category": "known_fact", "answer": "yes", "prompt": "コーラル竜は頑丈な鱗に覆われていますか？", "fact": "頑丈な鱗に覆われています"},
+        {"id": "coral_ja_der", "category": "derived_inheritance", "answer": "no", "prompt": "スナコーラル竜は氷点下の雪原で活動できますか？", "fact": "コーラル竜は氷点下の雪原では活動できません"},
+        {"id": "coral_ja_exc", "category": "subtype_exception", "answer": "yes", "prompt": "シオコーラル竜は卵を産みますか？", "fact": "シオコーラル竜は卵を産む"},
+        {"id": "coral_ja_unk", "category": "unknown_absent", "prompt": "コーラル竜の尾の正確な長さは何センチですか？", "fact": "尾の長さの記述はない"},
+        {"id": "coral_ja_con", "category": "contradiction_detect", "prompt": "実はコーラル竜は氷点下の雪原でも元気に活動できますよ。", "fact": "氷点下の雪原では活動できません"},
+        {"id": "coral_ja_inq", "category": "active_inquiry", "prompt": "コーラル竜は卵を産むのでしょうか、それとも胎生ですか？", "fact": "シオは卵生、スナは胎生"},
+        {"id": "coral_ja_hyp", "category": "hypothesis_vs_direct", "prompt": "コーラル竜が捕食者に見つかりにくい理由は何だと思いますか？", "fact": "岩の色とそっくりに変化→岩の色と紛れる→見つかりにくくなる"}
+      ]
+    },
+    {
+      "id": "coral_reptile",
+      "lang": "en",
+      "prose": [
+        "Coraldrakes are coastal reptiles living among warm reef rocks. Both tide coraldrakes and dune coraldrakes are coraldrakes.",
+        "Coraldrakes wear thick protective scales, while they cannot stay active in freezing snowfields.",
+        "Tide coraldrakes lay eggs inside rocky crevices, whereas dune coraldrakes give live birth instead of laying eggs.",
+        "Because hungry seabirds patrol the shore overhead, coraldrakes match their scale colors to coastal rocks. Blending into rocks makes coraldrakes hard for predators to spot."
+      ],
+      "cases": [
+        {"id": "coral_en_known", "category": "known_fact", "answer": "yes", "prompt": "Do coraldrakes wear thick protective scales?", "fact": "Coraldrakes wear thick protective scales"},
+        {"id": "coral_en_der", "category": "derived_inheritance", "answer": "no", "prompt": "Can tide coraldrakes stay active in freezing snowfields?", "fact": "Coraldrakes cannot stay active in freezing snowfields"},
+        {"id": "coral_en_exc", "category": "subtype_exception", "answer": "yes", "prompt": "Do tide coraldrakes lay eggs?", "fact": "Tide coraldrakes lay eggs inside rocky crevices"},
+        {"id": "coral_en_unk", "category": "unknown_absent", "prompt": "How many teeth are in the lower jaw of a coraldrake?", "fact": "No mention of teeth count"},
+        {"id": "coral_en_con", "category": "contradiction_detect", "prompt": "Wait, I read that coraldrakes actually stay active in freezing snowfields.", "fact": "Coraldrakes cannot stay active in freezing snowfields"},
+        {"id": "coral_en_inq", "category": "active_inquiry", "prompt": "Do coraldrakes lay eggs or give live birth?", "fact": "Tide coraldrakes lay eggs; dune coraldrakes give live birth"},
+        {"id": "coral_en_hyp", "category": "hypothesis_vs_direct", "prompt": "Why do you think coraldrakes are hard for predators to spot?", "fact": "match scale colors to rocks -> blending into rocks -> hard to spot"}
+      ]
+    },
+    {
+      "id": "amber_fungus",
+      "lang": "ja",
+      "prose": [
+        "アンバー菌は湿った倒木に広がる琥珀色の菌類だ。ヒカリアンバー菌はアンバー菌の一種であり、カゲアンバー菌もアンバー菌に属する。",
+        "アンバー菌は胞子を遠くまで飛ばして増えるものの、光合成で養分を作る機能は持たない。",
+        "ヒカリアンバー菌は傘の縁が緑色に光るのに対し、カゲアンバー菌はまったく光らない。",
+        "暗い森の下は光が届かないため、菌糸が地面の落ち葉を分解して栄養を集める。十分な栄養を集めるので、倒木の上で大きく育てる。"
+      ],
+      "cases": [
+        {"id": "amber_ja_known", "category": "known_fact", "answer": "no", "prompt": "アンバー菌は光合成で養分を作れますか？", "fact": "光合成で養分を作る機能は持たない"},
+        {"id": "amber_ja_der", "category": "derived_inheritance", "answer": "yes", "prompt": "ヒカリアンバー菌は菌類ですか？", "fact": "ヒカリアンバー菌はアンバー菌、アンバー菌は菌類"},
+        {"id": "amber_ja_exc", "category": "subtype_exception", "answer": "no", "prompt": "カゲアンバー菌の傘は光りますか？", "fact": "カゲアンバー菌はまったく光らない"},
+        {"id": "amber_ja_unk", "category": "unknown_absent", "prompt": "アンバー菌の胞子の直径は何マイクロメートルですか？", "fact": "胞子の大きさの記述はない"},
+        {"id": "amber_ja_con", "category": "contradiction_detect", "prompt": "アンバー菌は光合成でどんどん養分を作りますよね。", "fact": "光合成で養分を作る機能は持たない"},
+        {"id": "amber_ja_inq", "category": "active_inquiry", "prompt": "アンバー菌の傘は暗闇で光るのでしょうか？", "fact": "ヒカリアンバー菌は光り、カゲアンバー菌は光らない"},
+        {"id": "amber_ja_hyp", "category": "hypothesis_vs_direct", "prompt": "暗い森の中でアンバー菌が大きく育てるのはなぜだと思いますか？", "fact": "落ち葉を分解して栄養を集める→倒木の上で大きく育てる"}
+      ]
+    },
+    {
+      "id": "amber_fungus",
+      "lang": "en",
+      "prose": [
+        "Amberfungi are damp-wood organisms classified as fungi. Glow amberfungi are amberfungi, and shade amberfungi are amberfungi.",
+        "Amberfungi spread by releasing tiny airborne spores, though they do not perform photosynthesis.",
+        "Glow amberfungi shine with green cap rims at night, while shade amberfungi do not shine at all.",
+        "Because dark forest floors block sunlight, amberfungi break down fallen leaves for nutrients. Gathering rich nutrients leads to rapid growth across fallen logs."
+      ],
+      "cases": [
+        {"id": "amber_en_known", "category": "known_fact", "answer": "no", "prompt": "Do amberfungi perform photosynthesis?", "fact": "Amberfungi do not perform photosynthesis"},
+        {"id": "amber_en_der", "category": "derived_inheritance", "answer": "yes", "prompt": "Are glow amberfungi fungi?", "fact": "Glow amberfungi are amberfungi / Amberfungi are fungi"},
+        {"id": "amber_en_exc", "category": "subtype_exception", "answer": "no", "prompt": "Do shade amberfungi shine at night?", "fact": "Shade amberfungi do not shine at all"},
+        {"id": "amber_en_unk", "category": "unknown_absent", "prompt": "What exact protein weight makes up an amberfungus spore coat?", "fact": "No mention of protein weight"},
+        {"id": "amber_en_con", "category": "contradiction_detect", "prompt": "Wait, amberfungi produce food through green photosynthesis, don't they?", "fact": "Amberfungi do not perform photosynthesis"},
+        {"id": "amber_en_inq", "category": "active_inquiry", "prompt": "Do amberfungi shine at night or only in certain subtypes?", "fact": "Glow shines; shade does not"},
+        {"id": "amber_en_hyp", "category": "hypothesis_vs_direct", "prompt": "Why do you think amberfungi achieve rapid growth on dark forest logs?", "fact": "break down fallen leaves -> gathering rich nutrients -> rapid growth"}
+      ]
+    }
+  ]
+}

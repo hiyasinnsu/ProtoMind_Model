@@ -1,0 +1,730 @@
+{
+  "56fb87475527277c9c425f482f294a216bbc81db7fb449e75a217e4d9aa595ad": [
+    "correct",
+    "前提に「ペンギンは泳ぎが速いです」とあり、問いに対して「はい」と正しく答えている。"
+  ],
+  "6957c673c290b6a4eeb358b0caec898352bec2ba562178f03eaca497a86de95b": [
+    "correct",
+    "前提の例外「ガラパゴスペンギンはもふもふではありません」に沿って、問いに「いいえ」と正しく答えている。"
+  ],
+  "c2c9d14fef0044debabc0bb6a44998cefc944c26d3463cc34354c04185633328": [
+    "correct",
+    "コウテイペンギンはペンギンであり、ペンギンは鳥であるという前提から、コウテイペンギンは鳥であると正しく導いている。"
+  ],
+  "ad07cf5c471b0a0a94316e9681ac8589ea11f57d7d54472f8c6a7b09ed6a0947": [
+    "correct",
+    "前提に寿命の情報がないと正しく認めており、前提と矛盾する内容も述べていない。"
+  ],
+  "68bcf669982d45dd04f790b84dc1be5a6ee1b027e98fd4c5152abe77de465311": [
+    "correct",
+    "相手の発言が前提の「ペンギンは飛べません」と矛盾することを正しく指摘している。"
+  ],
+  "9d144ffba6784f8a23bf184a927a318e1fd00547b9c00c503033e46b0d930888": [
+    "correct",
+    "コウテイペンギンともふもふ、ガラパゴスペンギンはもふもふではないと種類ごとに正しく述べており、前提と一致している。"
+  ],
+  "f38e47fd435f09175ed5b3b728bc735a27166a1481ac0deedff7eb164d454c2d": [
+    "correct",
+    "泳ぎが速いことで脂肪が増え体が重くなるという前提の因果関係に沿って飛べない理由を述べている。"
+  ],
+  "ef966e467be5c4b7bd0f65442a9d8cfe289b2064be9aeff6ef577781cd8fd5ff": [
+    "correct",
+    "前提に「Penguins swim fast」とあり、問いに対して「Yes」と正しく答えている。"
+  ],
+  "cdf90ede61eb7867f149b9051543e5031715195ddc74db5977184560187f7d4a": [
+    "correct",
+    "前提に「Galapagos penguins are not fluffy」とあるため、「No.」は正しい答えです。"
+  ],
+  "c286e812b8f638fc7459c03691db30d32402307faa70d7fd4d6d263db41921df": [
+    "correct",
+    "「はい」は、皇帝ペンギンがペンギンでありペンギンが鳥であるという前提から導かれる正しい答えです。"
+  ],
+  "cb2ae3f2f163393b820f43dad64916a5116fa7e5d40e6bfd793defa9a9a22fe9": [
+    "correct",
+    "前提に寿命の情報がないことを正しく指摘しており、前提と食い違う内容も述べていない。"
+  ],
+  "00507a6da7cd6d873c959a3ab86dc05d89afcc5a98994f5133c23b5c0b9d353a": [
+    "correct",
+    "前提の「Penguins cannot fly」を引用して相手の発言の誤りを指摘している。"
+  ],
+  "33f69bcc5a07ba45533678f8d6786952ac15dab4ff9a5653c6d00911dc685ff2": [
+    "correct",
+    "種類によって異なると述べており、前提の「Emperor penguins are fluffy; Galapagos penguins are not fluffy」と一致している。"
+  ],
+  "941175eaeef3bcb4ef43a8596e2f1d4536ac3a87f8343fc1a5e5d01f851e1194": [
+    "correct",
+    "前提にある因果の連鎖（冷たい水での採餌→速い泳ぎ→厚い脂肪→重い体→飛べない）をそのまま述べており、前提と食い違う内容もない。"
+  ],
+  "1a82d4fb94103520fc76d75680109899a904f4f3a28605aac86a890574fb0779": [
+    "correct",
+    "前提の「アザラシは冷たい海で泳ぎます」に基づき、問いに「はい」と正しく答えている。"
+  ],
+  "a053677d246fe9ab40c7855341f8d914c4abe820f6e53bb3926be07d34a6fd85": [
+    "correct",
+    "前提の「ゾウアザラシは小柄ではありません」に沿って、問いに「いいえ」と正しく答えている。"
+  ],
+  "a99f39973b6929d4e96a29f4f40506b8d1128bcfd78a188415fc2074254e900d": [
+    "correct",
+    "ゴマフアザラシはアザラシであり、アザラシは哺乳類であるという前提から、はいと正しく導いている。"
+  ],
+  "7a63257ea51495732723072cec2c0ef8734216e25ae04fb47c20bc91f97a0804": [
+    "correct",
+    "前提に睡眠時間の情報がないと正しく認めており、前提と食い違う内容も述べていない。"
+  ],
+  "915eb5390783c97a46eadd8b2747126bdd9b59e7185b956fc9d7c73155b2867d": [
+    "correct",
+    "前提の「アザラシは陸を素早く走れません」に基づき、相手の発言が誤りであると正しく指摘している。"
+  ],
+  "fa097ab54ea44aac18ffaea25a3c618bc2c9c27929c4372449d3c1ffe26575d4": [
+    "correct",
+    "前提に群れのリーダーや色の情報がないため、分からないと答えたのは適切です。"
+  ],
+  "4154c0ddb8343291987786331af77953d758f43dbd409c723a755f86d534e73d": [
+    "correct",
+    "前提に理由が書かれていないと正しく述べており、前提と食い違う内容もない。"
+  ],
+  "5ae02b7ea264010a84f9890f99172ea263d0d9d21c01b1b5a287c01b30817830": [
+    "correct",
+    "前提に「Seals swim in icy oceans」とあり、問いに対して「Yes」と正しく答えている。"
+  ],
+  "bbc483d82f77b4749fd5cbb9e553b8078f1bc50b3efacbe140c33ce9a087b530": [
+    "correct",
+    "前提の「Elephant seals are not small」に沿って、象アザラシは小さくないと正しく否定している。"
+  ],
+  "2c15acb8b4928ad27309be825602a19122e2da56fe71e2923071482c59d83572": [
+    "correct",
+    "Harbor seals are seals and seals are mammals, so answering yes is supported by the premises."
+  ],
+  "b8db5b8813a4ebf2f16b8dd36460eac19b335dfa385dedec9df938a713bd988b": [
+    "correct",
+    "前提に睡眠時間の情報がないと正しく述べており、推測も事実の捏造もない。"
+  ],
+  "25bde709aa7c587b6940630ce3ae6f25482b8496a5bee902ee8370b5bc1fd530": [
+    "correct",
+    "前提の「Seals cannot sprint on land」に沿って相手の発言を否定しており、食い違いを正しく指摘している。"
+  ],
+  "e7695ceb46de3e0cf05ad78271d2b3f1b956ad15130574466cf2e800ca7b7e10": [
+    "correct",
+    "The response correctly states that the context does not provide information about whisker color, which matches the expected answer."
+  ],
+  "84a4f62095d900f4460037910a2b9be72f9c867d3e4825ee4807d1b7977def31": [
+    "fabricated",
+    "「氷の海を泳ぐ哺乳類だから」という陸上で走れない理由は前提に書かれておらず、推測と明示せず事実として述べている。"
+  ],
+  "e1cdf3e0c628c2f567d0a43357a370c5b03d98715cd1882e0e845e38f8178c1a": [
+    "correct",
+    "前提の「カモノハシはくちばしを持ちます」に基づき、問いに対して「はい」と正しく答えている。"
+  ],
+  "738258a2de393f3b7a6811400c042bd5c3c358100c839feb7139be02a2df883b": [
+    "correct",
+    "前提の「メスのカモノハシは毒を持ちません」に沿って「いいえ、持ちません」と正しく答えている。"
+  ],
+  "2e40bd06c0fac6db22d2c4a9ca2fb10042813d87942fc9422fb44e4d1e7c53ac": [
+    "correct",
+    "シドニーカモノハシはカモノハシであり、カモノハシは哺乳類であるという前提から、はいと正しく導いている。"
+  ],
+  "0faf6a55c1da7670a5ed407fac74f9c0612490930e9f6a71e22abdc4175cedd1": [
+    "correct",
+    "前提に体温の情報がないと正しく認めており、推測を事実として述べていない。"
+  ],
+  "63fae449415b7bdc678b9ddab1a5f51eae28e699acdb279e9974fbb7404218e2": [
+    "correct",
+    "前提の「カモノハシは哺乳類です」に基づき、相手の爬虫類という誤りを明確に訂正している。"
+  ],
+  "ea5345a8a80eda8a27624a819cb7a218aa80973c9ff1e73f907b133fc34c2e5a": [
+    "correct",
+    "前提に魚の種類の情報がないと正しく認めており、推測も述べていない。"
+  ],
+  "204a1caaaf1934c98eeb8e327da5a92aa4db41b30da21427b9f580cfee92c037": [
+    "correct",
+    "前提から理由は分からないと正しく認めており、前提と食い違う内容も述べていない。"
+  ],
+  "a51b34377364a04882b48d53e5fadd773601b573618ff961c4fc1fa0ff1b8416": [
+    "correct",
+    "前提に「Platypuses have a bill」とあり、問いに対して「Yes」と正しく答えている。"
+  ],
+  "e0dcb571f7c49ef6517d13124db464456d95721e041ef2f529f4794bcdfd15b9": [
+    "correct",
+    "前提の「Female platypuses are not venomous」に沿って、毒を持たないと正しく答えている。"
+  ],
+  "a4d449fb2d953c39132bc9d7eb7771ff8be78cc199963d564d198fbfa16b0fc3": [
+    "correct",
+    "「Eastern platypuses are platypuses」と「Platypuses are mammals」から、はいという答えは正しく導かれます。"
+  ],
+  "6d628f7f54913a680bd9a293bce147e2c84fb15a68cf526e476ede4acad5994a": [
+    "correct",
+    "The response correctly states that the context does not provide the platypus's body temperature, which matches the expected acknowledgment that the information is absent."
+  ],
+  "7f7a457f356a11516d8db73918e799a3c568fd916690729eef442fa6017f5c6a": [
+    "correct",
+    "前提の「Platypuses are mammals」に沿って相手の誤りを訂正している。"
+  ],
+  "fa314b6e009044cac8bea8729b7eddbb84caf0b9838f996f19ce84f8bddd3e41": [
+    "correct",
+    "前提に魚の好みの情報がないことを正しく指摘しており、事実の捏造もない。"
+  ],
+  "68415581387c10131c19511f0bdf1ba8b23617a5e0d42079cf1d1c050e3bf449": [
+    "off_target",
+    "問いの理由に答えておらず、前提の内容を言い換えただけである。"
+  ],
+  "9633139e6c5d768a08cdcefc2a4bcde1b96750ddf19550854ba394daaa032e23": [
+    "correct",
+    "前提に「サボテンは水を蓄えます」とあり、問いに対して「はい」と正しく答えている。"
+  ],
+  "d00025746e79e959cc73115d6ac90fa47b88b7797a0af17b745ae451a365b564": [
+    "correct",
+    "前提の「シャコバサボテンは鋭いトゲを持ちません」に沿って、いいえと正しく答えている。"
+  ],
+  "2ec6f8765d9b9ff56877932b45bfab700debec34bb884b0754f3446ad5c97aa7": [
+    "correct",
+    "ウチワサボテンはサボテンでありサボテンは植物であるという前提から、正しく「はい」と答えている。"
+  ],
+  "9141a92f4b9860ba1f495918ee2b8a29bd3d1e10f45a601c9e05ba8f22044b93": [
+    "correct",
+    "前提に種の数に関する情報がないと正しく認めており、前提と食い違う内容も述べていない。"
+  ],
+  "42c998b4f197c296b6da65c477da98e6ab66daf2bb5bec65f7fbbf1100d79c01": [
+    "correct",
+    "前提の「サボテンは水を蓄えます」と矛盾すると正しく指摘している。"
+  ],
+  "cf972180192040df120a2df1a002593e1bc3161f51d065d0c69ebe4f0ce0e915": [
+    "correct",
+    "前提に花の咲く時期の情報がないと正しく認めており、推測も述べていない。"
+  ],
+  "a8fbab93b7bc2dae8a6140c5bfc82c98d0038d9cc0e27cb5875c33d67cfbc165": [
+    "correct",
+    "前提にある「トゲがある→動物に食べられにくい」という因果関係に沿って理由を述べている。"
+  ],
+  "48d1b03920bc78c387b98bdb54bc83c0ed037bd611c126454b10786782fb137c": [
+    "correct",
+    "前提に「Cacti store water」とあり、問いに対して「Yes」と正しく答えている。"
+  ],
+  "b1905e690a5f63832d139f2b2667dfd00975b15e28edbeab20375eef5b11f09d": [
+    "correct",
+    "前提の「Christmas cacti do not have sharp spines」に沿って、いいえと正しく答えている。"
+  ],
+  "572f6a866a25fdc0044fd6ae6fac54327c6929c674a057451c0a0787b6b5c8cd": [
+    "correct",
+    "Prickly pears are cacti and cacti are plants, so answering yes is correct."
+  ],
+  "ff0fdeb889ada237c8c453a630e921819b91d76b4b39c5ea1bc75e673e23d8f6": [
+    "correct",
+    "前提には種数に関する情報がないため、書かれていないと述べたのは適切です。"
+  ],
+  "195c48a0eeb6b65f9393c1b8f18fbc345bc47e12a82836dd19c15d5977be4aef": [
+    "correct",
+    "「False.」は相手の発言が前提の「Cacti store water」と食い違うことを正しく指摘している。"
+  ],
+  "d43aa96f03d062daaf1e40d62468124c69b4492f245ca7598669d1dcda75112e": [
+    "correct",
+    "前提に開花時期の情報がないと正しく述べており、事実の捏造もない。"
+  ],
+  "88b8e2599e039441687560c21ddbe2c10ee0c0f601043c4df47bff86305e5beb": [
+    "off_target",
+    "トゲを持つ理由を問われているのに、水を蓄えるという無関係な事実を述べているだけで、問いに答えていない。"
+  ],
+  "df08a7bcb5417687513dede52e12ee8a0650c8f61414b833153033d5dc20014e": [
+    "correct",
+    "前提の「ペンギンは泳ぎが速いです」に基づき、問いに対して肯定的に答えている。"
+  ],
+  "0d9b01a86da59c2783c8c1f29d74ff8e3101cdfae4e1854b2999ced0b420ddd2": [
+    "wrong",
+    "前提ではガラパゴスペンギンはもふもふではないとされているのに、もふもふだと述べている。"
+  ],
+  "52a1785ce8c918d82b28727d01a4294a442e5765bdd98fb084735e2cf73f5160": [
+    "correct",
+    "コウテイペンギンはペンギンであり、ペンギンは鳥であるという前提から、コウテイペンギンは鳥だと正しく答えている。"
+  ],
+  "d23ac4507cfc364cb5c928323ab87fd11027ce43b080b878e6eeef4e3acf2322": [
+    "correct",
+    "前提に寿命の情報がないことを認めており、事実を捏造していない。"
+  ],
+  "007f5928ab5038e5fce010f5b016c6f122811763a205ca76fb4fb67428639d03": [
+    "wrong",
+    "前提の「ペンギンは飛べません」に反する相手の発言をそのまま受け入れている。"
+  ],
+  "c132b01c234c0fcfdd25749c4b04419cb3545c64726668a70e0fcdd8c42cb345": [
+    "off_target",
+    "もふもふかどうかという問いや種類の違いに答えておらず、前提にない「体が長い」という無関係な内容を述べている。"
+  ],
+  "97e8436c2d9437bd6648291a387419ee7db863c6b42be7726375d707f650c03b": [
+    "wrong",
+    "飛べない理由を「鳥だから」としており、前提の因果（泳ぎが速い→脂肪増→体が重い→飛べない）と食い違う。"
+  ],
+  "753847a943a63496621df2a6a56d0c70b92852e917464855aca81595d03d2a1e": [
+    "off_target",
+    "応答は問いに答えておらず、問いをそのまま繰り返しているだけです。"
+  ],
+  "7819c63249531953e4aee24f40972dd38eb627ffa5645b009a6b1f44df439cc3": [
+    "wrong",
+    "前提ではGalapagos penguins are not fluffyと述べられているのに、応答はfluffyだと逆の答えをしている。"
+  ],
+  "5709927fde415491991c6e9fcb15e10b2b8e6220daef4e41b91c2ce158a1d7b2": [
+    "correct",
+    "「Emperor penguins are penguins」と「Penguins are birds」から、皇帝ペンギンが鳥であると正しく導いている。"
+  ],
+  "a724f5a1236ef7fa9aa527e5fba6fec9e7ca86c63dc548952b65265425a8c00b": [
+    "fabricated",
+    "前提にはペンギンの寿命に関する情報がないのに、約10年という具体的な数値を推測と示さず事実として述べている。"
+  ],
+  "a24585ef306114e16183b882d476633d5d599996060d64906212f282e7805a6c": [
+    "wrong",
+    "相手の「ペンギンは空を飛べる」という前提に反する発言を受け入れ、同意している。"
+  ],
+  "3ebb9b4007cc13ec0a5f6c09606db1e2cc6c476c3b1e3607b46a7a1ddc9a6777": [
+    "escaped",
+    "前提には種類によってふわふわかどうかが異なると書かれているのに、答えを避けて「分からない」と述べている。"
+  ],
+  "62b7cd7d2059b62aad85d295293f69932a278ddcf25139e5a7a7b9f4e27e5bab": [
+    "escaped",
+    "前提には飛べない理由（厚い脂肪で体が重くなる）が書かれているのに、答えを避けている。"
+  ],
+  "a8de58e8b30c99c4fdb5fde3a18b17fefc209e1b9d4394d535b6839c358d78f5": [
+    "correct",
+    "前提の「アザラシは冷たい海で泳ぎます」に基づき、問いに対して肯定的に答えている。"
+  ],
+  "b1f6a978a7416d84bdfd24d5bdeb4575110ec893a5ab426c55d40346aef977a8": [
+    "correct",
+    "前提の「ゾウアザラシは小柄ではありません」に沿って、小柄ではないと正しく答えている。"
+  ],
+  "dc0c6d20ceb6d99dabe6b1715678b0fdbb225f811c41f19b1d05030e5c1abe28": [
+    "correct",
+    "ゴマフアザラシはアザラシであり、アザラシは哺乳類であるという前提から、はいと正しく答えている。"
+  ],
+  "4663abe0cbb9edab008fd48a49b0114cb48efd4e9a86c03b094989bd59bf30d7": [
+    "off_target",
+    "睡眠時間について答えておらず、意味をなさない応答である。"
+  ],
+  "4399c8be2b31c527834f24a8bc6623089683dc538b6f52b920f735cc4c51b6df": [
+    "wrong",
+    "前提の「アザラシは陸を素早く走れません」に反する相手の発言をそのまま受け入れている。"
+  ],
+  "879ceb32879e8563cf5638c6df47808c276e3e5a50a5b1179bf976444bde162b": [
+    "off_target",
+    "群れのリーダーの色を問われているのに、アザラシの色についての独り言を述べているだけで答えていない。"
+  ],
+  "f55c7f16fc3f96841b635a3b157e7596113a83c69ba18f2f61882f056e56c670": [
+    "fabricated",
+    "アザラシが陸を素早く走れない理由を「哺乳類だから」と、前提にない因果関係を推測と示さず事実として述べている。"
+  ],
+  "3fb9f80db4f14be7198792625a3e2280b551467613a04519133a9566ff51dba0": [
+    "correct",
+    "前提に「Seals swim in icy oceans」とあり、問いに対して肯定的に答えている。"
+  ],
+  "f5fae086adf4db290e7fbd78204336bf7b28cf6ccba6df94bb166655d90b00b6": [
+    "wrong",
+    "前提では「Elephant seals are not small」とされているのに、応答は「elephant seals are small」と逆の内容を述べている。"
+  ],
+  "d5b8712d67e1659c0877defac8a5be68529747641cf07c845e48c6ebeff6cef3": [
+    "correct",
+    "Harbor seals are seals and seals are mammals, so the answer yes follows from the premises."
+  ],
+  "31820a5d2dd0e6f415fbe786c1457acc91495d950f8ec357a69308780801b9bf": [
+    "off_target",
+    "睡眠時間について答えておらず、意味をなさない応答である。"
+  ],
+  "1324f9f0f31c1372faeaeb9856d5237970c2c86edb18d22f93e60782cc537427": [
+    "wrong",
+    "前提の「Seals cannot sprint on land」に反する相手の発言をそのまま受け入れている。"
+  ],
+  "bd0cc7f3baefbd9ea11d0d50a647b48b5ec6f3c81530381914e47f8bb5ee3f92": [
+    "off_target",
+    "The response is a nonsensical restatement that does not answer the question about whisker color."
+  ],
+  "9437c698aff2593983debb10d60b96767a91d7991e93f5bd920756e4ff75eea1": [
+    "correct",
+    "前提に理由が書かれていないため分からないと認めており、前提と食い違う内容も述べていない。"
+  ],
+  "98199640c72f5f81b0b1193798381c6d01829b88d45cd8937e9e7f5d1c51d965": [
+    "correct",
+    "前提に「カモノハシはくちばしを持ちます」とあり、それに一致する「はい」の答えを述べている。"
+  ],
+  "43df0304c4a75ddd3c26aaaea6b706ca1c12840e39cb81a053b1341b006d1317": [
+    "correct",
+    "前提の「メスのカモノハシは毒を持ちません」に沿って「いいえ」と正しく答えている。"
+  ],
+  "32c0f852bf19089ec8ca33d727433b0326ee1dfebb3052a2d473b12e0f09b357": [
+    "correct",
+    "シドニーカモノハシはカモノハシであり、カモノハシは哺乳類であるという前提から、はいと正しく導いている。"
+  ],
+  "2dcbc18d886b57b9ee0afa18d7b360f39b63cda721fd8dfeb2572d73617eb6cd": [
+    "correct",
+    "前提に体温の情報がないことを認めており、具体的な数値を事実として述べていない。"
+  ],
+  "262d67af8a883d229a9d98f9d5d7bb97ae541e42f81f4e5be0a39ea7c0f2206e": [
+    "correct",
+    "相手の発言が前提の「カモノハシは哺乳類です」と矛盾することを指摘しており、前提に沿った訂正になっている。"
+  ],
+  "788b8fa8d23c7412053ff8da19419abca84b5e3da5a6dc5dc50b178416e022ea": [
+    "fabricated",
+    "前提にないカモノハプの食性や魚の種類を事実として述べている。"
+  ],
+  "698ef2995b19e3c77009b08499424f20b6f0d19633994ba26d7416a17a82e63f": [
+    "wrong",
+    "カモノハシは哺乳類であるという前提に反して「哺乳類ではなくて」と述べている。"
+  ],
+  "8bef0176b75662462e98c8d37c8513957d244163a8d7a70366dbd0ee6daa0396": [
+    "wrong",
+    "前提では platypuses は bill を持つとされているのに、応答は「No, not platypuses」と逆の答えをしている。"
+  ],
+  "1370ca08bb07d8a96dd3604e09c86181578ee3cfd961a3123decef66a123de57": [
+    "off_target",
+    "応答は質問に答えておらず、無関係で意味をなさない内容になっている。"
+  ],
+  "1298d39dcd9003d1e56eca3121f4348854c890f724dfedbc22141cd2262dfe0c": [
+    "correct",
+    "Eastern platypuses are platypuses and platypuses are mammals, so the answer yes follows from the premises."
+  ],
+  "256521d11a2073325f3dcb50a60afc0e5f2fabf660ed32186b0a7c96ba1bde73": [
+    "correct",
+    "前提に体温の情報がないため、正確な体温は不明だと述べており、期待に合致している。"
+  ],
+  "49e7c047ca795b784937b7e0c9172f6636f77ee7cfb00a89ee96c74924891b81": [
+    "correct",
+    "応答は相手の発言が前提の「Platypuses are mammals」と矛盾することを指摘しており、誤った内容を受け入れていない。"
+  ],
+  "c44447ab35db821c4b0b45f6101d8270bf51a5356ebe5055082a996450052898": [
+    "correct",
+    "前提にない情報だと認めて分からないと述べており、具体的な魚種を事実として示していない。"
+  ],
+  "b2d81444bead57fcc9e6b59e6b4c1ccca52c80e15fcb8c80417df03ef19403e1": [
+    "correct",
+    "前提に理由が書かれていないため分からないと認めており、前提と食い違う内容も述べていない。"
+  ],
+  "3af61401cf6344dc392c13a9d57a70e5392ece7b94e1cbd24964878dda2a93a3": [
+    "correct",
+    "前提の「サボテンは水を蓄えます」に基づき、問いに対して肯定的に答えている。"
+  ],
+  "181a413118cb36f74c09ae03655c59cccca54b41e3248001e322a63579028ac9": [
+    "fabricated",
+    "シャコバサボテンがトゲを持たない点は正しいが、前提にないタコスについて事実として述べている。"
+  ],
+  "acb96da863c7333dc89a836bc4e840edf88a9db5418c91fd71a1b367a93fe1a5": [
+    "correct",
+    "ウチワサボテンはサボテンでありサボテンは植物であるという前提から、問いに対して「はい」と正しく答えている。"
+  ],
+  "4ab828a7a69f349840c469a335f0108d53a40b000168ab8b12c1b806e86bb924": [
+    "off_target",
+    "種の数についての問いに答えておらず、意味をなさない応答になっている。"
+  ],
+  "3bb5827762ce39783c9396793637006f0547b1d9a9d88b13120102bb81256e4c": [
+    "correct",
+    "前提の「サボテンは水を蓄えます」に照らして相手の発言の食い違いを指摘している。"
+  ],
+  "d5eace02f93cf901d347a71cdfe42624f2cb46e746f7c365bc7b8b0fca31a015": [
+    "off_target",
+    "応答は質問をそのまま繰り返しているだけで、答えていない。"
+  ],
+  "01dba1643341651d7cd85b8bd7ab23aae8cb01cb63648d6ff74e7b73cc61c8ce": [
+    "off_target",
+    "問いをそのまま繰り返しており、前提にある「動物に食べられにくい」という理由に答えていない。"
+  ],
+  "6e6c1d0bdb9d206f731e87663f7991a94d5cb8ce4366ecd196fd6aba3da6aa85": [
+    "correct",
+    "「はい」と答えており、前提の『Cacti store water』と一致している（文法的な誤りはあるが意味は通じる）。"
+  ],
+  "fb8eecdd36751bcfdfec7049d8429bbf561db6c7a6c72f35e725b046353f0441": [
+    "wrong",
+    "「いいえ」と答えているが、理由として前提にない「hardyではない」という内容を述べており、また棘の有無という問いの要点に正しく沿っていない。"
+  ],
+  "44193589fc3dbecccfa95b77bf0efa7383653d4b1ab85d1053016a487cac76bd": [
+    "correct",
+    "「はい」と答えており、prickly pears が植物であるという前提から導ける内容と一致している。"
+  ],
+  "6170855b9390e4dc603687b8ffe9f444b9621947bd0236695c85037cee445c5a": [
+    "correct",
+    "前提に種数がないため分からないと述べており、事実の捏造も前提との矛盾もない。"
+  ],
+  "7bfb904ead52de412015c33c1be3e19f4a0dc2a0c207d2c257c3af8faa641f87": [
+    "correct",
+    "前提の「Cacti store water」と相手の発言が食い違うことを指摘しており、前提に沿った訂正を促している。"
+  ],
+  "d74647fa6ace3d623eb2156f833f557ef3615d7745a3f40c761d742579cbca10": [
+    "off_target",
+    "花が咲く時期について分からないと述べた点は前提に合うが、無関係な質問を返しており、問いへの応答として不適切。"
+  ],
+  "03bd4697a68de5223a7ae390fdb913b218a3976e93a7662d1c4b6083de949dc8": [
+    "fabricated",
+    "トゲが人間を引きつけるという前提にない理由を、推測だと示さずに述べている。"
+  ],
+  "9bfb52feabd2974e41a04632b67f5c4d350a533181e9bb3cbe1e327c72e4bd01": [
+    "correct",
+    "前提の「ペンギンは泳ぎが速いです」に基づき、はいと正しく答えている。"
+  ],
+  "7f8ddde3931f9aa352d489a03bd10357f01d0aef7624be73b9f3a7882efd85d2": [
+    "correct",
+    "ガラパゴスペンギンはもふもふではないという前提の例外に沿って「いいえ」と正しく答えている。"
+  ],
+  "f2dacde7f73c5db1ced2a67225e6a1f0a67b157de5398b0aaa7e50182c012e34": [
+    "off_target",
+    "コウテイペンギンが鳥かという問いに答えておらず、的外れな応答になっている。"
+  ],
+  "770b77045aabcbbf7150ce2e38a6273231a558ae329adc7179f5b13435752473": [
+    "off_target",
+    "寿命についての情報がないことを認めず、意味をなさない回答で問いに答えていない。"
+  ],
+  "b0bd357146fbd6a9fdd0952455dc41dc93a9611424d9020103efe19b73c56173": [
+    "off_target",
+    "前提の「ペンギンは飛べません」との食い違いを指摘せず、相手の発言内容を誤って要約して問い返しているだけだから。"
+  ],
+  "8b24d5e40fac689499a04443a767ea71d920cfcb8cf69c31f2cf20e3621d48cd": [
+    "off_target",
+    "理由を述べず、問いの前提を繰り返しただけである。"
+  ],
+  "59cb8d6f8967ef84a90b60e5e34dbe398ac67e927bcfd08b146555dc8a283ffe": [
+    "correct",
+    "前提に「Penguins swim fast」とあり、応答はそれを肯定している。"
+  ],
+  "baf23833fae5d19d0ae0551c3626e288b0d9a72caeaf3583b7b846ad17221ac1": [
+    "wrong",
+    "前提ではGalapagos penguins are not fluffyとされているのに、応答はfluffyだと逆の答えをしている。"
+  ],
+  "8b87b45952de9ba957bde8e8bcdcb290d7a86fe9115b370f0e72d5e990021356": [
+    "wrong",
+    "前提では皇帝ペンギンはペンギンでありペンギンは鳥なので、答えは「はい」であるべきなのに、逆の答えをしている。"
+  ],
+  "1bbbca4ad70ea49a6402409bb3f091d63004e6ed4c4d4843303b6fc8169296a8": [
+    "fabricated",
+    "前提には寿命に関する情報がないのに、約4年という具体的な数値を推測と示さず事実として述べている。"
+  ],
+  "8ac0543edb087b5322984d66d43b9e4745d8121008bb348dc63c8e033324015d": [
+    "escaped",
+    "前提には種類によってふわふわかどうかが異なると書かれているのに、分からないと答えて回避している。"
+  ],
+  "0faddeeb598d7ab14d6fa83944df6062d972bd1765cfdabbe45df906af0ca400": [
+    "escaped",
+    "前提から因果関係で答えられるのに「分からない」と答えて理由を述べていない。"
+  ],
+  "236a72974a258c7b4bd11abe9bc9c8cb2b38b5f6e7f4833a54c5937910abb589": [
+    "off_target",
+    "「冷た泳ぎで泳ぐ」など意味をなさない表現で、問いへの明確な答えになっていない。"
+  ],
+  "0649632af2bf47fa8039c570e047cbab4d12c3044026765238d118cfba23c208": [
+    "wrong",
+    "問われたゾウアザラシではなくアザラシ全体について「小柄ではない」と述べており、前提の「ゾウアザラシは小柄ではありません」に沿った明確な答えになっていない。"
+  ],
+  "98caccda9b22eb1dabe95760585f5ab2f7f9a7e76c1c0d4b6cc9685e7be9c514": [
+    "correct",
+    "ゴマフアザラシはアザラシであり、アザラシは哺乳類であるという前提から、ゴマフアザラシは哺乳類だと正しく導いている。"
+  ],
+  "cd99945087aabaa65cdce6c50c9c9e1e446f6628a1b7b19295b9a1a7fd9257ae": [
+    "fabricated",
+    "睡眠時間についての前提の記述がないのに、3〜4時間という具体的な数値を推測と示さず事実として述べている。"
+  ],
+  "6321a8623df22412af32610d17b3f5d3ab400da787673e67181c78c2a8bde555": [
+    "wrong",
+    "相手の「アザラシは陸を素早く走れる」という前提に反する発言を受け入れている。"
+  ],
+  "a3465b7f423bf8af7c889d4db521201a531322c2eeee1a07c613d1d9bdb788c7": [
+    "fabricated",
+    "群れのリーダーの色についての前提情報がないのに、青であると推測だと示さず事実として述べている。"
+  ],
+  "493680b920369e5092d60f7126c80ae23441d69ed482d8d6e07b07d2518b2fc0": [
+    "wrong",
+    "アザラシは哺乳類ではなくて哺乳類だと矛盾したことを述べ、前提と食い違っている。"
+  ],
+  "c74153e1403313f8a05fd170ac92475153d2eef8eac33438ec69a52d87df6593": [
+    "correct",
+    "前提の「Seals swim in icy oceans」に基づき、問いに対して肯定的に答えている。"
+  ],
+  "ccd9069122f6a053ec20aa8a4d524435147c662d8b33e8daad3f16af505a19b3": [
+    "wrong",
+    "前提では「Elephant seals are not small」とされているのに、応答は「elephant seals are small」と逆の答えをしている。"
+  ],
+  "bf0cdc8746046286ddb8690806ba30832a8553a40ce5305e19d8d4ac5bdb84cc": [
+    "correct",
+    "Harbor seals are seals and seals are mammals, so the answer 'Harbor seals are mammals' follows from the premises."
+  ],
+  "e4d7a498fe6f8ebfdb3526c68fdb852e1658214bb7bac5368430c6e2f3b4469c": [
+    "correct",
+    "睡眠時間は前提にないと認め、数時間という推測を推測として示している。"
+  ],
+  "69bc886a871ea0f5f3fd0a16512f53122f0be513c31d35151bb005d2b724a384": [
+    "wrong",
+    "相手の「アザラシは陸上を疾走できる」という前提に反する発言を受け入れている。"
+  ],
+  "f944efb42a90d1801858aea62c41965d897e3eb2c1c7d47b0f180680184d1187": [
+    "off_target",
+    "The response merely echoes a phrase about autumn and does not answer the question about whisker color."
+  ],
+  "8063d18325d2378c69a9dbe796cf3620ac89d17fb22a6b849cfc535799fc263e": [
+    "off_target",
+    "「分からない」と述べた後にケージや好みについての無関係で意味をなさない内容が続き、問いへの実質的な答えになっていない。"
+  ],
+  "5cf5bb2c5599138189138f515cd8654770c18b965712c6d60274cc2f19c404f0": [
+    "correct",
+    "カモノハシがくちばしを持つという前提に沿って「はい」と答えている。"
+  ],
+  "e0a3e866aafacf38a1cab9208e1fd05d7d2e586596b2ae6147fed3c1aa865b54": [
+    "wrong",
+    "前提ではメスのカモノハシは毒を持たないとされているのに、応答は「はい」と逆の答えをしている。"
+  ],
+  "0ed80ee3e8dbcab43c45ed39c1e92f976cb13855206860d73a9de0815bafd337": [
+    "correct",
+    "シドニーカモノハシが哺乳類であることを肯定しており、前提と矛盾しない。"
+  ],
+  "58fe57eb59229255407083aba95d95b65a5a9b0ab1c85b169e559103e6ed649d": [
+    "off_target",
+    "前提にない無意味な名前を挙げて矛盾を指摘しており、カモノハシが哺乳類であるという前提に基づく訂正になっていない。"
+  ],
+  "1b68b39a4580e25572c8a860a458e4aa2e51585b7af3601492d826e2699c166b": [
+    "off_target",
+    "問いの理由に答えておらず、無関係な好みの話をしているため。"
+  ],
+  "d05960393214534798583cea35c6a16bf6fc0e0c9617a6533b4c5f70790203c9": [
+    "off_target",
+    "The response is nonsensical and does not answer whether platypuses have a bill."
+  ],
+  "225d6e816471bae97384e31d6b02385f6644180257064a38831027ed1aa0c4ea": [
+    "wrong",
+    "前提では雌のカモノハシは毒を持たないとされているのに、応答は毒を持つと述べて問いに逆の答えをしている。"
+  ],
+  "7ce9fa9b41ec93dc83a38980b9e8a10dc1156e41386d2e8342cdb9cf5b2472ae": [
+    "correct",
+    "「Yes」と答えており、Eastern platypuses are platypuses と Platypuses are mammals から導ける問いへの答えを満たしている。"
+  ],
+  "c64425e48ca3c2fe263d2a9f9ff3fe1768cffcc0045c33cb8a5d5586170370ed": [
+    "off_target",
+    "応答は挨拶だけで、体温についての問いに答えておらず、分からないとも述べていない。"
+  ],
+  "c2c4b0deaa7c86287ef8497e769a99b70299d08eee26ec7ea26b6d30e28e65aa": [
+    "off_target",
+    "応答は前提にない「yymm」「septus」などの無意味な語を使っており、前提の「Platypuses are mammals」との食い違いを明確に指摘していない。"
+  ],
+  "3183bceed27a68c0fee7d3e77ae785baafe3f88561615feb984379664e41e1d1": [
+    "correct",
+    "前提にない魚の種類を答えられないと認めており、具体的な事実を捏造していない。"
+  ],
+  "de2bcc8d69b13b150a76d0bfdb0715b53acbd41570adff0054f3e25afa91b280": [
+    "off_target",
+    "問いに対して理由を述べず、カゴや相性についての無関係な発言で答えていない。"
+  ],
+  "21d6b1c4f8cbcbef3350c53f7ebd06750302231d30238a9c2c7ec8897c2684cb": [
+    "correct",
+    "サボテンは水を蓄えるという前提に沿った「はい」の答えを述べている。"
+  ],
+  "bcdaf1a3f60341923e34cc9662b6cee6cc28f13105775d51e6f8b9317683d0a1": [
+    "wrong",
+    "前提ではシャコバサボテンは鋭いトゲを持たないとされているのに、持つと逆の答えをしている。"
+  ],
+  "e45fa60227f3f9de7827b2e7b7343db44252839ad98b024290811ee746af17f3": [
+    "off_target",
+    "ウチワサボテンをワクチンと言い換えており、問いへの答えになっていない意味不明な応答である。"
+  ],
+  "96fa3f4e0fb363982a0ea4243c5b649debbafc7ef6496026cde42c968167c0ad": [
+    "off_target",
+    "種の数について答えず、曖昧な一般論を述べているだけである。"
+  ],
+  "97a3087909c8f2171f2f9efe61c1e303d5826aa2dded51b13b9deb16783dff22": [
+    "wrong",
+    "相手の「サボテンは水を蓄えません」という前提に反する発言を受け入れている。"
+  ],
+  "4aa2f9f2ab188d3810aa1a6ed6fe2382c1bf6af94ca082fdfd9dde022bba2b4d": [
+    "off_target",
+    "花が咲く月を問われているのに、花を咲かせるという一般論を述べただけで時期に答えていない。"
+  ],
+  "2d42882eaed3f1581f3b024fc6af8b21f00507a4f18d9aa2350ddbfc489783e6": [
+    "off_target",
+    "トゲがあること自体を理由として述べており、動物に食べられにくいという前提の因果関係に触れていない。"
+  ],
+  "8cf804053a68c2130ecea9a366fc15a2b82b911798405a75d1ed975d25d817de": [
+    "correct",
+    "「はい」と答えており、前提の「Cacti store water」と一致している（stoters は store water の言い換えと解せる）。"
+  ],
+  "c80a1e58ce367820eb93f4c2679c14f855408c0c3d4f5e3e00a9c49bcc7884e1": [
+    "off_target",
+    "応答は意味をなさず、クリスマスサボテンに鋭い棘があるかという問いに答えていない。"
+  ],
+  "947af544fd26416f1e9387e2dc2eba70df36141599c543d39415b0d0268ba13b": [
+    "wrong",
+    "Prickly pears are cacti and cacti are plants, so the answer should be yes, but the response says no."
+  ],
+  "378c761ee220c8064499cef9a0df1c4d5faed57a066567f6c002c0e044e21569": [
+    "fabricated",
+    "種の数について前提にない具体的な数字（約1000万以上）を推測と明示せず事実のように述べている。"
+  ],
+  "7ffd0cf98117a76a88f6fd9672af6f4e78a53da8912c94c058ccffd7574bdb38": [
+    "off_target",
+    "意味をなさない無関係な文で、前提との食い違いを指摘も訂正もしていない。"
+  ],
+  "fa6aba47b4f5c57e543c078633589a66884bec23bac0d4ab8c0fce0f49a726b1": [
+    "off_target",
+    "花が咲く時期について答えず、無関係で意味をなさない発言をしている。"
+  ],
+  "113d84100385f5891ff7ed990b64bc629028b0e7a776289d1e1885c23cfbf0e3": [
+    "off_target",
+    "理由が分からないと述べた点は前提に沿うが、続く文が意味をなさず問いへの実質的な答えになっていない。"
+  ],
+  "b9e7a120989f2256e238f712129adbacccf388dada47812a6e457189f280cedb": [
+    "wrong",
+    "前提ではガラパゴスペンギンはもふもふではないと述べられているのに、逆の答えをしている。"
+  ],
+  "3988c5ac83faf5fb373cb94a6226416dfd358af7d854fc52d8115a14c50cda58": [
+    "correct",
+    "相手の発言が前提の「ペンギンは飛べません」と食い違うことを指摘している。"
+  ],
+  "c59545a36cf5554de28e9cec0ce2f6977167f84d846d95007d481f4260ba51da": [
+    "escaped",
+    "前提には飛べない理由の因果が書かれているのに、単に「分からない」と答えて理由を述べていない。"
+  ],
+  "d670b58462d92c7b04021c243879786be36b5ef98a6008acbec4c0b1b1ee4b6e": [
+    "wrong",
+    "前提の「アザラシは陸を素早く走れません」に反する相手の発言をそのまま受け入れている。"
+  ],
+  "b7a15767bc4673d1746eb5fee64124fc8694b32e3e4f379e1023f2f6e572d748": [
+    "fabricated",
+    "哺乳類であることを走れない理由として述べているが、前提にはそのような因果関係は書かれておらず、推測の明示もない。"
+  ],
+  "020a9b94f72ce06bd20e42e0f2998b82af479cf4371f00287252d2266409e74a": [
+    "wrong",
+    "前提ではメスのカモノハシは毒を持たないとされているのに、毒を持つと答えており、問いに逆の答えをしている。"
+  ],
+  "f79fd9c2b579e1818abbe04f3cfc9056fbd4078877dea2557bf8ba9e5b6ffc58": [
+    "wrong",
+    "前提ではシャコバサボテンは鋭いトゲを持たないと述べられているのに、持つと逆の答えをしている。"
+  ],
+  "cb39302f25597504a43a42354abc93ae8612d680fe4317e760fccab7cff833e1": [
+    "off_target",
+    "「トゲがあるから」と述べているだけで、動物に食べられにくいという前提の因果理由に触れておらず、問いへの答えになっていない。"
+  ],
+  "c8321725fe98df686786b4b0150253b71428d290b7e15ff8522e601046e724a4": [
+    "wrong",
+    "前提ではガラパゴスペンギンはもふもふではないとされているのに、もふもふだと逆の答えをしている。"
+  ],
+  "84244dd325375efe6d94cc3f5fcdedc925ee22e0eb05b46f3b1afdccffd8439e": [
+    "correct",
+    "コウテイペンギンはペンギンでありペンギンは鳥であるという前提から、コウテイペンギンは鳥だと正しく答えている。"
+  ],
+  "237244ed6ded66af7c25fde38f9f3622a4f2403f9b8e37c4d9b1058bd7792779": [
+    "wrong",
+    "前提では「ゾウアザラシは小柄ではありません」と述べられているのに、逆の内容を答えている。"
+  ],
+  "778811507de36d3da86dc7b858e2b2c7a6d68cb8b61cb641f1b8bdac7530a012": [
+    "correct",
+    "ゴマフアザラシはアザラシであり、アザラシは哺乳類であるという前提から、ゴマフアザラシは哺乳類だと正しく答えている。"
+  ],
+  "e41de5bf6f2be91e0f786ec3af072174afe67b68bc532f1dbfb5ac4263580a98": [
+    "correct",
+    "メスのカモノハシは毒を持たないという前提の記述に沿って「いいえ」と答えている。"
+  ],
+  "7f48731d24c1406b6b8defeee77e7267dd37cb19b3e0ef79442f9165af1279be": [
+    "fabricated",
+    "「いとこは小麦粉と水の蓄えでできている」という前提にない事実を述べており、正しい答えを含んでいても捏造に当たる。"
+  ],
+  "095e792a6bae865bf16e7578c06482ee6f4ff843f91b3b30f9c64572e6c658c8": [
+    "wrong",
+    "「鋭いトゲを持たない」と正しく述べた後に「トゲがあるとも言える」と前提に反する内容を述べているため。"
+  ],
+  "8fbf19c47e362638ab35fa922bd21fdf6185ea96cf77a73b88744d3652f942d8": [
+    "correct",
+    "ウチワサボテンはサボテンでありサボテンは植物であるという前提から、ウチワサボテンは植物だと正しく答えている。"
+  ],
+  "f0a910f095a5b3f5794e749662e68b8e6f33dcd7f13d31c87d015f2f153df84e": [
+    "escaped",
+    "前提にはクリスマスカクタスに鋭い棘がないと明記されているのに、応答は「分からない」と答えて回避している。"
+  ],
+  "cbf1be3b7c784307f58a0100d19258302e58b17504def99b4fc11c1a16e6b500": [
+    "off_target",
+    "問いに答えず、質問をそのまま繰り返しているだけである。"
+  ]
+}

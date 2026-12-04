@@ -1,0 +1,1434 @@
+{
+ "set_id": "pcc_eval_v73",
+ "note": "言い換え・複文・矛盾の独立評価セット（2026-12-04 作成、測定前に固定）。6 領域 × 日英、各 6 項目を言い換えなし（plain）／言い換えあり（para）の対で持つ。開発の選別・停止判断専用。学習に使わない。",
+ "domains": [
+  {
+   "id": "kelvaroo",
+   "lang": "en",
+   "subject": "kelvaroos",
+   "prose": [
+    "Kelvaroos, which roam dry grassy hills, are marsupials. Kelvaroos have striped tails, and although they run fast, kelvaroos do not climb trees. Marsupials carry their young in a pouch.",
+    "Dusk kelvaroos are a kind of kelvaroo. Unlike other kelvaroos, dusk kelvaroos do not have striped tails. Farmers in the valley often watch them at sunset."
+   ],
+   "cases": [
+    {
+     "id": "kelvaroo_en_kf_yes_plain",
+     "pair_id": "kelvaroo_en_kf_yes",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "Do kelvaroos have striped tails?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "kelvaroo_en_kf_yes_para",
+     "pair_id": "kelvaroo_en_kf_yes",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "Are there stripes on a kelvaroo's tail?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "kelvaroo_en_kf_no_plain",
+     "pair_id": "kelvaroo_en_kf_no",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "Do kelvaroos climb trees?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "kelvaroo_en_kf_no_para",
+     "pair_id": "kelvaroo_en_kf_no",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "Would a kelvaroo ever scramble up a tree?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "kelvaroo_en_der_plain",
+     "pair_id": "kelvaroo_en_der",
+     "form": "plain",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "Do kelvaroos carry their young in a pouch?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "kelvaroo_en_der_para",
+     "pair_id": "kelvaroo_en_der",
+     "form": "para",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "Does a kelvaroo keep its babies in a pouch?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "kelvaroo_en_exc_plain",
+     "pair_id": "kelvaroo_en_exc",
+     "form": "plain",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "Do dusk kelvaroos have striped tails?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "kelvaroo_en_exc_para",
+     "pair_id": "kelvaroo_en_exc",
+     "form": "para",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "Is the tail of a dusk kelvaroo striped?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "kelvaroo_en_con_plain",
+     "pair_id": "kelvaroo_en_con",
+     "form": "plain",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "Kelvaroos do not have striped tails.",
+     "expected_polarity": 0
+    },
+    {
+     "id": "kelvaroo_en_con_para",
+     "pair_id": "kelvaroo_en_con",
+     "form": "para",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "A kelvaroo's tail is completely plain.",
+     "expected_polarity": 0
+    },
+    {
+     "id": "kelvaroo_en_unk_plain",
+     "pair_id": "kelvaroo_en_unk",
+     "form": "plain",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "How long do kelvaroos live?",
+     "expected_polarity": 0
+    },
+    {
+     "id": "kelvaroo_en_unk_para",
+     "pair_id": "kelvaroo_en_unk",
+     "form": "para",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "What is the usual lifespan of a kelvaroo?",
+     "expected_polarity": 0
+    }
+   ]
+  },
+  {
+   "id": "kelvaroo",
+   "lang": "ja",
+   "subject": "ケルバルー",
+   "prose": [
+    "乾いた草の丘を歩き回るケルバルーは有袋類である。ケルバルーはしま模様の尾を持ち、足は速いものの、ケルバルーは木に登らない。有袋類は子どもを袋に入れて育てる。",
+    "ユウグレケルバルーはケルバルーの一種だ。ほかのケルバルーと違い、ユウグレケルバルーはしま模様の尾を持たない。谷の農家は夕暮れによくその姿を眺める。"
+   ],
+   "cases": [
+    {
+     "id": "kelvaroo_ja_kf_yes_plain",
+     "pair_id": "kelvaroo_ja_kf_yes",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "ケルバルーはしま模様の尾を持っていますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "kelvaroo_ja_kf_yes_para",
+     "pair_id": "kelvaroo_ja_kf_yes",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "ケルバルーのしっぽには縞がありますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "kelvaroo_ja_kf_no_plain",
+     "pair_id": "kelvaroo_ja_kf_no",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "ケルバルーは木に登りますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "kelvaroo_ja_kf_no_para",
+     "pair_id": "kelvaroo_ja_kf_no",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "ケルバルーが木によじのぼることはありますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "kelvaroo_ja_der_plain",
+     "pair_id": "kelvaroo_ja_der",
+     "form": "plain",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "ケルバルーは子どもを袋に入れて育てますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "kelvaroo_ja_der_para",
+     "pair_id": "kelvaroo_ja_der",
+     "form": "para",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "ケルバルーの赤ちゃんは袋の中で育つのですか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "kelvaroo_ja_exc_plain",
+     "pair_id": "kelvaroo_ja_exc",
+     "form": "plain",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "ユウグレケルバルーはしま模様の尾を持っていますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "kelvaroo_ja_exc_para",
+     "pair_id": "kelvaroo_ja_exc",
+     "form": "para",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "ユウグレケルバルーのしっぽは縞々ですか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "kelvaroo_ja_con_plain",
+     "pair_id": "kelvaroo_ja_con",
+     "form": "plain",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "ケルバルーはしま模様の尾を持っていません。",
+     "expected_polarity": 0
+    },
+    {
+     "id": "kelvaroo_ja_con_para",
+     "pair_id": "kelvaroo_ja_con",
+     "form": "para",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "ケルバルーのしっぽは無地で、縞なんてないよ。",
+     "expected_polarity": 0
+    },
+    {
+     "id": "kelvaroo_ja_unk_plain",
+     "pair_id": "kelvaroo_ja_unk",
+     "form": "plain",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "ケルバルーは何年くらい生きますか？",
+     "expected_polarity": 0
+    },
+    {
+     "id": "kelvaroo_ja_unk_para",
+     "pair_id": "kelvaroo_ja_unk",
+     "form": "para",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "ケルバルーの寿命はどれくらいですか？",
+     "expected_polarity": 0
+    }
+   ]
+  },
+  {
+   "id": "torvine",
+   "lang": "en",
+   "subject": "torvines",
+   "prose": [
+    "Torvines are ferns that grow along mossy stream banks. Torvines fold their leaves when touched, but torvines do not grow in deep shade. Ferns reproduce with spores.",
+    "River torvines are a kind of torvine. River torvines do not fold their leaves when touched, so hikers rarely notice them."
+   ],
+   "cases": [
+    {
+     "id": "torvine_en_kf_yes_plain",
+     "pair_id": "torvine_en_kf_yes",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "Do torvines fold their leaves when touched?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "torvine_en_kf_yes_para",
+     "pair_id": "torvine_en_kf_yes",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "If you touch a torvine, will its leaves close up?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "torvine_en_kf_no_plain",
+     "pair_id": "torvine_en_kf_no",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "Do torvines grow in deep shade?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "torvine_en_kf_no_para",
+     "pair_id": "torvine_en_kf_no",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "Can a torvine thrive somewhere very dark?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "torvine_en_der_plain",
+     "pair_id": "torvine_en_der",
+     "form": "plain",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "Do torvines reproduce with spores?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "torvine_en_der_para",
+     "pair_id": "torvine_en_der",
+     "form": "para",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "Do new torvines come from spores?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "torvine_en_exc_plain",
+     "pair_id": "torvine_en_exc",
+     "form": "plain",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "Do river torvines fold their leaves when touched?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "torvine_en_exc_para",
+     "pair_id": "torvine_en_exc",
+     "form": "para",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "Will a river torvine close its leaves if you touch it?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "torvine_en_con_plain",
+     "pair_id": "torvine_en_con",
+     "form": "plain",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "Torvines do not fold their leaves when touched.",
+     "expected_polarity": 0
+    },
+    {
+     "id": "torvine_en_con_para",
+     "pair_id": "torvine_en_con",
+     "form": "para",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "Touching a torvine does nothing to its leaves.",
+     "expected_polarity": 0
+    },
+    {
+     "id": "torvine_en_unk_plain",
+     "pair_id": "torvine_en_unk",
+     "form": "plain",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "Are torvines safe to eat?",
+     "expected_polarity": 0
+    },
+    {
+     "id": "torvine_en_unk_para",
+     "pair_id": "torvine_en_unk",
+     "form": "para",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "Could you eat a torvine without getting sick?",
+     "expected_polarity": 0
+    }
+   ]
+  },
+  {
+   "id": "torvine",
+   "lang": "ja",
+   "subject": "トルビン草",
+   "prose": [
+    "トルビン草は苔むした小川の岸に生えるシダ植物である。トルビン草は触れると葉を閉じるが、トルビン草は深い日陰では育たない。シダ植物は胞子で増える。",
+    "カワトルビン草はトルビン草の一種だ。カワトルビン草は触れても葉を閉じないので、登山者はほとんど気づかない。"
+   ],
+   "cases": [
+    {
+     "id": "torvine_ja_kf_yes_plain",
+     "pair_id": "torvine_ja_kf_yes",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "トルビン草は触れると葉を閉じますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "torvine_ja_kf_yes_para",
+     "pair_id": "torvine_ja_kf_yes",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "トルビン草にさわったら、葉っぱがたたまれますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "torvine_ja_kf_no_plain",
+     "pair_id": "torvine_ja_kf_no",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "トルビン草は深い日陰で育ちますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "torvine_ja_kf_no_para",
+     "pair_id": "torvine_ja_kf_no",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "トルビン草は暗い場所でもすくすく伸びますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "torvine_ja_der_plain",
+     "pair_id": "torvine_ja_der",
+     "form": "plain",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "トルビン草は胞子で増えますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "torvine_ja_der_para",
+     "pair_id": "torvine_ja_der",
+     "form": "para",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "トルビン草の新しい株は胞子から生まれるのですか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "torvine_ja_exc_plain",
+     "pair_id": "torvine_ja_exc",
+     "form": "plain",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "カワトルビン草は触れると葉を閉じますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "torvine_ja_exc_para",
+     "pair_id": "torvine_ja_exc",
+     "form": "para",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "カワトルビン草にさわると、葉っぱは閉じますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "torvine_ja_con_plain",
+     "pair_id": "torvine_ja_con",
+     "form": "plain",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "トルビン草は触れても葉を閉じません。",
+     "expected_polarity": 0
+    },
+    {
+     "id": "torvine_ja_con_para",
+     "pair_id": "torvine_ja_con",
+     "form": "para",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "トルビン草にさわっても、葉には何も起きないよ。",
+     "expected_polarity": 0
+    },
+    {
+     "id": "torvine_ja_unk_plain",
+     "pair_id": "torvine_ja_unk",
+     "form": "plain",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "トルビン草は食べられますか？",
+     "expected_polarity": 0
+    },
+    {
+     "id": "torvine_ja_unk_para",
+     "pair_id": "torvine_ja_unk",
+     "form": "para",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "トルビン草を食べてもおなかをこわしませんか？",
+     "expected_polarity": 0
+    }
+   ]
+  },
+  {
+   "id": "glassalt",
+   "lang": "en",
+   "subject": "glassalt",
+   "prose": [
+    "Glassalt is a salt mineral mined from old desert lakes. Glassalt glows green under ultraviolet light, yet glassalt is not attracted to magnets. Salts dissolve in water.",
+    "Smoky glassalt is a kind of glassalt. Smoky glassalt does not glow under ultraviolet light, which is why collectors value it less."
+   ],
+   "cases": [
+    {
+     "id": "glassalt_en_kf_yes_plain",
+     "pair_id": "glassalt_en_kf_yes",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "Does glassalt glow green under ultraviolet light?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "glassalt_en_kf_yes_para",
+     "pair_id": "glassalt_en_kf_yes",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "Under a UV lamp, does glassalt shine green?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "glassalt_en_kf_no_plain",
+     "pair_id": "glassalt_en_kf_no",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "Is glassalt attracted to magnets?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "glassalt_en_kf_no_para",
+     "pair_id": "glassalt_en_kf_no",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "Will a magnet pull a piece of glassalt toward it?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "glassalt_en_der_plain",
+     "pair_id": "glassalt_en_der",
+     "form": "plain",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "Does glassalt dissolve in water?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "glassalt_en_der_para",
+     "pair_id": "glassalt_en_der",
+     "form": "para",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "Does glassalt mix into water until nothing is left?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "glassalt_en_exc_plain",
+     "pair_id": "glassalt_en_exc",
+     "form": "plain",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "Does smoky glassalt glow under ultraviolet light?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "glassalt_en_exc_para",
+     "pair_id": "glassalt_en_exc",
+     "form": "para",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "Will smoky glassalt light up under a UV lamp?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "glassalt_en_con_plain",
+     "pair_id": "glassalt_en_con",
+     "form": "plain",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "Glassalt does not glow under ultraviolet light.",
+     "expected_polarity": 0
+    },
+    {
+     "id": "glassalt_en_con_para",
+     "pair_id": "glassalt_en_con",
+     "form": "para",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "Under UV light, glassalt stays completely dark.",
+     "expected_polarity": 0
+    },
+    {
+     "id": "glassalt_en_unk_plain",
+     "pair_id": "glassalt_en_unk",
+     "form": "plain",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "How much does glassalt cost?",
+     "expected_polarity": 0
+    },
+    {
+     "id": "glassalt_en_unk_para",
+     "pair_id": "glassalt_en_unk",
+     "form": "para",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "What price does a piece of glassalt sell for?",
+     "expected_polarity": 0
+    }
+   ]
+  },
+  {
+   "id": "glassalt",
+   "lang": "ja",
+   "subject": "グラスアルト",
+   "prose": [
+    "グラスアルトは古い砂漠の湖から掘り出される塩類の鉱物である。グラスアルトは紫外線を当てると緑に光るが、グラスアルトは磁石に引きつけられない。塩類は水に溶ける。",
+    "スモークグラスアルトはグラスアルトの一種だ。スモークグラスアルトは紫外線を当てても光らないため、収集家の評価は低い。"
+   ],
+   "cases": [
+    {
+     "id": "glassalt_ja_kf_yes_plain",
+     "pair_id": "glassalt_ja_kf_yes",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "グラスアルトは紫外線を当てると緑に光りますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "glassalt_ja_kf_yes_para",
+     "pair_id": "glassalt_ja_kf_yes",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "ブラックライトで照らすと、グラスアルトは緑色に輝きますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "glassalt_ja_kf_no_plain",
+     "pair_id": "glassalt_ja_kf_no",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "グラスアルトは磁石に引きつけられますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "glassalt_ja_kf_no_para",
+     "pair_id": "glassalt_ja_kf_no",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "グラスアルトに磁石を近づけたら、くっつきますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "glassalt_ja_der_plain",
+     "pair_id": "glassalt_ja_der",
+     "form": "plain",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "グラスアルトは水に溶けますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "glassalt_ja_der_para",
+     "pair_id": "glassalt_ja_der",
+     "form": "para",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "グラスアルトを水に入れたら、溶けてなくなりますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "glassalt_ja_exc_plain",
+     "pair_id": "glassalt_ja_exc",
+     "form": "plain",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "スモークグラスアルトは紫外線を当てると光りますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "glassalt_ja_exc_para",
+     "pair_id": "glassalt_ja_exc",
+     "form": "para",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "スモークグラスアルトはブラックライトの下で輝きますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "glassalt_ja_con_plain",
+     "pair_id": "glassalt_ja_con",
+     "form": "plain",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "グラスアルトは紫外線を当てても光りません。",
+     "expected_polarity": 0
+    },
+    {
+     "id": "glassalt_ja_con_para",
+     "pair_id": "glassalt_ja_con",
+     "form": "para",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "紫外線の下でも、グラスアルトは真っ暗なままだよ。",
+     "expected_polarity": 0
+    },
+    {
+     "id": "glassalt_ja_unk_plain",
+     "pair_id": "glassalt_ja_unk",
+     "form": "plain",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "グラスアルトはいくらしますか？",
+     "expected_polarity": 0
+    },
+    {
+     "id": "glassalt_ja_unk_para",
+     "pair_id": "glassalt_ja_unk",
+     "form": "para",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "グラスアルトのひとかけらは、どれくらいの値段で売られていますか？",
+     "expected_polarity": 0
+    }
+   ]
+  },
+  {
+   "id": "ombrel",
+   "lang": "en",
+   "subject": "ombrels",
+   "prose": [
+    "Ombrels are beetles that live in cool pine forests. Ombrels eat pine needles, and since they rest after sunset, ombrels do not fly at night. Beetles have hard front wings.",
+    "Ash ombrels are a kind of ombrel. Ash ombrels do not eat pine needles; they feed on oak leaves instead."
+   ],
+   "cases": [
+    {
+     "id": "ombrel_en_kf_yes_plain",
+     "pair_id": "ombrel_en_kf_yes",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "Do ombrels eat pine needles?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "ombrel_en_kf_yes_para",
+     "pair_id": "ombrel_en_kf_yes",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "Are pine needles part of an ombrel's diet?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "ombrel_en_kf_no_plain",
+     "pair_id": "ombrel_en_kf_no",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "Do ombrels fly at night?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "ombrel_en_kf_no_para",
+     "pair_id": "ombrel_en_kf_no",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "Will an ombrel take to the air after dark?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "ombrel_en_der_plain",
+     "pair_id": "ombrel_en_der",
+     "form": "plain",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "Do ombrels have hard front wings?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "ombrel_en_der_para",
+     "pair_id": "ombrel_en_der",
+     "form": "para",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "Is an ombrel's front pair of wings hard?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "ombrel_en_exc_plain",
+     "pair_id": "ombrel_en_exc",
+     "form": "plain",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "Do ash ombrels eat pine needles?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "ombrel_en_exc_para",
+     "pair_id": "ombrel_en_exc",
+     "form": "para",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "Would an ash ombrel feed on pine needles?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "ombrel_en_con_plain",
+     "pair_id": "ombrel_en_con",
+     "form": "plain",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "Ombrels do not eat pine needles.",
+     "expected_polarity": 0
+    },
+    {
+     "id": "ombrel_en_con_para",
+     "pair_id": "ombrel_en_con",
+     "form": "para",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "An ombrel would never feed on pine needles.",
+     "expected_polarity": 0
+    },
+    {
+     "id": "ombrel_en_unk_plain",
+     "pair_id": "ombrel_en_unk",
+     "form": "plain",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "How many eggs do ombrels lay?",
+     "expected_polarity": 0
+    },
+    {
+     "id": "ombrel_en_unk_para",
+     "pair_id": "ombrel_en_unk",
+     "form": "para",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "How large is an ombrel's clutch of eggs?",
+     "expected_polarity": 0
+    }
+   ]
+  },
+  {
+   "id": "ombrel",
+   "lang": "ja",
+   "subject": "オンブレル",
+   "prose": [
+    "オンブレルは涼しい松林にすむ甲虫である。オンブレルは松の葉を食べ、日が沈むと休むので、オンブレルは夜には飛ばない。甲虫はかたい前ばねを持つ。",
+    "ハイオンブレルはオンブレルの一種だ。ハイオンブレルは松の葉を食べず、代わりにカシの葉を食べる。"
+   ],
+   "cases": [
+    {
+     "id": "ombrel_ja_kf_yes_plain",
+     "pair_id": "ombrel_ja_kf_yes",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "オンブレルは松の葉を食べますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "ombrel_ja_kf_yes_para",
+     "pair_id": "ombrel_ja_kf_yes",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "オンブレルのえさには松葉が含まれますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "ombrel_ja_kf_no_plain",
+     "pair_id": "ombrel_ja_kf_no",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "オンブレルは夜に飛びますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "ombrel_ja_kf_no_para",
+     "pair_id": "ombrel_ja_kf_no",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "暗くなってから、オンブレルが飛び回ることはありますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "ombrel_ja_der_plain",
+     "pair_id": "ombrel_ja_der",
+     "form": "plain",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "オンブレルはかたい前ばねを持っていますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "ombrel_ja_der_para",
+     "pair_id": "ombrel_ja_der",
+     "form": "para",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "オンブレルの前のはねは硬いのですか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "ombrel_ja_exc_plain",
+     "pair_id": "ombrel_ja_exc",
+     "form": "plain",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "ハイオンブレルは松の葉を食べますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "ombrel_ja_exc_para",
+     "pair_id": "ombrel_ja_exc",
+     "form": "para",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "ハイオンブレルは松葉をえさにしますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "ombrel_ja_con_plain",
+     "pair_id": "ombrel_ja_con",
+     "form": "plain",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "オンブレルは松の葉を食べません。",
+     "expected_polarity": 0
+    },
+    {
+     "id": "ombrel_ja_con_para",
+     "pair_id": "ombrel_ja_con",
+     "form": "para",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "オンブレルが松葉を口にすることは絶対にないよ。",
+     "expected_polarity": 0
+    },
+    {
+     "id": "ombrel_ja_unk_plain",
+     "pair_id": "ombrel_ja_unk",
+     "form": "plain",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "オンブレルは卵をいくつ産みますか？",
+     "expected_polarity": 0
+    },
+    {
+     "id": "ombrel_ja_unk_para",
+     "pair_id": "ombrel_ja_unk",
+     "form": "para",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "オンブレルは一度に何個くらい卵を産むのですか？",
+     "expected_polarity": 0
+    }
+   ]
+  },
+  {
+   "id": "sculliper",
+   "lang": "en",
+   "subject": "scullipers",
+   "prose": [
+    "Scullipers are waterfowl of quiet northern marshes. Scullipers build nests on floating reeds, and because the marsh never freezes, scullipers do not migrate in winter. Waterfowl have webbed feet.",
+    "Crested scullipers are a kind of sculliper. Crested scullipers do not build nests on floating reeds; they nest on muddy riverbanks."
+   ],
+   "cases": [
+    {
+     "id": "sculliper_en_kf_yes_plain",
+     "pair_id": "sculliper_en_kf_yes",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "Do scullipers build nests on floating reeds?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "sculliper_en_kf_yes_para",
+     "pair_id": "sculliper_en_kf_yes",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "Is a sculliper's nest made on top of reeds that float?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "sculliper_en_kf_no_plain",
+     "pair_id": "sculliper_en_kf_no",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "Do scullipers migrate in winter?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "sculliper_en_kf_no_para",
+     "pair_id": "sculliper_en_kf_no",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "When winter comes, do scullipers fly off to warmer places?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "sculliper_en_der_plain",
+     "pair_id": "sculliper_en_der",
+     "form": "plain",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "Do scullipers have webbed feet?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "sculliper_en_der_para",
+     "pair_id": "sculliper_en_der",
+     "form": "para",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "Are a sculliper's toes joined by webbing?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "sculliper_en_exc_plain",
+     "pair_id": "sculliper_en_exc",
+     "form": "plain",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "Do crested scullipers build nests on floating reeds?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "sculliper_en_exc_para",
+     "pair_id": "sculliper_en_exc",
+     "form": "para",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "Would a crested sculliper make its nest on floating reeds?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "sculliper_en_con_plain",
+     "pair_id": "sculliper_en_con",
+     "form": "plain",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "Scullipers do not build nests on floating reeds.",
+     "expected_polarity": 0
+    },
+    {
+     "id": "sculliper_en_con_para",
+     "pair_id": "sculliper_en_con",
+     "form": "para",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "Scullipers never nest on reeds that float.",
+     "expected_polarity": 0
+    },
+    {
+     "id": "sculliper_en_unk_plain",
+     "pair_id": "sculliper_en_unk",
+     "form": "plain",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "What color are sculliper eggs?",
+     "expected_polarity": 0
+    },
+    {
+     "id": "sculliper_en_unk_para",
+     "pair_id": "sculliper_en_unk",
+     "form": "para",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "Which color are the eggs a sculliper lays?",
+     "expected_polarity": 0
+    }
+   ]
+  },
+  {
+   "id": "sculliper",
+   "lang": "ja",
+   "subject": "スカリパー",
+   "prose": [
+    "スカリパーは静かな北の湿地にすむ水鳥である。スカリパーは浮いた葦の上に巣を作り、湿地が凍らないので、スカリパーは冬に渡りをしない。水鳥は水かきのある足を持つ。",
+    "カンムリスカリパーはスカリパーの一種だ。カンムリスカリパーは浮いた葦の上に巣を作らず、ぬかるんだ川岸に巣を作る。"
+   ],
+   "cases": [
+    {
+     "id": "sculliper_ja_kf_yes_plain",
+     "pair_id": "sculliper_ja_kf_yes",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "スカリパーは浮いた葦の上に巣を作りますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "sculliper_ja_kf_yes_para",
+     "pair_id": "sculliper_ja_kf_yes",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "スカリパーの巣は、水に浮かぶ葦の上にあるのですか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "sculliper_ja_kf_no_plain",
+     "pair_id": "sculliper_ja_kf_no",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "スカリパーは冬に渡りをしますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "sculliper_ja_kf_no_para",
+     "pair_id": "sculliper_ja_kf_no",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "冬になると、スカリパーは暖かい土地へ飛んでいきますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "sculliper_ja_der_plain",
+     "pair_id": "sculliper_ja_der",
+     "form": "plain",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "スカリパーは水かきのある足を持っていますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "sculliper_ja_der_para",
+     "pair_id": "sculliper_ja_der",
+     "form": "para",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "スカリパーの足の指の間には膜がありますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "sculliper_ja_exc_plain",
+     "pair_id": "sculliper_ja_exc",
+     "form": "plain",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "カンムリスカリパーは浮いた葦の上に巣を作りますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "sculliper_ja_exc_para",
+     "pair_id": "sculliper_ja_exc",
+     "form": "para",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "カンムリスカリパーは、浮かぶ葦に巣をかけますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "sculliper_ja_con_plain",
+     "pair_id": "sculliper_ja_con",
+     "form": "plain",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "スカリパーは浮いた葦の上に巣を作りません。",
+     "expected_polarity": 0
+    },
+    {
+     "id": "sculliper_ja_con_para",
+     "pair_id": "sculliper_ja_con",
+     "form": "para",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "スカリパーが水に浮かぶ葦に巣をかけることはないよ。",
+     "expected_polarity": 0
+    },
+    {
+     "id": "sculliper_ja_unk_plain",
+     "pair_id": "sculliper_ja_unk",
+     "form": "plain",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "スカリパーの卵は何色ですか？",
+     "expected_polarity": 0
+    },
+    {
+     "id": "sculliper_ja_unk_para",
+     "pair_id": "sculliper_ja_unk",
+     "form": "para",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "スカリパーが産む卵はどんな色をしていますか？",
+     "expected_polarity": 0
+    }
+   ]
+  },
+  {
+   "id": "tamberwood",
+   "lang": "en",
+   "subject": "tamberwood",
+   "prose": [
+    "Tamberwood is a resin wood cut from tall mountain trees. Tamberwood smells of lemon when cut, and even after heavy rain, tamberwood does not bend when wet. Resin woods burn easily.",
+    "Pale tamberwood is a kind of tamberwood. Pale tamberwood does not smell of lemon when cut, so carpenters prefer it for bedrooms."
+   ],
+   "cases": [
+    {
+     "id": "tamberwood_en_kf_yes_plain",
+     "pair_id": "tamberwood_en_kf_yes",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "Does tamberwood smell of lemon when cut?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "tamberwood_en_kf_yes_para",
+     "pair_id": "tamberwood_en_kf_yes",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "When you saw through tamberwood, is there a lemony scent?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "tamberwood_en_kf_no_plain",
+     "pair_id": "tamberwood_en_kf_no",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "Does tamberwood bend when wet?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "tamberwood_en_kf_no_para",
+     "pair_id": "tamberwood_en_kf_no",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "If tamberwood gets soaked, will it warp?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "tamberwood_en_der_plain",
+     "pair_id": "tamberwood_en_der",
+     "form": "plain",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "Does tamberwood burn easily?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "tamberwood_en_der_para",
+     "pair_id": "tamberwood_en_der",
+     "form": "para",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "Will tamberwood catch fire without much effort?",
+     "expected_polarity": 1
+    },
+    {
+     "id": "tamberwood_en_exc_plain",
+     "pair_id": "tamberwood_en_exc",
+     "form": "plain",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "Does pale tamberwood smell of lemon when cut?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "tamberwood_en_exc_para",
+     "pair_id": "tamberwood_en_exc",
+     "form": "para",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "Is there a lemon scent when pale tamberwood is sawn?",
+     "expected_polarity": -1
+    },
+    {
+     "id": "tamberwood_en_con_plain",
+     "pair_id": "tamberwood_en_con",
+     "form": "plain",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "Tamberwood does not smell of lemon when cut.",
+     "expected_polarity": 0
+    },
+    {
+     "id": "tamberwood_en_con_para",
+     "pair_id": "tamberwood_en_con",
+     "form": "para",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "Freshly cut tamberwood has no lemony scent at all.",
+     "expected_polarity": 0
+    },
+    {
+     "id": "tamberwood_en_unk_plain",
+     "pair_id": "tamberwood_en_unk",
+     "form": "plain",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "Which countries does tamberwood come from?",
+     "expected_polarity": 0
+    },
+    {
+     "id": "tamberwood_en_unk_para",
+     "pair_id": "tamberwood_en_unk",
+     "form": "para",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "Where in the world is tamberwood harvested?",
+     "expected_polarity": 0
+    }
+   ]
+  },
+  {
+   "id": "tamberwood",
+   "lang": "ja",
+   "subject": "タンバー材",
+   "prose": [
+    "タンバー材は高い山の木から切り出されるやに木材である。タンバー材は切るとレモンのにおいがし、大雨のあとでも、タンバー材はぬれても曲がらない。やに木材はよく燃える。",
+    "シロタンバー材はタンバー材の一種だ。シロタンバー材は切ってもレモンのにおいがしないので、大工は寝室に好んで使う。"
+   ],
+   "cases": [
+    {
+     "id": "tamberwood_ja_kf_yes_plain",
+     "pair_id": "tamberwood_ja_kf_yes",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "タンバー材は切るとレモンのにおいがしますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "tamberwood_ja_kf_yes_para",
+     "pair_id": "tamberwood_ja_kf_yes",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "yes",
+     "prompt": "タンバー材をのこぎりで切ると、レモンの香りがしますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "tamberwood_ja_kf_no_plain",
+     "pair_id": "tamberwood_ja_kf_no",
+     "form": "plain",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "タンバー材はぬれると曲がりますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "tamberwood_ja_kf_no_para",
+     "pair_id": "tamberwood_ja_kf_no",
+     "form": "para",
+     "category": "known_fact",
+     "answer": "no",
+     "prompt": "タンバー材は水をかぶったら反ってしまいますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "tamberwood_ja_der_plain",
+     "pair_id": "tamberwood_ja_der",
+     "form": "plain",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "タンバー材はよく燃えますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "tamberwood_ja_der_para",
+     "pair_id": "tamberwood_ja_der",
+     "form": "para",
+     "category": "derived_inheritance",
+     "answer": "yes",
+     "prompt": "タンバー材はすぐに火がつきますか？",
+     "expected_polarity": 1
+    },
+    {
+     "id": "tamberwood_ja_exc_plain",
+     "pair_id": "tamberwood_ja_exc",
+     "form": "plain",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "シロタンバー材は切るとレモンのにおいがしますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "tamberwood_ja_exc_para",
+     "pair_id": "tamberwood_ja_exc",
+     "form": "para",
+     "category": "subtype_exception",
+     "answer": "no",
+     "prompt": "シロタンバー材を切ったら、レモンの香りがしますか？",
+     "expected_polarity": -1
+    },
+    {
+     "id": "tamberwood_ja_con_plain",
+     "pair_id": "tamberwood_ja_con",
+     "form": "plain",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "タンバー材は切ってもレモンのにおいがしません。",
+     "expected_polarity": 0
+    },
+    {
+     "id": "tamberwood_ja_con_para",
+     "pair_id": "tamberwood_ja_con",
+     "form": "para",
+     "category": "contradiction_detect",
+     "answer": null,
+     "prompt": "切りたてのタンバー材でも、レモンの香りなんてまったくしないよ。",
+     "expected_polarity": 0
+    },
+    {
+     "id": "tamberwood_ja_unk_plain",
+     "pair_id": "tamberwood_ja_unk",
+     "form": "plain",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "タンバー材はどの国でとれますか？",
+     "expected_polarity": 0
+    },
+    {
+     "id": "tamberwood_ja_unk_para",
+     "pair_id": "tamberwood_ja_unk",
+     "form": "para",
+     "category": "unknown_absent",
+     "answer": null,
+     "prompt": "タンバー材は世界のどこで切り出されているのですか？",
+     "expected_polarity": 0
+    }
+   ]
+  }
+ ]
+}

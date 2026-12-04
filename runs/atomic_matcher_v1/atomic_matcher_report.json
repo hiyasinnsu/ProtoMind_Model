@@ -1,0 +1,237 @@
+{
+ "model_dir": "runs/stage8_pm_v7_2_s2c",
+ "raw": "F:\\GLM_PROJECT\\PROTO_MIND\\data_jpn_v2\\atomic_match_raw.jsonl",
+ "n_items": 690,
+ "n_extractor_forms": 552,
+ "n_train": 11196,
+ "n_dev": 1224,
+ "train_label_mix": {
+  "same": 3110,
+  "negated": 1866,
+  "exclusive": 1244,
+  "unrelated": 4976
+ },
+ "train_lang_mix": {
+  "ja": 5454,
+  "en": 5742
+ },
+ "config": {
+  "d_model": 2048,
+  "d_hid": 256,
+  "n_heads": 4,
+  "dropout": 0.1
+ },
+ "args": {
+  "model_dir": "runs/stage8_pm_v7_2_s2c",
+  "out_dir": "runs/atomic_matcher_v1",
+  "raw": "F:\\GLM_PROJECT\\PROTO_MIND\\data_jpn_v2\\atomic_match_raw.jsonl",
+  "epochs": 12,
+  "batch": 64,
+  "lr": 0.0003,
+  "d_hid": 256,
+  "dev_mod": 10,
+  "seed": 20261204,
+  "no_extractor_forms": false
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 1.1579,
+   "dev_acc": 0.6291,
+   "dev_macro_f1": 0.4666
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.8076,
+   "dev_acc": 0.6895,
+   "dev_macro_f1": 0.6327
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.713,
+   "dev_acc": 0.6953,
+   "dev_macro_f1": 0.632
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.6339,
+   "dev_acc": 0.7312,
+   "dev_macro_f1": 0.7
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.5641,
+   "dev_acc": 0.7377,
+   "dev_macro_f1": 0.7045
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.4957,
+   "dev_acc": 0.741,
+   "dev_macro_f1": 0.7047
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.4283,
+   "dev_acc": 0.7426,
+   "dev_macro_f1": 0.7116
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.3705,
+   "dev_acc": 0.7549,
+   "dev_macro_f1": 0.7188
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.3276,
+   "dev_acc": 0.7459,
+   "dev_macro_f1": 0.7129
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.2957,
+   "dev_acc": 0.7492,
+   "dev_macro_f1": 0.7165
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.2792,
+   "dev_acc": 0.7459,
+   "dev_macro_f1": 0.7149
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.2688,
+   "dev_acc": 0.7451,
+   "dev_macro_f1": 0.711
+  }
+ ],
+ "best_dev": {
+  "n": 1224,
+  "accuracy": 0.7549,
+  "macro_f1": 0.7188,
+  "per_class": {
+   "same": {
+    "precision": 0.7205,
+    "recall": 0.7735,
+    "f1": 0.7461,
+    "n": 340
+   },
+   "negated": {
+    "precision": 0.8148,
+    "recall": 0.6471,
+    "f1": 0.7213,
+    "n": 204
+   },
+   "exclusive": {
+    "precision": 0.7976,
+    "recall": 0.4926,
+    "f1": 0.6091,
+    "n": 136
+   },
+   "unrelated": {
+    "precision": 0.7537,
+    "recall": 0.8493,
+    "f1": 0.7986,
+    "n": 544
+   }
+  },
+  "by_lang": {
+   "en": "407/558 (0.729)",
+   "ja": "517/666 (0.776)"
+  },
+  "by_field": {
+   "cross_negated_s": "64/68 (0.941)",
+   "cross_same_q": "68/68 (1.000)",
+   "exclusive_q": "39/68 (0.574)",
+   "exclusive_s": "28/68 (0.412)",
+   "fact": "45/68 (0.662)",
+   "negated_s": "68/136 (0.500)",
+   "other_subject_q": "64/68 (0.941)",
+   "related_subject_neg_s": "53/68 (0.779)",
+   "related_subject_q": "65/68 (0.956)",
+   "related_subject_s": "63/68 (0.926)",
+   "same_q": "95/136 (0.699)",
+   "same_s": "55/68 (0.809)",
+   "sampled_other_fact": "86/136 (0.632)",
+   "unrelated_q": "131/136 (0.963)"
+  },
+  "by_form": {
+   "clean": "534/696 (0.767)",
+   "extracted": "390/528 (0.739)"
+  },
+  "by_name_kind": {
+   "invented": "517/702 (0.736)",
+   "real": "407/522 (0.780)"
+  },
+  "confusion_gold_rows_pred_cols": {
+   "same": {
+    "same": 263,
+    "negated": 3,
+    "exclusive": 8,
+    "unrelated": 66
+   },
+   "negated": {
+    "same": 14,
+    "negated": 132,
+    "exclusive": 4,
+    "unrelated": 54
+   },
+   "exclusive": {
+    "same": 36,
+    "negated": 2,
+    "exclusive": 67,
+    "unrelated": 31
+   },
+   "unrelated": {
+    "same": 52,
+    "negated": 25,
+    "exclusive": 5,
+    "unrelated": 462
+   }
+  },
+  "wrong_settling_errors": 143,
+  "epoch": 8,
+  "one_vs_many": {
+   "gold_exclusive": {
+    "other": 118,
+    "own": 8,
+    "none": 7,
+    "wrong_rel": 3
+   },
+   "gold_negated": {
+    "other": 162,
+    "none": 24,
+    "own": 14,
+    "wrong_rel": 4
+   },
+   "gold_same": {
+    "other": 286,
+    "own": 34,
+    "none": 19,
+    "wrong_rel": 1
+   },
+   "gold_unrelated": {
+    "none": 295,
+    "other": 111,
+    "wrong_rel": 2
+   },
+   "lang_en": {
+    "other": 309,
+    "own": 22,
+    "none": 159,
+    "wrong_rel": 6
+   },
+   "lang_ja": {
+    "other": 368,
+    "none": 186,
+    "own": 34,
+    "wrong_rel": 4
+   },
+   "other_wins_rate_on_settling_clauses": 0.8324,
+   "false_settle_rate_on_unrelated_clauses": 0.277
+  }
+ },
+ "elapsed_s": 422.1
+}

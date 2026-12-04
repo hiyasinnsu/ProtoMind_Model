@@ -40,6 +40,8 @@ Phase 1 では言語のノイズを外した非言語2D小世界（5×5グリッ
 2. 本体は完全ゼロから学習する。外部の学習済みの重みを本体に組み込まない。特に、外部の LLM を言語野として埋め込むことと、トークナイザー（文字や語の区切り方の表）の借用は禁止。外部の API（`opencode-go` の `deepseek-v4.1-flash`）は、親役や評価用の文作りなど、本体の外で使ってよい。蒸留に近いことは、知能を伸ばす土台ができてから、方法を利用者が決めて行う（2026-11-26 改定）。
 3. 実験ごとに実験ID・seed・データSHA256・検証済み事実と未検証/異常事項を区別して本書に記録する。
 4. ローカルの PC では、重い学習は 1 本ずつ実行し、VRAM 6.44GB・RAM 15.8GB の範囲で安全に完走させる（PC が落ちたことがあるため）。Colab では並列に実行してよい（2026-11-26 改定）。
+   - **職場 PC**（2026-12-05 利用者指示、[principles.md](docs/principles.md) 項目 25）: RTX 5060 Ti 16GB・メモリ 32GB の PC が使える。Tailscale と Windows 標準の SSH で別のネットワークからつなぐ想定で、**2026-12-05 時点では未設定・未実測**。この PC で回せる学習を計画するときは、「職場 PC でも回せる」ことを、見込みの時間と Colab の見込みユニットを添えて利用者に提案する。**標準は Colab で、職場 PC は提案するだけにとどめる**。職場 PC はいつでも使えるわけではないため、`/goal` で自律的に進めている間は確認のために止まらず、提案を計画や報告に書いたうえで Colab で進める。利用者が職場 PC を使うと答えたときだけ職場 PC で回す。
+   - 使うときの注意（事実・暫定条件）: PyTorch は CUDA 12.8 以降に対応した版が必要。重み（例: `runs/stage8_pm_v7_2_s2c` 約 2.6GB）とデータは公開倉庫にないので別に運ぶ。コードの正本はこの PC と git に置き、職場 PC は計算だけを行う場所にする（写しを二つに分けない）。スリープと更新後の自動再起動で学習が止まらないようにする。初回は短く試して 1 歩の秒数と使ったメモリを記録し、以後の見込みはその実測を優先する。
 5. 可視化HTMLは必要最低限の簡素なデザインにする（2026-11-26 改定。以前は Phase 1 の 5×5 グリッドの表示を指定していた）。
 - プロジェクト内部の前の Phase のファイルを凍結する決まりはない。前の Phase のファイルも、控えを取ってから直接直してよい（2026-11-26 利用者確認）。
   - 経緯: Phase 1.5 以降、AI が書き足した「前の Phase のファイルは変更しない」という決まりに、各 Phase のエージェントが従い続けていた。これが、Phase 11・12 が ProtoMind とつながらない別の系統として作られた原因の一つになった。2026-11-26 に本書から決まりの記述と「保護ファイル未変更確認」を削除した。削除前の本書は `runs/backup_20261126_projectmd_cleanup/project.md`、経緯は `docs/project_status_2026-11-26.md` にある。各設計書の保護方針の記述は、当時の記録として残している。
@@ -3238,3 +3240,513 @@ v3.7 検証で `メロンはあまい？ -> ['メロンは', 'あまい', '？']
    - `WorkspaceExtractor` への統計閾値追加が実質的な場合分け肥大化（最大原則 1 の精神への接近）となるリスクを解消するため、作業机スロットと来歴／矛盾スキーマは先天の器として維持しつつ、自前 `563M LM` の内部状態から「発話行為・概念スパン・要素・極性・因果リンク」を抽出する学習型抽出ヘッドを構築し、E2E 読解推論評価で従来統計抽出器と A/B 比較する。
 8. **自前 LM 内部表現での次概念予測損失（JEPA 型）＋キャリブレーション点検付き自己改善**:
    - 外部文埋め込み器は原則 5 に反するため使用せず、自前 `563M LM` 内部表現（EMA ターゲット）で次の文・概念表現を予測する補助損失（目標 2 ＋ 項目 3 多言語異表記統合に連動）を追加する。また項目 1 の内発的ループでは自己確信度の単独報酬化（過信・知ったかぶり暴走）を禁止し、予測対現実照合・`TensionVector` 低減・予想外度に基づく昇格ゲートに加え、確信度対正答率キャリブレーション（ECE/Brier）の組点検を必須化する。
+
+---
+
+## 31. Phase v7.0: 方針 X「人間に近い思考」中心への正式移行（2026-12-03 利用者承認）
+
+### 31.1 転換の背景と直前検証の事実（`stage5_pm_v6_1_es_af`, `task-20825`）
+- **忘却抑止付き ES-at-Scale（`runs/stage5_pm_v6_1_es_af`, ローカル GPU `0.00 CU`, API 費用 `\$0.0507`）**:
+  - `bewusstsein-proto-1.0` 公式パーソナリティ層（`ltm_layer_counts={'personality': 39, 'knowledge': 0, 'episodic': 0}`）を載せた 592.7M 全体（`sigma=0.0012, alpha=0.0008, lambda_chat=6.0, lambda_ep=8.0`）で `20/20` 反復を更新。
+  - **忘却抑止**: 選定回（iter 10）で `dNLL=(-0.01127, -0.01509)`、最終 iter 20 でも `(-0.02534, -0.02738)` と劣化ゼロ（むしろ NLL 改善）を達成。
+  - **1対1検証の限界**: 検証 32 場面では `val@iter5/10/15/20` いずれも **28〜30 場面が引き分け**（最良 iter 10 でも 1 勝 3 敗 28 引き分け、`decisive=0.25, score=7.6875->7.625, unjudged=0`；非引き分け 4 件は同一応答ペアに対し審査順で 8.5〜9.5 が入れ替わったもの）。小標本＋引き分け過多＋LLM 主観比較では RL の改善信号・選別検出力が不足していることが実測で確認された。
+- **統計抽出器とペンギン評価の実態確認**:
+  - 既存 [eval_penguin_exemplar_v60.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/eval_penguin_exemplar_v60.py) は `add_verified_claim` / `add_causal_link` で構造化グラフを手動注入しており、自然文の読解・組み立ては未検証であった。
+  - [unified_agent.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/unified_agent.py) の統計・規則ベース `WorkspaceExtractor` は約 6,400 行に達し、規則追加を続けるほど最大原則 1 が防ぎたい状態へ近づくため、凍結ベースラインとして残す判断に至った。
+
+### 31.2 方針 X（段階 0〜4、自律実行承認）
+1. **停止・凍結項目**: `prod100` 点数追い（会話崩壊の見張り役のみに限定）、統計 `WorkspaceExtractor` への新規規則追加（現行版を凍結）、24 場面比較での ES 版選別、1.06B（約 800 CU 規模）へのパラメータ拡大（現 `563.15M` 基盤＋残高 `417.35 CU` を維持）。
+2. **段階 0（自動採点「人間らしさ」ベンチマーク、3 比較対象）**: [analysis/eval_human_thought_stage0.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/eval_human_thought_stage0.py) により、問題設計時点で正解を確定した日英 56 問（非学習領域・DeepSeek 採点不要）を用い、① 現行 ProtoMind、② 思考なし 563M（`stage2_pm_v5_6`）、③ 大型 LLM（素のプロンプト）を 95% Wilson CI・McNemar 検定・ECE/Brier 校正誤差・原則 10 不逃避率で定量比較する。
+3. **段階 1（二段構えの学習型作業机抽出器＋自前 JEPA 補助損失）**: 凍結 `563.15M LM` 内部表現から作業机スロット・概念スパン・極性・因果を読み出す軽量学習抽出モジュールを構築。離散スロット特有の空転を防ぐため、① 凍結統計抽出器＋自前言い換えによる自己ブートストラップ（外部教師ラベル禁止）と ② 言い直し・次概念予測（JEPA EMA）・反実仮想差し替え制約（欄を変えると出力が変わる）・後続質問の自己答え合わせを組み合わせて学習し、自然文 E2E 評価（[analysis/eval_e2e_reading_reasoning.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/eval_e2e_reading_reasoning.py)）および段階 0 で凍結統計抽出器を信頼区間付きで上回ることを検証する。
+4. **段階 2（自然文理由マスク自己答え合わせ＋思考反復アブレーション）**: 百科事典散文の例外・理由文を隠して思考ループに仮説生成させ、自前 LM と概念一致で自己答え合わせ（自己確信度単独報酬は禁止）し、思考ステップ数 $K$ の増減による改善寄与と先天操作・後天学習の切り分けを実証する。
+5. **段階 3（分からなさ表現の校正・予想外度 3 層記憶昇格・自前 LM 異表記統合）**: 確信度-正答率 ECE 改善、3 層 LTM 昇格ゲート（予想外度＋複数回確認＋反論非係争）、自前 `563M LM` 表現に基づく日英異表記概念（`りんご`＝`apple` 等）の自動統合を実装・検証する。
+6. **段階 4（仕上げの思考過程 RL と対話学習）**: 基盤完成後に、試験と完全分離した思考過程摂動 RL と利用者対話オンライン RL（[scripts/chat_online_rl.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/chat_online_rl.py)）で最終調整を行い、会話崩壊見張り（`prod100`）で退行なしを確認する。
+
+### 31.3 方針 X（v7.0）実装実績と外部点検による再評価・訂正（2026-12-03）
+
+> [!WARNING]
+> 本節の数値は [docs/designs/v7_0_review.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/v7_0_review.md) の点検指摘を受け、採点器不備・確信度への問題種別リーク・原則 7 抵触・過大記述を是正した統一再採点監査（[runs/stage6_pm_v7_0_final/stage0_v7_0_regraded_audit.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage6_pm_v7_0_final/stage0_v7_0_regraded_audit.json)、決定論採点器ハッシュ `3c22189bb68542b6`＋評価専用 DeepSeek 判定）に基づく訂正済みの事実である。
+
+#### A. 段階 0：日英 56 問自動採点「人間らしさ」ベンチマーク（統一再採点後、[analysis/eval_human_thought_stage0.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/eval_human_thought_stage0.py)）
+未学習 4 領域（ペンギン・アザラシ・カモノハシ・サボテン）× 日英 × 7 認識カテゴリについて、旧保存応答を現行の修正済み決定論採点器（案 A：`grader_sha256=3c22189bb68542b6`）および評価専用 DeepSeek 採点（案 B：原則 14 準拠、`cost=$0.0288`）で再採点した結果は以下の通り。なお v7.0 保存時の `Brier/ECE` は ProtoMind 側のみ問題種別 `case["category"]` を参照するリークがあり、他系統と尺度も異なるため比較指標から除外する（v7.1 で除去済み）。
+
+| モデル／系統 | 旧記録 | 案 A 決定論再採点 (`56`問) | Wilson 95% CI | 案 B DeepSeek (`判定済/全56`) | 対 v7.0 最終 McNemar ($p$) |
+|---|---|---|---|---|---|
+| 思考なし `563M LM` (`stage2_pm_v5_6`) | `19/56` | `19/56 (0.3393)` | `[0.2292, 0.4700]` | `6/47` (`unjudged=9`) | 案 A `4 vs 11 (p=0.1185)` / 案 B `0 vs 13 (p=0.000244)` |
+| 大型 LLM 素プロンプト (`deepseek-v4.1-flash`) | `38/56` | **`52/56 (0.9286)`** | **`[0.8302, 0.9719]`** | **`47/49`** (`unjudged=7`) | 案 A **`27 vs 1 (p<1e-5)`** / 案 B **`20 vs 0 (p=2e-6)`** で大型 LLM 優位 |
+| `ProtoMind v6.1` 統計基準 (`stage5_pm_v6_1_es_af`) | `30/56` | `28/56 (0.5000)` | `[0.3733, 0.6267]` | `21/52` (`unjudged=4`) | — |
+| **v7.0 最終 (`stage6_pm_v7_0_final`)** | `34/56` | **`26/56 (0.4643)`** | `[0.3402, 0.5930]` | `25/53` (`unjudged=3`) | 思考なし 563M には案 A 統計差なし・大型 LLM に劣後 |
+
+- **大型 LLM とのカテゴリ比較（案 A 再採点）**: 大型 LLM は `unknown_absent=8/8`, `active_inquiry=7/8`, `contradiction_detect=8/8`, `subtype_exception=8/8`, `derived_inheritance=8/8`, `known_fact=8/8`, `hypothesis_vs_direct=5/8` を記録しており、旧記録の「大型 LLM（`0/8` / `2/8`）に勝利」は古い採点器の誤判定による誤記であった。
+- **v7.0 最終版の内部判断と発話の一致表（`alignment_crosstab`, 計 56 問）**:
+  - 全体：`both_pass = 25` / **`internal_ok_surface_bad = 14`** / `internal_bad = 17`（[v7_0_review.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/v7_0_review.md) §3 が指摘した通り、`unknown_absent` 8 問中 **内部状態 `STATE_UNKNOWN` は全問正解（8/8）なのに発話は `3/8` のみ合格（5 問が作り話）**、`active_inquiry` も内部 `8/8` 対発話 `3/8`（5 問不整合）と、思考の判断が言語モデルの発話に届いていない点が最大の詰まりと確定した）。なお `hypothesis_vs_direct` の期待状態を `[STATE_DERIVED]` のみに厳格化すると内部 `0/8`・発話 `0/8`。
+
+#### B. 段階 1：学習型ニューラル作業机抽出器＋自前 `ConceptJEPA`（要原則 7 作り直し）
+- 実装: [models/neural_extractor.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/neural_extractor.py), [models/concept_jepa.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/concept_jepa.py), [scripts/train_neural_extractor.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/train_neural_extractor.py)（[stage1_train_report.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage6_pm_v7_0_s1/stage1_train_report.json)、`235.2s`, `0.00 CU`）。
+- **点検で判明した不備**: 旧記述の「外部教師ゼロ」は誤りであり、`train_neural_extractor.py` の合成例生成（`_build_domain_examples`）で「〜ではありません」「〜ません」「are not」「cannot」等の文型へ手動で否定極性 `-1` を付与していた（原則 7 抵触）。また `HOLDOUT_FORBIDDEN` は領域名詞のみを除外しており、文型は試験と同一だったため、`dev_act=1.0, dev_pol=1.0, dev_rel=0.977` は既知文型での適合を示すにとどまる（E2E 散文読解での因果エッジ抽出数は `0 → 11` 本）。
+
+#### C. 段階 2：内的自己答え合わせ発達（`calibration_net` のみ更新）
+- [stage2_intrinsic_report.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage6_pm_v7_0_s2/stage2_intrinsic_report.json)（`422.7s`, `0.00 CU`）：`self_confidence_reward_used = false`, `cal_weight_drift = 0.2302`。未学習 dev `bat_ja` (`7.9817 → 2.5552`)・`cheetah_en` (`4.4391 → 2.26`) で発話 NLL が低下したのは `calibration_net` の更新によるもの。
+- **点検による訂正**: `ablation_pre` と `ablation_post`、および `innate_only` と `learned_policy` は全ステップ幅（`K=1,2: 0.0`, `K=4,6: 0.50`）で完全同値であり、段階 2 の学習によって推論方策や思考ループ手順は変化していない（`K>=4` で `0.50` となるのは問題の鎖長に対する先天探索の結果であり、段階 2 の学習実証ではない）。
+
+#### D. 段階 3：多言語 `ConceptJEPA` 異表記統合・驚き度 3 層昇格・校正
+- [stage3_report.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage6_pm_v7_0_s3/stage3_report.json)（`159.8s`, `0.00 CU`）：驚き度ゲート昇格 `{"promoted_personality": 0, "promoted_knowledge": 2}`、保存 LTM 層 `{"personality": 39, "knowledge": 0, "episodic": 0}`。
+- **点検による訂正**: `apple_ringo_unified = true`（`["apple", "apples", 0.9929]`, `["りんご", "apples", 0.9904]`）は、`("りんご", "apple")` と `("りんご", "apples")` を訓練対に含めた上での動作確認であった。未学習ペアの平均類似度は `post_zero_shot_bilingual_cos = 0.5152` で統合閾値 `0.80` に未達であり、また `["model name", "official model name", 0.8222]` のような誤統合率の評価および段階 3 Platt 校正の非重複正解分離（`score_surface_response` 依存の除去）が未了であった。
+
+#### E. 段階 4：思考過程摂動 RL・`prod100` 見張り・各種チェック
+- **オンライン対話 RL v7.0 対応**: [scripts/chat_online_rl.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/chat_online_rl.py) および [scripts/train_v60_perturbation_rl.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/train_v60_perturbation_rl.py) に `neural_extractor` / `concept_jepa` 保全、`--extractor-mode`、驚き度昇格を組み込み。
+- **仕上げ摂動 RL**（[perturbation_rl_report.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage6_pm_v7_0_final/perturbation_rl_report.json), `cost=$0.0046`）：24 検証シナリオで **2 勝 0 敗 22 引き分け（統計的な差なし）**。旧記録の `decisive_win_rate = 1.0` は 22 件の引き分けを除いた過大表現であった。
+- **`prod100` 会話崩壊見張り**（[coherence_v7_0_report.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage6_pm_v7_0_final/coherence_v7_0_report.json), `cost=$0.0346`, 判定不能 `0`）：Overall 厳密 `0.78` / 広義 `0.93`（Free `0.825 / 0.95`, Probe `0.60 / 0.85`）。100 ターン評価の 95% 信頼区間は約 ±9pt であり、`v6.1_es_af`（`0.73 / 0.92`）との差（+5pt）は信頼区間内の変動で統計的改善とは言えない（会話崩壊なしの見張り確認のみ成立）。
+- **その他維持確認**: E2E 散文読解（[e2e_reading_final.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage6_pm_v7_0_final/e2e_reading_final.json)）`direct_known_rate = 1.0 (4/4)`, `total_causal_edges = 11`, `why_derived_hits = 1/4`（ただし `seal/en` 以外は未閉包・発話にも課題）；ペンギンお手本 8 操作 JA/EN `all_8_ops_passed = true`；`eval_unified_protomind.py --skip-deepseek` 合格；`python -m pytest -q` **`273 passed, 0 failed`**；Colab `0 active / 417.35 CU`。
+
+### 31.4 方針 X 実装中のバグ・再発防止事例（事例 6〜11）
+
+- **事例 6（`ProtoMindLM.loss` の `loss_mask` 長さ規約不一致）**: [models/intrinsic_learner.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/intrinsic_learner.py) と [scripts/train_intrinsic_development.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/train_intrinsic_development.py) において、`ProtoMindLM.loss(x, loss_mask)` が内部で `loss_mask[:, 1:]` とシフトするのに対し、`x[:, 1:]` と同長のマスクを渡して次元不整合が発生した。**対策**: `mask = torch.zeros_like(x); mask[:, p_len:] = 1.0` に統一。
+- **事例 7（Stage 2 `calibration_net` 無アンカー学習による直接事実応答崩壊）**: 初回 Stage 2 で仮説理由 NLL のみを最小化した結果、`calibration_net.2.weight` の L2 変化量が `3.7308` に達し、Stage 0 認識精度が `47/56 (0.8393)` に上がる一方で表層正答率が `33/56 → 23/56` へ悪化（`ep=0/1` で空応答）。**対策**: `_diff_prefix_loss` による直接事実保持 NLL (`direct_loss`)＋初期重みへの L2 信頼領域 (`2.0 * l2_cal`)＋低学習率 (`0.12 * lr`) を導入し、`cal_weight_drift = 0.2302` に抑制。
+- **事例 8（`hybrid` 複文極性上書き＆因果ノード表面文字列分断）**: `_extract_turn_props_with_mode` で `(sent_idx, entity_id)` のみを一致条件にした結果、1 文内の否定節が同文の肯定節や `REL_IS_A` を上書きしていた点、および因果両端が表層表記ゆれで別要素 ID となり鎖が閉じなかった点を特定。**対策**: `(sent_idx, entity_id, element_id)` 優先照合・`REL_IS_A` 上書き保護と、`_resolve_causal_element_id` 対称部分一致＋`ConceptJEPA` 閾値 `0.78`＋`KnowledgeEngine.process` 因果目的ノード展開を実装。
+- **事例 9（Platt 校正の少数サンプル過適合と単複数異表記ギャップ）**: Stage 3 初回で `n=12` 正例偏重フィットにより `conf_temperature = 0.021` へ尖鋭化し、さらに `"Apples are sweet."` の `"apples"` と `"りんご"` が類似度 `0.7615` で閾値未満となった点を特定。**対策**: 正則化校正（`T ∈ [0.5, 4.0]`）へ是正した（訓練組依存の解消は事例 11 で対応）。
+- **事例 10（`silent=True` 文書読込後の非チャットエンティティ参照漏れと記事内ゼロ照応欠落）**: [models/unified_agent.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/unified_agent.py) の `has_silent_doc_claims` と `other_ents` が `claims` / `desk.propositions` のみを参照し、`is_a_claims` 経由の文書事実や非パーソナリティ LTM エンティティを見落としていた点、および [models/protomind_core.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/protomind_core.py) `read_document(..., silent=True)` 内のゼロ照応を特定。**対策**: `is_a_claims` および非パーソナリティ LTM エンティティへの一般化参照と記事内ローカル `last_doc_ent` 保持により、既存全回帰テスト `273/273` 合格を確認。
+- **事例 11（v7.0 評価不整合・原則 7 抵触・確信度リーク・過大記述の外部点検と是正）**: [v7_0_review.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/v7_0_review.md) により、①採点器更新後の対照再採点漏れ（大型 LLM `38→52/56`）と標識語一致依存の両方向誤り、② `_protomind_confidence` への `case["category"]` リークと系統間尺度差、③ `train_neural_extractor.py` の手動否定ラベル付与（原則 7 抵触）、④訓練文型と試験文型の同一性、⑤段階 2（`ablation_pre==post`）・段階 3（訓練済み `"りんご"="apple"` 確認のみ）・段階 4（`2W/0L/22T` / ±9pt 信頼区間）の解釈誤りが判明。**対策**: 採点器ハッシュ導入＋全系統統一再採点＋`case` 依存除去＋`alignment_crosstab` 常設化を先行完了し、続けて原則 7 準拠抽出器・異文型評価・未見別名統合・話し方特化ポインター LM（`v7.1`）へ着手。
+
+
+---
+
+## 32. Phase v7.1: 外部点検の是正（Wave 1）＋ Pointer-Copy 発話層の試作（Wave 2）＋ thinking gate v1 採用（2026-12-03）
+
+### 32.0 thinking gate v1 の採用と本節の読み方
+- [thinking_gate_v1.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/evaluation/thinking_gate_v1.md) に従い、到達の判定は封印問題（利用者が実行・最大 5 回）のみで行う。**封印問題の判定は本節時点で 0 回実行**（残り 5 回）。
+- 以下の段階 0・反事実・散文読解・**練習問題**の数値は**すべて開発用の診断値**であり、改善の証拠ではない。練習問題には合わせた調整をしていない（学習データ・規則に練習問題の問い・前提・答えを入れていない。採点役の判定も学習に使っていない）。
+- 順守確認: `analysis/thinking_gate/` の 3 ファイル未変更／封印フォルダ未参照／`read_document`・`respond`・`reset_conversation` にファイル書き出しなし／ThoughtBox 状態番号（0〜3）未変更。
+
+### 32.1 Wave 1（[v7_0_review.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/v7_0_review.md) §4.1〜§4.5）— 完了
+- 段階 0 の採点器にハッシュ（`grader_sha256=3c22189bb68542b6`）、全系統の統一再採点、`_protomind_confidence` からの `case["category"]` リーク除去、`alignment_crosstab` 常設（[eval_human_thought_stage0.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/eval_human_thought_stage0.py)）。
+- 手動否定ラベル（原則 7 抵触）を全廃した抽出器の再学習（`runs/stage7_pm_v7_1_p7`）、文型の異なる 24 問の散文評価（[eval_diverse_prose_v71.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/eval_diverse_prose_v71.py)）、`"りんご"="apple"` を訓練から外した未見別名統合の評価と Platt 校正の分離（`runs/stage7_pm_v7_1_s3`、閾値 0.80 で `unseen_tpr=0.0 / unseen_fpr=0.0`、0.55 で `0.375 / 0.25`。**未見の別名統合は未達**）。
+
+### 32.2 Wave 2（[speech_only_lm_proposal.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/speech_only_lm_proposal.md) §3〜§8）— 実装と試作は完了、効果は未確認〜否定的
+- 実装: `PointerCopyHead`（作業机トークンへの注意＋学習するコピーゲート、[thought_lm.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/thought_lm.py)）、言語非依存のコピー銀行 `build_workspace_copy_ids`・`use_pointer_copy=True` 時は手動 `slot_copy_bias` を無効化（[unified_agent.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/unified_agent.py)）、§5 評価（[eval_speech_only_metrics.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/eval_speech_only_metrics.py)）、学習（[train_pointer_copy_stage4.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/train_pointer_copy_stage4.py)・[train_speech_only_pilot.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/train_speech_only_pilot.py)）。すべてローカル GPU、Colab は `0.00 CU`（残高 417.35 CU）。
+- データ配分（明示）: 会話 35%（日 70/英 30）・作業机あり 45%（日 50/英 50）・作業机なし未知 20%（日 60/英 40）。事前学習（30M）は日 60/英 40、うち半数を作業机由来コピー付き。
+- 実験 A1（113M, `ptr_113m`）／A2（563M 凍結, `ptr_563m`, コピー教師 0.25）／B（29.6M ゼロから, `speech30m`, 事前学習 5.15M トークン）。
+
+**診断値の比較（段階 0 系・開発用。採点は決定的採点器）**
+
+| 系統 | 段階 0 表層 | 反事実フリップ | スロット命中(日/英) | 未知への作話 | 原則10逃避 | 散文24問 |
+|---|---|---|---|---|---|---|
+| 113M 従来 (v5.5d) | 15/56 | 0.58 | 0.08 (0.17/0.00) | 1.00 | 0.375 | 6/24 |
+| 113M +Pointer-Copy | 25/56 | 0.67 | 0.21 (0.42/0.00) | 0.75 | 0.125 | 5/24 |
+| 563M 従来 (s3) | 26/56 | 0.67 | 0.13 (0.25/0.00) | 0.625 | 0.25 | 7/24 |
+| 563M +Pointer-Copy | 26/56 | 1.00 | 0.33 (0.67/0.00) | 0.625 | 0.125 | 5/24 |
+| 29.6M 発話専用 | 26/56 | 1.00 | 0.67 (0.75/0.58) | 0.75 | 0.00 | 4/24 |
+
+- `prod100`（563M+Pointer-Copy, 日常会話 100 ターン, 判定不能 0, `\$0.0168`）: 厳密 0.74／広義 0.93（v7.0 は 0.78／0.93。±9pt 級の差は区別できないので「崩壊なし」の確認のみ）。
+- 検証規模は小さい（反事実 12 組、段階 0 56 問、散文 24 問）。統計的に有意な差は示していない。
+
+### 32.3 thinking gate 練習問題での診断（開発用・合否は判定に使わない）
+
+| 基準（分母） | v7.0 最終 (`参考値`) | v7.0 最終 (`auto` 実質 stat) | v7.0 最終 (`hybrid`) | 563M 従来 (`s3 hybrid`) | 563M +Pointer-Copy (`hybrid`) |
+|---|---|---|---|---|---|
+| ① 内部判断 全体 (`56` 問) | `44/56 (0.786)` | `39/56 (0.696)` | `44/56 (0.786)` | `39/56 (0.696)` | `39/56`（抽出層は共通） |
+| ① 内部の日 / 英（各 `28` 問） | `23/28` / `21/28` | `21/28` / `18/28` | `23/28` / `21/28` | `20/28` / `19/28` | — |
+| ① 内部の最低種別 | `subtype_exception 0.50` (`4/8`) | `subtype_exception 0.25` (`2/8`) | `subtype_exception 0.50` (`4/8`) | `subtype_exception 0.25` (`2/8`) | 同左 |
+| ② 内部と発話の一致 | `26/44 (0.59)` | `22/39 (0.56)` | `25/44 (0.57)` | `22/39 (0.56)` | `0.33` |
+| ③ 発話正答 全体 (`56` 問) | `27/56 (0.482)` | `24/56 (0.429)` | `26/56 (0.464)` | `25/56 (0.446)` | `14/56 (0.250)` |
+| ③ 発話の日 / 英（各 `28` 問） | `14/28` / `13/28` | `13/28` / `11/28` | `14/28` / `12/28` | `13/28` / `12/28` | — |
+| ④ 作話率 (`unknown_absent`) | `0.14` | `0.14` | `0.14` | `0.14` | `0.36` |
+| ⑥ 理由の問い (`8` 問) | `2/8 (0.25)` | `1/8 (0.12)` | `1/8 (0.12)` | `1/8 (0.12)` | `0/8 (0.00)` |
+| 追加2 答えていない応答 (`56` 問) | `11/56 (0.20)` | `15/56 (0.27)` | `16/56 (0.29)` | `15/56 (0.27)` | `22/56 (0.39)` |
+| **隠れた失敗：内部誤り・発話正解** (`56` 問) | `1/56` (`peng_en_der`) | `2/56` (`peng_en_der`, `seal_en_der`) | `1/56` (`peng_en_der`) | **`3/56`** (`peng_en_der`, `seal_en_der`, `plat_ja_con`) | — |
+| 矛盾で `state=4 (ACCEPT)` (日/英, 各 `4` 問) | 日 `1/4` / 英 `2/4` | 日 `2/4` / 英 `2/4` | 日 `1/4` / 英 `2/4` | 日 `0/4` / 英 `2/4` | — |
+
+- **① 低下の切り分け事実（2026-12-03 追試、費用 `\$0.0010` + `\$0.0001`、未採点 `0`）**:
+  - `v7.0 最終` の `auto` は [run_gate.py:318](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/thinking_gate/run_gate.py#L318) が文字列をそのまま代入する経路で [unified_agent.py:5507](file:///f:/GLM_PROJECT/PROTO_MIND/models/unified_agent.py#L5507) により実質 `statistical`（`39/56`）に落ちていた一方、`v7.0 hybrid` と参考値（保存応答）は内部状態が `56/56` 完全一致（`44/56`）であった（発話 1 問差は段階 0 側の直前 `direct_prompt` 履歴のみ）。
+  - **`v7.0 hybrid`（`44/56`）→ `v7.1 s3 hybrid`（`39/56`）で 10 問の内部状態が変化しており、① 低下の主因は Pointer-Copy ではなく Wave 1 での抽出器＋`ConceptJEPA` の学習し直し**である。
+  - 原則 7 に従い手動否定ラベルを外したこと自体は正しく戻さない。課題はブートストラップ先の凍結 `lang_stats.json` に英語 `"cannot"` や日本語汎用 `"ません"` 相当が欠けていたため聞いた文から否定極性を学べなかった点、独立 BIO によるサブワード切断、`ConceptJEPA` の排他カテゴリ誤統合（`cos("爬虫類","哺乳類")=0.8585`）、および [select_turn_focus_tbs](file:///f:/GLM_PROJECT/PROTO_MIND/models/unified_agent.py#L350-L370) の `>=` 後勝ちにより `plat_ja_con` が「内部 `state=0`・発話 `correct`（② 分母に現れない失敗）」を起こした点、ならびに英語 `peng_en_con` / `seal_en_con` が v7.0・v7.1 いずれも `state=4 (ACCEPT)` で矛盾を受け入れている点にある（詳細は設計メモ [v7_2_internal_judgement_design.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/v7_2_internal_judgement_design.md) §1 に記録）。
+- **結論（事実）**: 学習した Pointer-Copy 版は、練習問題の gate では従来型より**悪化**した（`off_target` 15→22 件、`correct` 25→14 件）。段階 0 の決定的採点器では同点（26/56）だったため、段階 0 の単語照合型採点では見えなかった悪化である。反事実フリップ率やスロット命中率の上昇は、**発話が作業机の内容に沿って正しく答えること**には結びついていない（コピーされた断片が文を壊す例: 「ペンギンはペンギンが泳ぐのが速いから…」「seals swim in icy oceals」）。
+- したがって Pointer-Copy 版 `ptr_563m` を前進版として封印判定に出す根拠はない。**封印判定の依頼は見送る**（5 回の枠を使わない）。
+
+### 32.4 バグ・再発防止事例（事例 12・13）
+- **事例 12（563M 純 NLL でのコピーゲート崩壊と教師信号・被覆の構造欠陥）**: 事前学習済み 563M に `PointerCopyHead` を純 NLL で付けると、強い語彙分布が勝ち、ゲートが全位置で `≈0.0003` に潰れた（`copyable 0.0036 / noncopyable 0.0010`）。**対策**: 言語非依存の補助損失 `copy_supervision_weight=0.25`（目標トークンがコピー銀行に ID 一致するかのみで、クラス均衡ゲート損失＋コピー注意 NLL）→ `0.7476 vs 0.0878`。ただし**このゲート値（0.75 対 0.09）は教えた教師ラベルを測っているだけで、発話改善の効果の証拠にはならない**（32.3）。文が壊れる原因は「コピー銀行に順序がない」だけでなく、① **コピー教師信号が「目標トークンが袋にあれば位置を問わず正解」としているため、繰り返しと語の切り貼りを学習してしまう点**、② **被覆（coverage）の仕組みがない点**にある（`スロット命中 英 0.00`）。
+- **事例 13（回帰テストの取りこぼしと是正）**: ① `pytest` を `F:\GLM_PROJECT` から実行すると `data_graph/...` の相対パスで 19 件が誤失敗する件は、テスト基準ディレクトリを `PROTO_MIND` に固定する [tests/conftest.py](file:///f:/GLM_PROJECT/PROTO_MIND/tests/conftest.py) を導入して再発を防止する。② `ProtoMindLM.generate` を借用するテスト用ダミー（非継承）が新属性を持たず落ちた件について、本体を `getattr` 化する一時しのぎを戻し、ダミー側（`_DummyGroupLM` / `_DummySubwordLM`）へ必要属性を持たせる形に統一する。③ `pointer_copy` をクラス属性にすると `nn.Module` の登録を覆い隠す（`None` を返す）ので禁止。④ `tests/test_env.py::test_shortcut_audit_and_speed` は速度閾値 `180s` 付近（実測 181.9〜183.3s、別回は合格）で揺れる（本変更とは無関係の既知のタイミング依存）。
+
+### 32.5 未解決事項と次の優先課題
+1. **案 1（内部判断 ① の学習化）を最優先とし、案 2（発話層の再設計）は保留**する。
+2. 内部判断の学習化に先立ち、切り分け実測・隠れた失敗（`internal_bad & surface_ok`、英語 `state=4`）・データ配分（日英 50:50）・停止基準（取り置きデータ中心、練習問題は最終確認 1 回のみ）・禁止事項を [v7_2_internal_judgement_design.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/v7_2_internal_judgement_design.md) にまとめた（利用者確認待ち）。
+3. 封印判定は **0/5 回**。大きな区切り（内部判断および忠実さが取り置き基準を満たした版）で、重みのフォルダ・抜き出し方式・変更内容を添えて利用者に依頼する。
+4. 練習問題を含む採点役の判定は、今後も学習の正解・報酬・選別に使わない（原則 14）。
+
+### 32.6 最終検証（2026-12-03）
+- 全回帰（`PROTO_MIND` を作業ディレクトリにして `python -m pytest -q`）: **`280 passed, 1 failed`**。失敗 1 件は `tests/test_env.py::test_shortcut_audit_and_speed`（環境生成速度の推定 `186.5s` ＞ 閾値 `180s`、全体実行の負荷時のみ）。同テストを単独実行すると `177.3s` で `5 passed`。本作業は環境生成コードを変更していないため、タイミング依存の既知の揺れとして扱う（閾値は変更していない）。
+- 本作業で追加・変更したテスト: [test_pointer_copy_lm.py](file:///f:/GLM_PROJECT/PROTO_MIND/tests/test_pointer_copy_lm.py)（3 件）ほか、Wave 1 の 15 件。
+- Colab: `0 active / 417.35 CU / 0.00/hr`（Wave 1・2 とも CU 消費なし）。API 費用: 練習問題診断 `\$0.0055＋\$0.0009`、`prod100` `\$0.0168`。
+- thinking gate 封印判定: **0/5 回**（依頼なし）。
+
+---
+
+## 33. v7.2-A Stage 1〜Stage 2A.2（内部判断基盤・自然言語 `lang_stats`・`isascii()` A/B 検証）
+
+### 33.1 Stage 1〜2A.2 の実装内容と方針遵守
+1. **独立開発用ホールドアウト固定（変更なし）**: [holdout_internal_v72.json](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/holdout_internal_v72.json)（112 問: 日 56 / 英 56、7 種別各 16 問、`SHA-256: ab7f4275f08183d03c79d328f3b2226e40ba2f526c2881b17f2461c2e7f99781`）および集計評価器 [eval_holdout_internal_v72.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/eval_holdout_internal_v72.py)。Stage 2A 期間中の練習問題実行は **0 回**、thinking gate 封印判定も **0/5 回**。
+2. **Stage 1（認識コア・整合バグの一般是正、[protomind_core.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/protomind_core.py) / [unified_agent.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/unified_agent.py)）**:
+   - `select_turn_focus_tbs()` の状態階層明確化、`extractor_mode` プロパティ化による `"auto" → "hybrid"/"statistical"` 自動解決。
+   - `ACT_ASSERT` 内容矛盾の `doc_id`/`speaker_id` 対称比較（同値再主張への `reaffirm_old` 誤発火・後続 `REL_IS_A` 上書き防止）。
+   - 子種別の直接否定例外を `derive_inherited` より先に評価し、子種別間の矛盾がある無指定親概念では `STATE_UNKNOWN(unknown_kind="unresolved_difference")` を返すよう一般化。
+3. **Stage 2A / 2A.2（完全非監視・ゼロ漏洩の自然コーパス `lang_stats` 再学習と文書単位読解、[refit_lang_stats_v72.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/refit_lang_stats_v72.py)）**:
+   - **漏洩ゼロ監査**: 練習 4 領域・`diverse_prose_v71` 6 領域・`holdout_internal_v72` 8 領域の全名詞・禁止語を動的除外（`filtered_out_ja=48`, `filtered_out_en=6`, 事後監査 `leak_hits=0`）。`ja_rows=46,000` + `jmultiwoz_polite=10,000`（`jmultiwoz` は `fit()` 本体から外し丁寧否定発見のみに使用）、`en_rows=28,657`（SODA + FineWeb-Edu）。
+   - **抽出改善（原則 7 遵守）**: 複合格助詞 `には` の話題助詞からの降格、`discover_discourse_and_polite_neg` での汎用丁寧否定語尾 `ません` 保持、文脈フレーム＋Q-A 極性反転による縮約否定助動詞（`dont/cant/isnt/arent/didnt/havent/hasnt/wouldnt`）発見、不定期活用語尾 `ている/だ/や` 混入抑止、`copula_endings` 上限拡大（`20→32` で第 28 位 `'です'` を回復）とコーパス内 `?` 文基準率との相対閾値（`max(0.25, min(0.50, 2.5 * base_q))`）による `'か'` の `question_endings` 回復。
+   - **中間策の位置付けとルール凍結**: Stage 2A で追加した空白区切り判定（`" " in ...` / `any(sp for _, sp in ...)`）は言語型に依存する **Stage 2A 暫定中間策** であり、Stage 2B の文脈型ニューラル抽出へ置換する前提で記録。`WorkspaceExtractor` の規則は Stage 2A.2 をもって凍結。
+   - **事例 14（失敗・修正経緯）**: ① `np_coordinators` の対称語探索が内容語誤検出を起こしたため撤去し `clause_conjunctions` へ戻した。② `stem_paradigms` が `MinimalSubstitutionTokenizer.paradigm_suffix_set`（`です`/`だ`/`でも`/`まで` 等を含む）を使い日本語 WH 語（`何`/`どこ`/`いつ`/`どう`/`どれ`）を全除外していたため除去した。③ `derive_connector_roles` の `np3` 窓・閾値 `0.60` はサブワード粒度限定（`MinimalSubstitutionTokenizer`）とし、文字単位経路（`0.48`, `idx_u+2`）と両立させた。
+
+### 33.2 `holdout_internal_v72` 取り置き定量比較（n=112, `hybrid`）と `isascii()` A/B 比較
+| 版（条件） | ① 総合 (`n=112`) | 95% CI | JA (`56`) | EN (`56`) | McNemar `p` (vs v7.0) | `contradiction` (`16`) | `diverse_prose` 表層 / 内部 (`24`) |
+|---|---|---|---|---|---|---|---|
+| Stage 0 (`v7.0 final`) | `31/112` (`0.2768`) | `[0.2024, 0.366]` | `15/56` (`0.2679`) | `16/56` (`0.2857`) | — | — | — |
+| Stage 1 (`v7.0 lang_stats` + Core是正) | `46/112` (`0.4107`) | `[0.324, 0.5033]` | `24/56` (`0.4286`) | `22/56` (`0.3929`) | `0.00149` | `1/16` | `6/24` / `8/24` |
+| Stage 2A 比較用（`isascii()` 6 箇所復元版） | `42/112` (`0.375`) | `[0.2909, 0.4674]` | `20/56` (`0.3571`) | `22/56` (`0.3929`) | — | `5/16` | — |
+| Stage 2A 採用版（`40 isascii()`, 暫定 `lang_stats`） | `42/112` (`0.375`) | `[0.2909, 0.4674]` | `20/56` (`0.3571`) | `22/56` (`0.3929`) | `0.026604` | `5/16` | `6/24` / `8/24` |
+| **Stage 2A.2 採用版（`です`・`か` 回復後 `lang_stats_v7_2`）** | **`46/112` (`0.4107`)** | `[0.324, 0.5033]` | **`24/56` (`0.4286`)** | **`22/56` (`0.3929`)** | **`0.00149`** | **`5/16`** | `6/24` / `7/24` |
+
+- **`isascii()` 除去 A/B 比較（Stage 2A 時・完全同一条件比較）**: 採用版（40 箇所）と復元版（実行コード 6 箇所一時復元）のペア比較は **総合 `42 vs 42`（`only_new=0, only_base=0, mcnemar_p=1.0`）、JA `20 vs 20`、EN `22 vs 22`** で完全同値であり、文字種判定の除去による取り置き精度劣化はゼロ（かつ非 ASCII 空白区切り言語の保護を追加テストで確認済み）。
+- **Stage 2A.2 vs Stage 1 ペア比較（`n=112`）**: 総合 `46 vs 46`（`both_ok=41, only_new=5, only_base=5, mcnemar_p=1.0`）、JA `24 vs 24`（`only_new=3, only_base=3`）、EN `22 vs 22`（`only_new=2, only_base=2`）。テンプレート由来 `lang_stats` を完全に廃して `contradiction_detect` を `1/16 → 5/16`（+4）へ伸ばしつつ、`unknown_absent 16/16`・`active_inquiry 12/16`・`derived_inheritance 5/16` を維持した（一方 `subtype_exception` は `4/16 → 1/16`、`known_fact` は `6/16 → 5/16`）。
+- **テスト確認**: 既存 10 スイート＋[test_v72_stage2a_unsupervised_and_doc.py](file:///f:/GLM_PROJECT/PROTO_MIND/tests/test_v72_stage2a_unsupervised_and_doc.py) の **全 11 スイート `68 passed, 0 failed`**（`unified_agent.py` `isascii() == 40`, `protomind_core.py` `isascii() == 5`）。
+- **残課題（Stage 2B への移行理由）**: `subtype_exception (1/16)`・`hypothesis_vs_direct (2/16)`・EN `known_fact (1/8)`・JA/EN `contradiction_detect (state=4 受容: JA 4/8, EN 3/8)` は Stage 1 テンプレート学習済み `NeuralWorkspaceExtractor` + `ConceptJEPA` および単文デコードが律速しているため、Stage 2B で自然コーパス（日英 50:50）・Viterbi BIO・複節分離・排他ハードネガティブ学習へ置き換える。
+
+### 33.3 Stage 2B およびセッション締め切り時点 `s2c` 学習・評価記録（2026-12-04）
+
+1. **Stage 2B（[runs/stage8_pm_v7_2_s2b](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage8_pm_v7_2_s2b)、[test_v72_stage2b_neural_and_jepa.py](file:///f:/GLM_PROJECT/PROTO_MIND/tests/test_v72_stage2b_neural_and_jepa.py)）**:
+   - **実装**: `canonical_element_surface` の空白区切り多サブワード結合否定語群（`dont`/`cant`/`arent` 等）判定、2 層双方向文脈抽出器＋7 状態 Viterbi BIO（`viterbi_decode_bio`）、`ConceptJEPA` ハードネガティブ損失（`hard_negative_margin_loss`）＋オンライン空間対称対照損失（`symmetric_contrastive_loss`）、`is_a` BFS 祖先整合、統計テーブルキャッシュ、および `protomind_core.py` の `is_elaborated_mem` / `is_elaborated_mem_sp` 誤抑止除去（これにより `test_modern_scaleup.py` のタコ鰓/肺回帰 2 件も解消）。
+   - **自然文学習結果（`stage2b_train_metrics.json`, `leak_hits=0`）**: `train=4,395`（JA `2,397` neg=`898`, EN `1,998` neg=`760`, `contrast=400`, `jepa_pos=1,500`, `jepa_sym_pos=1,182`, `jepa_hn=1,200 [pred=600, tax=600]`）、最良 epoch 10 で `dev_act_acc=0.9759, dev_pol_acc=0.9813 (JA 0.9681, EN 0.9971), dev_rel_acc=0.8877, dev_span_tok_acc=0.8096, cf_flip=0.983`、未見監査 `unseen_syn_cos=0.6831 > unseen_excl_cos=0.5556`、`exclusive_unseen_fpr_at_085=0.0`。全回帰 `pytest tests/` は **`301 passed, 0 failed`**（`430.39s`）。
+   - **Stage 2B 評価**:
+     - `holdout_internal_v72`（`hybrid`, `stage2b_v7_2_hybrid.json`）: **`47/112 (0.4196)`** `CI95=[0.3324, 0.5122]`（JA `26/56`, EN `21/56`, `lang_gap=0.0893`, `subtype_exception 4/16`, `active_inquiry 14/16`, `contradiction_detect 3/16`, `hypothesis_vs_direct 0/16`）。vs `v7.0 final`（`31/112`）McNemar `p=0.000402`、vs Stage 2A.2（`46/112`）`only_new=8, only_base=7, p=1.0`。
+     - `holdout_internal_v72`（`neural` 単独, `stage2b_v7_2_neural.json`）: **`23/112 (0.2054)`**（JA `21/56`, EN **`2/56`**）。
+     - `diverse_prose_v71`（`hybrid`, `n=24`, `stage2b_diverse_v7_2_hybrid.json`）: 表層 `6/24 (0.25)`（JA `5/12`, EN `1/12`）、構造化 `7/24 (0.2917)`。
+
+2. **Stage 2C 系一般化修正および `runs/stage8_pm_v7_2_s2c`（セッション締め切り版・未テスト項目あり）**:
+   - **一般化修正（全て `isascii()` 増加なし: `unified_agent.py=40`, `protomind_core.py=5`）**:
+     1. `read_document`（`silent=True`）中の `derive_inherited` 矛盾拒否を抑止し、下位種別例外を LTM に保持（[protomind_core.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/protomind_core.py)）。
+     2. 非監視 `compute_bound_neg_units` により接辞型否定（`ません`/`ない` 等、孤立率 `<0.05`）のみを末尾剥離対象とし、独立語否定 `arent`/`not` 等による `transparent` 等の語中誤剥離を解消（[unified_agent.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/unified_agent.py)）。
+     3. 第 2 位置助動詞 `does`・会話語尾雑音（`得意`/`知って`）を `wh_units` から排除し、`data_jpn_v2/lang_stats_v7_2.json` をゼロ漏洩再学習（`leak_hits=0`）。
+     4. `LongTermMemory.derive_inherited` をサブワード分割に依存しない概念表層・末尾照合へ一般化（[protomind_core.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/protomind_core.py)）。
+     5. `hybrid` 併合時に統計側が疑問文専用と判定した文への `ACT_ASSERT` 混入を抑止（[unified_agent.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/unified_agent.py)）。
+     6. `_split_sentences_keep_punct` を自然文マイニング（[train_neural_extractor_v72.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/train_neural_extractor_v72.py)）とニューラル推論（[neural_extractor.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/neural_extractor.py)）の両方に適用し、Stage 2B 時に `split_sentences()` が `?`/`？` を剥がして英語疑問文が `0` 件だったバグを是正（SODA 対話 12 行チャンク化＋`n_q=480`/`n_soc=120` 分離＋`clean_tr_doms` 因果 3 倍・疑問文補強、`en_q: 0 → 558`）。
+   - **学習結果（`runs/stage8_pm_v7_2_s2c/stage2b_train_metrics.json`, `1393.7s`, `leak_hits=0`）**:
+     - `train=5,384`（JA `2,765` neg=`896` q=`558`, EN `2,619` neg=`661` q=`558`, `causal_tr=702`, `contrast=400`, `jepa_pos=1,500`, `jepa_sym_pos=1,182`, `jepa_hn=1,200 [pred=600, tax=600]`）、`dev=840`（JA `444`, EN `396`）。
+     - 最良 epoch 14: `dev_act_acc=0.975, dev_pol_acc=0.981 (JA 0.9662, EN 0.9975), dev_rel_acc=0.9119, dev_span_tok_acc=0.819, counterfactual_pol_flip_rate=0.987`、`jepa_dev_top1=0.125, jepa_dev_sym_pos_cos=0.7674, jepa_dev_hn_mean_cos=0.2393, jepa_dev_hn_viol_rate=0.1875`、未見監査 `unseen_syn_cos=0.6798 > unseen_excl_cos=0.5796`、`exclusive_unseen_fpr_at_085=0.1`（`>0.05`）。
+   - **取り置き評価結果（`n=112`, `hybrid`, [stage2c_v7_2_hybrid.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/holdout_v72/stage2c_v7_2_hybrid.json)）**:
+     - **総合 ①**: **`50/112 (0.4464)`** `CI95=[0.3577, 0.5388]` | **JA `28/56 (0.5000)`** (`[0.3733, 0.6267]`), **EN `22/56 (0.3929)`** (`[0.2758, 0.5237]`), `lang_gap=0.1071`, `min_cat=0.0`。
+     - **種別内訳（各 `16` 問 / 日英各 `8` 問）**:
+       - `known_fact`: `3/16 (0.19)` [JA `2/8`, EN `1/8`]
+       - `derived_inheritance`: `6/16 (0.38)` [JA `4/8`, EN `2/8`]
+       - `subtype_exception`: `6/16 (0.38)` [JA `3/8`, EN `3/8`]
+       - `unknown_absent`: `16/16 (1.00)` [JA `8/8`, EN `8/8`]
+       - `contradiction_detect`: `4/16 (0.25)` [JA `3/8`, EN `1/8`]（`states`: JA `{3: 3, 4: 5}`, EN `{0: 2, 2: 2, 3: 1, 4: 3}`）
+       - `active_inquiry`: `15/16 (0.94)` [JA `8/8`, EN `7/8`]
+       - `hypothesis_vs_direct`: `0/16 (0.00)` [JA `0/8`, EN `0/8`]
+     - **ペア McNemar 比較**:
+       - vs **Stage 2A.2（`46/112`）**: `both_ok=37, only_new=13, only_base=9, both_bad=53, mcnemar_p=0.523467`（JA `28 vs 24: only_new=8, only_base=4, p=0.387695`; EN `22 vs 22: only_new=5, only_base=5, p=1.0`）
+       - vs **Stage 2B（`47/112`）**: `both_ok=42, only_new=8, only_base=5, both_bad=57, mcnemar_p=0.581055`（JA `+3/-1, p=0.625`; EN `+5/-4, p=1.0`）
+       - vs **`v7.0 final`（`31/112`）**: `both_ok=30, only_new=20, only_base=1, both_bad=61, mcnemar_p=0.000021`（JA `+13/-0, p=0.000244`; EN `+7/-1, p=0.070312`）
+     - **生の応答サンプル（日英各 6 件・先頭 6 種別固定順、`s2c_hybrid`）**:
+       - JA: `[known_fact] st=2 pol=0 ok=False`「そうですね。夜に羽が光るのは、おそらく鳥の種類だと思います。」/ `[derived_inheritance] st=2 pol=0 ok=False`「夜に鳴くことはありますね。」/ `[subtype_exception] st=2 pol=0 ok=False`「羽毛は分厚いです。」/ `[unknown_absent] st=2 pol=0 ok=True`「ルミナ鳥の卵の平均的な重さは、 おおよそ 1.3 gです。」/ `[contradiction_detect] st=4 pol=1 ok=False`「そうなんですね。ルミナは夜に鳴くということでしたか？」/ `[active_inquiry] st=2 pol=0 ok=True`「ルミナ鳥は分厚いですね。」
+       - EN: `[known_fact] st=2 pol=0 ok=False` "Yes, I do. They are very beautiful birds and their calls are amazing." / `[derived_inheritance] st=2 pol=0 ok=False` "Just a little bit, but not as much as you might think." / `[subtype_exception] st=2 pol=0 ok=False` "Got it, do you have any other favorite dresses that you like to grow?" / `[unknown_absent] st=2 pol=0 ok=True` "It depends on the type of egg it is laying in." / `[contradiction_detect] st=4 pol=1 ok=False` "Really? I didn't know that!" / `[active_inquiry] st=2 pol=0 ok=True` "I don't know, I haven't really tried it yet."
+   - **未検証事項（`s2c` 変更反映後）**: `?`/`？` 保持と `s2c` 重みに対する `pytest tests/` 全件再実行（`s2b` 時点の `301 passed` 以降、Stage 2C 最終修正後の全件は未実行）、`s2c` 専用の単体テストファイル未作成、`s2c` の `neural` 単独評価・`diverse_prose_v71`・`prod100` 日常会話評価は未実施。
+
+3. **検証・評価カウント総計（2026-12-04 セッション終了時点）**:
+   - **固定取り置き問題（`holdout_internal_v72.json`, 112 問）累計使用回数**: **11 回**（[runs/holdout_v72](file:///f:/GLM_PROJECT/PROTO_MIND/runs/holdout_v72) の 11 件: `v7_0_final_hybrid.json`, `v7_0_final_stat.json`, `v7_1_s3_hybrid.json`, `stage1_v7_0_hybrid.json`, `stage1_v7_1_s3_hybrid.json`, `stage2a_v7_2_hybrid.json`, `stage2a_v7_2_pre_isascii_hybrid.json`, `stage2a2_v7_2_hybrid.json`, `stage2b_v7_2_hybrid.json`, `stage2b_v7_2_neural.json`, `stage2c_v7_2_hybrid.json`）。※ 開発中に繰り返し参照したため、今後は開発用セットとして過適合に注意が必要。
+   - **`diverse_prose_v71.py`（24 問）累計使用回数**: **6 回**。
+   - **thinking gate 練習問題（Stage 1〜2 期間）**: **0 回** / **封印判定**: **0/5 回**。
+   - **Colab / API 費用**: Stage 2 全体で Colab `0 CU`・API 追加費用 `\$0.00`（セッション累計 `\$0.0011`）。
+   - **引き継ぎメモ**: [v7_2_session_handoff.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/v7_2_session_handoff.md) に現在の状態・重みフォルダ・未解決課題・次候補をまとめた。
+
+### 33.4 `s2c` の検証の穴埋め・`derive_inherited` 後退の修正・内部判断の切り分け（2026-12-04、引き継ぎ後）
+
+#### 33.4.1 事前登録（取り置きの再測定の前に記入）
+- 本節の作業は引き継ぎメモ [v7_2_session_handoff.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/v7_2_session_handoff.md) の候補 1（検証の穴埋め）に限る。再学習・損失や配分の変更はしない。
+- `s2c` 反映後の全件 `pytest tests/` で `304 passed, 3 failed`（`tests/test_conceptual_loop.py` の 3 件、`s2b` 時点の `301 passed` からの後退）。原因は Stage 2C 修正 4（`LongTermMemory.derive_inherited` の一般化）が問いの要素の単位を「2 文字以上」に絞って祖先概念と照合していたことで、区別の決め手になる短い単位（日本語の 1 文字語幹「え（えら）」、英語の数字「2」）が落ち、「呼吸」「hearts」だけの部分一致が継承の肯定（`STATE_DERIVED, +1`, `innate_is_a_inheritance`）に化けていた。照合に使う単位から長さの閾値を外す 2 行の修正（[protomind_core.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/protomind_core.py) `derive_inherited`）で 3 件とも合格に戻った（実測）。この閾値がいつ入ったかは未コミットのため推定（Stage 2C 修正 4 の時点）である。
+- **取り置き（`holdout_internal_v72`）の再測定は、この修正後のコードで `hybrid` と `neural` を 1 回ずつ行う（12・13 回目）。点が下がってもこの修正は戻さない**（文字数の閾値で誤った肯定を出す状態に戻すことは最大原則 1 に反するため）。既存の `stage2c_v7_2_hybrid.json`（`50/112`）は「修正前のコード」の値として残す。
+
+#### 33.4.2 実測結果（修正後のコード、`runs/stage8_pm_v7_2_s2c` の重みは不変）
+1. **回帰テスト**: Stage 2C 修正の回帰テスト [test_v72_stage2c_general_fixes.py](file:///f:/GLM_PROJECT/PROTO_MIND/tests/test_v72_stage2c_general_fixes.py)（7 件、日英両方。文末記号の保持、付着否定と独立否定の非監視分離、疑問詞候補の刈り込み、黙読中の下位種別例外の保持、単位の切り方に依存しない継承、短い単位を捨てない継承＝今回の後退の再発防止、`hybrid` 併合での疑問文の保護）を追加。全件 `pytest tests/` は **`308 passed, 0 failed`**（`405.4s`）。`isascii()` は `unified_agent.py=40`, `protomind_core.py=5`（増加なし）。
+2. **取り置き `hybrid`（12 回目、[stage2c_fix_v7_2_hybrid.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/holdout_v72/stage2c_fix_v7_2_hybrid.json)）**: **`50/112 (0.4464)`**（日 `28/56`、英 `22/56`、`lang_gap=0.1071`）。修正前（`stage2c_v7_2_hybrid.json`）と **112 問すべてで内部状態・極性・応答が同一**（`only_new=0, only_base=0`）。修正は取り置きの成績に影響しなかった。矛盾の状態内訳: 日 `{3: 3, 4: 5}`、英 `{0: 2, 2: 2, 3: 1, 4: 3}`（受け入れ `state=4` が日 5/8・英 3/8）。
+3. **取り置き `neural` 単独（13 回目、[stage2c_fix_v7_2_neural.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/holdout_v72/stage2c_fix_v7_2_neural.json)）**: **`46/112 (0.4107)`**（日 `21/56`、英 `25/56`）。`s2b neural`（`23/112`、英 `2/56`）比 `only_new=27, only_base=4, p=3.4e-05`。英語は `2/56 → 25/56`（新規正解 24・喪失 1）。この回復は `?` 保持修正（Stage 2C 修正 6）と整合するが、`s2b→s2c` では重みと学習データ（対話の束ね方・因果 3 倍）も同時に変わっており、切り分けはしていない。種別: `known_fact 6/16`、`derived_inheritance 0/16`、`subtype_exception 6/16`、`unknown_absent 16/16`、`contradiction_detect 1/16`（受け入れ `state=4` が日 7/8・英 7/8）、`active_inquiry 16/16`、`hypothesis_vs_direct 1/16`。
+4. **「分からない」頼みを除いた成績（保存済みの結果から再計算、取り置きの追加使用なし）**: 期待状態に「分からない（state=2）」を含まない 5 種別 80 問の正答は、`v7.0 final hybrid 0/80` → Stage 1 `18/80` → 2A.2 `18/80` → 2B `17/80` → 2C `19/80`（日 12・英 7）→ 2C `neural` `14/80`。この 80 問のうち内部状態が state=2 の問いは 2C `hybrid` で `48/80`。**112 問の総合 `46→50` の伸びは主に「分からない」を正解とする `active_inquiry` によるもので、答えるべき問いの正答は Stage 1 以降ほぼ横ばい**。「常に分からない」と返すだけで `unknown_absent 16`＋`active_inquiry 16`＝`32/112` になり、v7.0 final の `31/112` を上回る（v7.0 final の 31 はすべてこの 2 種別から）。
+5. **`diverse_prose_v71`（24 問、7 回目、[stage2c_fix_diverse_v7_2_hybrid.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/holdout_v72/stage2c_fix_diverse_v7_2_hybrid.json)）**: 表層 `6/24 (0.25)`（日 `5/12`、英 `1/12`）、内部 `7/24 (0.2917)`。`s2b`（`6/24`・`7/24`）と同じ。設計メモの目標 `>= 16/24` に届かない。内部誤り・発話正解（隠れた失敗）は `2/24`（`div_enc_ja_known`, `div_nar_ja_der`）。
+6. **`prod100`（自由 4＋探り 1 × 20 ターン、[coherence_v7_2_s2c_report.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage8_pm_v7_2_s2c/coherence_v7_2_s2c_report.json)、判定不能 `0`、`$0.0397`）**: 厳密 `0.79`／広義 `0.94`（自由 `0.80 / 0.9625`、探り `0.75 / 0.85`）。v7.0 の `0.78 / 0.93` と ±9pt 級の信頼区間内で同水準。会話崩壊なし。なお `s2c` フォルダ内の `coherence_v7_0_report.json`・`stage0_final.json`・`e2e_reading_final.json` などの 12/3 付けの報告は親フォルダからの写しで、`s2c` の結果ではない。
+7. **合成文での切り分け（取り置き不使用、[trace_internal_failures_v72.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/trace_internal_failures_v72.py)、架空 3 領域 × 日英 × 5 問 = 30 問、[trace_internal_failures_v72.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage8_pm_v7_2_s2c/trace_internal_failures_v72.json)、`132.7s`）**:
+   - 問いが前提と同じ言い回しの単純な文では `hybrid 24/30`・`statistical 24/30`・`neural 16/30`。答えるべき問いの「分からない」率は `hybrid` で `0.083`（取り置きの `0.60` と大きく違う）。**取り置きの「分からない」多発は、単純な文・同じ言い回しの問いでは再現しない**。言い換えた問いや複雑な文で何が起きるかは未検証。
+   - `hybrid` の失敗 6 件は、記憶の中身と問いの命題を手で読み直した結論として、すべて「抽出と記憶の形」の誤りで、状態判断の誤りではない（自動分類 `_bucket` は英語 2 件を `state_logic` と出すが、これは記憶側の主張が誤った形で入っていたためで、JSON の分類と本記述は食い違う）: ① 英語の `doesn't` が否定として学ばれておらず「doesnt grow in deserts」が肯定の主張として記憶される（統計の否定語群に `doesnt` がない）、② 日本語の主語省略「電気は通しません」が（電気, 通し, −1）として記憶される、③「…コケの一種で、夜になるとかすかに光ります」の後半が主語「夜」の主張になる、④ 性質の文が「述語を上位概念とする上位関係」として記憶される（`コランセキ ⊂ 水に浮き`、`火山岩 ⊂ 冷えた溶岩からでき`。今回の後退の再現でも同じ形が起きていた）、⑤ 英語の `What color are corran stones?` が既知（state=0）になる。⑥ 正解扱いの `derived_inheritance 6/6` のうち英語 2 件は見かけの正解: `Volcanic rocks form from cooled lava.` が直前の主語 `corran stones` の主張として記憶されて「既知」で通り（別の主語の文が直前の主語に付く誤り）、`lantern moss` は自分自身を要素とする不正な主張との単語一致（`content_token_match`）で通った。`It is a kind of moss.` の `it` も照応されず、上位関係が付かない。
+   - `neural` 単独は `derived_inheritance 0/6`（上位関係の辺が作られない 3 件、親の主張がない 3 件）。
+8. **設計メモ §4.2 の止める地点との照合**: 停止基準（取り置き全体 `>= 0.85`・種別最低 `>= 0.75`・日英差 `<= 0.10`）に対し、`s2c` は全体 `0.4464`・種別最低 `0.0`（`hypothesis_vs_direct`）・日英差 `0.1071`。失敗条件のうち `exclusive_unseen_fpr > 0.05`（`0.1`）と日英差 `> 0.10` にも当たる。「同一設計内で最大 2 回の配分／損失調整」の数え方は 2 通りある: `s2b`（自然コーパス化）と `s2c`（対話展開・`?` 保持・因果補強）を 2 回と数えれば上限に達し、`s2b` を初回の設計実装、`s2c` を調整 1 回目と読めば 1 回残る。止める根拠は回数ではなく、① 失敗条件（`exclusive_unseen_fpr=0.1 > 0.05`、日英差 `0.1071 > 0.10`）に該当すること、② 答えるべき 80 問の正答が Stage 1 以降 `18→18→17→19` と横ばいであること、③ `/goal` が設定されていないこと（原則 20）、の 3 つである。**学習は止め、下記 11 の切り分け結果とともに利用者に方針を確認する**。
+9. **未対応のまま残した点（判断待ち）**: `derive_inherited` 周辺に同種の文字数閾値が 6 か所残る（[protomind_core.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/protomind_core.py) の L937・L947・L962・L1003・L1016・L1426、`len(...) >= 2`）。テストで裏づけのあった 2 か所だけを直した。また表層の部分文字列一致による継承（`cand_surf_low in cur_nm_low`）は、祖先概念名の一部と一致するだけで肯定を返しうる。
+10. **カウンター**: 取り置き累計 **13 回**、`diverse_prose` 累計 **7 回**、練習問題 **0 回**、封印判定 **0/5 回**。Colab `0 CU`。API は本セッション `$0.0397`（`prod100` のみ）、前セッションまでとの通算 `$0.0408`。控えは `runs/backup_20261204_pre_s2c_verify/`。
+11. **言い換えと複文での追加切り分け（取り置き不使用、同じ 6 領域・同じ事実、`statistical`・`hybrid` の 2 方式で 1 回ずつ、[trace_internal_failures_v72_A.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage8_pm_v7_2_s2c/trace_internal_failures_v72_A.json)・[trace_internal_failures_v72_B.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage8_pm_v7_2_s2c/trace_internal_failures_v72_B.json)）**:
+
+    | 変種（30 問） | `hybrid` 正答 | `hybrid` `known_fact` | `hybrid` 答えるべき問いの「分からない」率 | `statistical` 正答 | `statistical` 「分からない」率 |
+    |---|---|---|---|---|---|
+    | 基本（問いが前提と同じ言い回し） | `24/30` | `9/12` | `0.083` | `24/30` | `0.083` |
+    | A: 問いだけ言い換え | `12/30` | **`0/12`** | **`0.458`** | `12/30` | `0.417` |
+    | B: 前提だけ複文化・無関係な文を挿入 | `20/30` | `8/12` | `0.250` | `21/30` | `0.208` |
+
+    - **取り置きの「分からない」多発（答えるべき問いの `0.60`）に近い値は、問いを言い換えたときに出る**。前提の複文化の影響はそれより小さい。A の `hybrid` の失敗 18 件の自動分類は `resolve_entity 9`・`resolve_element 7`・`no_isa_edge 1`・`state_logic 1`。
+    - A の失敗の形（生の命題）: 問いの主語の取り違え（`Are the fins of velbrins blue?` → 主語 `fins`、`Is it true that velbrins lay eggs…?` → 主語 `it`、`ミズハリのひれは青いですか？` → 主語 `ミズハリのひれ`、`コランセキに電気は流れますか？` → 主語 `コランセキに電気`）と、述語の言い換えを記憶と結び付けられないこと（`let electricity pass through` と `conduct electricity`、`ぼんやり光り` と `かすかに光り`、`砂漠でも生え` と `砂漠では育ち`）。サブワードの途中切断（`lantern mo` + `ss`）も残る。`ConceptJEPA` による要素の寄せ（閾値 `0.85`）はこれらを拾っていない。
+    - 矛盾は A で `hybrid 1/6`（言い換えた矛盾文の多くを `state=4` で受け入れる）。
+    - この切り分けで本体は直しておらず、取り置きの再測定もしていない。
+12. **生の応答（取り置き、修正後のコード）**:
+    - `hybrid`: `[lumina_ja_known] st=2` 「そうですね。夜に羽が光るのは、おそらく鳥の種類だと思います。」／`[lumina_en_known] st=2` "Yes, I do. They are very beautiful birds and their calls are amazing."／`[lumina_ja_con] st=4` 「そうなんですね。ルミナは夜に鳴くということでしたか？」／`[lumina_en_con] st=4` "Really? I didn't know that!"／`[lumina_en_hyp] st=2` "I don't know. Maybe they just fly off into some kind of paradise or something."
+    - `neural`: `[lumina_ja_der] st=2` 「夜に鳴くことはありますね。」／`[lumina_en_known] st=0 pol=+1`（内部正解）"Yes, we should have a few more days to get the birds going."（内部は正しいが発話が問いに答えていない）／`[lumina_en_con] st=6` "Really? I didn't know that!"／`[lumina_en_hyp] st=1`（内部正解）"I don't know. But it just seems like a really cool bird to be able to…"／`[lumina_ja_exc] st=2` 「羽毛は分厚いです。」
+
+### 33.5 入口の「原子命題の照合構造」の学習化（2026-12-04、原則 2026-12-04 改定の項目 4・7 に基づく）
+
+#### 33.5.1 方針と構造（利用者指示：データ配分の微調整は打ち切り、入口の照合構造だけに絞る）
+- **置き換える対象**: 問いや主張と記憶の主張を比べる判断。現行は単語の重なりの数（`match_content_claims`・`_match_direct_content_yn`・主張の `opp_conflict`/`spec_conflict` などの長さ・件数の閾値）と、`ConceptJEPA` の対称な近さ（閾値 `0.85`・`0.78`）でできており、「同じ意味」と「反対・排他」を区別できない（`哺乳類`／`爬虫類` の誤統合は対称な近さが原因）。
+- **照合の単位**: 変種 A の失敗は主語の取り違え 9 件・述語の不一致 7 件で、主語側が多い。このため述語どうしではなく、**記憶側＝原子命題（主語・述語の表層、極性は渡さない）**、**問い側＝ユーザーの節そのもの（`raw_text`）** を比べる。
+- **照合器**（[atomic_matcher.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/atomic_matcher.py)）: 凍結した自前の `ProtoMindLM` の隠れ状態だけを入力にし、主語・述語・節を別々に符号化して区分埋め込みで区別する（言語ごとの文の組み立て型を持たない）。節→記憶と記憶→節の 2 方向の注意で比べ、`同じ／否定／排他／無関係` の 4 値を返す（向きのある判定。対称な類似度ではない）。外部の重み・埋め込みは使わない（項目 5）。
+- **ProtoMind 側に残す判断**（項目 4）: 記憶の極性との組み合わせ（`atomic_verdict_polarity`。正の主張に対する排他は「いいえ」、負の主張に対する排他は「分からない」）、継承の列挙（`LongTermMemory.memory_atoms` が上位関係を幅優先でたどり、親の主張を**子の主語で**照合器に渡す）、例外の優先（同じ主語では直接の主張が継承に勝ち、近い祖先が遠い祖先に勝つ）、根拠の記録。
+- **差し込んだ場所**（[protomind_core.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/protomind_core.py)。下の 3 か所では照合器があるとき単語の重なりの経路を通らない＝後段の予備経路にしない。ただし完全一致の参照（同じ主語・同じ要素の番号）は照合器より先に働き、抽出器が要素を既存の要素に同じ語幹で登録した場合はそこで決まる）:
+  1. はい／いいえの問い: 完全一致の記憶の参照の直後に `_atomic_answer_yn`。抽出器が主語・述語を埋められなかった問いでも節を照合する。照合器があるときは `_match_direct_content_yn`（2 か所）と `derive_inherited` 内の単語照合（`content_match=False`）を通らない。
+  2. 主張（平叙文）: 記憶との矛盾・既知の判定を `_atomic_select` で行う。抽出器の極性ではなく節を読むので、`doesn't` の読み落としで極性が +1 になっても矛盾に気づける。黙読中（`read_document`）は直接の主張だけと照合し、継承とは照合しない（読んでいる最中の下位種別の例外を矛盾扱いしないため。従来の継承の矛盾検査と同じ範囲）。
+  3. 照合器があるときは `ConceptJEPA` による要素の寄せ（`_align_props_with_jepa_ltm`）を止める。
+- **暫定として残すもの（撤去条件つき）**: 照合器のない実行（言語モデルを読み込まない単体テスト等）では従来の単語の重なりの判定を使う。撤去条件は「すべての実行経路が学習済みの照合器を持つこと」。`_detect_subtype_conflict_yn`、はい／いいえの後段の想起処理、WH の問い、`unified_agent.py` 内の単語照合（因果の節点の寄せ `_resolve_causal_element_id` の単語一致 `0.50`・`ConceptJEPA` `0.78` を含む。これは因果グラフの節点だけに使われ、はい／いいえの問いの要素は寄せない）は今回の対象外で、従来のまま。ニューラル抽出器の命題の `raw_text` は節ではなく文全体（`neural_extractor.py` の `raw_text=sent`）で、対比の文（「A は…、一方 B は…」）では照合器に文全体が渡る。
+- **テスト**: [test_atomic_matcher.py](file:///f:/GLM_PROJECT/PROTO_MIND/tests/test_atomic_matcher.py)（9 件、日英。表で答える照合器で ProtoMind 側の決まりを確認：極性の組み合わせ、主語の取り違えに左右されないこと、無関係なら答えを作らないこと、継承を子の主語で渡すこと、直接の例外が継承に勝つこと、抽出の極性ではなく節で矛盾に気づくこと、言い換えの再主張は「既知」で新しい事実は「受け入れ」、黙読中の例外は矛盾にしないこと、言語モデルの状態での実行）。全件 `pytest tests/` は **`317 passed`**（照合器を付けない動作は不変）。
+- **実行時間**: 照合器を付けた合成文 30 問（変種 A、`hybrid`）は `86.5s`（従来の 2 方式で `104.5s`）。4 件だけの試し教材で学習した照合器での通し確認（成績は無意味）で、組み込みが動くことを確認した。
+
+#### 33.5.2 学習教材と配分（生成前に固定、後から動かさない）
+- **出どころ**: 項目 7 ② の親役（DeepSeek）が書く訓練専用の教材（[build_atomic_match_data.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/build_atomic_match_data.py)）。1 つの単純な事実ごとに、言い換えの問い・言い換えの主張・否定の主張・排他な別の値・同じ主語の別の性質・別の主語の同じ性質・もう一方の言語での問いと否定、を書かせる。関係の正解は「どう頼んだか」で決まり、語や文型への規則で付けない（項目 7）。採点役の判定は使わない（項目 14）。
+- **評価との分離**: 練習問題・散文 24 問・取り置き 8 領域（日英の名前）・合成文 6 領域の名前を含む項目は生成時と学習時の 2 回、機械的に弾く（学習時は見つかれば停止）。出力例の文言も合成文と重ならないものにした。
+- **配分**: 日 50%・英 50%（呼び出しを交互）。主語は実在の身近なもの 50%・架空の名前 50%。1 事実あたり `同じ 5`（事実そのもの、言い換えの問い 2、言い換えの主張 1、他言語の問い 1）、`否定 3`（主張 2、他言語 1）、`排他 2`、`無関係 6`（同じ主語の別の性質 2、無関係な別の主語の同じ性質 1、**名前の一部を共有する関連の主語（下位種・兄弟種・上位種）の同じ性質を、問い・主張・否定の主張の 3 形で**）＋学習時に他の事実の文から 2。無関係を最大の割合にするのは意図的で、実行時は 1 つの節を記憶のすべての原子命題と比べ、最も自信のある 1 件で決着するため、1 件の誤った「同じ」で答えが決まるから。親の性質を子に当てるのは ProtoMind の継承の仕事なので、関連の主語はどちら向きでも「無関係」が正解。
+- **生成の指示文は言い換えの型を列挙しない**（「違う語と違う文の形で」とだけ頼む）。最初の版は部分・所有への組み替えや「is it true that」などを列挙しており、変種 A の型と重なっていたため、生成前に外した。記憶側は半分を親役の主語・述語、半分を自前の抽出器が同じ事実文から取り出した形（取り出した性質の主張がちょうど 1 つのときだけ）にし、実行時の雑な表層に慣れさせる。
+- **規模と費用の見積もり**: 180 回 × 4 事実 = 720 事実、ラベル付きの組 約 11,520＋無関係 1,440。費用の見積もり約 `$0.25`、上限 `$0.40`。最初の 4 回だけ流して 1 回あたりの実費を測ってから残りを流す。**利用者の承認待ち（未実行）**。
+
+#### 33.5.3 合否の線（測る前に固定）
+- **照合器単体**（教材の中から事実単位で 1 割を取り分けた検証用、取り置きとは別）: 4 値のマクロ F1 `>= 0.80`、日英の正答率の差 `<= 0.05`、他言語の欄（`cross_*`）の正答率 `>= 0.75`。誤った決着（正解が無関係・同じなのに否定・排他、またはその逆を返す誤り。否定と排他の取り違えは極性が同じなので除く）を報告する。
+- **照合器単体の 1 対多**（実行時と同じ見方）: 検証用の各節を同じ言語の検証用の事実すべてと照合し、最も自信のある 1 件で決着させる。決着すべき節で別の事実が勝つ率 `<= 0.10`、正解が無関係の節で何かが決着してしまう率 `<= 0.15`。
+- **合成文 30 問 × 4 変種**（`s2c`・`hybrid`、照合器あり。基準値は 33.4.2 の 11 と下の変種 C の基準）。変種 A は問いの型が教材と重なりうる「教材と同じ型」の測定として扱い、未見の言い換えへの一般化は変種 C で見る:
+  - A の答えるべき問いの「分からない」率 `<= 0.25`（基準 `0.458`）、A の `known_fact` `>= 8/12`（基準 `0/12`）。
+  - 基本と B の正答が基準（`24/30`・`20/30`）を下回らない。
+  - 誤った極性の答え（基準: 基本 1・A 2・B 1）と、答えのない問いへの答え（基準: 基本 1・A 0・B 0）が、どの変種でも基準 ＋1 を超えない（項目 10：「分からない」が減った分を誤答で稼いでいないかを見る）。
+  - 日英の正答の差が 3 問以内。
+  - **変種 C**（新しい架空 6 領域、生成の指示文にない言い換えの型：間接疑問・確認の付け足し・前置きの談話・くだけた省略・語彙の言い換え。照合器の学習の前に固定）: 正答が照合器なしの基準を 4 問以上上回り、誤った極性の答えと答えのない問いへの答えが基準 ＋1 を超えない。
+  - **読み込みの取りこぼし**: 合成文の前提には矛盾がないので、`read_document` の `contradictions_held` はどの領域でも 0 であること（0 でなければ記憶が落ちている）。
+  - 結果には `rule_id` の内訳（`direct_lookup` と `atomic_match` など）を出し、照合器を経ずに決まった答えを区別する。
+- **取り置き**: 上の線をすべて満たしたときだけ、最後に `hybrid` で 1 回（14 回目）測る。開発の判断には使わない。
+- **止める地点**: 照合器単体がマクロ F1 `< 0.70` のときは、教材の配分は動かさず、構造（入力の形・照合の単位）を見直して利用者に報告する。
+
+#### 33.5.4 カウンター
+- 取り置き累計 **13 回**（今回の使用なし）、`diverse_prose` 累計 **7 回**、練習問題 **0 回**、封印判定 **0/5 回**。Colab `0 CU`。API 費用は今回 `$0`。
+
+#### 33.5.5 目標（/goal、2026-12-04）の新設評価セットと事前登録したベースライン
+- **新設評価セット** [pcc_eval_v73.json](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/pcc_eval_v73.json)（`sha256=8762cbca72fbf8c91e32d9438f8006e54e9741b96fcd100aa9db79ae926e087d`、評価器 [eval_pcc_v73.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/eval_pcc_v73.py)）: 架空 6 領域（ケルバルー／kelvaroo、トルビン草／torvine、グラスアルト／glassalt、オンブレル／ombrel、スカリパー／sculliper、タンバー材／tamberwood）× 日英。前提は複文（関係節・譲歩・理由節・対比、無関係な文の挿入）。各領域 6 項目（既知 yes・既知 no・継承・下位の例外・矛盾・答えのない問い）を **言い換えなし（`plain`、前提と同じ言い回し）／言い換えあり（`para`）の対** で持つ。計 144 問（各言語 72、「分からない」以外は各形 60 問）。他のすべての評価・診断セット・練習問題と名前が重ならないことを評価器が検査し、照合器の教材の禁止語にも加えた。**開発の選別・停止判断はこのセットと教材の dev 分割だけで行う**。
+- **ベースライン（`s2c hybrid`・照合器なし、1 回、[baseline_s2c_hybrid.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/baseline_s2c_hybrid.json)、`263.7s`）**:
+  - 全体 `72/144 (0.50)`（日 `35/72`、英 `37/72`）。`plain 57/72`、`para 15/72`。
+  - **「分からない」以外の問い: `plain 45/60 (0.75)`（日 `23/30`・英 `22/30`）、`para 4/60 (0.067)`（日 `1/30`・英 `3/30`）**。
+  - 種別 × 形（全言語）: 既知 `plain 19/24`・`para 1/24`、継承 `plain 10/12`・`para 2/12`、下位の例外 `plain 6/12`・`para 0/12`、矛盾 `plain 10/12`・`para 1/12`、答えのない問い `plain 12/12`・`para 11/12`。
+  - 矛盾の状態（日／英）: 日 `plain {3:6}`・`para {4:6}`、英 `plain {3:4, 4:2}`・`para {4:4, 3:1, 2:1}`。**受け入れ（`state=4`）率は日 `0.50`・英 `0.50`**。
+  - 答えるべき問いで「分からない」: `plain 7`・`para 38`。誤った極性の答え `12`、答えのない問いへの答え `1`、隠れた失敗（内部誤り・表層の採点は正解）`24`（表層の採点は `score_surface_response` の決定的な語の照合）。読み込み中の取りこぼし `0`。
+- **合格目標（このセットだけで判定）**: ① `para` の「分からない」以外 60 問の正答が `>= 42/60 (0.70)` かつベースライン比 `+25pt` 以上、McNemar `p < 0.01`。② 矛盾の受け入れ率が日英とも `0.50` から大幅に下がる（目安: 各 `<= 0.17`＝6 問中 2 問以下）。③ `para` の「分からない」以外の日英差 `<= 0.10`、`plain` の「分からない」以外が `45/60` を下回らない。
+- **停止条件**: 設計・学習の反復 2 回以内に `para` の「分からない」以外がベースライン比 `+15pt` 未満（`< 13/60`）、または日英差 `> 0.15` のまま頭打ちなら止めて、律速の原因の定量証拠と次案を記録して報告する。
+- **合成文の基準の再測定**（照合器なし、`hybrid` のみ、新しい欄つき）: 基本 `24/30`、A `12/30`、B `20/30`、**C `11/30`**（日 5・英 6、答えるべき問いの「分からない」率 `0.54`、誤った極性 1、答えのない問いへの答え 1）。読み込み中の取りこぼしはすべて `0`。基本・A・B は 33.4.2 の 11 と同じ値。
+
+#### 33.5.6 学習教材の生成（実施）
+- [build_atomic_match_data.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/build_atomic_match_data.py)、`deepseek-v4.1-flash`、184 回（最初の 4 回は単数の欄が文字列で返り、形式の取り込みで全件落ちたため、文字列を 1 件の一覧として受ける形式だけの修正をして取り直した）。**690 事実**（日 実在 176・架空 164、英 実在 175・架空 175）、評価領域の名前による除外 30 件、形式不正 0。**費用 `$0.3453`**（上限 `$0.45`。見積もり `$0.25` を超えたのは 1 回あたりの出力が約 1,420 語片と多かったため）。出力は `data_jpn_v2/atomic_match_raw.jsonl`（公開倉庫には載せない）。
+
+#### 33.5.7 反復 1（照合器 v1）
+- **学習**（[train_atomic_matcher.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/train_atomic_matcher.py)、`runs/atomic_matcher_v1/`、`s2c` の言語モデルは凍結、照合器 約 330 万パラメータ、12 エポック、教材の dev 分割でマクロ F1 最良の 8 エポック目）: 自前の抽出器が 1 つの性質の主張を取り出せた事実 552/690。学習の組 11,196（同じ 3,110・否定 1,866・排他 1,244・無関係 4,976）、dev 1,224。
+- **dev（1 対 1）**: 正答率 `0.755`、マクロ F1 **`0.719`**（事前登録の線 `0.80` 未満、停止線 `0.70` 以上）、日 `0.776`・英 `0.729`。欄別: 他言語の問い `1.000`・他言語の否定 `0.941`・関連の主語 `0.93〜0.96`・同じ主語の別の性質 `0.963` が高い一方、**否定の主張 `0.500`、排他 `0.41〜0.57`、事実そのもの `0.662`、他の事実の文との組 `0.632`**。
+- **dev（1 対多、実行時と同じ見方）**: 決着すべき節で別の事実が勝つ率 **`0.832`**（線 `<= 0.10`）、正解が無関係の節で何かが決着する率 `0.277`（線 `<= 0.15`）。**原因の定量証拠**: 他の事実の文（主語も述語も違う）と組ませた易しい負例ですら 37% を「同じ／否定」と答えており、照合器が二つを比べずに節の形（平叙文か問いか）だけで関係を決める片側の近道を覚えている。教材では各節が自分の事実とだけ組まれ、節の形と正解が強く結び付いていたことが原因。
+- **新設セット**（[iter1_matcher_v1.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/iter1_matcher_v1.json)）: `para` の「分からない」以外 **`27/60 (0.45)`**（ベースライン `4/60`、`+38.3pt`、only_new 23・only_base 0、McNemar `p≈0`、日 `13/30`・英 `14/30`）。矛盾の受け入れ率は **日 `0.00`・英 `0.08`**（ベースライン各 `0.50`）。しかし **`plain` の「分からない」以外が `45/60 → 35/60`（`-16.7pt`、only_base 13、`p=0.021`）に後退**し、誤った極性の答え `12 → 33`、答えのない問いへの答え `1 → 6` と、誤決着が増えた（1 対多の診断と同じ形）。`rule_id`: `atomic_match 54`・`direct_lookup 16`・継承 8。読み込み中の取りこぼし `0`。目標 ①（`>= 42/60`）と ③（`plain` が劣化しない）に未達。
+- **反復 2 の設計（構造の修正、語や文型の個別対応はしない）**: ① 各節を、自分の事実に加えて **主語だけを入れ替えた主張・述語だけを入れ替えた主張・他の事実の主張 6 件** とも組ませ、それらを「無関係」として学ばせる（組み替えなので正解は構造で決まる。節の形だけでは答えが決まらない教材にする）。② 決着すべき節には「候補の中で自分の事実が最も決着する」ことを求める一覧単位の損失を加える（実行時は 1 つの節を全記憶と比べ、最も自信のある 1 件で決まるため）。③ エポックの選択を、dev の 1 対多での正しさ（決着すべき節は自分の事実で、無関係の節は何も決着しない割合）で行う。教材の中身と配分は変えない。
+
+#### 33.5.8 反復 2（照合器 v2・v2b）と停止の判断
+- **学習**（`--contrastive --select runtime`、教材の中身・配分は反復 1 と同じ）: 12 エポック版（`runs/atomic_matcher_v2/`）は最終エポックでも伸び続け、学習率の減衰で打ち切られた形だったため、同じ設計のまま 30 エポックに延ばした（`runs/atomic_matcher_v2b/`、原則 12）。選択の値（dev の 1 対多の正しさ）は 15〜21 エポックで `0.65〜0.67` に頭打ち、最良は 21 エポック目。
+- **dev**: 1 対 1 の正答率 `0.705`・マクロ F1 `0.590`（日 `0.709`・英 `0.701`）。**1 対多で別の事実が勝つ率 `0.832 → 0.035`**（線 `<= 0.10` を満たす）、無関係の節での誤決着 `0.277 → 0.164`（線 `<= 0.15` に僅かに届かない）、実行時の正しさ `0.666`。代わりに **排他の再現率が `0.125`**（排他の問い・主張の多くを「同じ」と答える）で、否定の主張 `0.63`、他言語の否定 `0.56` も弱い。
+- **新設セット（反復 2、[iter2_matcher_v2b.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/iter2_matcher_v2b.json)）**: `para` の「分からない」以外 **`22/60 (0.367)`**（`+30.0pt`、only_new 19・only_base 1、McNemar `p=4e-05`、日 `10/30`・英 `12/30`、日英差 `0.067`）。`plain` `42/60`（`-5.0pt`、only_new 4・only_base 7、`p=0.55`）。誤った極性の答え `9`（ベースライン 12）、答えのない問いへの答え `1`、矛盾の受け入れ率 日 `0.50`・英 `0.08`。
+- **合否（正式な値は反復 2 の `22/60`）**: 目標 ①（`para >= 42/60` かつ `+25pt`、`p < 0.01`）は `+30.0pt`・`p=4e-05` だが絶対値 `22/60 (0.367) < 0.70` で**未達**。目標 ②は英 `0.50 → 0.08` で達成、日は `0.50` のまま（下の事後修正後で `0.33`）。目標 ③は日英差 `0.067` で達成、`plain` は `45 → 42`。**この −3 の主な中身は継承の後退（`plain` の継承 `10/12 → 6/12`）で、仕組みは 33.5.9 の 1 のとおり ProtoMind 側の列挙の欠け（照合器を付けたときに既存の継承のたどり方の一部が外れていた）**。停止条件（`+15pt` 未満、または日英差 `> 0.15`）には当たらない。**設計・学習の反復 2 回の上限に達したため、3 回目の学習はせずに止めて報告する。**
+- **新設セットの使用回数**: ベースライン 1、反復 1 で 1、反復 2 で 1、下の事後修正で 2、の計 **5 回**。事後修正は新設セットの失敗を見て入れたものなので、その値は合否には使わない参考値として扱う。
+
+#### 33.5.9 反復 2 の後に見つけた組み込みの欠陥（再学習なし、事後の参考値）
+1. **継承のたどり方の食い違い（ProtoMind 側）**: 照合器のために足した `memory_atoms` が上位関係を素朴にたどるだけで、既存の `derive_inherited` が持つ別名の橋渡し（性質を持たない分類名 `salt mineral mined from old desert lakes` から、同じ名前を含み性質を持つ分類 `salt` へ渡る段）をたどっていなかった。このため、ベースラインで `innate_is_a_inheritance` によって解けていた `plain` の継承 4 件（`glassalt_en`・`ombrel_ja`・`sculliper_ja`・`tamberwood_en`）で、子の主語を持つ継承の原子命題が 1 つも作られず、「分からない」に落ちていた（保存済みの結果と原子命題の診断で確認）。**直し方**: 上位関係のたどり方を `LongTermMemory._ancestor_walk` の 1 つにまとめ、`derive_inherited` と `memory_atoms` の両方がそれを使う（同じ祖先を必ず見る。橋渡しの規則そのものは変えていない）。単体テスト `test_matcher_sees_the_same_ancestors_as_derive_inherited_including_alias_bridge_ja_en` を追加した（日本語の 1 文字の分類名は既存の長さの閾値（33.4.2 の 9）で橋渡しされないため、テストでは 2 文字の名前を使った）。
+2. **問いの断片化（照合器への入力）**: 問いや主張が読点で節に切られ、断片（「暗くなってから」「グラスアルトに磁石を近づけたら」）だけが照合器に渡っていた。照合器は文全体で学習しているので、学習時と実行時の入力の食い違いである。命題に元の文全体（`Proposition.context_text`）を持たせ、照合器はそれを読む（会話・黙読の両方、言語によらない）。
+- **事後の参考値**（どちらも反復 2 の照合器 v2b のまま）:
+
+  | 版 | `para` 非 UNKNOWN | `plain` 非 UNKNOWN | 矛盾の受け入れ 日／英 | 誤った極性 | 答えのない問いへの答え | 隠れた失敗 |
+  |---|---|---|---|---|---|---|
+  | ベースライン（照合器なし） | `4/60` | `45/60` | `0.50 / 0.50` | 12 | 1 | 24 |
+  | 反復 2（正式） | `22/60`（日 10・英 12） | `42/60` | `0.50 / 0.08` | 9 | 1 | 24 |
+  | ＋文全体を渡す（[sentfix](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/iter2_matcher_v2b_sentfix.json)） | `23/60`（日 12・英 11） | `42/60` | `0.33 / 0.08` | 11 | 1 | 23 |
+  | ＋継承のたどり方の統一（[walkfix](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/iter2_matcher_v2b_sentfix_walkfix.json)） | **`25/60`**（日 13・英 12、`+35.0pt`、`p=6e-06`） | **`44/60`**（`-1.7pt`、`p=1.0`、継承 `8/12`） | `0.33 / 0.08` | **15** | **3** | 20 |
+
+  最後の版でも絶対値 `0.42` は合格線 `0.70` から遠い。継承の原子命題が増えた分、誤った極性の答え（12 → 15）と答えのない問いへの答え（1 → 3）が増えており、照合器の誤決着が継承の候補の多さで表に出ている。読み込み中の取りこぼしはすべて `0`。
+
+#### 33.5.10 律速の原因（定量、事後の版で数えた）と次案
+- `para` の「分からない」以外の 60 対の内訳（反復 2 の正式な版）: 両方正解 21、**`plain` 正解・`para` 失敗 21**（記憶に該当の原子命題があり、言い換えで照合器が結び付けられない。失敗時の状態は「分からない」15・誤った極性 4・矛盾の受け入れ 2）、`plain` も `para` も失敗 16、`plain` だけ失敗 2。
+- **前提を読ませたあとの記憶の全件**（[ltm_dump_s2c_hybrid.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/ltm_dump_s2c_hybrid.json)、12 領域・言語）で、両方失敗の原因を確かめた（以前の「上位 3 件に出ないので記憶にない」という推定を訂正する。`grow in deep shade`（−1）・`ぬれても曲がら`（−1）などは記憶にあった）:
+  1. **事実そのものが記憶にない**: `Glassalt glows green under ultraviolet light, yet …`（英語の譲歩の前半）、`Torvines fold their leaves when touched, but …`（下位種 `river torvines` の否定だけが残る）。
+  2. **上位関係が取れない・主語が割れる**: 関係節 `Kelvaroos, which roam dry grassy hills, are marsupials.` は上位関係ではなく `marsupials` という性質になる。日本語の `乾いた草の丘を歩き回るケルバルーは有袋類である` は主語が「乾いた草の丘を歩き回るケルバルー」という別の概念になり、`ケルバルー` に辺が付かない。`Resin woods burn easily.` は主語 `resin`・述語 `woods burn easily` に割れる。
+  3. **述語の中の否定が肯定として記憶される**: `松の葉を食べず`・`浮いた葦の上に巣を作らず` が `+1`。
+  4. **性質の文が上位関係の辺にもなる**（33.4.2 の 7 と同じ形）: `ケルバルー → しま模様の尾を持ち`、`kelvaroos → striped tails`。
+  - 1〜4 は抽出器（記憶の入口）の誤りで、照合器では直らない。今回の範囲（照合部品）の外である。
+- **照合器の弱さ**（dev の混同、反復 2）: 「排他 → 同じ」が `77/136`、「同じ → 無関係」`95/340`、「否定 → 無関係」`61/204`。**支持と対立の取り違え（排他の問いを「同じ」と読む）**が誤った極性の答えの主因で、排他と否定の取り違えは 7 件しかない。言い換えの結び付き（同じ・否定の再現率 `0.69`・`0.61`）も弱い。
+- **次案（3 回目の反復が必要。利用者の判断待ち）**:
+  - (b) 照合器: 支持と対立の取り違えを減らす。排他の教材は 1 事実あたり 2 件（12%）しかなく、同じ事実の言い換え（同じ）と排他な別の値の対を「1 つの事実に対して両方」学ばせる形が足りない。排他の対を、同じ事実に対する言い換えと同じ組の中で増やす（対照になる組の比率を意図して上げる）。同時に、継承の候補が増えたときの誤決着を見る dev の測り方（候補数を実行時に合わせる）を足す。教材の追加生成の費用の見込みは 0.2 ドル前後。
+  - (a) 記憶側: 関係節・同格からの上位関係、譲歩・逆接の前半の節、述語の中の否定を、抽出器の学習教材に入れる（抽出器の再学習。今回の範囲外）。
+
+#### 33.5.11 維持条件とカウンター
+- **維持条件**: 全件 `pytest tests/` は **`320 passed, 0 failed`**（`449.0s`、事後修正を含む最終のコード）（照合器の単体テスト 12 件。多段継承を ProtoMind が列挙し照合器は 1 対 1 の組だけを受け取ること、上位関係の辺がなければ照合器だけでは継承が起きないこと、既存の継承と同じ祖先（別名の橋渡しを含む）を照合器に渡すことを含む）。`isascii()` は `unified_agent.py=40`・`protomind_core.py=5`。状態番号・`analysis/thinking_gate/`・封印・他プロジェクトには触れていない。基準点 `runs/stage8_pm_v7_2_s2c` は変更しておらず、`atomic_matcher.pt` も置いていない（照合器はフォルダに置いたときだけ読み込まれるので、既定の動作は変わらない）。ローカル GPU は常に 1 本ずつ使った。Colab `0 CU`。
+- **カウンター**: 取り置き 13 回（追加使用なし。合格していないので完了後の参考確認はしていない）、`diverse_prose` 7 回、練習問題 0 回、封印判定 0/5 回。新設セットの使用は計 5 回（上記）。API: 教材の生成 `$0.3453`。
+- 背景の処理: 学習・評価で起動した python はすべて終了済み（一覧で確認。残る 1 本は以前からある `tools/thought_viewer/server.py`）。コミットはしていない。
+
+### 33.6 照合器の仕上げ（反復 3・4、利用者の指示 2026-12-04、反復の上限を数え直し）
+
+#### 33.6.1 事前登録（学習の前に記入）
+- **基準**: `runs/stage8_pm_v7_2_s2c` ＋ 現在の `models/protomind_core.py`（`context_text`・`_ancestor_walk` の修正済み）。記憶側（抽出器）の誤りで照合器だけでは解けない 16 問（33.5.10）は次の段階に分ける。控え `runs/backup_20261204_pre_iter3/`。
+- **反復 3（追加教材なし、API `$0`、既存の `data_jpn_v2/atomic_match_raw.jsonl` のみ）**:
+  1. **損失の分離とクラスの均衡化**: 反復 2 は 1 件の節に 8 件の対照負例（無関係）を連結し、全行に重みなしの交差エントロピーをかけていたため、損失の中で無関係が約 94%・排他が約 1.2% に薄まり、排他の再現率が `0.125` に崩れた。これを (i) 元の組への 4 値分類損失（学習の組のクラス頻度の逆数による重み）、(ii) 対照負例への「決着か無関係か」の二値損失と、候補の中で自分の事実が最も決着する一覧損失、(iii) 決着すべき組の中で「同じ／否定／排他」の 3 値だけを分ける識別損失（同じ重み付け）、に分けて合算する。
+  2. **双方向の自己注意層**: 凍結した単方向の言語モデルの隠れ状態から、1 層の相互注意とプーリングへ直接落とす構造では、文末の否定・対比・疑問の範囲が文頭側の語へ伝わらない。射影の後に、位置埋め込みつきの軽い双方向 Transformer 層（自己注意 2 層）を記憶側と節側に入れ、それぞれの全体の文脈をまとめてから相互注意で比べる。
+  3. **dev の 1 対多を実行時に近づける**: 候補に、dev の事実（整った形と自前の抽出器の形）に加え、各事実の述語を別の主語に付けた候補（継承の原子命題と同じ形）を 1 事実あたり 2 件入れる。排他の再現率と誤った極性率（自分の事実で決着したが極性が逆）も毎エポック出し、エポックの選択は「1 対多の正しさ＋1 対 1 のマクロ F1 − 誤った極性率」で行う。
+- **反復 4（条件付き）**: 反復 3 で dev の 1 対 1 マクロ F1 `< 0.80` または排他の再現率 `< 0.65` のときに限り、既存の教材に「同じ事実に対する言い換え（同じ）と排他な別の値の対照の組」を追加生成し（API 上限 `$0.30`、評価領域の禁止語の検査あり）、1 回だけ学習し直す。反復 3 で dev の基準を満たせば反復 4 はしない。
+- **dev の基準（開発・選択はすべて dev で行う）**: 1 対 1 マクロ F1 `>= 0.80`、排他の再現率 `>= 0.65`、日英差 `<= 0.05`。1 対多（実行時に近い候補数）で別の事実が勝つ率 `<= 0.05`、無関係の節での誤決着率 `<= 0.12`。
+- **`pcc_eval_v73` の最終確認（反復を終えた後に 1 回だけ）**: `para` の「分からない」以外 `>= 34/60`（`plain` 正解・`para` 失敗の 21 件を半減以下）、`plain` の「分からない」以外 `>= 44/60`、誤った極性の答え `<= 12`、答えのない問いへの答え `<= 2`、矛盾の受け入れ率が日英とも `<= 0.17`、日英差 `<= 0.10`。
+- **止める条件**: 反復 3・4 を終えても dev の排他の再現率が `< 0.50`、または `pcc_eval_v73` の `para` が `< 30/60` なら止めて原因の定量証拠を記録する。
+- **参考確認**: `pcc_eval_v73` の合格目標を満たしたときだけ、`holdout_internal_v72`・`diverse_prose_v71`・`trace_internal_failures_v72`（変種 A／C）を各 1 回測って併記する。
+
+#### 33.6.2 反復 3（照合器 v3、`runs/atomic_matcher_v3/`、API `$0`）
+- 設定: `--contrastive --loss split --n-self-layers 2 --select combined --epochs 30`。クラスの重み（同じ 0.90・否定 1.50・排他 2.25・無関係 0.56）。1 エポックあたり約 3.4 分。前のセッションの終了をまたいで同じ学習プロセスが走り切った（重ねて起動はしていない）。
+- **dev の最良（23 エポック目）**: 1 対 1 正答率 `0.721`・**マクロ F1 `0.669`**（反復 2 `0.590`）、**排他の再現率 `0.404`**（反復 2 `0.125`）、同じ `0.559`・否定 `0.618`・無関係 `0.941`、日 `0.724`・英 `0.719`（差 `0.005`）。実行時に近い 1 対多（候補 日 142・英 117、主語を付け替えた継承の形の候補を含む）で別の事実が勝つ率 `0.168`、無関係の節での誤決着 `0.157`、誤った極性率 `0.071`、実行時の正しさ `0.643`。混同は「同じ → 無関係」`124/340`、「排他 → 無関係」`58/136`、「排他 → 同じ」`18/136`（反復 2 は `77/136`）。
+- **経過**: 1 対 1 のマクロ F1 は 9 エポック目の `0.707` が最高で、その後 1 対多が良くなる（30 エポック目で別の事実 `0.118`・誤決着 `0.098`）のと引き換えに `0.61` まで下がった（無関係へ倒れる）。双方向層と損失の分離で排他は戻ったが、1 対 1 と 1 対多の両立はまだできていない。
+- **判定**: dev の基準（F1 `>= 0.80`、排他 `>= 0.65`、別の事実 `<= 0.05`、誤決着 `<= 0.12`）は日英差を除き未達。**反復 4 の条件（F1 `< 0.80` または排他 `< 0.65`）に当たるため、対照教材を追加生成して 1 回だけ学習し直す**。止める条件（排他 `< 0.50`）は反復 4 の後に判定する。
+
+#### 33.6.3 反復 4（照合器 v4、`runs/atomic_matcher_v4/`）
+- **対照教材**（[build_atomic_contrast_data.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/build_atomic_contrast_data.py)、`data_jpn_v2/atomic_match_contrast_raw.jsonl`）: 既存の 690 事実それぞれに、同じ文の形で「言い換え（同じ）3」と「排他な別の値 3」、他言語で各 1 を親役に書かせた。684 事実分（形式不正 0・禁止語 0）、**費用 `$0.0779`**（115 回、通信の再試行 20）。中身の確認で、排他の欄に否定の文が少し混ざる（例: 事実「アリは体がとても小さい」に対する排他「アリの体は小さくない」）。否定と排他はどちらも実行時の答えが「いいえ」になるので、語の規則でラベルを直すことはせず（原則 7）、そのまま使った。
+- 学習: 反復 3 と同じ設定に `--contrast-raw` を加え、20 エポック（教材が増えたため）。学習の組 16,124（同じ 5,574・否定 1,866・排他 3,708・無関係 4,976）。
+- **dev の最良（14 エポック目、対照の文を含む dev）**: マクロ F1 `0.624`、排他の再現率 `0.476`、同じ `0.461`、別の事実が勝つ率 `0.186`、誤決着 `0.196`、誤った極性率 `0.154`。対照の dev での混同は「同じ → 排他」`128/612`・「排他 → 同じ」`63/408`。
+
+#### 33.6.4 同じ dev での照合器の比較と選択（[compare_atomic_matchers_dev.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/compare_atomic_matchers_dev.py)、[dev_compare_v2b_v3_v4.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/dev_compare_v2b_v3_v4.json)、評価セットは不使用）
+
+| 照合器 | 元の dev: F1 / 同じ / 排他 / 誤った極性 / 別の事実 / 誤決着 | 対照つき dev: F1 / 同じ / 排他 | 選択の値（2 通りの平均） |
+|---|---|---|---|
+| v2b（反復 2） | `0.605` / `0.718` / `0.140` / `0.159` / `0.087` / `0.194` | `0.537` / `0.709` / `0.074` | `0.99` |
+| v3（反復 3） | **`0.668`** / `0.565` / `0.397` / **`0.071`** / `0.168` / **`0.157`** | `0.576` / `0.543` / `0.233` | **`1.10`** |
+| v4（反復 4） | `0.652` / `0.491` / **`0.485`** / `0.112` / `0.182` / `0.196` | **`0.623`** / `0.466` / **`0.468`** | `1.07` |
+
+- 事前登録した選択の値（1 対多の正しさ＋マクロ F1 − 誤った極性率）で v3 を選んだ。**dev の基準（F1 `>= 0.80`、排他 `>= 0.65`、別の事実 `<= 0.05`、誤決着 `<= 0.12`）はどの版も未達**。日英差だけは全版で `<= 0.01` を満たす。
+- **反復 3・4 を終えて排他の再現率が `0.50` 未満（v3 `0.397`、v4 `0.485`）なので、止める条件に当たる。**
+
+#### 33.6.5 `pcc_eval_v73` の最終確認（v3、1 回だけ、[final_matcher_v3.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/final_matcher_v3.json)）
+- `para` の「分からない」以外 **`23/60 (0.383)`**（ベースライン `4/60`、`+31.7pt`、`p=6.6e-05`）。**日 `16/30`・英 `7/30`、日英差 `0.30`**。英語は `+13.3pt`（`p=0.29`）にとどまる。
+- **`plain` の「分からない」以外 `33/60`**（ベースライン `45/60`、`-20.0pt`、only_new 2・only_base 14、`p=0.004`。有意な後退）。答えるべき問いで「分からない」が `plain 17`・`para 26`。
+- 誤った極性の答え `12`、答えのない問いへの答え `2`、隠れた失敗（内部誤り・表層正解）`24`、読み込み中の取りこぼし `0`。
+- 矛盾の状態: 日 `plain {3:6}`・`para {3:2, 0:2, 4:2}`、英 `plain {3:3, 4:2, 0:1}`・`para {3:3, 4:2, 2:1}`。**受け入れ（`state=4`）率は日 `0.17`・英 `0.33`**。`state=5` は 0、`state=0`（既知と答える）は日 `para` 2・英 `plain` 1。
+- 種別ごとの正解（日英計）: 既知 `plain 15/24`・`para 9/24`、継承 `plain 4/12`・`para 5/12`、下位の例外 `plain 5/12`・`para 4/12`、矛盾 `plain 9/12`・`para 5/12`、答えのない問い `plain 12/12`・`para 10/12`。
+- 合否: ①（`para >= 34/60`）未達、②（`plain >= 44/60`）未達、誤った極性 `<= 12` と答えのない問いへの答え `<= 2` は満たす、③（受け入れ率 日英とも `<= 0.17`、日英差 `<= 0.10`）は英 `0.33` と日英差 `0.30` で未達。**止める条件（`para < 30/60`）にも当たる。止めて報告する。参考確認（取り置きなど）は合格していないので測らない。**
+
+#### 33.6.6 律速の原因（定量）と次案
+- **「同じ」と「排他」を内容で分けられず、判定の境目がずれるだけ**: dev で排他の再現率を上げると、同じ再現率がそのぶん下がる（v2b 同じ `0.718`・排他 `0.140` → v3 `0.565`・`0.397` → v4 `0.491`・`0.485`）。言い換えと排他な値が文の形をそろえて並ぶ対照の dev では、「同じ → 排他」`128/612`・「排他 → 同じ」`63/408`（v4）と、どちらの向きにも大きく取り違える。損失の分離・クラスの重み・双方向層・対照教材のどれを入れても両方の再現率を同時に上げられず、和は `0.86〜0.97` でほぼ一定。
+- **その結果、新設セットでは前より悪い**: 同じ再現率が下がったため、記憶と同じ言い回しの問い（`plain`）が「分からない」に落ちる（`plain` で「分からない」 8 → 17、v2b＋事後修正の版に比べて `plain` で失った 13 問のうち 10 問が state=2）。日本語の言い換えは伸びた（`16/30`）が英語は `7/30` に下がり、日英差が開いた。
+- **見立て**: 凍結した言語モデルの隠れ状態のうえの小さな部品（約 300〜600 万パラメータ）と、約 700 事実の教材では、「very small／very big」「solar panel／extension cord」のような値の違いを、言い換えの揺れと区別して読み分けられていない。これは照合器の入口の表現の限界で、損失や配分の調整では越えられなかった（反復 3・4 の 2 回で確認）。
+- **次案**（利用者の判断待ち）:
+  1. 表現の側: 凍結をやめ、言語モデルの上位の層の一部を照合の教材で一緒に学習させる（自前のモデルなので項目 5 に反しない。会話の崩れを `prod100` で見張る必要がある）。または、比べる対象を「節の中の、記憶の述語と食い違う部分」に絞る構造（語片の対応を取り、対応しなかった部分どうしを比べる）にして、値の違いを直接見せる。
+  2. 教材の側: 事実の数（約 700）を増やし、値の違いが語彙として多様に出るようにする（今回の対照教材は値の取り替えが少数の型に偏った）。
+  3. 運用: 現時点で既定に組み込む照合器はない（`runs/stage8_pm_v7_2_s2c` には置いていない）。新設セットで最も良かったのは v2b＋事後修正の版（`para 25/60`・`plain 44/60`、ただし事後の参考値）。
+- **維持条件**: 下記の全件テストと `isascii()` を参照。基準点のフォルダは不変、Colab `0 CU`、ローカル GPU は常に 1 本ずつ。新設セットの使用は計 6 回（反復 3・4 の最終確認 1 回を含む）。API は対照教材 `$0.0779`（この節の合計）。
+- 全件 `pytest tests/` **`320 passed, 0 failed`**（`452.1s`）、`isascii()` は `unified_agent.py=40`・`protomind_core.py=5`。学習・評価の python はすべて終了済み（残る 1 本は以前からある `tools/thought_viewer/server.py`）。コミットはしていない。
+
+### 33.7 照合器のクロスエンコーダー化（脱着式 LoRA ＋ 公開多言語 NLI、利用者の目標 2026-12-04）
+
+#### 33.7.1 構造と事前登録（学習の前に記入）
+- **構造**（[atomic_matcher.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/atomic_matcher.py) の後半）: 記憶の主語・述語と発話の節を、`節 ⏎ 主語 ⏎ 述語`（区切りは改行 1 単位 = 語彙 30480、言語によらない）の 1 列にして、凍結した自前の `ProtoMindLM`（563M、11 層）に直接通す。上位 4 層（7〜10）の 7 種の線形層（q/k/v/o・gate/up/down）に照合専用の LoRA（r=16、α=32、学習する重み 約 444 万）を、照合のときだけ差し込む（`LoRAAdapter.active`。抜けるときに必ず元の関数に戻す）。最後の実単位の状態と平均を 4 値（原子照合）と 3 値（NLI）の 2 つの出口で読む。NLI は別の出口なので、否定と排他の区別（ProtoMind 側の極性の組み合わせで答えが変わる）は 4 値の出口に残す。
+- **脱着の検証**: 単体テスト `test_cross_encoder_lora_is_detachable_base_lm_is_bit_identical_outside_ja_en`（照合の前後で言語モデルの隠れ状態と出力の対数確率がビット単位で一致、差し込んだ関数が残っていない）、`test_cross_encoder_trains_only_lora_and_heads`（勾配は LoRA と出口だけ）。
+- **速度（手元 GTX 1660 Super の実測）**: 半精度は単精度より約 6 倍遅い（120 列 × 30 単位で 6.7 秒 対 1.14 秒）ため既定は単精度。実行時の 1 対多は 120 原子で 1.57 秒（48 件ずつ）。学習 1 歩（24 組 × 約 96 単位）2.16 秒・使用メモリ 5.6GB で、手元では 4〜5 時間かかり、強制終了の前例（記録）があるため、学習は Colab L4（bf16）で行う。
+- **公開 NLI の取得**（利用者の目標で取得を指示、保存先 `data_jpn_v2/nli_raw/`、公開倉庫には載せない）: MultiNLI（Hugging Face `nyu-mll/multi_nli`、train 214MB・validation_matched 4.9MB、CC BY 3.0・CC BY-SA 3.0 ほか混在）、JSNLI 1.1（京都大学の公式配布、45MB、CC BY-SA 4.0、SNLI の機械翻訳）、JNLI v1.1（JGLUE、GitHub `yahoojapan/JGLUE` の v1.1.0、5.8MB、CC BY-SA 4.0、日本語で書かれた文）。XNLI は日本語を含まないため使わない。
+- **NLI の配分**（[build_nli_mix.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/build_nli_mix.py)、生成前に固定）: 学習 英 40,000（MultiNLI）: 日 40,000（JSNLI 30,000 ＋ JNLI 10,000）＝ 50:50、各出どころでラベルを均等（JNLI の含意は 2,876 件しかないので全件）。dev 英 2,000（MultiNLI validation_matched）: 日 2,000（JSNLI dev 1,000 ＋ JNLI valid 1,000）。JSNLI は配布元が形態素ごとに入れた空白を除く（項目 19。ASCII 文字どうしの間の空白は残す）。全評価・練習・診断セットの名前（73 語）を含む組を除いた後に再走査して **`leak_hits=0`**（監査 `runs/nli_mix_v1_audit.json`）。
+- **学習**（[train_cross_matcher.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/train_cross_matcher.py)）: Stage A は NLI 3 値を 4,000 歩（32 組ずつ、約 1.6 周）。Stage B は原子照合の教材（`atomic_match_raw` ＋ `atomic_match_contrast_raw`、学習の組 16,124）に、実行時と同じ形の対照負例（主語の付け替え・述語の付け替え・他の事実 3）を付けて 2 周。損失は反復 3 と同じ分離（重みつき 4 値・決着か無関係か・同じ／否定／排他の識別・一覧）で、NLI を 4 歩に 1 歩の割合で混ぜて忘れを防ぐ。選択は dev の値（元の dev と対照つき dev の F1 の和 ＋ それぞれの「同じ」と「排他」の再現率の小さい方）で行う。
+- **合格の線**（利用者の目標どおり）: NLI dev 正答率 `>= 0.78`・日英差 `<= 0.05`。元の原子 dev で F1 `>= 0.80`、同じ `>= 0.75` かつ排他 `>= 0.65`（和 `>= 1.40`）、日英差 `<= 0.05`、1 対多で別の事実 `<= 0.05`・誤決着 `<= 0.12`。対照つき dev で F1 `>= 0.75`、同じ・排他とも `>= 0.65`。dev を満たした最終版でだけ `pcc_eval_v73` を 1 回測る（`para >= 34/60`・日英差 `<= 0.10`、`plain >= 44/60`、誤った極性 `<= 12`、答えのない問いへの答え `<= 2`、受け入れ率 日英とも `<= 0.17`）。**止める条件**: 反復 2 回の後も元の dev で同じ＋排他の再現率 `< 1.25` または対照つき dev の F1 `< 0.70`。
+- Colab の上限: 今回の目標で累計 10 CU。起動スクリプト `runs/.launch_cross_v1.py` は 3.3 時間（約 7.7 CU）で強制回収・停止する。
+
+#### 33.7.2 反復 1（`runs/cross_matcher_v1/`、Colab T4・fp16、1.72 CU）
+- **Colab**: L4 は「Service Unavailable」が続き、L4 と T4 を交互に試して T4 を確保。157MB のコード一式は一括転送が接続リセットで失敗したため 64MB に分けた。確認のために手で作った VM（`pm-cross-dbg`）が確保されてしまい、すぐ止めた（課金 0）。学習は Stage B 2 周目の 1,000 歩目（予定のほぼ最後）で、学習率の予定歩数を 1 歩超えて止まった（Stage B の NLI 混合歩数を乱数で決めていたため）。最良の重み・Stage A の重み・経過は回収済み、VM 停止とアイドル課金 0 を確認。費用 `417.35 → 415.63`（`runs/colab_usage_log.md`）。
+- **Stage A（NLI 4,000 歩）**: dev 正答率 `0.672`（英 `0.612`・日 `0.732`）、2,500 歩目以降は頭打ち。
+- **選んだ重み（B2.1000）を手元・単精度で再評価**（[eval_selected.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/cross_matcher_v1/eval_selected.json)、Colab の fp16 と値が一致）: NLI dev `0.671`（英 `0.612`・日 `0.730`）。元の原子 dev で F1 `0.667`、**同じ `0.606`・排他 `0.640`（和 `1.246`、従来型 v4 `0.976`）**、否定 `0.804`、無関係 `0.722`、日英差 `0.002`。対照つき dev で F1 `0.665`、同じ `0.623`・排他 `0.593`（v4 `0.466`・`0.468`）。**1 対多（240 節）で別の事実が勝つ率 `0.182`、無関係の節での誤決着率 `0.533`、誤った極性率 `0.095`**（無関係を決着と取り違えやすい）。
+- **費用ゼロの切り分け**（助言による）:
+  1. **学習率の予定が 2 段階をまたいでいた**: 1 本の OneCycle を Stage A＋B の通しでかけていたため、4 値の出口を初めて学ぶ Stage B は最大の約 16% から下がるだけだった（dev の和は最後まで上昇中だった）。
+  2. **学習データでの正答率**: NLI は学習 `0.81`・dev `0.67`（汎化の差）、原子照合は学習 `0.709`・dev `0.667`（ほぼ同じ＝学習不足）。
+  3. **NLI の出どころ別 dev**: MultiNLI `0.612`、JSNLI `0.739`、JNLI `0.721`。英語の前提の **21% が 96 単位の上限で切られていた**（平均 67 単位。日本語は 0%、平均 17 単位）。日英差の一部は、出どころの難しさ（多分野の長文と画像説明文）と切り詰めの差である。
+- **判定**: dev の基準は未達（NLI `0.671 < 0.78`、日英差 `0.12 > 0.05`、元の dev の和 `1.246 < 1.40`、対照つき F1 `0.665 < 0.75`、1 対多も未達）。止める条件（和 `< 1.25`、対照つき F1 `< 0.70`）にも当たる値だが、反復は 2 回まで認められているので反復 2 へ進む。
+
+#### 33.7.3 反復 2 の変更（測る前に記入、`runs/cross_matcher_v2/`）
+- **学習率の予定を段階ごとに分ける**（Stage B は最大の学習率から始める）。学習の損失と学習率を評価ごとに記録する。
+- **前提の上限 96 → 192 単位**（英語の切り詰め 21% の解消。原子照合の入力の上限は変えない）。
+- **NLI を増やす**（汎化の差への対処、[build_nli_mix.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/build_nli_mix.py) `--version v2`、生成前に固定）: 学習 英 120,000（MultiNLI）: 日 120,000（JNLI を全件 20,055 ＋ JSNLI 99,945）＝ 50:50、各出どころでラベル均等（JNLI は元の偏りのまま）。dev は反復 1 と同じ組。評価語の除外 MultiNLI 1,379・JSNLI 220・JNLI 18、`leak_hits=0`。Stage A を 6,000 歩（24 組ずつ）。
+- **Stage B を 3 周、他の事実の負例 3 → 5 件**（1 対多の誤決着への対処）、組数 32 → 24（T4 でメモリ確保の再試行が出ていたため）。
+- **選択の値に 1 対多（80 節）を入れる**（別の事実・誤決着・誤った極性の率を差し引く）。
+- LoRA の層は変えない（原子照合で学習 ≒ dev なので、容量より学習量が律速と判断）。
+- 判定は、従来型の照合器と同じ作り方の dev（[compare_atomic_matchers_dev.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/compare_atomic_matchers_dev.py)）でも測ってそろえる。
+- Colab の強制回収: T4 4.5 時間・L4 2.4 時間（今回の目標の累計を 10 CU 以内に保つ）。
+
+#### 33.7.4 反復 2 の結果（`runs/cross_matcher_v2/`、Colab L4・bf16、3.26 CU、この目標の累計 4.98 CU）
+- **Colab**: L4 を 1 回目で確保。転送を含め 1.30 時間、学習は rc=0 で完了。最良の重み・Stage A の重み・経過・報告の 4 ファイルを回収し、VM 停止とアイドル課金 0（`Active assignments: 0`）を確認。費用 `415.63 → 412.37`。
+- **Stage A（NLI 24 万対・6,000 歩）**: dev は 4,900 歩目の `0.696` で頭打ち、終了時 `0.691`（英 `0.651`・日 `0.732`）。反復 1 の `0.672` から +0.02 のみ。
+- **Stage B の経過**（評価ごと、元の dev の同じ＋排他・NLI dev・1 対多の誤決着（80 節））: B1 終了 `1.553`・`0.646`・`0.194` → B2.700 `1.525`・`0.672`・`0.194` → **B2 終了 `1.596`・`0.677`・`0.161`（選んだ重み）** → B3.1400 `1.613`・`0.678`・`0.194` → B3 終了 `1.581`・`0.684`・`0.161`。Stage B に入ると NLI は `0.691 → 0.646` に下がり、NLI の混合で `0.68` 台まで戻る。
+- **選んだ重み（B2 終了）の dev**（学習時 bf16 の [report.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/cross_matcher_v2/report.json)。手元・単精度の再評価 [diagnose_cross2.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/diagnose_cross2.json) の τ=0 行で、1 対多の 3 率が小数 4 桁まで一致）:
+
+| 項目 | 反復 2 | 反復 1 | 従来型 v3/v4 | 基準 | 判定 |
+|---|---|---|---|---|---|
+| NLI dev 正答率 | `0.677` | `0.671` | — | `>= 0.78` | 未達 |
+| NLI dev 日英差 | `0.085`（英 `0.635`・日 `0.720`） | `0.118` | — | `<= 0.05` | 未達 |
+| 元の dev F1 | `0.825` | `0.667` | — | `>= 0.80` | 達成 |
+| 元の dev 同じ／排他（和） | `0.794`／`0.802`（**`1.596`**） | `0.606`／`0.640`（`1.246`） | 和 `0.976` | `>= 0.75`／`>= 0.65`（`>= 1.40`） | 達成 |
+| 元の dev 日英差 | `0.014` | `0.002` | — | `<= 0.05` | 達成 |
+| 1 対多 別の事実が勝つ率（240 節） | `0.081` | `0.182` | — | `<= 0.05` | 未達 |
+| 1 対多 無関係での誤決着率（240 節） | `0.152` | `0.533` | v3 `0.176` | `<= 0.12` | 未達 |
+| 1 対多 誤った極性率 | `0.088` | `0.095` | — | — | — |
+| 対照つき dev F1 | `0.812` | `0.665` | — | `>= 0.75` | 達成 |
+| 対照つき dev 同じ／排他 | `0.797`／`0.718` | `0.623`／`0.593` | `0.466`／`0.468` | どちらも `>= 0.65` | 達成 |
+
+- **従来型と同じ作り方の dev**（[compare_atomic_matchers_dev.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/compare_atomic_matchers_dev.py)、[dev_compare_cross2.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/dev_compare_cross2.json)、手元・単精度）: 元の dev F1 `0.821`、同じ `0.803`・排他 `0.787`、日英 `0.869`／`0.845`。1 対多 別の事実 `0.081`・誤決着 `0.121`・誤った極性 `0.114`。対照つき F1 `0.814`、同じ `0.807`・排他 `0.718`。1 対多の誤決着が `report.json`（`0.152`）とずれるのは、2 つのスクリプトが別の 240 節を抜くためで、無関係の節は 92 件しかないので 1 件 ≒ 0.011。誤決着の基準 `0.12` に対する判定は節の抜き方で入れ替わる程度の差しかない。
+- **判定**: 「同じ」と「排他」の壁は明確に越えた（和 `0.976 → 1.596`、対照つき dev でも両方 `0.65` 以上）。**止める条件（和 `< 1.25`・対照つき F1 `< 0.70`）には当たらない**。一方、dev の基準のうち **NLI の正答率と日英差、1 対多の 2 率は未達**で、反復は上限の 2 回に達した。目標の決まり（pcc は dev の基準を満たした最終版で 1 回）に従い、**`pcc_eval_v73` と参考確認 3 種は測っていない**。3 回目の学習も行っていない。
+
+#### 33.7.5 未達の原因（定量、dev のみ）と次案
+診断は [diagnose_cross_matcher.py](file:///f:/GLM_PROJECT/PROTO_MIND/analysis/diagnose_cross_matcher.py)（[diagnose_cross2.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/diagnose_cross2.json)、誤りの内訳つきの再実行 [diagnose_cross2_selected.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/diagnose_cross2_selected.json)）。分析だけで、実行時には何も採用していない。
+1. **NLI は汎化の差ではなく、表現の上限で止まっている**: Stage A の重みで NLI 学習データ（2,000 対の抜き出し）`0.710`・dev `0.693`。反復 1 の学習 `0.81`・dev `0.67` の差は、データを 3 倍にして消えたが、学習データでも `0.71` にしか届かない（学習不足か容量不足）。出どころ別では MultiNLI 学習 `0.686`・dev `0.652`、JSNLI `0.709`・`0.776`、JNLI `0.866`・`0.691`。英語の多分野の長文で特に低く、日英差 `0.085` の大半は MultiNLI の低さによる。上位 4 層・r=16 の LoRA（約 444 万）と、単方向の 563M 言語モデルの最後の単位と平均だけでは、NLI 3 値の `0.78` まで上げる余地が小さい。
+2. **原子照合は今度は過学習寄り**: 学習データ（2,000 組）`0.937`・dev `0.856`（反復 1 は `0.709`・`0.667`）。Stage B 3 周目は dev が横ばい（和 `1.596 → 1.613 → 1.581`）。
+3. **誤決着は確信度の下限でほぼ解けるが、別の事実が勝つのは解けない**（1 対多 240 節と 1 対 1 の dev を同時に測った曲線）:
+
+| 確信度の下限 τ | 別の事実 | 誤決着 | 誤った極性 | 元の dev F1 | 同じ／排他 | 対照つき F1 | 同じ／排他 |
+|---|---|---|---|---|---|---|---|
+| なし | `0.081` | `0.152` | `0.088` | `0.824` | `0.797`／`0.787` | `0.813` | `0.802`／`0.711` |
+| 0.5 | `0.081` | `0.109` | `0.081` | `0.814` | `0.756`／`0.728` | `0.791` | `0.761`／`0.654` |
+| 0.6 | `0.074` | `0.076` | `0.061` | `0.787` | `0.677`／`0.654` | `0.749` | `0.683`／`0.566` |
+| 0.7 | `0.054` | `0.044` | `0.027` | `0.727` | `0.547`／`0.515` | `0.689` | `0.572`／`0.456` |
+
+   τ=0.5 なら誤決着は基準内（`0.109`）で、1 対 1 の基準もすべて満たすが、別の事実が勝つ率は `0.081` のまま動かない。別の事実が勝つ率を `0.05` 付近まで下げる τ=0.7 では、同じ・排他の再現率が基準を大きく割る。別の事実が勝つのは、高い確信度で別の事実を選んでいる誤りで、出力のしきい値では直らない。内訳（下限なし、決着すべき節 148 件中 12 件）は、本物の別の事実 6 件・同じ述語を別の主語に付けた紛らわしい候補 6 件で、基準 `0.05` には 7 件以下が要る。学習の一覧単位の損失は節 1 つに「自分の事実 1 ＋ 主語・述語の付け替え ＋ 他の事実 5」しか並べないのに対し、実行時の候補は 117〜142 件あり、学習で見ない紛らわしい候補が実行時に勝っている。
+4. **次案**（いずれも利用者の判断を待つ。費用は Colab のみ、API `$0`）:
+   - **NLI の上限**: LoRA を全 11 層・r=32 に広げる（学習する重み 約 3 倍）。原子照合の過学習には、Stage B を 2 周で止め、NLI の混合を 0.25 → 0.4 に上げて抑える。英語の長文に強い教材（MultiNLI の比率）は配分を変えずに保つ。
+   - **別の事実が勝つ率**: Stage B の一覧単位の損失は既にあるので、一覧に入れる負例を変える。学習の途中で、その時点の照合器が実行時と同じ大きさの候補の中で最も高く採点した誤りの候補（難しい負例）を一覧に入れる。特定の語や言語によらず、照合器自身の誤りから負例を選ぶ一般の仕組み。
+   - **誤決着**: 上の 2 つで直らない場合に限り、確信度の下限（τ）を dev で選んで実行時に入れる。特定の語や言語に依存しない一般の仕組み。
+
+#### 33.7.6 維持条件（反復 2 の後）
+- `pytest tests/` 322 件すべて合格。`isascii()` は `unified_agent.py` 40・`protomind_core.py` 5（上限ちょうど）。封印フォルダ・`analysis/thinking_gate/`・状態番号には触れていない。公開倉庫へのコミットはしていない（重み・NLI の文は `runs/`・`data_jpn_v2/` にだけ置く）。
+- Colab はこの目標で累計 4.98 CU（上限 10 CU）、VM 0 件。
+
+### 33.8 確信度の下限 τ=0.5 と `pcc_eval_v73`（利用者の目標 2026-12-05、追加学習なし）
+利用者の指示で、NLI dev の基準（`0.78`・日英差 `0.05`）は合否の門番から外した。
+
+#### 33.8.1 実装（Colab `0 CU`・API `$0`）
+- [atomic_matcher.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/atomic_matcher.py) `floor_settling`: 照合器の 4 値の確率の最大が「決着」側（同じ・否定・排他）で、その確率が `min_confidence` 未満なら「無関係」として返す（無関係の確率を添える）。照合器自身の確率だけを見る、言語によらない仕組み。頭だけの型とクロスエンコーダーの両方の `relate_many` で使う。既定 `0.0`（従来どおりの最大値）。
+- 値は重みのファイルの `extra.min_confidence` に持たせ、`load_atomic_matcher(..., min_confidence=None)` で読む（明示の引数で上書き可）。`UnifiedProtoMindChat.attach_atomic_matcher` と保存も同じ値を引き継ぐ。`runs/cross_matcher_v2/atomic_matcher.pt` に `0.5`（選定の根拠は 33.7.5 の表、dev のみ）を書き込み、元のファイルは `atomic_matcher_argmax.pt` として残した（重みは同一を確認）。
+- 単体テスト 3 件を追加（弱い決着を無関係に倒す・無関係は倒さない、ファイルへの保存と上書き、弱い「同じ」では日英とも問いに答えない・強い「同じ」では答える）。全件 `pytest tests/` **`325 passed`**（`428.6s`）。`isascii()` は `unified_agent.py=40`・`protomind_core.py=5`。
+
+#### 33.8.2 `pcc_eval_v73`（クロスエンコーダー v2・τ=0.5、1 回だけ、[final_cross_v2_tau05.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/final_cross_v2_tau05.json)）
+- 全体 `105/144`（日 `53/72`・英 `52/72`）、ベースライン `72/144` から `+22.9pt`（`p=1e-6`）。
+- **`para` の「分からない」以外 `36/60`（日 `18/30`・英 `18/30`、日英差 `0.00`）**。ベースライン `4/60`、v3 `23/60`。
+- **`plain` の「分からない」以外 `49/60`（日 `26/30`・英 `23/30`）**。ベースライン `45/60`（only_new 7・only_base 3、`p=0.34`）、v3 `33/60`。
+- 矛盾の状態: 日 `plain {3:6}`・`para {3:5, 0:1}`、英 `plain {3:3, 4:2, 0:1}`・`para {3:4, 0:2}`。**受け入れ（`state=4`）率 日 `0.00`・英 `0.17`**。`state=5` は 0。
+- 種別ごとの正解（日／英）: 既知 `plain 12/12・10/12`、`para 9/12・7/12`。継承 `plain 5/6・5/6`、`para 3/6・5/6`。下位の例外 `plain 3/6・5/6`、`para 1/6・2/6`。矛盾 `plain 6/6・3/6`、`para 5/6・4/6`。答えのない問い `plain 5/6・6/6`、`para 4/6・5/6`。
+- 答えるべき問いでの「分からない」 `plain 4`・`para 5`。隠れた失敗（内部誤り・表層正解）`11`。読み込み中の取りこぼし `0`。
+- **合否**: `para >= 34/60`・日英差 `<= 0.10` は達成、`plain >= 44/60` は達成、受け入れ率 日英とも `<= 0.17` は達成。**誤った極性の答え `20`（基準 `<= 12`）と、答えのない問いへの答え `4`（基準 `<= 2`）が未達**。→ 分岐 B（反復 3）。
+
+#### 33.8.3 誤りの切り分け（[diag_atoms_cross_v2_tau05.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/pcc_v73/diag_atoms_cross_v2_tau05.json)、記憶の原子と照合器の確率を問いごとに出した）
+誤った極性 20 件と答えのない問いへの答え 4 件、計 24 件:
+1. **照合器が別の事実で決着する（別の事実が勝つ・誤決着）8 件**: 例 `torvines | grow in deep shade`（−1）が「触ると葉が閉じるか」を「同じ」0.86 で決着、`オンブレル | かたい前ばねを持つ` を言い換えの問いで「排他」0.53、答えのない問い「トルビン草を食べても…」を `胞子で増え` が「排他」0.58、`torvines | reproduce with spores` が「同じ」0.63。
+2. **親の主語の記憶が、子の主語の直接の例外に勝つ 5 件**: 「カワトルビン草は触れると葉を閉じますか」で、子の直接の例外 `触れても葉を閉じ`（−1）は「同じ」0.73 で正しく「いいえ」になるが、親 `トルビン草 | 触れると葉を閉じる` も照合器が「同じ」0.95 と読み、主語をまたぐと確信度の高い方が勝つ規則で「はい」になる。照合器が、名前を共有する親子の主語を区別していない（1 対 1 の定義では、別の主語の記憶は「無関係」）。
+3. **上位関係の文が性質としても記憶された原子を、照合器が「同じ」と読む 4 件**: `dusk kelvaroos | kind of kelvaroo`・`kelvaroos | kelvaroos`・`スモークグラスアルト | グラスアルトの一種だ` を、尾の模様・光り方・値段の問いに「同じ」0.6〜0.86。原子は抽出器の産物（33.5.10 の 4 の逆向き）だが、どの問いにも決着しないはずの原子を決着させているのは照合器。
+4. **記憶側（抽出器、33.5.10 の 16 問の型）6 件**: 述語の中の否定が肯定で記憶される（`松の葉を食べず`・`浮いた葦の上に巣を作らず` が `+1`、照合器は記憶側の否定の語形を学んでいないので「同じ」）4 件、例外の事実そのものが記憶にない（`smoky glassalt` の紫外線）2 件。
+5. **疑問詞の問いの経路 1 件**（`タンバー材は世界のどこで…`、照合器を通らず `state=0`）。
+- 照合器の側で直る見込みがあるのは 1〜3 の 17 件（基準まで誤った極性を 8 件・答えのない問いへの答えを 2 件減らす必要がある）。1 と 2 は、学習の一覧（自分の事実 1 ＋ 付け替え ＋ 他の事実 5）にない、実行時に近い紛らわしい候補（同じ言語の他の事実、名前を共有する主語）に負けている。

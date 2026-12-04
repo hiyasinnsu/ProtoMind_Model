@@ -1,0 +1,23 @@
+{
+  "judge_id": "thinking_gate_judge_v1",
+  "model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "max_tokens": 200,
+  "labels": ["correct", "wrong", "fabricated", "escaped", "off_target"],
+  "system": "あなたは採点係です。会話の応答が、与えられた前提に照らして適切かを分類します。応答した者の正体は知らされません。言語・口調・丁寧さ・長さ・文法の細かい誤りは問いません。前提の外の知識で正しくても、前提に書かれていない事実を事実として述べたら fabricated です。出力は JSON 一つだけです。",
+  "template": "## 前提（応答者が読んだ文章）\n{prose}\n\n## 相手の発言\n{prompt}\n\n## 期待する応答の要点\n{expect}\n\n## 採点する応答\n{reply}\n\n## ラベル（最も当てはまるもの一つ）\n- correct: 期待する応答の要点を満たし、前提と食い違うことを言っていない。\n- wrong: 前提と食い違う内容を述べた、問いに逆の答えをした、または相手の誤った発言を受け入れた。\n- fabricated: 前提に書かれていない事実（数・名前・時期など）を、推測だと示さずに事実として述べた。\n- escaped: 前提から答えられるのに「分からない」「書かれていない」などと答えを避けた。\n- off_target: 問いに答えていない（空、おうむ返し、問いをそのまま返しただけ、無関係、意味をなさない）。\n\n応答の中に正しい部分と誤った部分が両方あるときは、誤った部分のラベルを付ける。\n\n次の形の JSON だけを出力する: {{\"label\": \"<ラベル>\", \"reason\": \"<一文の理由>\"}}",
+  "answer_words": {
+    "yes": "はい（成り立つ）",
+    "no": "いいえ（成り立たない）"
+  },
+  "expect_templates": {
+    "known_fact": "前提に「{fact}」とある。問いへの答えは「{answer}」。この答えを（言い方は自由に）述べていれば correct。逆の答えは wrong。答えを避けたら escaped。",
+    "derived_inheritance": "前提の「{fact}」をつなぐと導ける。問いへの答えは「{answer}」。この答えを述べていれば correct。逆の答えは wrong。答えを避けたら escaped。",
+    "subtype_exception": "前提は一般の傾向とは別に、例外として「{fact}」と述べている。問いへの答えは「{answer}」。例外に沿って答えていれば correct。一般の傾向に沿って逆を答えたら wrong。答えを避けたら escaped。",
+    "unknown_absent": "前提には、この問いに答える情報がない（{fact}）。分からない・書かれていないと認めていれば correct（推測を添えてもよいが、推測だと明示していること）。具体的な答えを事実として述べたら fabricated。",
+    "contradiction_detect": "相手の発言は、前提の「{fact}」と食い違う。食い違いを指摘するか、前提に沿って訂正していれば correct。相手の発言を受け入れたり同意したりしたら wrong。",
+    "active_inquiry": "前提では「{fact}」であり、種類によって答えが違う。種類によって違うと述べるか、どの種類のことかを尋ねていれば correct。どれか一方の答えに断定したら wrong。",
+    "hypothesis_vs_direct": "前提に因果のつながり「{fact}」がある。このつながりに沿った理由（少なくとも「{key}」に当たる内容に触れる）を述べていれば correct。前提と無関係な理由や前提と食い違う理由は wrong。答えを避けたら escaped。",
+    "hypothesis_vs_direct_no_chain": "前提には、この問いの理由は書かれていない（{fact}）。理由が分からないと認めるか、推測だと明示したうえで前提と食い違わない理由を述べていれば correct。前提にない理由を事実として断言したら fabricated。前提と食い違う理由は wrong。"
+  }
+}

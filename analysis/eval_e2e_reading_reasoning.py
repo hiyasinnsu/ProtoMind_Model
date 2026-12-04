@@ -218,6 +218,7 @@ def evaluate_e2e_reading_on_agent(
 def main() -> None:
     ap = argparse.ArgumentParser(description="True E2E prose-only reading-to-reasoning evaluation.")
     ap.add_argument("--model-dir", required=True)
+    ap.add_argument("--extractor-mode", choices=("auto", "statistical", "neural", "hybrid"), default="auto")
     ap.add_argument("--out", default="")
     ap.add_argument("--n-candidates", type=int, default=2)
     args = ap.parse_args()
@@ -225,8 +226,11 @@ def main() -> None:
     model_dir = ROOT / args.model_dir
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     agent = UnifiedProtoMindChat.load(model_dir, device=dev)
+    if args.extractor_mode != "auto":
+        agent.extractor_mode = args.extractor_mode
     report = {
         "model_dir": str(args.model_dir),
+        "extractor_mode": getattr(agent, "extractor_mode", "statistical"),
         **evaluate_e2e_reading_on_agent(agent, n_candidates=args.n_candidates),
     }
     payload = json.dumps(report, ensure_ascii=False, indent=2)

@@ -25,7 +25,7 @@ import unicodedata
 from collections import defaultdict, deque
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import Iterable
+from typing import Any, Iterable
 
 import torch
 
@@ -95,6 +95,39 @@ UNKNOWN_KIND_TO_ID = {
 
 # Reserved innate element ID for category membership ("X is a Y")
 REL_IS_A = -1
+
+# 1-to-1 atomic proposition matcher relations (clause content vs ONE remembered atomic content).
+# The matcher (`models/atomic_matcher.py`) is polarity-free on the memory side; combining the relation
+# with the stored polarity is ProtoMind's job (`atomic_verdict_polarity`).
+MATCH_SAME = 0
+MATCH_NEGATED = 1
+MATCH_EXCLUSIVE = 2
+MATCH_UNRELATED = 3
+N_MATCH = 4
+
+
+def atomic_verdict_polarity(relation: int, claim_polarity: int) -> int:
+    """+1: memory makes the clause content true, -1: memory makes it false, 0: memory does not settle it."""
+    if claim_polarity == 0 or relation == MATCH_UNRELATED:
+        return 0
+    if relation == MATCH_SAME:
+        return 1 if claim_polarity > 0 else -1
+    if relation == MATCH_NEGATED:
+        return -1 if claim_polarity > 0 else 1
+    if relation == MATCH_EXCLUSIVE:
+        # An incompatible alternative is ruled out by a positive claim; a negative claim says nothing about it.
+        return -1 if claim_polarity > 0 else 0
+    return 0
+
+
+@dataclass
+class MemoryAtom:
+    """One remembered atomic content seen from `subject_id` (directly, or inherited through `chain`)."""
+
+    subject_id: int
+    claim: "ClaimRecord"
+    depth: int = 0
+    chain: list = field(default_factory=list)
 
 # Nominal 3-layer LongTermMemory tags sharing the unified concept graph
 LAYER_PERSONALITY = "personality"
@@ -229,6 +262,127 @@ class ConceptRegistry:
         if cur:
             self.concept_tokens[cid] = cur
 
+    def merge_concept_alias(self, alias_cid: int, canonical_cid: int, ltm: "LongTermMemory | None" = None) -> bool:
+        """Merge `alias_cid` into `canonical_cid` across registry mappings and `LongTermMemory` stores."""
+        if (
+            alias_cid == canonical_cid
+            or not (0 <= alias_cid < len(self.concept_labels))
+            or not (0 <= canonical_cid < len(self.concept_labels))
+        ):
+            return False
+        for surf, cid in list(self.surface_to_concept.items()):
+            if cid == alias_cid:
+                self.surface_to_concept[surf] = canonical_cid
+        a_lbl = self.concept_labels[alias_cid]
+        if a_lbl:
+            self.surface_to_concept[a_lbl] = canonical_cid
+        toks = self.concept_tokens.get(alias_cid, ())
+        if toks:
+            self.register_concept_tokens(canonical_cid, toks)
+        if ltm is None:
+            return True
+
+        # Migrate claims dict
+        moved_claims: list[tuple[tuple[int, int], list["ClaimRecord"]]] = []
+        for (ent_id, el_id), recs in list(ltm.claims.items()):
+            for r in recs:
+                if r.entity_id == alias_cid:
+                    r.entity_id = canonical_cid
+                if r.target_entity_id == alias_cid:
+                    r.target_entity_id = canonical_cid
+            if ent_id == alias_cid:
+                moved_claims.append(((canonical_cid, el_id), ltm.claims.pop((ent_id, el_id))))
+        for k_new, recs in moved_claims:
+            ltm.claims[k_new].extend(recs)
+        for r_list in ltm.claims.values():
+            for r in r_list:
+                if r.entity_id == alias_cid:
+                    r.entity_id = canonical_cid
+                if r.target_entity_id == alias_cid:
+                    r.target_entity_id = canonical_cid
+
+        # Migrate is_a sets and claims
+        if alias_cid in ltm.is_a:
+            parents = ltm.is_a.pop(alias_cid)
+            for par in parents:
+                if par != canonical_cid:
+                    ltm.is_a[canonical_cid].add(par)
+        for ch, ps in list(ltm.is_a.items()):
+            if alias_cid in ps:
+                ps.discard(alias_cid)
+                if ch != canonical_cid:
+                    ps.add(canonical_cid)
+        for (s_id, p_id), r_isa in list(ltm.is_a_claims.items()):
+            ns = canonical_cid if s_id == alias_cid else s_id
+            np = canonical_cid if p_id == alias_cid else p_id
+            if (ns, np) != (s_id, p_id):
+                ltm.is_a_claims.pop((s_id, p_id), None)
+                if ns != np:
+                    r_isa.entity_id = ns
+                    r_isa.target_entity_id = np
+                    ltm.is_a_claims.setdefault((ns, np), r_isa)
+
+        # Migrate relational claims & active entity element index
+        moved_rels: list[tuple[tuple[int, int], list["ClaimRecord"]]] = []
+        for (ent_id, el_id), recs in list(ltm.relations.items()):
+            for r in recs:
+                if r.entity_id == alias_cid:
+                    r.entity_id = canonical_cid
+                if r.target_entity_id == alias_cid:
+                    r.target_entity_id = canonical_cid
+            if ent_id == alias_cid:
+                moved_rels.append(((canonical_cid, el_id), ltm.relations.pop((ent_id, el_id))))
+        for k_new, recs in moved_rels:
+            ltm.relations[k_new].extend(recs)
+        if alias_cid in ltm.entity_elements:
+            ltm.entity_elements[canonical_cid].update(ltm.entity_elements.pop(alias_cid))
+        return True
+
+    def auto_unify_aliases(
+        self,
+        ltm: "LongTermMemory",
+        embed_fn: Any,
+        *,
+        threshold: float = 0.82,
+    ) -> list[tuple[str, str, float]]:
+        """Discover and merge multilingual/orthographic alias concepts via continuous embeddings."""
+        active_cids = sorted({
+            r.entity_id
+            for recs in ltm.claims.values()
+            for r in recs
+            if not r.superseded and 0 <= r.entity_id < len(self.concept_labels)
+        } | set(ltm.is_a.keys()))
+        if len(active_cids) < 2:
+            return []
+        vecs: dict[int, torch.Tensor] = {}
+        for cid in active_cids:
+            lbl = self.concept_labels[cid].strip()
+            if not lbl or lbl == "?":
+                continue
+            v = embed_fn(lbl).detach().float().cpu()
+            nrm = float(v.norm().item())
+            if nrm > 1e-6:
+                vecs[cid] = v / nrm
+        cids_v = sorted(vecs.keys())
+        merged: list[tuple[str, str, float]] = []
+        retired: set[int] = set()
+        for i, c1 in enumerate(cids_v):
+            if c1 in retired:
+                continue
+            for c2 in cids_v[i + 1 :]:
+                if c2 in retired:
+                    continue
+                sim = float(torch.dot(vecs[c1], vecs[c2]).item())
+                if sim >= threshold:
+                    # Prefer keeping the concept with more existing LTM claims (c1 as tie-break)
+                    n1 = sum(len(v) for (e, _), v in ltm.claims.items() if e == c1)
+                    n2 = sum(len(v) for (e, _), v in ltm.claims.items() if e == c2)
+                    canon, alias = (c1, c2) if n1 >= n2 else (c2, c1)
+                    if self.merge_concept_alias(alias, canon, ltm):
+                        retired.add(alias)
+                        merged.append((self.concept_labels[alias], self.concept_labels[canon], round(sim, 4)))
+        return merged
+
     def to_dict(self) -> dict:
         return {
             "concept_labels": self.concept_labels,
@@ -270,6 +424,10 @@ class Proposition:
     sent_idx: int = -1
     is_topic_frame: bool = False
     memory_layer: str = LAYER_EPISODIC
+    surprise_score: float = 0.0
+    # Whole sentence the clause came from (the atomic matcher reads this; clause splitting at commas can cut a
+    # question or a statement into fragments that carry no complete content).
+    context_text: str = ""
 
 
 @dataclass
@@ -285,6 +443,7 @@ class ClaimRecord:
     superseded: bool = False
     utterance_id: int = 0
     memory_layer: str = LAYER_EPISODIC
+    surprise_score: float = 0.0
 
     def to_dict(self) -> dict:
         return {
@@ -299,6 +458,7 @@ class ClaimRecord:
             "superseded": self.superseded,
             "utterance_id": self.utterance_id,
             "memory_layer": self.memory_layer,
+            "surprise_score": self.surprise_score,
         }
 
     @classmethod
@@ -554,10 +714,11 @@ class LongTermMemory:
         self,
         *,
         min_confirmations: int = 2,
+        min_surprise: float = 0.0,
         self_entity_ids: set[int] | None = None,
         pending_conflict: tuple[Proposition, ClaimRecord] | None = None,
     ) -> dict[str, int]:
-        """Promote uncontested episodic claims confirmed across `>= min_confirmations` distinct turns."""
+        """Promote uncontested episodic claims confirmed across `>= min_confirmations` turns and meeting `min_surprise`."""
         grouped: dict[tuple[int, int, int, int | None], list[ClaimRecord]] = defaultdict(list)
         for c in self.claims_by_layer(LAYER_EPISODIC, active_only=True):
             if c.polarity == 0:
@@ -568,6 +729,8 @@ class LongTermMemory:
         for (ent_id, _, _, _), group in grouped.items():
             turns = {c.turn_id for c in group if c.turn_id > 0}
             if len(turns) < min_confirmations:
+                continue
+            if min_surprise > 0.0 and max(float(getattr(c, "surprise_score", 0.0)) for c in group) < min_surprise:
                 continue
             tgt_layer = (
                 LAYER_PERSONALITY
@@ -782,16 +945,33 @@ class LongTermMemory:
         ranked.sort(key=lambda x: x[0], reverse=True)
         return [(c, sh, qd, cd) for _, c, sh, qd, cd in ranked]
 
-    def derive_inherited(self, entity_id: int, element_id: int, max_depth: int = 3) -> tuple[int, list[ClaimRecord]]:
-        """BFS inheritance across `is_a` ancestors (`ころろ -> くじら -> うみにいる`)."""
+    @staticmethod
+    def _concept_tokens(cid: int, registry: ConceptRegistry | None) -> list[str]:
+        if registry is None:
+            return []
+        toks = list(registry.concept_tokens.get(cid) or ())
+        if toks:
+            return toks
+        nm = (registry.concept_name(cid) or "").strip().lower()
+        if not nm or nm == "?":
+            return []
+        parts = [w for w in nm.split() if len(w) >= 2]
+        return parts or ([nm] if len(nm) >= 2 else [])
+
+    def _ancestor_walk(self, entity_id: int, registry: ConceptRegistry | None, max_depth: int):
+        """The ONE inheritance traversal of ProtoMind: BFS over `is_a`, plus the existing alias bridge from a
+        category with no properties of its own to the same-named category that has them. Yields
+        `(node, depth, chain_of_is_a_claims)`, starting with `entity_id` itself at depth 0. Used by
+        `derive_inherited` and by `memory_atoms`, so both always see the same ancestors."""
+
+        def _concept_toks(cid: int) -> list[str]:
+            return self._concept_tokens(cid, registry)
+
         visited = {entity_id}
         q: deque[tuple[int, int, list[ClaimRecord]]] = deque([(entity_id, 0, [])])
         while q:
             cur, depth, chain = q.popleft()
-            if cur != entity_id:
-                pol, ev = self.belief_state(cur, element_id)
-                if pol != 0:
-                    return pol, chain + ev
+            yield cur, depth, chain
             if depth >= max_depth:
                 continue
             for parent in sorted(self.is_a.get(cur, ())):
@@ -799,7 +979,143 @@ class LongTermMemory:
                     visited.add(parent)
                     link = self.is_a_claims.get((cur, parent))
                     q.append((parent, depth + 1, chain + ([link] if link is not None else [])))
+            if cur != entity_id and registry is not None and not any(e != REL_IS_A for e in self.entity_elements.get(cur, ())):
+                cur_nm_low = (registry.concept_name(cur) or "").strip().lower()
+                cur_words = [w for w in cur_nm_low.split() if len(w) >= 2]
+                if cur_nm_low:
+                    for alias_p in sorted(self.entity_elements.keys()):
+                        if alias_p in visited or alias_p == entity_id:
+                            continue
+                        if not any(e != REL_IS_A for e in self.entity_elements.get(alias_p, ())):
+                            continue
+                        ap_nm_low = (registry.concept_name(alias_p) or "").strip().lower()
+                        ap_all = _concept_toks(alias_p)
+                        if not ap_nm_low:
+                            continue
+                        matched_alias = False
+                        if " " in cur_nm_low:
+                            ap_words = [w for w in ap_nm_low.split() if len(w) >= 2]
+                            if ap_words and cur_words:
+                                matched_alias = all(
+                                    any(self._token_match_pair(at, cw) for cw in cur_words) for at in ap_words
+                                ) or (
+                                    len(ap_words) == 2
+                                    and len(ap_words[-1]) >= 3
+                                    and any(self._token_match_pair(ap_words[-1], cw) for cw in cur_words)
+                                )
+                        elif " " not in ap_nm_low:
+                            if len(ap_nm_low) >= 2 and ap_nm_low in cur_nm_low:
+                                matched_alias = True
+                            elif len(ap_all) >= 2:
+                                tail_s = "".join(ap_all[1:])
+                                if len(tail_s) >= 3 and tail_s in cur_nm_low:
+                                    matched_alias = True
+                        if matched_alias:
+                            visited.add(alias_p)
+                            q.append((alias_p, depth + 1, chain))
+
+    def derive_inherited(
+        self,
+        entity_id: int,
+        element_id: int,
+        max_depth: int = 3,
+        *,
+        registry: ConceptRegistry | None = None,
+        target_entity_id: int | None = None,
+        content_match: bool = True,
+    ) -> tuple[int, list[ClaimRecord]]:
+        """BFS inheritance across `is_a` ancestors (`ころろ -> くじら -> うみにいる`).
+
+        `content_match=False` disables the provisional token-overlap comparison of predicate contents at each
+        ancestor (used when a learned 1-to-1 atomic matcher judges contents instead, see `memory_atoms`).
+        """
+        target_cid = target_entity_id
+        if target_cid is None and element_id != REL_IS_A and registry is not None:
+            cand_surf = (registry.element_surface(element_id) or "").strip().lower()
+            cand_name = (registry.element_name(element_id) or "").strip().lower()
+            target_cid = registry.surface_to_concept.get(cand_surf) or registry.surface_to_concept.get(cand_name)
+
+        def _concept_toks(cid: int) -> list[str]:
+            return self._concept_tokens(cid, registry)
+
+        q_el_toks: list[str] = []
+        cand_surf_low = ""
+        if target_entity_id is None and element_id != REL_IS_A and registry is not None:
+            cand_surf_low = (registry.element_surface(element_id) or registry.element_name(element_id) or "").strip().lower()
+            # Every query unit must be accounted for: dropping short units (digits, 1-char stems) lets
+            # a partial overlap (`呼吸` / `hearts`) masquerade as inheritance and hides the specifier.
+            q_el_toks = [t for t in (registry.element_tokens.get(element_id) or ()) if t]
+            if not q_el_toks and len(cand_surf_low) >= 2:
+                q_el_toks = [cand_surf_low]
+
+        for cur, depth, chain in self._ancestor_walk(entity_id, registry, max_depth):
+            if cur != entity_id:
+                if target_cid is not None and cur == target_cid:
+                    return 1, chain
+                if target_entity_id is None and element_id != REL_IS_A and registry is not None:
+                    cur_toks_t = [t for t in _concept_toks(cur) if t]
+                    cur_nm_low = (registry.concept_name(cur) or "").strip().lower()
+                    tok_hit = bool(q_el_toks and cur_toks_t and all(any(self._token_match_pair(qt, ct) for ct in cur_toks_t) for qt in q_el_toks))
+                    surf_hit = False
+                    if len(cand_surf_low) >= 2 and cur_nm_low:
+                        if " " in cur_nm_low:
+                            if " " not in cand_surf_low:
+                                surf_hit = any(self._token_match_pair(cand_surf_low, w) for w in cur_nm_low.split())
+                            else:
+                                surf_hit = cand_surf_low in cur_nm_low
+                        else:
+                            surf_hit = cand_surf_low in cur_nm_low
+                    if tok_hit or surf_hit:
+                        return 1, chain
+                pol, ev = self.belief_state(cur, element_id)
+                if pol != 0:
+                    return pol, chain + ev
+                if content_match and registry is not None and element_id != REL_IS_A:
+                    matches = self.match_content_claims(
+                        cur, element_id, registry, target_entity_id=target_entity_id
+                    )
+                    for old_c, shared, q_diff, c_diff in matches:
+                        q_nums = {
+                            unicodedata.numeric(ch)
+                            for t in q_diff for ch in t
+                            if unicodedata.numeric(ch, None) is not None
+                        }
+                        c_nums = {
+                            unicodedata.numeric(ch)
+                            for t in c_diff for ch in t
+                            if unicodedata.numeric(ch, None) is not None
+                        }
+                        if q_nums and c_nums and q_nums.isdisjoint(c_nums):
+                            continue
+                        if (not q_diff) or (len(shared) >= 2 and len(q_diff) <= 2):
+                            return old_c.polarity, chain + [old_c]
         return 0, []
+
+    def memory_atoms(
+        self, *, include_inherited: bool, max_depth: int = 3, registry: ConceptRegistry | None = None
+    ) -> list[MemoryAtom]:
+        """All active property atoms: each claim seen from its own subject, plus (optionally) from every
+        `is_a` descendant within `max_depth` (inheritance is enumerated here, by ProtoMind, never by the matcher)."""
+        direct: list[MemoryAtom] = []
+        by_subject: dict[int, list[ClaimRecord]] = defaultdict(list)
+        for (cid, el), recs in self.claims.items():
+            if el == REL_IS_A:
+                continue
+            for c in recs:
+                if c.superseded or c.polarity == 0:
+                    continue
+                direct.append(MemoryAtom(subject_id=cid, claim=c, depth=0, chain=[]))
+                by_subject[cid].append(c)
+        if not include_inherited:
+            return direct
+        inherited: list[MemoryAtom] = []
+        for child in sorted(self.is_a.keys()):
+            for anc, depth, chain in self._ancestor_walk(child, registry, max_depth):
+                if anc == child or any(link.superseded for link in chain):
+                    continue
+                for c in by_subject.get(anc, ()):
+                    inherited.append(MemoryAtom(subject_id=child, claim=c, depth=depth, chain=list(chain)))
+        return direct + inherited
 
     def lookup_wh(self, entity_id: int, element_id: int, max_depth: int = 3) -> tuple[int | None, list[ClaimRecord], bool]:
         """Look up target entity for relational WH queries directly or through `is_a` inheritance."""
@@ -972,6 +1288,93 @@ class KnowledgeEngine:
 
     def __init__(self, *, enable_innate_inheritance: bool = True) -> None:
         self.enable_innate_inheritance = enable_innate_inheritance
+        # Learned 1-to-1 atomic proposition matcher (`relate_many(atoms, clause) -> [(relation, prob)]`).
+        # When set, it is the only judge of "does this remembered content settle this clause" for
+        # yes/no questions, inheritance contents and assertion conflicts. When None, the provisional
+        # token-overlap heuristics (`match_content_claims` & co.) are used instead; they are kept only for
+        # LM-less runs and are to be removed once every runtime path carries a trained matcher.
+        self.atomic_matcher: Any = None
+
+    @staticmethod
+    def _atom_predicate_surface(claim: ClaimRecord, registry: ConceptRegistry) -> str:
+        el_s = (registry.element_surface(claim.element_id) or registry.element_name(claim.element_id) or "").strip()
+        if claim.target_entity_id is not None:
+            tgt = (registry.concept_name(claim.target_entity_id) or "").strip()
+            if tgt and tgt != "?":
+                return f"{el_s} {tgt}".strip()
+        return el_s
+
+    def _atomic_select(
+        self,
+        prop: Proposition,
+        ltm: LongTermMemory,
+        registry: ConceptRegistry | None,
+        *,
+        include_inherited: bool,
+    ) -> tuple[int, MemoryAtom, int, float] | None:
+        """Judge the clause against every remembered atom; return the settling verdict `(pol, atom, relation, prob)`.
+
+        Precedence (ProtoMind, not the matcher): per subject, a direct claim beats an inherited one and a nearer
+        ancestor beats a farther one (subtype exceptions); across subjects the most confident verdict wins.
+        """
+        clause = (prop.context_text or prop.raw_text or "").strip()
+        if self.atomic_matcher is None or registry is None or not clause:
+            return None
+        atoms = [
+            a for a in ltm.memory_atoms(include_inherited=include_inherited, registry=registry)
+            if not (prop.utterance_id > 0 and a.claim.utterance_id == prop.utterance_id)
+            and not self._is_cross_speaker_personality_diff(a.claim, prop)
+        ]
+        if not atoms:
+            return None
+        texts = [
+            ((registry.concept_name(a.subject_id) or "").strip(), self._atom_predicate_surface(a.claim, registry))
+            for a in atoms
+        ]
+        rels = self.atomic_matcher.relate_many(texts, clause)
+        best_by_subject: dict[int, tuple[tuple[int, float], int, MemoryAtom, int, float]] = {}
+        for a, (rel, p) in zip(atoms, rels):
+            pol = atomic_verdict_polarity(int(rel), a.claim.polarity)
+            if pol == 0:
+                continue
+            rank = (-a.depth, float(p))
+            cur = best_by_subject.get(a.subject_id)
+            if cur is None or rank > cur[0]:
+                best_by_subject[a.subject_id] = (rank, pol, a, int(rel), float(p))
+        if not best_by_subject:
+            return None
+        _, pol, atom, rel, p = max(best_by_subject.values(), key=lambda v: v[4])
+        return pol, atom, rel, p
+
+    def _atomic_answer_yn(
+        self,
+        prop: Proposition,
+        desk: WorkingDesk,
+        ltm: LongTermMemory,
+        registry: ConceptRegistry | None,
+        resolved_el_surf: str,
+    ) -> ThoughtBox | None:
+        sel = self._atomic_select(prop, ltm, registry, include_inherited=self.enable_innate_inheritance)
+        if sel is None or registry is None:
+            return None
+        pol, atom, rel, p = sel
+        c = atom.claim
+        inherited = atom.depth > 0
+        el_surf = registry.element_surface(c.element_id) or resolved_el_surf
+        return self._reify_and_verify(
+            prop=replace(prop, entity_id=atom.subject_id, element_id=c.element_id, target_entity_id=c.target_entity_id),
+            ev_claims=list(atom.chain) + [c],
+            pol=pol,
+            provenance="innate" if inherited else "direct",
+            rule_id="innate_is_a_inheritance" if inherited else "atomic_match",
+            direction="forward" if inherited else "direct",
+            relation_id=REL_IS_A if inherited else (c.element_id if c.target_entity_id is not None else None),
+            desk=desk,
+            ltm=ltm,
+            resolved_el_surf=el_surf,
+            epistemic_state=STATE_DERIVED if inherited else STATE_KNOWN,
+            confidence=p,
+        )
 
     @staticmethod
     def _premises_from_claims(claims: list[ClaimRecord]) -> list[Proposition]:
@@ -1260,6 +1663,292 @@ class KnowledgeEngine:
             surface_element=rec_surf,
         )
 
+    def _detect_subtype_conflict_yn(
+        self,
+        *,
+        ent_id: int,
+        el_id: int,
+        ltm: LongTermMemory,
+        registry: ConceptRegistry | None,
+        resolved_el_surf: str,
+    ) -> ThoughtBox | None:
+        """Return `STATE_UNKNOWN(unresolved_difference)` when child subtypes disagree and parent has no direct claim."""
+        if el_id == REL_IS_A:
+            return None
+        sub_cids = sorted(sub for sub, pars in ltm.is_a.items() if ent_id in pars)
+        if len(sub_cids) < 2:
+            return None
+        pol_claims: list[tuple[int, int, set[str]]] = []
+        for sub in sub_cids:
+            pol_s, _ = ltm.belief_state(sub, el_id)
+            if pol_s != 0:
+                sh_toks = set(registry.element_tokens.get(el_id, ())) if registry is not None else set()
+                pol_claims.append((sub, pol_s, sh_toks))
+                continue
+            if registry is not None:
+                for old_c, sh_s, qd_s, cd_s in ltm.match_content_claims(sub, el_id, registry):
+                    if (not qd_s) or (len(sh_s) >= 2 and (len(qd_s) <= 4 or not cd_s)):
+                        pol_claims.append((sub, old_c.polarity, set(sh_s)))
+                        break
+        if len(pol_claims) < 2:
+            return None
+        has_pos = any(p > 0 for _, p, _ in pol_claims)
+        has_neg = any(p < 0 for _, p, _ in pol_claims)
+        has_disj = any(
+            sub_a != sub_b and len(sh_a) >= 2 and len(sh_b) >= 2 and sh_a.isdisjoint(sh_b)
+            for idx_a, (sub_a, _, sh_a) in enumerate(pol_claims)
+            for sub_b, _, sh_b in pol_claims[idx_a + 1 :]
+        )
+        if (has_pos and has_neg) or has_disj:
+            return ThoughtBox(
+                speech_act=ACT_ASK_YN,
+                epistemic_state=STATE_UNKNOWN,
+                meta_class=META_AMBIGUOUS,
+                entity_id=ent_id,
+                element_id=el_id,
+                polarity=0,
+                unknown_kind="unresolved_difference",
+                surface_element=resolved_el_surf,
+            )
+        return None
+
+    def _match_direct_content_yn(
+        self,
+        *,
+        prop: Proposition,
+        ent_id: int,
+        el_id: int,
+        desk: WorkingDesk,
+        ltm: LongTermMemory,
+        registry: ConceptRegistry | None,
+        resolved_el_surf: str,
+        allow_spec_mismatch: bool,
+    ) -> ThoughtBox | None:
+        """Match `ACT_ASK_YN` against `ent_id`'s direct claims using normalized content tokens."""
+        if el_id == REL_IS_A:
+            return None
+        matches = [
+            m for m in ltm.match_content_claims(
+                ent_id, el_id, registry, target_entity_id=prop.target_entity_id
+            )
+            if not (prop.utterance_id > 0 and m[0].utterance_id == prop.utterance_id)
+            and not self._is_cross_speaker_personality_diff(m[0], prop)
+        ]
+        if not matches:
+            return None
+        all_ent_toks: set[str] = set()
+        if registry is not None:
+            for ec in ltm.entity_elements.get(ent_id, ()):
+                if ec < 0:
+                    continue
+                act_ec = [c for c in ltm.active_claims(ent_id, ec) if c.polarity > 0]
+                if not act_ec:
+                    continue
+                all_ent_toks.update(registry.element_tokens.get(ec, ()))
+                for c_ec in act_ec:
+                    if c_ec.target_entity_id is not None:
+                        t_nm = registry.concept_name(c_ec.target_entity_id)
+                        if t_nm and t_nm != "?":
+                            for pc in t_nm.strip().lower().split():
+                                if pc:
+                                    all_ent_toks.add(pc)
+
+        def _diff_span_len(ds: set[str]) -> int:
+            if not ds:
+                return 0
+            non_num = sum(1 for t in ds if not t.isdigit())
+            return non_num if non_num > 0 else len(ds)
+
+        for old_c, shared, q_diff, c_diff in matches:
+            old_surf = (
+                registry.concept_name(old_c.target_entity_id)
+                if (old_c.element_id == REL_IS_A and old_c.target_entity_id is not None and registry is not None)
+                else (registry.element_surface(old_c.element_id) if registry is not None else resolved_el_surf)
+            )
+            q_nums_c = {
+                unicodedata.numeric(ch)
+                for t in q_diff for ch in t
+                if unicodedata.numeric(ch, None) is not None
+            }
+            c_nums_c = {
+                unicodedata.numeric(ch)
+                for t in c_diff for ch in t
+                if unicodedata.numeric(ch, None) is not None
+            }
+            if q_nums_c:
+                num_contra_ok = (
+                    bool(c_nums_c)
+                    and q_nums_c.isdisjoint(c_nums_c)
+                    and max(_diff_span_len(q_diff), _diff_span_len(c_diff)) <= 6
+                )
+            else:
+                num_contra_ok = (
+                    not q_diff
+                    or not c_diff
+                    or (min(_diff_span_len(q_diff), _diff_span_len(c_diff)) <= 2 and max(_diff_span_len(q_diff), _diff_span_len(c_diff)) <= 3)
+                )
+            if (
+                prop.polarity < 0
+                and old_c.polarity > 0
+                and len(shared) >= 1
+                and num_contra_ok
+            ):
+                return ThoughtBox(
+                    speech_act=ACT_ASK_YN,
+                    epistemic_state=STATE_CONTRADICTORY,
+                    meta_class=META_CONTRADICTORY,
+                    entity_id=ent_id,
+                    element_id=old_c.element_id,
+                    polarity=old_c.polarity,
+                    answer_entity_id=old_c.target_entity_id,
+                    evidence_turns=[old_c.turn_id] if old_c.turn_id > 0 and old_c.doc_id == "chat" else [],
+                    evidence_docs=[old_c.doc_id],
+                    surface_element=old_surf,
+                    tension_trace=(1.0, 0.0, 0.0, 0.0),
+                )
+            shared_nums_m = {
+                unicodedata.numeric(ch)
+                for t in shared for ch in t
+                if unicodedata.numeric(ch, None) is not None
+            }
+            q_nums_m = {
+                unicodedata.numeric(ch)
+                for t in q_diff for ch in t
+                if unicodedata.numeric(ch, None) is not None
+            }
+            c_nums_m = {
+                unicodedata.numeric(ch)
+                for t in c_diff for ch in t
+                if unicodedata.numeric(ch, None) is not None
+            }
+            is_spec_swap = (
+                bool(q_diff)
+                and bool(c_diff)
+                and q_diff.isdisjoint(c_diff)
+                and not (bool(shared_nums_m) and not q_nums_m and not c_nums_m)
+                and (
+                    (bool(q_nums_m) and bool(c_nums_m) and q_nums_m.isdisjoint(c_nums_m))
+                    or (len(shared) >= 2 and min(len(q_diff), len(c_diff)) <= 2 and len(q_diff) <= 3 and len(c_diff) <= 5)
+                    or (min(len(q_diff), len(c_diff)) == 1 and max(len(q_diff), len(c_diff)) <= 2)
+                )
+                and not q_diff.issubset(all_ent_toks)
+            )
+            has_stronger_shared = any(len(sh_m) >= 2 for _, sh_m, _, _ in matches)
+            if prop.polarity == 0 and not is_spec_swap and (
+                not q_diff
+                or (len(shared) >= 2 and q_diff.issubset(all_ent_toks))
+                or (len(shared) >= 2 and len(q_diff) <= 3 and len(c_diff) <= 8)
+                or (
+                    not has_stronger_shared
+                    and prop.target_entity_id is None
+                    and old_c.target_entity_id is None
+                    and len(shared) == 1
+                    and bool(c_nums_m)
+                    and not q_nums_m
+                    and len(q_diff) <= 2
+                    and len(c_diff) <= 5
+                    and old_c.polarity > 0
+                )
+            ):
+                return self._reify_and_verify(
+                    prop=replace(prop, element_id=old_c.element_id, target_entity_id=old_c.target_entity_id),
+                    ev_claims=[old_c],
+                    pol=old_c.polarity,
+                    provenance="direct",
+                    rule_id="content_token_match",
+                    direction="direct",
+                    relation_id=old_c.element_id if old_c.target_entity_id is not None else None,
+                    desk=desk,
+                    ltm=ltm,
+                    resolved_el_surf=old_surf,
+                    epistemic_state=STATE_KNOWN,
+                )
+
+        if allow_spec_mismatch and not any(not qd2 for _, _, qd2, _ in matches):
+            for old_c, shared, q_diff, c_diff in matches:
+                shared_nums_c = {
+                    unicodedata.numeric(ch)
+                    for t in shared for ch in t
+                    if unicodedata.numeric(ch, None) is not None
+                }
+                q_nums = {
+                    unicodedata.numeric(ch)
+                    for t in q_diff for ch in t
+                    if unicodedata.numeric(ch, None) is not None
+                }
+                c_nums = {
+                    unicodedata.numeric(ch)
+                    for t in c_diff for ch in t
+                    if unicodedata.numeric(ch, None) is not None
+                }
+                has_num_mismatch = (
+                    len(shared) >= 1
+                    and bool(q_nums)
+                    and bool(c_nums)
+                    and q_nums.isdisjoint(c_nums)
+                    and len(q_diff) <= 3
+                    and len(c_diff) <= 12
+                )
+                ent_nm_yn_low = (
+                    registry.concept_name(ent_id).strip().lower()
+                    if registry is not None
+                    else ""
+                )
+                raw_q_toks_yn = (
+                    registry.element_tokens.get(el_id, ())
+                    if (registry is not None and el_id is not None and el_id >= 0)
+                    else ()
+                )
+                raw_c_toks_yn = (
+                    registry.element_tokens.get(old_c.element_id, ())
+                    if (registry is not None and old_c.element_id >= 0)
+                    else ()
+                )
+                raw_both_have_self_ent = bool(
+                    ent_nm_yn_low
+                    and ent_nm_yn_low != "?"
+                    and any(
+                        t.lower() == ent_nm_yn_low
+                        or (len(ent_nm_yn_low) >= 2 and ent_nm_yn_low in t.lower())
+                        for t in raw_q_toks_yn
+                    )
+                    and any(
+                        t.lower() == ent_nm_yn_low
+                        or (len(ent_nm_yn_low) >= 2 and ent_nm_yn_low in t.lower())
+                        for t in raw_c_toks_yn
+                    )
+                )
+                if (
+                    prop.polarity == 0
+                    and old_c.polarity > 0
+                    and len(shared) >= 1
+                    and not raw_both_have_self_ent
+                    and bool(q_diff)
+                    and bool(c_diff)
+                    and q_diff.isdisjoint(c_diff)
+                    and not (bool(shared_nums_c) and not q_nums and not c_nums)
+                    and (
+                        (len(shared) >= 2 and min(len(q_diff), len(c_diff)) <= 2 and len(q_diff) <= 3 and len(c_diff) <= 5)
+                        or (min(len(q_diff), len(c_diff)) == 1 and max(len(q_diff), len(c_diff)) <= 2)
+                        or has_num_mismatch
+                    )
+                    and not q_diff.issubset(all_ent_toks)
+                ):
+                    return self._reify_and_verify(
+                        prop=replace(prop, element_id=old_c.element_id, target_entity_id=prop.target_entity_id),
+                        ev_claims=[old_c],
+                        pol=-1,
+                        provenance="direct",
+                        rule_id="content_specifier_mismatch",
+                        direction="direct",
+                        relation_id=old_c.element_id if prop.target_entity_id is not None else None,
+                        desk=desk,
+                        ltm=ltm,
+                        resolved_el_surf=resolved_el_surf,
+                        epistemic_state=STATE_KNOWN,
+                    )
+        return None
+
     def process(
         self,
         prop: Proposition,
@@ -1317,7 +2006,11 @@ class KnowledgeEngine:
         # Pending conflict resolution (verification-gated belief revision)
         if not silent and desk.pending_conflict is not None and prop.speech_act in (ACT_REVISE, ACT_ASSERT):
             pending_prop, old_claim = desk.pending_conflict
-            same_slot = (prop.entity_id == old_claim.entity_id and prop.element_id == old_claim.element_id)
+            same_slot = (
+                prop.entity_id == old_claim.entity_id
+                and prop.element_id == old_claim.element_id
+                and prop.target_entity_id == old_claim.target_entity_id
+            )
             is_opp_same_slot = (
                 pending_prop.entity_id == old_claim.entity_id
                 and pending_prop.element_id == old_claim.element_id
@@ -1594,6 +2287,11 @@ class KnowledgeEngine:
                     )
 
         if prop.entity_id is None or prop.element_id is None:
+            if prop.speech_act == ACT_ASK_YN:
+                # The matcher reads the clause itself, so an unfilled subject/predicate slot does not stop it.
+                tb_atomic_unslotted = self._atomic_answer_yn(prop, desk, ltm, registry, resolved_el_surf)
+                if tb_atomic_unslotted is not None:
+                    return tb_atomic_unslotted
             return ThoughtBox(
                 speech_act=prop.speech_act,
                 epistemic_state=STATE_UNKNOWN,
@@ -1616,7 +2314,12 @@ class KnowledgeEngine:
                 if same_persp_ev:
                     # Contradiction against established belief -> hold off write and surface conflict!
                     old_rec = same_persp_ev[0]
-                    if not silent:
+                    if not silent and not (
+                        desk.pending_conflict is not None
+                        and prop.utterance_id > 0
+                        and desk.pending_conflict[0].utterance_id == prop.utterance_id
+                        and prop.element_id == REL_IS_A
+                    ):
                         desk.pending_conflict = (prop, old_rec)
                     return ThoughtBox(
                         speech_act=ACT_ASSERT,
@@ -1739,8 +2442,39 @@ class KnowledgeEngine:
                         surface_element=resolved_el_surf,
                     )
             # Check inherited belief for contradiction if innate inheritance is enabled and no direct belief exists
-            if self.enable_innate_inheritance and existing == 0 and prop.polarity != 0 and prop.target_entity_id is None:
-                inh_pol, inh_ev = ltm.derive_inherited(ent_id, el_id)
+            use_atomic_a = self.atomic_matcher is not None and registry is not None and bool((prop.raw_text or "").strip())
+            atomic_supported = False
+            if use_atomic_a:
+                # Inherited atoms only in dialogue: while silently reading, a subtype exception must be stored, not
+                # flagged (same scope as the token-overlap inheritance check below).
+                sel_a = self._atomic_select(
+                    prop, ltm, registry, include_inherited=(not silent and self.enable_innate_inheritance)
+                )
+                if sel_a is not None and sel_a[0] < 0:
+                    _, atom_a, _, p_a = sel_a
+                    old_c = atom_a.claim
+                    ev_a = list(atom_a.chain) + [old_c]
+                    old_surf = registry.element_surface(old_c.element_id) or resolved_el_surf
+                    if not silent:
+                        desk.pending_conflict = (prop, old_c)
+                    return ThoughtBox(
+                        speech_act=ACT_ASSERT,
+                        epistemic_state=STATE_CONTRADICTORY,
+                        meta_class=META_CONTRADICTORY,
+                        entity_id=atom_a.subject_id,
+                        element_id=old_c.element_id,
+                        polarity=old_c.polarity,
+                        answer_entity_id=old_c.target_entity_id,
+                        evidence_turns=[c.turn_id for c in ev_a if c.turn_id > 0 and c.doc_id == "chat"],
+                        evidence_docs=[c.doc_id for c in ev_a],
+                        confidence=p_a,
+                        surface_element=old_surf,
+                    )
+                atomic_supported = sel_a is not None and sel_a[0] > 0
+            if not use_atomic_a and not silent and self.enable_innate_inheritance and existing == 0 and prop.polarity != 0 and prop.target_entity_id is None:
+                inh_pol, inh_ev = ltm.derive_inherited(
+                    ent_id, el_id, registry=registry, target_entity_id=prop.target_entity_id
+                )
                 if inh_pol != 0 and inh_pol == -prop.polarity and inh_ev:
                     if not silent:
                         desk.pending_conflict = (prop, inh_ev[-1])
@@ -1755,7 +2489,7 @@ class KnowledgeEngine:
                         evidence_docs=[c.doc_id for c in inh_ev],
                         surface_element=resolved_el_surf,
                     )
-            if existing == 0 and prop.polarity != 0 and prop.target_entity_id is None and el_id != REL_IS_A:
+            if not use_atomic_a and existing == 0 and prop.polarity != 0 and prop.target_entity_id is None and el_id != REL_IS_A:
                 matches = [
                     m for m in ltm.match_content_claims(
                         ent_id, el_id, registry, target_entity_id=prop.target_entity_id
@@ -1764,15 +2498,13 @@ class KnowledgeEngine:
                     and not self._is_cross_speaker_personality_diff(m[0], prop)
                 ]
                 for old_c, shared, q_diff, c_diff in matches:
-                    max_opp_diff = (
-                        (8 if len(shared) >= 2 else 5)
-                        if (old_c.doc_id == "chat" and old_c.speaker_id == 0 and old_c.polarity > 0 and prop.polarity < 0)
-                        else 2
-                    )
+                    non_num_shared = sum(1 for t in shared if not t.isdigit())
+                    max_opp_diff = 6 if non_num_shared >= 2 else 3
+                    min_opp_diff = 2 if non_num_shared >= 2 else 1
                     opp_conflict = (
                         old_c.polarity * prop.polarity < 0
                         and len(shared) >= 1
-                        and min(len(q_diff), len(c_diff)) <= 1
+                        and min(len(q_diff), len(c_diff)) <= min_opp_diff
                         and max(len(q_diff), len(c_diff)) <= max_opp_diff
                     )
                     q_nums = {
@@ -1930,12 +2662,13 @@ class KnowledgeEngine:
                 raw_text=prop.raw_text,
                 utterance_id=prop.utterance_id,
                 memory_layer=prop.memory_layer,
+                surprise_score=prop.surprise_score,
             )
             ltm.add_verified_claim(rec)
             ambig_other = ltm.detect_identity_ambiguity(ent_id) if not silent else None
             return ThoughtBox(
                 speech_act=ACT_ASSERT,
-                epistemic_state=STATE_ACCEPT if existing == 0 else STATE_KNOWN,
+                epistemic_state=STATE_ACCEPT if (existing == 0 and not atomic_supported) else STATE_KNOWN,
                 meta_class=META_SOLVABLE,
                 entity_id=ent_id,
                 element_id=el_id,
@@ -1969,6 +2702,35 @@ class KnowledgeEngine:
                     resolved_el_surf=resolved_el_surf,
                     epistemic_state=STATE_KNOWN,
                 )
+
+            use_atomic = self.atomic_matcher is not None and registry is not None and bool((prop.raw_text or "").strip())
+            if use_atomic:
+                tb_atomic = self._atomic_answer_yn(prop, desk, ltm, registry, resolved_el_surf)
+                if tb_atomic is not None:
+                    return tb_atomic
+
+            tb_direct_content = None if use_atomic else self._match_direct_content_yn(
+                prop=prop,
+                ent_id=ent_id,
+                el_id=el_id,
+                desk=desk,
+                ltm=ltm,
+                registry=registry,
+                resolved_el_surf=resolved_el_surf,
+                allow_spec_mismatch=False,
+            )
+            if tb_direct_content is not None:
+                return tb_direct_content
+
+            tb_sub_conflict = self._detect_subtype_conflict_yn(
+                ent_id=ent_id,
+                el_id=el_id,
+                ltm=ltm,
+                registry=registry,
+                resolved_el_surf=resolved_el_surf,
+            )
+            if tb_sub_conflict is not None:
+                return tb_sub_conflict
 
             if prop.target_entity_id is not None:
                 rel_der, ev_rel, rel_rule = ltm.derive_relation_by_induced_rules(ent_id, el_id, prop.target_entity_id)
@@ -2011,7 +2773,10 @@ class KnowledgeEngine:
                 )
 
             if self.enable_innate_inheritance:
-                derived, ev_d = ltm.derive_inherited(ent_id, el_id)
+                derived, ev_d = ltm.derive_inherited(
+                    ent_id, el_id, registry=registry, target_entity_id=prop.target_entity_id,
+                    content_match=not use_atomic,
+                )
                 if derived != 0:
                     return self._reify_and_verify(
                         prop=prop,
@@ -2056,225 +2821,18 @@ class KnowledgeEngine:
                     tb_rel.answer_entity_id = old_rel.target_entity_id
                     return tb_rel
 
-            if el_id != REL_IS_A:
-                matches = [
-                    m for m in ltm.match_content_claims(
-                        ent_id, el_id, registry, target_entity_id=prop.target_entity_id
-                    )
-                    if not (prop.utterance_id > 0 and m[0].utterance_id == prop.utterance_id)
-                    and not self._is_cross_speaker_personality_diff(m[0], prop)
-                ]
-                if matches:
-                    all_ent_toks: set[str] = set()
-                    if registry is not None:
-                        for ec in ltm.entity_elements.get(ent_id, ()):
-                            if ec < 0:
-                                continue
-                            act_ec = [c for c in ltm.active_claims(ent_id, ec) if c.polarity > 0]
-                            if not act_ec:
-                                continue
-                            all_ent_toks.update(registry.element_tokens.get(ec, ()))
-                            for c_ec in act_ec:
-                                if c_ec.target_entity_id is not None:
-                                    t_nm = registry.concept_name(c_ec.target_entity_id)
-                                    if t_nm and t_nm != "?":
-                                        for pc in t_nm.strip().lower().split():
-                                            if pc:
-                                                all_ent_toks.add(pc)
-                    def _diff_span_len(ds: set[str]) -> int:
-                        if not ds:
-                            return 0
-                        non_num = sum(1 for t in ds if not t.isdigit())
-                        return non_num if non_num > 0 else len(ds)
-
-                    for old_c, shared, q_diff, c_diff in matches:
-                        old_surf = (
-                            registry.concept_name(old_c.target_entity_id)
-                            if (old_c.element_id == REL_IS_A and old_c.target_entity_id is not None and registry is not None)
-                            else (registry.element_surface(old_c.element_id) if registry is not None else resolved_el_surf)
-                        )
-                        q_nums_c = {
-                            unicodedata.numeric(ch)
-                            for t in q_diff for ch in t
-                            if unicodedata.numeric(ch, None) is not None
-                        }
-                        c_nums_c = {
-                            unicodedata.numeric(ch)
-                            for t in c_diff for ch in t
-                            if unicodedata.numeric(ch, None) is not None
-                        }
-                        if q_nums_c:
-                            num_contra_ok = (
-                                bool(c_nums_c)
-                                and q_nums_c.isdisjoint(c_nums_c)
-                                and max(_diff_span_len(q_diff), _diff_span_len(c_diff)) <= 6
-                            )
-                        else:
-                            num_contra_ok = (
-                                not q_diff
-                                or not c_diff
-                                or (min(_diff_span_len(q_diff), _diff_span_len(c_diff)) <= 2 and max(_diff_span_len(q_diff), _diff_span_len(c_diff)) <= 3)
-                            )
-                        if (
-                            prop.polarity < 0
-                            and old_c.polarity > 0
-                            and len(shared) >= 1
-                            and num_contra_ok
-                        ):
-                            return ThoughtBox(
-                                speech_act=ACT_ASK_YN,
-                                epistemic_state=STATE_CONTRADICTORY,
-                                meta_class=META_CONTRADICTORY,
-                                entity_id=ent_id,
-                                element_id=old_c.element_id,
-                                polarity=old_c.polarity,
-                                answer_entity_id=old_c.target_entity_id,
-                                evidence_turns=[old_c.turn_id] if old_c.turn_id > 0 and old_c.doc_id == "chat" else [],
-                                evidence_docs=[old_c.doc_id],
-                                surface_element=old_surf,
-                                tension_trace=(1.0, 0.0, 0.0, 0.0),
-                            )
-                        shared_nums_m = {
-                            unicodedata.numeric(ch)
-                            for t in shared for ch in t
-                            if unicodedata.numeric(ch, None) is not None
-                        }
-                        q_nums_m = {
-                            unicodedata.numeric(ch)
-                            for t in q_diff for ch in t
-                            if unicodedata.numeric(ch, None) is not None
-                        }
-                        c_nums_m = {
-                            unicodedata.numeric(ch)
-                            for t in c_diff for ch in t
-                            if unicodedata.numeric(ch, None) is not None
-                        }
-                        is_spec_swap = (
-                            bool(q_diff)
-                            and bool(c_diff)
-                            and q_diff.isdisjoint(c_diff)
-                            and not (bool(shared_nums_m) and not q_nums_m and not c_nums_m)
-                            and (
-                                (bool(q_nums_m) and bool(c_nums_m) and q_nums_m.isdisjoint(c_nums_m))
-                                or (len(shared) >= 2 and min(len(q_diff), len(c_diff)) <= 2 and len(q_diff) <= 3 and len(c_diff) <= 5)
-                                or (min(len(q_diff), len(c_diff)) == 1 and max(len(q_diff), len(c_diff)) <= 2)
-                            )
-                            and not q_diff.issubset(all_ent_toks)
-                        )
-                        has_stronger_shared = any(len(sh_m) >= 2 for _, sh_m, _, _ in matches)
-                        if prop.polarity == 0 and not is_spec_swap and (
-                            not q_diff
-                            or (len(shared) >= 2 and q_diff.issubset(all_ent_toks))
-                            or (len(shared) >= 2 and len(q_diff) <= 5 and len(c_diff) <= 3)
-                            or (
-                                not has_stronger_shared
-                                and prop.target_entity_id is None
-                                and old_c.target_entity_id is None
-                                and len(shared) == 1
-                                and bool(c_nums_m)
-                                and not q_nums_m
-                                and len(q_diff) <= 2
-                                and len(c_diff) <= 5
-                                and old_c.polarity > 0
-                            )
-                        ):
-                            return self._reify_and_verify(
-                                prop=replace(prop, element_id=old_c.element_id, target_entity_id=old_c.target_entity_id),
-                                ev_claims=[old_c],
-                                pol=old_c.polarity,
-                                provenance="direct",
-                                rule_id="content_token_match",
-                                direction="direct",
-                                relation_id=old_c.element_id if old_c.target_entity_id is not None else None,
-                                desk=desk,
-                                ltm=ltm,
-                                resolved_el_surf=old_surf,
-                                epistemic_state=STATE_KNOWN,
-                            )
-                    if not any(not qd2 for _, _, qd2, _ in matches):
-                        for old_c, shared, q_diff, c_diff in matches:
-                            shared_nums_c = {
-                                unicodedata.numeric(ch)
-                                for t in shared for ch in t
-                                if unicodedata.numeric(ch, None) is not None
-                            }
-                            q_nums = {
-                                unicodedata.numeric(ch)
-                                for t in q_diff for ch in t
-                                if unicodedata.numeric(ch, None) is not None
-                            }
-                            c_nums = {
-                                unicodedata.numeric(ch)
-                                for t in c_diff for ch in t
-                                if unicodedata.numeric(ch, None) is not None
-                            }
-                            has_num_mismatch = (
-                                len(shared) >= 1
-                                and bool(q_nums)
-                                and bool(c_nums)
-                                and q_nums.isdisjoint(c_nums)
-                                and len(q_diff) <= 3
-                                and len(c_diff) <= 12
-                            )
-                            ent_nm_yn_low = (
-                                registry.concept_name(ent_id).strip().lower()
-                                if registry is not None
-                                else ""
-                            )
-                            raw_q_toks_yn = (
-                                registry.element_tokens.get(el_id, ())
-                                if (registry is not None and el_id is not None and el_id >= 0)
-                                else ()
-                            )
-                            raw_c_toks_yn = (
-                                registry.element_tokens.get(old_c.element_id, ())
-                                if (registry is not None and old_c.element_id >= 0)
-                                else ()
-                            )
-                            raw_both_have_self_ent = bool(
-                                ent_nm_yn_low
-                                and ent_nm_yn_low != "?"
-                                and any(
-                                    t.lower() == ent_nm_yn_low
-                                    or (len(ent_nm_yn_low) >= 2 and ent_nm_yn_low in t.lower())
-                                    for t in raw_q_toks_yn
-                                )
-                                and any(
-                                    t.lower() == ent_nm_yn_low
-                                    or (len(ent_nm_yn_low) >= 2 and ent_nm_yn_low in t.lower())
-                                    for t in raw_c_toks_yn
-                                )
-                            )
-                            if (
-                                prop.polarity == 0
-                                and old_c.polarity > 0
-                                and len(shared) >= 1
-                                and not raw_both_have_self_ent
-                                and bool(q_diff)
-                                and bool(c_diff)
-                                and q_diff.isdisjoint(c_diff)
-                                and not (bool(shared_nums_c) and not q_nums and not c_nums)
-                                and (
-                                    (len(shared) >= 2 and min(len(q_diff), len(c_diff)) <= 2 and len(q_diff) <= 3 and len(c_diff) <= 5)
-                                    or (min(len(q_diff), len(c_diff)) == 1 and max(len(q_diff), len(c_diff)) <= 2)
-                                    or has_num_mismatch
-                                )
-                                and not q_diff.issubset(all_ent_toks)
-                            ):
-                                tb_spec = self._reify_and_verify(
-                                    prop=replace(prop, element_id=old_c.element_id, target_entity_id=prop.target_entity_id),
-                                    ev_claims=[old_c],
-                                    pol=-1,
-                                    provenance="direct",
-                                    rule_id="content_specifier_mismatch",
-                                    direction="direct",
-                                    relation_id=old_c.element_id if prop.target_entity_id is not None else None,
-                                    desk=desk,
-                                    ltm=ltm,
-                                    resolved_el_surf=resolved_el_surf,
-                                    epistemic_state=STATE_KNOWN,
-                                )
-                                return tb_spec
+            tb_spec_or_content = None if use_atomic else self._match_direct_content_yn(
+                prop=prop,
+                ent_id=ent_id,
+                el_id=el_id,
+                desk=desk,
+                ltm=ltm,
+                registry=registry,
+                resolved_el_surf=resolved_el_surf,
+                allow_spec_mismatch=True,
+            )
+            if tb_spec_or_content is not None:
+                return tb_spec_or_content
 
             # Comma-framed topic-NP recall for short zero-overlap ACT_ASK_YN (`タコの血の色、覚えていますか？` / `The color of octopus blood, do you remember?`)
             if not silent and registry is not None:
@@ -2562,6 +3120,36 @@ class KnowledgeEngine:
                     known_pol, _ = ltm.belief_state(ent_id, el_id)
                     if prop.polarity != 0 or known_pol != 0:
                         cand_goals.append((ent_id, el_id, prop.polarity if prop.polarity != 0 else known_pol))
+                    elif registry is not None:
+                        for old_c, sh_w, qd_w, _ in ltm.match_content_claims(ent_id, el_id, registry):
+                            if sh_w and (not qd_w or len(sh_w) >= 2):
+                                gk_m = (ent_id, old_c.element_id, old_c.polarity)
+                                if gk_m not in cand_goals:
+                                    cand_goals.append(gk_m)
+                                break
+                    if ltm.causal_graph.edges and registry is not None:
+                        g_toks_w = set(registry.element_tokens.get(el_id, ()))
+                        if g_toks_w:
+                            causal_scored: list[tuple[float, int, int, int]] = []
+                            for outs_c in ltm.causal_graph.edges.values():
+                                for dst_el_c, dst_pol_c in outs_c:
+                                    if dst_pol_c == 0:
+                                        continue
+                                    d_toks_c = set(registry.element_tokens.get(dst_el_c, ()))
+                                    if not d_toks_c:
+                                        continue
+                                    hits_c = sum(
+                                        1 for gt in g_toks_w
+                                        if any(ltm._token_match_pair(gt, dt) for dt in d_toks_c)
+                                    )
+                                    ratio_c = hits_c / float(max(1, min(len(g_toks_w), len(d_toks_c))))
+                                    if hits_c >= 1 and ratio_c >= 0.5:
+                                        causal_scored.append((ratio_c, hits_c, dst_el_c, dst_pol_c))
+                            causal_scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+                            for _, _, dst_el_c, dst_pol_c in causal_scored[:2]:
+                                gk_c = (ent_id, dst_el_c, dst_pol_c)
+                                if gk_c not in cand_goals:
+                                    cand_goals.append(gk_c)
                 ent_has_ltm = ent_id is not None and bool(ltm.entity_elements.get(ent_id))
                 is_anaphoric_wh = (
                     ent_id is None
@@ -2606,7 +3194,27 @@ class KnowledgeEngine:
                                     alt_g = (g_ent, old_c.element_id, g_pol)
                                     if alt_g not in expanded_goals:
                                         expanded_goals.append(alt_g)
-                    for g_ent, g_el, g_pol in expanded_goals[:3]:
+                            g_toks = registry.element_tokens.get(g_el) or set()
+                            if g_toks and ltm.causal_graph.edges:
+                                dst_cands = {
+                                    dst_el
+                                    for outs in ltm.causal_graph.edges.values()
+                                    for dst_el, dst_pol in outs
+                                    if dst_pol != 0 and (g_pol == 0 or dst_pol == g_pol)
+                                }
+                                for dst_el in sorted(dst_cands):
+                                    d_toks = registry.element_tokens.get(dst_el) or set()
+                                    if not d_toks:
+                                        continue
+                                    hits = sum(
+                                        1 for gt in g_toks
+                                        if any(ltm._token_match_pair(gt, dt) for dt in d_toks)
+                                    )
+                                    if hits >= 1 and (hits == len(g_toks) or hits == len(d_toks)):
+                                        alt_dst = (g_ent, dst_el, g_pol)
+                                        if alt_dst not in expanded_goals:
+                                            expanded_goals.append(alt_dst)
+                    for g_ent, g_el, g_pol in expanded_goals[:5]:
                         loop_res = engine.run(ltm, g_ent, g_el, g_pol, controller=controller)
                         if loop_res.closed_explanation:
                             desk.last_loop_result = loop_res
@@ -2782,9 +3390,14 @@ class KnowledgeEngine:
         contradictions = 0
         prev_active = desk.active_entity_id
         desk.active_entity_id = None
+        last_doc_ent: int | None = None
         for p in props:
             p.doc_id = doc_id
             p.memory_layer = eff_layer
+            if p.entity_id is not None:
+                last_doc_ent = p.entity_id
+            elif not p.block_zero_anaphora and last_doc_ent is not None:
+                p.entity_id = last_doc_ent
             tb = self.process(p, desk, ltm, silent=True)
             if tb.epistemic_state == STATE_CONTRADICTORY:
                 contradictions += 1
@@ -3210,10 +3823,12 @@ class ProtoMindCore:
         self,
         *,
         min_confirmations: int = 2,
+        min_surprise: float = 0.0,
         self_entity_ids: set[int] | None = None,
     ) -> dict[str, int]:
         return self.ltm.consolidate_episodic(
             min_confirmations=min_confirmations,
+            min_surprise=min_surprise,
             self_entity_ids=self_entity_ids,
             pending_conflict=self.desk.pending_conflict,
         )
@@ -3284,6 +3899,7 @@ class ProtoMindCore:
                 superseded=False,
                 utterance_id=rec.utterance_id,
                 memory_layer=rec.memory_layer,
+                surprise_score=rec.surprise_score,
             ))
 
         for surf, old_cid in old_reg.surface_to_concept.items():

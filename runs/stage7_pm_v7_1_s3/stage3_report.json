@@ -1,0 +1,169 @@
+{
+  "stage": "strategy_x_stage3_unseen_audit",
+  "init_from": "runs/stage7_pm_v7_1_p7",
+  "out_dir": "runs/stage7_pm_v7_1_s3",
+  "holdout_leakage_checked": true,
+  "apple_ringo_strictly_unseen": true,
+  "pre_zero_shot_bilingual_cos": 0.0949,
+  "post_zero_shot_bilingual_cos": 0.6004,
+  "train_alias_top1": 0.9259,
+  "best_dev_threshold": 0.55,
+  "unseen_threshold_sweep": [
+    {
+      "threshold": 0.55,
+      "unseen_tpr": 0.375,
+      "unseen_fpr": 0.25,
+      "dev_youden_j": 0.75
+    },
+    {
+      "threshold": 0.6,
+      "unseen_tpr": 0.25,
+      "unseen_fpr": 0.25,
+      "dev_youden_j": 0.75
+    },
+    {
+      "threshold": 0.65,
+      "unseen_tpr": 0.25,
+      "unseen_fpr": 0.25,
+      "dev_youden_j": 0.5
+    },
+    {
+      "threshold": 0.7,
+      "unseen_tpr": 0.125,
+      "unseen_fpr": 0.25,
+      "dev_youden_j": 0.25
+    },
+    {
+      "threshold": 0.75,
+      "unseen_tpr": 0.125,
+      "unseen_fpr": 0.25,
+      "dev_youden_j": 0.25
+    },
+    {
+      "threshold": 0.8,
+      "unseen_tpr": 0.0,
+      "unseen_fpr": 0.0,
+      "dev_youden_j": 0.0
+    },
+    {
+      "threshold": 0.85,
+      "unseen_tpr": 0.0,
+      "unseen_fpr": 0.0,
+      "dev_youden_j": 0.0
+    }
+  ],
+  "unseen_pos_detail": [
+    {
+      "a": "りんご",
+      "b": "apple",
+      "cos": 0.5164
+    },
+    {
+      "a": "森",
+      "b": "forest",
+      "cos": 0.5176
+    },
+    {
+      "a": "雪",
+      "b": "snow",
+      "cos": 0.499
+    },
+    {
+      "a": "川",
+      "b": "river",
+      "cos": 0.4301
+    },
+    {
+      "a": "星",
+      "b": "star",
+      "cos": 0.7642
+    },
+    {
+      "a": "石",
+      "b": "stone",
+      "cos": 0.5206
+    },
+    {
+      "a": "花",
+      "b": "flower",
+      "cos": 0.6554
+    },
+    {
+      "a": "本",
+      "b": "book",
+      "cos": 0.5951
+    }
+  ],
+  "unseen_neg_detail": [
+    {
+      "a": "model name",
+      "b": "official model name",
+      "cos": 0.788
+    },
+    {
+      "a": "正体",
+      "b": "目標",
+      "cos": 0.7667
+    },
+    {
+      "a": "太陽",
+      "b": "moon",
+      "cos": 0.3911
+    },
+    {
+      "a": "火",
+      "b": "water",
+      "cos": 0.4052
+    },
+    {
+      "a": "りんご",
+      "b": "stone",
+      "cos": 0.497
+    },
+    {
+      "a": "山",
+      "b": "fish",
+      "cos": -0.0326
+    },
+    {
+      "a": "鳥",
+      "b": "river",
+      "cos": 0.0537
+    },
+    {
+      "a": "風",
+      "b": "star",
+      "cos": 0.2711
+    }
+  ],
+  "live_merged_aliases": [
+    [
+      "physical experience",
+      "developer project",
+      0.8111
+    ]
+  ],
+  "apple_ringo_unified": false,
+  "pre_calibration": {
+    "n": 6,
+    "brier": 0.4746,
+    "ece": 0.5533
+  },
+  "post_calibration": {
+    "n": 6,
+    "brier": 0.3045,
+    "ece": 0.41
+  },
+  "conf_temperature": 2.1704,
+  "conf_bias": 0.37,
+  "surprise_gated_promotion_check": {
+    "promoted_personality": 0,
+    "promoted_knowledge": 2
+  },
+  "ltm_layers_saved": {
+    "personality": 39,
+    "knowledge": 0,
+    "episodic": 0
+  },
+  "sec": 165.6
+}

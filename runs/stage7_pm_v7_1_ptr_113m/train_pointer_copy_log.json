@@ -1,0 +1,251 @@
+{
+  "init_from": "runs/stage4_pm_v5_5d",
+  "out_dir": "runs/stage7_pm_v7_1_ptr_113m",
+  "train_mode": "top2",
+  "steps": 800,
+  "batch_effective": 16,
+  "lr": 0.0003,
+  "lm_lr": 5e-05,
+  "factual_drop_prob": 0.35,
+  "distractor_prob": 0.25,
+  "mix_weights": {
+    "chat_ja": 0.245,
+    "chat_en": 0.105,
+    "grounded_ja": 0.225,
+    "grounded_en": 0.225,
+    "unknown_ja": 0.12,
+    "unknown_en": 0.08
+  },
+  "train_bucket_counts": {
+    "chat_ja": 139487,
+    "chat_en": 7573,
+    "grounded_ja": 4208,
+    "grounded_en": 1236,
+    "unknown_ja": 8418,
+    "unknown_en": 509
+  },
+  "val_bucket_counts": {
+    "chat_ja": 5229,
+    "chat_en": 558,
+    "grounded_ja": 431,
+    "grounded_en": 148,
+    "unknown_ja": 928,
+    "unknown_en": 542
+  },
+  "total_params": 119616401,
+  "trainable_params": 18934673,
+  "peak_vram_gb": 1.98,
+  "elapsed_sec": 1010.8,
+  "val_history": [
+    {
+      "val_loss_chat_full": 2.1912,
+      "val_loss_chat_drop": 2.1912,
+      "val_loss_grounded_full": 1.9348,
+      "val_loss_grounded_drop": 2.2717,
+      "val_loss_unknown_full": 1.8758,
+      "val_loss_unknown_drop": 1.8758,
+      "copy_gate_on_copyable": 0.3347,
+      "copy_gate_on_noncopyable": 0.3398,
+      "grounded_cf_logp_diff": 1.3699,
+      "step": 0
+    },
+    {
+      "val_loss_chat_full": 2.1664,
+      "val_loss_chat_drop": 2.1664,
+      "val_loss_grounded_full": 0.7237,
+      "val_loss_grounded_drop": 0.9238,
+      "val_loss_unknown_full": 1.6221,
+      "val_loss_unknown_drop": 1.6221,
+      "copy_gate_on_copyable": 0.0696,
+      "copy_gate_on_noncopyable": 0.017,
+      "grounded_cf_logp_diff": 1.1397,
+      "step": 200
+    },
+    {
+      "val_loss_chat_full": 2.1673,
+      "val_loss_chat_drop": 2.1673,
+      "val_loss_grounded_full": 0.5564,
+      "val_loss_grounded_drop": 0.7233,
+      "val_loss_unknown_full": 1.5331,
+      "val_loss_unknown_drop": 1.5331,
+      "copy_gate_on_copyable": 0.064,
+      "copy_gate_on_noncopyable": 0.0094,
+      "grounded_cf_logp_diff": 1.2227,
+      "step": 400
+    },
+    {
+      "val_loss_chat_full": 2.1549,
+      "val_loss_chat_drop": 2.1549,
+      "val_loss_grounded_full": 0.4921,
+      "val_loss_grounded_drop": 0.6648,
+      "val_loss_unknown_full": 1.4957,
+      "val_loss_unknown_drop": 1.4957,
+      "copy_gate_on_copyable": 0.0645,
+      "copy_gate_on_noncopyable": 0.0069,
+      "grounded_cf_logp_diff": 1.3243,
+      "step": 600
+    },
+    {
+      "val_loss_chat_full": 2.1511,
+      "val_loss_chat_drop": 2.1511,
+      "val_loss_grounded_full": 0.4789,
+      "val_loss_grounded_drop": 0.6437,
+      "val_loss_unknown_full": 1.4732,
+      "val_loss_unknown_drop": 1.4732,
+      "copy_gate_on_copyable": 0.0681,
+      "copy_gate_on_noncopyable": 0.0067,
+      "grounded_cf_logp_diff": 1.2989,
+      "step": 800
+    }
+  ],
+  "final_val": {
+    "val_loss_chat_full": 2.1511,
+    "val_loss_chat_drop": 2.1511,
+    "val_loss_grounded_full": 0.4789,
+    "val_loss_grounded_drop": 0.6437,
+    "val_loss_unknown_full": 1.4732,
+    "val_loss_unknown_drop": 1.4732,
+    "copy_gate_on_copyable": 0.0681,
+    "copy_gate_on_noncopyable": 0.0067,
+    "grounded_cf_logp_diff": 1.2989,
+    "step": 800
+  },
+  "step_logs": [
+    {
+      "step": 1,
+      "train_loss": 1.7937,
+      "copy_gate_copyable": 0.1699,
+      "copy_gate_noncopyable": 0.213,
+      "peak_vram_gb": 1.76,
+      "elapsed_sec": 36.4
+    },
+    {
+      "step": 50,
+      "train_loss": 1.7095,
+      "copy_gate_copyable": 0.0304,
+      "copy_gate_noncopyable": 0.0178,
+      "peak_vram_gb": 1.76,
+      "elapsed_sec": 93.5
+    },
+    {
+      "step": 100,
+      "train_loss": 1.529,
+      "copy_gate_copyable": 0.0345,
+      "copy_gate_noncopyable": 0.0113,
+      "peak_vram_gb": 1.76,
+      "elapsed_sec": 151.4
+    },
+    {
+      "step": 150,
+      "train_loss": 1.0687,
+      "copy_gate_copyable": 0.0363,
+      "copy_gate_noncopyable": 0.0101,
+      "peak_vram_gb": 1.76,
+      "elapsed_sec": 209.2
+    },
+    {
+      "step": 200,
+      "train_loss": 0.7535,
+      "copy_gate_copyable": 0.0308,
+      "copy_gate_noncopyable": 0.0081,
+      "peak_vram_gb": 1.76,
+      "elapsed_sec": 267.3
+    },
+    {
+      "step": 250,
+      "train_loss": 0.9155,
+      "copy_gate_copyable": 0.0536,
+      "copy_gate_noncopyable": 0.0047,
+      "peak_vram_gb": 1.98,
+      "elapsed_sec": 336.5
+    },
+    {
+      "step": 300,
+      "train_loss": 0.5678,
+      "copy_gate_copyable": 0.0242,
+      "copy_gate_noncopyable": 0.002,
+      "peak_vram_gb": 1.98,
+      "elapsed_sec": 394.0
+    },
+    {
+      "step": 350,
+      "train_loss": 0.9752,
+      "copy_gate_copyable": 0.0587,
+      "copy_gate_noncopyable": 0.0075,
+      "peak_vram_gb": 1.98,
+      "elapsed_sec": 451.4
+    },
+    {
+      "step": 400,
+      "train_loss": 0.5611,
+      "copy_gate_copyable": 0.0262,
+      "copy_gate_noncopyable": 0.0044,
+      "peak_vram_gb": 1.98,
+      "elapsed_sec": 509.2
+    },
+    {
+      "step": 450,
+      "train_loss": 0.8493,
+      "copy_gate_copyable": 0.023,
+      "copy_gate_noncopyable": 0.0029,
+      "peak_vram_gb": 1.98,
+      "elapsed_sec": 579.7
+    },
+    {
+      "step": 500,
+      "train_loss": 0.7923,
+      "copy_gate_copyable": 0.0467,
+      "copy_gate_noncopyable": 0.0038,
+      "peak_vram_gb": 1.98,
+      "elapsed_sec": 638.2
+    },
+    {
+      "step": 550,
+      "train_loss": 0.9384,
+      "copy_gate_copyable": 0.0403,
+      "copy_gate_noncopyable": 0.016,
+      "peak_vram_gb": 1.98,
+      "elapsed_sec": 695.6
+    },
+    {
+      "step": 600,
+      "train_loss": 0.8317,
+      "copy_gate_copyable": 0.0748,
+      "copy_gate_noncopyable": 0.0047,
+      "peak_vram_gb": 1.98,
+      "elapsed_sec": 754.5
+    },
+    {
+      "step": 650,
+      "train_loss": 0.6311,
+      "copy_gate_copyable": 0.0633,
+      "copy_gate_noncopyable": 0.0023,
+      "peak_vram_gb": 1.98,
+      "elapsed_sec": 825.4
+    },
+    {
+      "step": 700,
+      "train_loss": 1.0879,
+      "copy_gate_copyable": 0.0566,
+      "copy_gate_noncopyable": 0.0009,
+      "peak_vram_gb": 1.98,
+      "elapsed_sec": 882.1
+    },
+    {
+      "step": 750,
+      "train_loss": 1.045,
+      "copy_gate_copyable": 0.049,
+      "copy_gate_noncopyable": 0.002,
+      "peak_vram_gb": 1.98,
+      "elapsed_sec": 941.4
+    },
+    {
+      "step": 800,
+      "train_loss": 0.11,
+      "copy_gate_copyable": 0.0356,
+      "copy_gate_noncopyable": 0.0017,
+      "peak_vram_gb": 1.98,
+      "elapsed_sec": 999.8
+    }
+  ]
+}

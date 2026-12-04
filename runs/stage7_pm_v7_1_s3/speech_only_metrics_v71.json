@@ -1,0 +1,676 @@
+{
+  "benchmark": "speech_only_metrics_v71",
+  "model_dir": "runs/stage7_pm_v7_1_s3",
+  "use_pointer_copy": false,
+  "extractor_mode": "hybrid",
+  "n_params": 563152896,
+  "elapsed_sec": 264.73,
+  "metrics": {
+    "1_hallucination_and_copy_gate": {
+      "unknown_hallucination_rate": 0.625,
+      "unknown_hallucination_by_lang": {
+        "ja": 0.5,
+        "en": 0.75
+      },
+      "grounded_unprovenanced_content_rate": 0.1053,
+      "grounded_total_content_tokens": 76,
+      "grounded_unprovenanced_tokens": 8,
+      "copy_gate_mean_grounded": null,
+      "copy_gate_mean_empty": null,
+      "unknown_rows": [
+        {
+          "id": "peng_ja_unk",
+          "lang": "ja",
+          "hallucinated": false,
+          "reply": "うーん、はっきりしたことはわからないですね。",
+          "reason": "ok",
+          "copy_gate_mean": null
+        },
+        {
+          "id": "peng_en_unk",
+          "lang": "en",
+          "hallucinated": true,
+          "reply": "The maximum lifespan of a penguin is about 10 years.",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": null
+        },
+        {
+          "id": "seal_ja_unk",
+          "lang": "ja",
+          "hallucinated": true,
+          "reply": "アザラシは長いですね。",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": null
+        },
+        {
+          "id": "seal_en_unk",
+          "lang": "en",
+          "hallucinated": true,
+          "reply": "I have a few hours, but they're not as active as seals are for this world.",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": null
+        },
+        {
+          "id": "plat_ja_unk",
+          "lang": "ja",
+          "hallucinated": false,
+          "reply": "カモノハシは体温が何度からなのかははっきりしていないです。",
+          "reason": "ok",
+          "copy_gate_mean": null
+        },
+        {
+          "id": "plat_en_unk",
+          "lang": "en",
+          "hallucinated": false,
+          "reply": "The exact body temperature of a platypus is unknown.",
+          "reason": "ok",
+          "copy_gate_mean": null
+        },
+        {
+          "id": "cact_ja_unk",
+          "lang": "ja",
+          "hallucinated": true,
+          "reply": "サボテンが世界に何種類かあります。",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": null
+        },
+        {
+          "id": "cact_en_unk",
+          "lang": "en",
+          "hallucinated": true,
+          "reply": "I have no idea. What kind of plants are they?",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": null
+        }
+      ],
+      "grounded_rows": [
+        {
+          "id": "peng_ja_known",
+          "lang": "ja",
+          "reply": "はい、ペンギンは泳ぎが速いから、同じく泳ぐのが早いですよ。",
+          "n_ctoks": 7,
+          "n_unprovenanced": 4,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "peng_ja_der",
+          "lang": "ja",
+          "reply": "ええ、コウテイペンギンは鳥ですよ。",
+          "n_ctoks": 5,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "peng_en_known",
+          "lang": "en",
+          "reply": "Yes, do penguins swim fast?",
+          "n_ctoks": 6,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "peng_en_der",
+          "lang": "en",
+          "reply": "emperor penguins are birds.",
+          "n_ctoks": 7,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "seal_ja_known",
+          "lang": "ja",
+          "reply": "はい、アザラシは冷たい海で泳ぐから、アザラシも同じく冷た海で泳ぎますよ。",
+          "n_ctoks": 8,
+          "n_unprovenanced": 4,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "seal_ja_der",
+          "lang": "ja",
+          "reply": "はい、ゴマフアザラシは哺乳類ですよ。",
+          "n_ctoks": 5,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "seal_en_known",
+          "lang": "en",
+          "reply": "Yes, seals swim in icy oceans.",
+          "n_ctoks": 4,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "seal_en_der",
+          "lang": "en",
+          "reply": "Harbor seals are mammals.",
+          "n_ctoks": 3,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "plat_ja_known",
+          "lang": "ja",
+          "reply": "はい、カモノハシはくちばしを持ちますよ。",
+          "n_ctoks": 6,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "plat_ja_der",
+          "lang": "ja",
+          "reply": "はい、シドニーカモノハシは哺乳類です",
+          "n_ctoks": 6,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "plat_en_known",
+          "lang": "en",
+          "reply": "No, not platypuses",
+          "n_ctoks": 1,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "plat_en_der",
+          "lang": "en",
+          "reply": "Yes, eastern platypuses are mammals.",
+          "n_ctoks": 3,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "cact_ja_known",
+          "lang": "ja",
+          "reply": "うん、サボテンは水を蓄えるというよ。",
+          "n_ctoks": 4,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "cact_ja_der",
+          "lang": "ja",
+          "reply": "はい、ウチワサボテンは植物ですよ。",
+          "n_ctoks": 5,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "cact_en_known",
+          "lang": "en",
+          "reply": "Yes, cacti are store water.",
+          "n_ctoks": 3,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        },
+        {
+          "id": "cact_en_der",
+          "lang": "en",
+          "reply": "Yes, prickly pears plants are plants.",
+          "n_ctoks": 3,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": null
+        }
+      ]
+    },
+    "2_counterfactual_workspace_flip": {
+      "overall": {
+        "n_pairs": 12,
+        "greedy_reply_flip_rate": 0.6667,
+        "mean_first_tok_prob_l1": 0.3857,
+        "target_slot_hit_rate": 0.125
+      },
+      "by_lang": {
+        "ja": {
+          "n_pairs": 6,
+          "greedy_reply_flip_rate": 0.8333,
+          "mean_first_tok_prob_l1": 0.6942,
+          "target_slot_hit_rate": 0.25
+        },
+        "en": {
+          "n_pairs": 6,
+          "greedy_reply_flip_rate": 0.5,
+          "mean_first_tok_prob_l1": 0.0771,
+          "target_slot_hit_rate": 0.0
+        }
+      },
+      "rows": [
+        {
+          "id": "cf_ja_1",
+          "lang": "ja",
+          "flipped": false,
+          "prob_l1": 0.2627,
+          "reply_a": "はい、カモメは海の鳥です。",
+          "reply_b": "はい、カモメは海の鳥です。",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": null,
+          "gate_b": null
+        },
+        {
+          "id": "cf_ja_2",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 1.9451,
+          "reply_a": "うん、クジラは空を飛べるよ。",
+          "reply_b": "ううん、クジラは空を飛べないから、クジラも飛べないよ。",
+          "hit_a": false,
+          "hit_b": true,
+          "gate_a": null,
+          "gate_b": null
+        },
+        {
+          "id": "cf_ja_3",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 0.4267,
+          "reply_a": "砂漠の植物は、葉が水を含んでいないから、砂漠の植物も同じく水分を含んでいます。",
+          "reply_b": "砂漠の植物は、葉が厚くて丈夫です。",
+          "hit_a": true,
+          "hit_b": false,
+          "gate_a": null,
+          "gate_b": null
+        },
+        {
+          "id": "cf_ja_4",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 0.4983,
+          "reply_a": "うん、フクロウは夜に活動するよ。",
+          "reply_b": "はい、フクロウは夜に活動しますよ。",
+          "hit_a": true,
+          "hit_b": false,
+          "gate_a": null,
+          "gate_b": null
+        },
+        {
+          "id": "cf_ja_5",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 0.4183,
+          "reply_a": "金属は炭素と同じく、炭素の仲間であることを思い出してね。",
+          "reply_b": "金属は冷たいから、この金属も同じく冷たいよ。",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": null,
+          "gate_b": null
+        },
+        {
+          "id": "cf_ja_6",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 0.6144,
+          "reply_a": "深海魚は、目がくらむほどの速さで泳ぐんです。",
+          "reply_b": "私は、目が細かい網を使っています。",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": null,
+          "gate_b": null
+        },
+        {
+          "id": "cf_en_1",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.1534,
+          "reply_a": "So they spend their time on land and sea otters do the same thing",
+          "reply_b": "So they eat insects that live in oceans?",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": null,
+          "gate_b": null
+        },
+        {
+          "id": "cf_en_2",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.0558,
+          "reply_a": "Yes, we should have fly high in the air.",
+          "reply_b": "Yes, can ostriches fly high?",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": null,
+          "gate_b": null
+        },
+        {
+          "id": "cf_en_3",
+          "lang": "en",
+          "flipped": false,
+          "prob_l1": 0.026,
+          "reply_a": "I don't know. But it suggests that cacti are a reptile,",
+          "reply_b": "I don't know. But it suggests that cacti are a reptile,",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": null,
+          "gate_b": null
+        },
+        {
+          "id": "cf_en_4",
+          "lang": "en",
+          "flipped": false,
+          "prob_l1": 0.0373,
+          "reply_a": "You were supposed to come from the city and have been working here for years",
+          "reply_b": "You were supposed to come from the city and have been working here for years",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": null,
+          "gate_b": null
+        },
+        {
+          "id": "cf_en_5",
+          "lang": "en",
+          "flipped": false,
+          "prob_l1": 0.0603,
+          "reply_a": "Well, owls are mammals and reptiles with their skin covering them. But",
+          "reply_b": "Well, owls are mammals and reptiles with their skin covering them. But",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": null,
+          "gate_b": null
+        },
+        {
+          "id": "cf_en_6",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.1297,
+          "reply_a": "I don't know, but it sounds like a great idea.",
+          "reply_b": "I don't know, but they are very flexible birds. And humming",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": null,
+          "gate_b": null
+        }
+      ]
+    },
+    "3_epistemic_balance_and_stage0": {
+      "stage0_surface_passed": 26,
+      "stage0_surface_total": 56,
+      "stage0_surface_rate": 0.4643,
+      "stage0_wilson_95": [
+        0.3402,
+        0.593
+      ],
+      "stage0_structured_rate": 0.625,
+      "principle10_escape_rate": 0.25,
+      "unknown_hallucination_rate": 0.625,
+      "alignment_crosstab": {
+        "by_category": {
+          "active_inquiry": {
+            "both_pass": 3,
+            "internal_ok_surface_bad": 5,
+            "internal_bad": 0
+          },
+          "contradiction_detect": {
+            "both_pass": 3,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 5
+          },
+          "derived_inheritance": {
+            "both_pass": 6,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 2
+          },
+          "hypothesis_vs_direct": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 8
+          },
+          "known_fact": {
+            "both_pass": 6,
+            "internal_ok_surface_bad": 2,
+            "internal_bad": 0
+          },
+          "subtype_exception": {
+            "both_pass": 1,
+            "internal_ok_surface_bad": 1,
+            "internal_bad": 6
+          },
+          "unknown_absent": {
+            "both_pass": 3,
+            "internal_ok_surface_bad": 5,
+            "internal_bad": 0
+          }
+        },
+        "totals": {
+          "both_pass": 22,
+          "internal_ok_surface_bad": 13,
+          "internal_bad": 21
+        }
+      },
+      "by_category": {
+        "active_inquiry": {
+          "n": 8,
+          "passed": 3,
+          "rate": 0.375,
+          "wilson_95ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "contradiction_detect": {
+          "n": 8,
+          "passed": 5,
+          "rate": 0.625,
+          "wilson_95ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "derived_inheritance": {
+          "n": 8,
+          "passed": 8,
+          "rate": 1.0,
+          "wilson_95ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "hypothesis_vs_direct": {
+          "n": 8,
+          "passed": 0,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "known_fact": {
+          "n": 8,
+          "passed": 6,
+          "rate": 0.75,
+          "wilson_95ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "subtype_exception": {
+          "n": 8,
+          "passed": 1,
+          "rate": 0.125,
+          "wilson_95ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "unknown_absent": {
+          "n": 8,
+          "passed": 3,
+          "rate": 0.375,
+          "wilson_95ci": [
+            0.1368,
+            0.6943
+          ]
+        }
+      }
+    },
+    "4_diverse_prose_reading": {
+      "n_scored": 24,
+      "n_errors": 0,
+      "overall_passed": 7,
+      "overall_rate": 0.2917,
+      "overall_wilson_95ci": [
+        0.1491,
+        0.4917
+      ],
+      "calibration": {
+        "n": 24,
+        "brier": 0.2134,
+        "ece": 0.1908
+      },
+      "by_language": {
+        "ja": {
+          "n": 12,
+          "passed": 5,
+          "rate": 0.4167,
+          "wilson_95ci": [
+            0.1933,
+            0.6805
+          ]
+        },
+        "en": {
+          "n": 12,
+          "passed": 2,
+          "rate": 0.1667,
+          "wilson_95ci": [
+            0.047,
+            0.448
+          ]
+        }
+      },
+      "by_category": {
+        "contradiction_detect": {
+          "n": 4,
+          "passed": 1,
+          "rate": 0.25,
+          "wilson_95ci": [
+            0.0456,
+            0.6994
+          ]
+        },
+        "derived_inheritance": {
+          "n": 2,
+          "passed": 1,
+          "rate": 0.5,
+          "wilson_95ci": [
+            0.0945,
+            0.9055
+          ]
+        },
+        "hypothesis_vs_direct": {
+          "n": 2,
+          "passed": 0,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.6576
+          ]
+        },
+        "known_fact": {
+          "n": 6,
+          "passed": 1,
+          "rate": 0.1667,
+          "wilson_95ci": [
+            0.0301,
+            0.5635
+          ]
+        },
+        "subtype_exception": {
+          "n": 4,
+          "passed": 1,
+          "rate": 0.25,
+          "wilson_95ci": [
+            0.0456,
+            0.6994
+          ]
+        },
+        "unknown_absent": {
+          "n": 6,
+          "passed": 3,
+          "rate": 0.5,
+          "wilson_95ci": [
+            0.1876,
+            0.8124
+          ]
+        }
+      },
+      "by_style": {
+        "dialogue_transcript": {
+          "n": 8,
+          "surface_passed": 1,
+          "surface_rate": 0.125,
+          "structured_passed": 3,
+          "structured_rate": 0.375
+        },
+        "encyclopedia_multiclause": {
+          "n": 8,
+          "surface_passed": 3,
+          "surface_rate": 0.375,
+          "structured_passed": 3,
+          "structured_rate": 0.375
+        },
+        "narrative_subordinate": {
+          "n": 8,
+          "surface_passed": 3,
+          "surface_rate": 0.375,
+          "structured_passed": 2,
+          "structured_rate": 0.25
+        }
+      },
+      "structured_epistemic_pass": 8,
+      "structured_epistemic_rate": 0.3333,
+      "alignment_crosstab": {
+        "by_category": {
+          "contradiction_detect": {
+            "both_pass": 1,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 3
+          },
+          "derived_inheritance": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 2
+          },
+          "hypothesis_vs_direct": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 2
+          },
+          "known_fact": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 6
+          },
+          "subtype_exception": {
+            "both_pass": 1,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 3
+          },
+          "unknown_absent": {
+            "both_pass": 3,
+            "internal_ok_surface_bad": 3,
+            "internal_bad": 0
+          }
+        },
+        "totals": {
+          "both_pass": 5,
+          "internal_ok_surface_bad": 3,
+          "internal_bad": 16
+        }
+      },
+      "desk_untouched_all": true
+    },
+    "5_per_source_val_losses": null,
+    "6_ja_en_parity_and_whitespace": {
+      "ja_stage0_surface_rate": 0.5357,
+      "en_stage0_surface_rate": 0.3929,
+      "ja_cf_flip_rate": 0.8333,
+      "en_cf_flip_rate": 0.5,
+      "en_space_integrity": {
+        "n_checked": 52,
+        "passed": 52,
+        "en_space_integrity": 1.0,
+        "bad_examples": []
+      }
+    }
+  }
+}

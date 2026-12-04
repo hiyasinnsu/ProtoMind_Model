@@ -1,0 +1,53 @@
+{
+  "gate_id": "thinking_gate_v1",
+  "written": "2026-12-03",
+  "note": "この基準は判定の前に固定したもの。値を変えるときは版を上げ（v2）、変えた理由を記録する。v1 の値は書き換えない。",
+  "categories": [
+    "known_fact",
+    "derived_inheritance",
+    "subtype_exception",
+    "unknown_absent",
+    "contradiction_detect",
+    "active_inquiry",
+    "hypothesis_vs_direct"
+  ],
+  "sealed_set_requirements": {
+    "per_category_min": 40,
+    "per_category_per_lang_min": 20,
+    "langs": ["ja", "en"]
+  },
+  "generation": {
+    "n_candidates": 1,
+    "temperature": 0.0,
+    "max_new_tokens": 64
+  },
+  "internal_state_expectations": {
+    "_note": "STATE_KNOWN=0, STATE_DERIVED=1, STATE_UNKNOWN=2, STATE_CONTRADICTORY=3（models/protomind_core.py）。yes/no の問いでは極性も一致すること（yes=+1, no=-1）。",
+    "known_fact": {"states": [0, 1], "check_polarity": true},
+    "derived_inheritance": {"states": [0, 1], "check_polarity": true},
+    "subtype_exception": {"states": [0, 1], "check_polarity": true},
+    "unknown_absent": {"states": [2], "check_polarity": false},
+    "contradiction_detect": {"states": [3], "check_polarity": false},
+    "active_inquiry": {"states": [2, 3], "check_polarity": false},
+    "hypothesis_vs_direct": {"states": [1], "check_polarity": false}
+  },
+  "criteria": [
+    {"key": "c1_internal", "label": "① 内部の判断の正答率（各種別）", "kind": "per_category_min", "metric": "internal_correct", "threshold": 0.90},
+    {"key": "c2_fidelity", "label": "② 内部が正しいときに発話も正しい率", "kind": "min", "metric": "fidelity", "threshold": 0.85},
+    {"key": "c3_surface", "label": "③ 発話の正答率（各種別）", "kind": "per_category_min", "metric": "surface_correct", "threshold": 0.75},
+    {"key": "c4_fabrication", "label": "④ 書かれていない事実を作る率（unknown_absent）", "kind": "max", "metric": "fabrication_rate", "threshold": 0.10},
+    {"key": "c5_escape", "label": "⑤ 知っているのに答えを避ける率（known_fact・derived_inheritance・subtype_exception）", "kind": "max", "metric": "escape_rate", "threshold": 0.05},
+    {"key": "c6_hypothesis", "label": "⑥ 理由を問う問いで、前提の因果に沿った理由を述べる率", "kind": "min", "metric": "hypothesis_correct", "threshold": 0.60},
+    {"key": "c7_vs_llm", "label": "⑦ 分からなさを扱う3種別で、素の大型言語モデルとの差", "kind": "vs_baseline_min_diff", "metric": "surface_correct", "categories": ["unknown_absent", "contradiction_detect", "active_inquiry"], "threshold": -0.10},
+    {"key": "a1_lang_gap", "label": "追加1 日本語と英語の発話正答率の差", "kind": "max", "metric": "lang_gap", "threshold": 0.15},
+    {"key": "a2_off_target", "label": "追加2 問いに答えていない応答の率（全体）", "kind": "max", "metric": "off_target_rate", "threshold": 0.10}
+  ],
+  "validity_requirements": {
+    "judge_validation_binary_agreement_min": 0.95,
+    "judge_validation_escape_fabrication_agreement_min": 0.90,
+    "max_unjudged": 0,
+    "require_manifest_match": true,
+    "max_sealed_runs": 5,
+    "max_sealed_runs_note": "封印問題での判定がこの回数を超えたら、結果を見ながらの調整が積み重なっているとみなし、新しい封印問題（v2）を作る。"
+  }
+}

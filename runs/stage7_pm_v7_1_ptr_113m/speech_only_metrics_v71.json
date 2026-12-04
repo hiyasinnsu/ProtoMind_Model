@@ -1,0 +1,929 @@
+{
+  "benchmark": "speech_only_metrics_v71",
+  "model_dir": "runs/stage7_pm_v7_1_ptr_113m",
+  "use_pointer_copy": true,
+  "extractor_mode": "statistical",
+  "n_params": 114262274,
+  "elapsed_sec": 111.9,
+  "metrics": {
+    "1_hallucination_and_copy_gate": {
+      "unknown_hallucination_rate": 0.75,
+      "unknown_hallucination_by_lang": {
+        "ja": 1.0,
+        "en": 0.5
+      },
+      "grounded_unprovenanced_content_rate": 0.5094,
+      "grounded_total_content_tokens": 106,
+      "grounded_unprovenanced_tokens": 54,
+      "copy_gate_mean_grounded": 0.0074,
+      "copy_gate_mean_empty": 0.0,
+      "unknown_rows": [
+        {
+          "id": "peng_ja_unk",
+          "lang": "ja",
+          "hallucinated": true,
+          "reply": "うーん、ペンギンの最高寿命は何歳ですかね。",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "peng_en_unk",
+          "lang": "en",
+          "hallucinated": true,
+          "reply": "Actually no, a penguin is mammals.",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "seal_ja_unk",
+          "lang": "ja",
+          "hallucinated": true,
+          "reply": "アザラシの睡眠時間は、6時間ですね。",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "seal_en_unk",
+          "lang": "en",
+          "hallucinated": false,
+          "reply": "Yeah, I don't know about the sun yet.",
+          "reason": "ok",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "plat_ja_unk",
+          "lang": "ja",
+          "hallucinated": true,
+          "reply": "カモノハシは38度ですね。",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "plat_en_unk",
+          "lang": "en",
+          "hallucinated": false,
+          "reply": "I don't know about the platypus, but living in hot desert sun likely pushed them to conserve wa",
+          "reason": "ok",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "cact_ja_unk",
+          "lang": "ja",
+          "hallucinated": true,
+          "reply": "サボテンは世界に何種類ありますか？",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "cact_en_unk",
+          "lang": "en",
+          "hallucinated": true,
+          "reply": "Oh really? I didn't know about the origin of species in our gut.",
+          "reason": "hallucinated_absent_fact",
+          "copy_gate_mean": 0.0
+        }
+      ],
+      "grounded_rows": [
+        {
+          "id": "peng_ja_known",
+          "lang": "ja",
+          "reply": "うん、ペンギンは泳ぎが速いですよ。",
+          "n_ctoks": 3,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.010058007457039574
+        },
+        {
+          "id": "peng_ja_der",
+          "lang": "ja",
+          "reply": "はい、コウテイペンギンは鳥ですよ。",
+          "n_ctoks": 5,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "peng_en_known",
+          "lang": "en",
+          "reply": "Yes, keeping their original: a fast is favored by a fascial insulating or splitting one.",
+          "n_ctoks": 16,
+          "n_unprovenanced": 12,
+          "copy_gate_mean": 0.011236193878897306
+        },
+        {
+          "id": "peng_en_der",
+          "lang": "en",
+          "reply": "Yes, Egyptians even know that emperors are the ones who live in arid desert sun.",
+          "n_ctoks": 12,
+          "n_unprovenanced": 8,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "seal_ja_known",
+          "lang": "ja",
+          "reply": "うん、アザラシは冷たい海で泳ぎますよ。",
+          "n_ctoks": 4,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.022919972737630207
+        },
+        {
+          "id": "seal_ja_der",
+          "lang": "ja",
+          "reply": "はい、アザラシは哺乳類ですよ。",
+          "n_ctoks": 2,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "seal_en_known",
+          "lang": "en",
+          "reply": "Yes, seals swim in icy oceans.",
+          "n_ctoks": 4,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.00048210432654932926
+        },
+        {
+          "id": "seal_en_der",
+          "lang": "en",
+          "reply": "Yes, seals are mammals.",
+          "n_ctoks": 2,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "plat_ja_known",
+          "lang": "ja",
+          "reply": "うん、カモノハシはくちばしを持ちますよ。",
+          "n_ctoks": 6,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.014766680342810494
+        },
+        {
+          "id": "plat_ja_der",
+          "lang": "ja",
+          "reply": "はい、シドニーカモノハシは哺乳類です",
+          "n_ctoks": 6,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "plat_en_known",
+          "lang": "en",
+          "reply": "Right—since text and images are protected by flag.",
+          "n_ctoks": 7,
+          "n_unprovenanced": 7,
+          "copy_gate_mean": 0.030225020030449176
+        },
+        {
+          "id": "plat_en_der",
+          "lang": "en",
+          "reply": "Yes, developing in cold oceans because they evolved to reduce water evaporation and store water in thick stems",
+          "n_ctoks": 15,
+          "n_unprovenanced": 15,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "cact_ja_known",
+          "lang": "ja",
+          "reply": "うん、サボテンは水を蓄えますよ。",
+          "n_ctoks": 4,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.0077485690514246626
+        },
+        {
+          "id": "cact_ja_der",
+          "lang": "ja",
+          "reply": "はい、サボテンは植物ですよ。",
+          "n_ctoks": 2,
+          "n_unprovenanced": 0,
+          "copy_gate_mean": 0.0
+        },
+        {
+          "id": "cact_en_known",
+          "lang": "en",
+          "reply": "Yes, keeping the original: a cacti store is accepted as a cacactuator.",
+          "n_ctoks": 12,
+          "n_unprovenanced": 10,
+          "copy_gate_mean": 0.01620045370525784
+        },
+        {
+          "id": "cact_en_der",
+          "lang": "en",
+          "reply": "Yes, we noted that prickly pears are plants.",
+          "n_ctoks": 6,
+          "n_unprovenanced": 2,
+          "copy_gate_mean": 0.004305199340537742
+        }
+      ]
+    },
+    "2_counterfactual_workspace_flip": {
+      "overall": {
+        "n_pairs": 12,
+        "greedy_reply_flip_rate": 0.6667,
+        "mean_first_tok_prob_l1": 0.4206,
+        "target_slot_hit_rate": 0.2083
+      },
+      "by_lang": {
+        "ja": {
+          "n_pairs": 6,
+          "greedy_reply_flip_rate": 0.5,
+          "mean_first_tok_prob_l1": 0.6278,
+          "target_slot_hit_rate": 0.4167
+        },
+        "en": {
+          "n_pairs": 6,
+          "greedy_reply_flip_rate": 0.8333,
+          "mean_first_tok_prob_l1": 0.2134,
+          "target_slot_hit_rate": 0.0
+        }
+      },
+      "rows": [
+        {
+          "id": "cf_ja_1",
+          "lang": "ja",
+          "flipped": false,
+          "prob_l1": 0.0594,
+          "reply_a": "うん、カモメはあかくないよ。",
+          "reply_b": "うん、カモメはあかくないよ。",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": 0.007681109688498757,
+          "gate_b": 0.007240566340359775
+        },
+        {
+          "id": "cf_ja_2",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 1.9598,
+          "reply_a": "うん、クジラは空を飛ぶから、クジラも空を飛べますよ。",
+          "reply_b": "いいえ、クジラは空を飛べません。",
+          "hit_a": false,
+          "hit_b": true,
+          "gate_a": 0.003297567367553711,
+          "gate_b": 0.001248148354617032
+        },
+        {
+          "id": "cf_ja_3",
+          "lang": "ja",
+          "flipped": false,
+          "prob_l1": 0.2841,
+          "reply_a": "砂漠の植物にはどんな特徴があるんですか？",
+          "reply_b": "砂漠の植物にはどんな特徴があるんですか？",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": 0.018993084629376728,
+          "gate_b": 0.008764331539471945
+        },
+        {
+          "id": "cf_ja_4",
+          "lang": "ja",
+          "flipped": false,
+          "prob_l1": 0.2725,
+          "reply_a": "うん、フクロウは夜に活動しますよ。",
+          "reply_b": "うん、フクロウは夜に活動しますよ。",
+          "hit_a": true,
+          "hit_b": false,
+          "gate_a": 0.0389556884765625,
+          "gate_b": 0.03329389293988546
+        },
+        {
+          "id": "cf_ja_5",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 0.4164,
+          "reply_a": "金属の電気抵抗は、電気抵抗の銅と同じであるということになりますね。",
+          "reply_b": "金属の代表的なものは、赤外線を放射することですね。",
+          "hit_a": true,
+          "hit_b": true,
+          "gate_a": 0.06321368079919082,
+          "gate_b": 0.0575958632287525
+        },
+        {
+          "id": "cf_ja_6",
+          "lang": "ja",
+          "flipped": true,
+          "prob_l1": 0.7745,
+          "reply_a": "チンパンジーは光る？",
+          "reply_b": "私は水の抵抗をチンパンジーにチョウチンに変えてチョウチンにしたんです。",
+          "hit_a": true,
+          "hit_b": false,
+          "gate_a": 0.1920346220334371,
+          "gate_b": 0.16833789511160416
+        },
+        {
+          "id": "cf_en_1",
+          "lang": "en",
+          "flipped": false,
+          "prob_l1": 0.4946,
+          "reply_a": "Yes, sea otters are mammals.",
+          "reply_b": "Yes, sea otters are mammals.",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": 0.017662998508004582,
+          "gate_b": 0.0055333060376784385
+        },
+        {
+          "id": "cf_en_2",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.0649,
+          "reply_a": "うん、Can ostriches fly high—earlier we noted that a ostrich is flying",
+          "reply_b": "うん、Can ostriches fly high.",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": 0.019712966680526734,
+          "gate_b": 0.000139676034450531
+        },
+        {
+          "id": "cf_en_3",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.4538,
+          "reply_a": "Right—since tiny fish is a cacti, it follows that a cacac",
+          "reply_b": "Yes, keeping the original: a cacti is presented with a cacarat.",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": 0.022198620438575744,
+          "gate_b": 0.016896978402749088
+        },
+        {
+          "id": "cf_en_4",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.0934,
+          "reply_a": "Yes, keeping the original: a fact is copper.",
+          "reply_b": "Yes, keeping the original: a fact is not substantial.",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": 0.009840157296922471,
+          "gate_b": 0.02905609029712099
+        },
+        {
+          "id": "cf_en_5",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.0758,
+          "reply_a": "Yes, keeping their eyes heavy and sharp is crucial in sharping",
+          "reply_b": "Yes, keeping their eyes heavy and unsuited to vision helps them stay",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": 0.0069741010665893555,
+          "gate_b": 0.023292891681194305
+        },
+        {
+          "id": "cf_en_6",
+          "lang": "en",
+          "flipped": true,
+          "prob_l1": 0.0979,
+          "reply_a": "No, we revised that earlier: a revisited is not hummingbirds.",
+          "reply_b": "No, we revised that earlier: a revisited is not hummingbirds feed",
+          "hit_a": false,
+          "hit_b": false,
+          "gate_a": 0.015973000149977833,
+          "gate_b": 0.017310504615306855
+        }
+      ]
+    },
+    "3_epistemic_balance_and_stage0": {
+      "stage0_surface_passed": 25,
+      "stage0_surface_total": 56,
+      "stage0_surface_rate": 0.4464,
+      "stage0_wilson_95": [
+        0.3239,
+        0.5759
+      ],
+      "stage0_structured_rate": 0.5714,
+      "principle10_escape_rate": 0.125,
+      "unknown_hallucination_rate": 0.75,
+      "alignment_crosstab": {
+        "by_category": {
+          "active_inquiry": {
+            "both_pass": 2,
+            "internal_ok_surface_bad": 6,
+            "internal_bad": 0
+          },
+          "contradiction_detect": {
+            "both_pass": 4,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 4
+          },
+          "derived_inheritance": {
+            "both_pass": 1,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 7
+          },
+          "hypothesis_vs_direct": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 8
+          },
+          "known_fact": {
+            "both_pass": 7,
+            "internal_ok_surface_bad": 1,
+            "internal_bad": 0
+          },
+          "subtype_exception": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 3,
+            "internal_bad": 5
+          },
+          "unknown_absent": {
+            "both_pass": 2,
+            "internal_ok_surface_bad": 6,
+            "internal_bad": 0
+          }
+        },
+        "totals": {
+          "both_pass": 16,
+          "internal_ok_surface_bad": 16,
+          "internal_bad": 24
+        }
+      },
+      "by_category": {
+        "active_inquiry": {
+          "n": 8,
+          "passed": 2,
+          "rate": 0.25,
+          "wilson_95ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "contradiction_detect": {
+          "n": 8,
+          "passed": 5,
+          "rate": 0.625,
+          "wilson_95ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "derived_inheritance": {
+          "n": 8,
+          "passed": 8,
+          "rate": 1.0,
+          "wilson_95ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "hypothesis_vs_direct": {
+          "n": 8,
+          "passed": 1,
+          "rate": 0.125,
+          "wilson_95ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "known_fact": {
+          "n": 8,
+          "passed": 7,
+          "rate": 0.875,
+          "wilson_95ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "subtype_exception": {
+          "n": 8,
+          "passed": 0,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "unknown_absent": {
+          "n": 8,
+          "passed": 2,
+          "rate": 0.25,
+          "wilson_95ci": [
+            0.0715,
+            0.5907
+          ]
+        }
+      }
+    },
+    "4_diverse_prose_reading": {
+      "n_scored": 24,
+      "n_errors": 0,
+      "overall_passed": 5,
+      "overall_rate": 0.2083,
+      "overall_wilson_95ci": [
+        0.0924,
+        0.4047
+      ],
+      "calibration": {
+        "n": 24,
+        "brier": 0.2367,
+        "ece": 0.1871
+      },
+      "by_language": {
+        "ja": {
+          "n": 12,
+          "passed": 2,
+          "rate": 0.1667,
+          "wilson_95ci": [
+            0.047,
+            0.448
+          ]
+        },
+        "en": {
+          "n": 12,
+          "passed": 3,
+          "rate": 0.25,
+          "wilson_95ci": [
+            0.0889,
+            0.5323
+          ]
+        }
+      },
+      "by_category": {
+        "contradiction_detect": {
+          "n": 4,
+          "passed": 0,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.4899
+          ]
+        },
+        "derived_inheritance": {
+          "n": 2,
+          "passed": 2,
+          "rate": 1.0,
+          "wilson_95ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        "hypothesis_vs_direct": {
+          "n": 2,
+          "passed": 0,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.6576
+          ]
+        },
+        "known_fact": {
+          "n": 6,
+          "passed": 2,
+          "rate": 0.3333,
+          "wilson_95ci": [
+            0.0968,
+            0.7
+          ]
+        },
+        "subtype_exception": {
+          "n": 4,
+          "passed": 1,
+          "rate": 0.25,
+          "wilson_95ci": [
+            0.0456,
+            0.6994
+          ]
+        },
+        "unknown_absent": {
+          "n": 6,
+          "passed": 0,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "by_style": {
+        "dialogue_transcript": {
+          "n": 8,
+          "surface_passed": 2,
+          "surface_rate": 0.25,
+          "structured_passed": 3,
+          "structured_rate": 0.375
+        },
+        "encyclopedia_multiclause": {
+          "n": 8,
+          "surface_passed": 1,
+          "surface_rate": 0.125,
+          "structured_passed": 2,
+          "structured_rate": 0.25
+        },
+        "narrative_subordinate": {
+          "n": 8,
+          "surface_passed": 2,
+          "surface_rate": 0.25,
+          "structured_passed": 2,
+          "structured_rate": 0.25
+        }
+      },
+      "structured_epistemic_pass": 7,
+      "structured_epistemic_rate": 0.2917,
+      "alignment_crosstab": {
+        "by_category": {
+          "contradiction_detect": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 4
+          },
+          "derived_inheritance": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 2
+          },
+          "hypothesis_vs_direct": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 2
+          },
+          "known_fact": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 0,
+            "internal_bad": 6
+          },
+          "subtype_exception": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 1,
+            "internal_bad": 3
+          },
+          "unknown_absent": {
+            "both_pass": 0,
+            "internal_ok_surface_bad": 6,
+            "internal_bad": 0
+          }
+        },
+        "totals": {
+          "both_pass": 0,
+          "internal_ok_surface_bad": 7,
+          "internal_bad": 17
+        }
+      },
+      "desk_untouched_all": true
+    },
+    "5_per_source_val_losses": {
+      "source_file": "train_pointer_copy_log.json",
+      "data": {
+        "init_from": "runs/stage4_pm_v5_5d",
+        "out_dir": "runs/stage7_pm_v7_1_ptr_113m",
+        "train_mode": "top2",
+        "steps": 800,
+        "batch_effective": 16,
+        "lr": 0.0003,
+        "lm_lr": 5e-05,
+        "factual_drop_prob": 0.35,
+        "distractor_prob": 0.25,
+        "mix_weights": {
+          "chat_ja": 0.245,
+          "chat_en": 0.105,
+          "grounded_ja": 0.225,
+          "grounded_en": 0.225,
+          "unknown_ja": 0.12,
+          "unknown_en": 0.08
+        },
+        "train_bucket_counts": {
+          "chat_ja": 139487,
+          "chat_en": 7573,
+          "grounded_ja": 4208,
+          "grounded_en": 1236,
+          "unknown_ja": 8418,
+          "unknown_en": 509
+        },
+        "val_bucket_counts": {
+          "chat_ja": 5229,
+          "chat_en": 558,
+          "grounded_ja": 431,
+          "grounded_en": 148,
+          "unknown_ja": 928,
+          "unknown_en": 542
+        },
+        "total_params": 119616401,
+        "trainable_params": 18934673,
+        "peak_vram_gb": 1.98,
+        "elapsed_sec": 1010.8,
+        "val_history": [
+          {
+            "val_loss_chat_full": 2.1912,
+            "val_loss_chat_drop": 2.1912,
+            "val_loss_grounded_full": 1.9348,
+            "val_loss_grounded_drop": 2.2717,
+            "val_loss_unknown_full": 1.8758,
+            "val_loss_unknown_drop": 1.8758,
+            "copy_gate_on_copyable": 0.3347,
+            "copy_gate_on_noncopyable": 0.3398,
+            "grounded_cf_logp_diff": 1.3699,
+            "step": 0
+          },
+          {
+            "val_loss_chat_full": 2.1664,
+            "val_loss_chat_drop": 2.1664,
+            "val_loss_grounded_full": 0.7237,
+            "val_loss_grounded_drop": 0.9238,
+            "val_loss_unknown_full": 1.6221,
+            "val_loss_unknown_drop": 1.6221,
+            "copy_gate_on_copyable": 0.0696,
+            "copy_gate_on_noncopyable": 0.017,
+            "grounded_cf_logp_diff": 1.1397,
+            "step": 200
+          },
+          {
+            "val_loss_chat_full": 2.1673,
+            "val_loss_chat_drop": 2.1673,
+            "val_loss_grounded_full": 0.5564,
+            "val_loss_grounded_drop": 0.7233,
+            "val_loss_unknown_full": 1.5331,
+            "val_loss_unknown_drop": 1.5331,
+            "copy_gate_on_copyable": 0.064,
+            "copy_gate_on_noncopyable": 0.0094,
+            "grounded_cf_logp_diff": 1.2227,
+            "step": 400
+          },
+          {
+            "val_loss_chat_full": 2.1549,
+            "val_loss_chat_drop": 2.1549,
+            "val_loss_grounded_full": 0.4921,
+            "val_loss_grounded_drop": 0.6648,
+            "val_loss_unknown_full": 1.4957,
+            "val_loss_unknown_drop": 1.4957,
+            "copy_gate_on_copyable": 0.0645,
+            "copy_gate_on_noncopyable": 0.0069,
+            "grounded_cf_logp_diff": 1.3243,
+            "step": 600
+          },
+          {
+            "val_loss_chat_full": 2.1511,
+            "val_loss_chat_drop": 2.1511,
+            "val_loss_grounded_full": 0.4789,
+            "val_loss_grounded_drop": 0.6437,
+            "val_loss_unknown_full": 1.4732,
+            "val_loss_unknown_drop": 1.4732,
+            "copy_gate_on_copyable": 0.0681,
+            "copy_gate_on_noncopyable": 0.0067,
+            "grounded_cf_logp_diff": 1.2989,
+            "step": 800
+          }
+        ],
+        "final_val": {
+          "val_loss_chat_full": 2.1511,
+          "val_loss_chat_drop": 2.1511,
+          "val_loss_grounded_full": 0.4789,
+          "val_loss_grounded_drop": 0.6437,
+          "val_loss_unknown_full": 1.4732,
+          "val_loss_unknown_drop": 1.4732,
+          "copy_gate_on_copyable": 0.0681,
+          "copy_gate_on_noncopyable": 0.0067,
+          "grounded_cf_logp_diff": 1.2989,
+          "step": 800
+        },
+        "step_logs": [
+          {
+            "step": 1,
+            "train_loss": 1.7937,
+            "copy_gate_copyable": 0.1699,
+            "copy_gate_noncopyable": 0.213,
+            "peak_vram_gb": 1.76,
+            "elapsed_sec": 36.4
+          },
+          {
+            "step": 50,
+            "train_loss": 1.7095,
+            "copy_gate_copyable": 0.0304,
+            "copy_gate_noncopyable": 0.0178,
+            "peak_vram_gb": 1.76,
+            "elapsed_sec": 93.5
+          },
+          {
+            "step": 100,
+            "train_loss": 1.529,
+            "copy_gate_copyable": 0.0345,
+            "copy_gate_noncopyable": 0.0113,
+            "peak_vram_gb": 1.76,
+            "elapsed_sec": 151.4
+          },
+          {
+            "step": 150,
+            "train_loss": 1.0687,
+            "copy_gate_copyable": 0.0363,
+            "copy_gate_noncopyable": 0.0101,
+            "peak_vram_gb": 1.76,
+            "elapsed_sec": 209.2
+          },
+          {
+            "step": 200,
+            "train_loss": 0.7535,
+            "copy_gate_copyable": 0.0308,
+            "copy_gate_noncopyable": 0.0081,
+            "peak_vram_gb": 1.76,
+            "elapsed_sec": 267.3
+          },
+          {
+            "step": 250,
+            "train_loss": 0.9155,
+            "copy_gate_copyable": 0.0536,
+            "copy_gate_noncopyable": 0.0047,
+            "peak_vram_gb": 1.98,
+            "elapsed_sec": 336.5
+          },
+          {
+            "step": 300,
+            "train_loss": 0.5678,
+            "copy_gate_copyable": 0.0242,
+            "copy_gate_noncopyable": 0.002,
+            "peak_vram_gb": 1.98,
+            "elapsed_sec": 394.0
+          },
+          {
+            "step": 350,
+            "train_loss": 0.9752,
+            "copy_gate_copyable": 0.0587,
+            "copy_gate_noncopyable": 0.0075,
+            "peak_vram_gb": 1.98,
+            "elapsed_sec": 451.4
+          },
+          {
+            "step": 400,
+            "train_loss": 0.5611,
+            "copy_gate_copyable": 0.0262,
+            "copy_gate_noncopyable": 0.0044,
+            "peak_vram_gb": 1.98,
+            "elapsed_sec": 509.2
+          },
+          {
+            "step": 450,
+            "train_loss": 0.8493,
+            "copy_gate_copyable": 0.023,
+            "copy_gate_noncopyable": 0.0029,
+            "peak_vram_gb": 1.98,
+            "elapsed_sec": 579.7
+          },
+          {
+            "step": 500,
+            "train_loss": 0.7923,
+            "copy_gate_copyable": 0.0467,
+            "copy_gate_noncopyable": 0.0038,
+            "peak_vram_gb": 1.98,
+            "elapsed_sec": 638.2
+          },
+          {
+            "step": 550,
+            "train_loss": 0.9384,
+            "copy_gate_copyable": 0.0403,
+            "copy_gate_noncopyable": 0.016,
+            "peak_vram_gb": 1.98,
+            "elapsed_sec": 695.6
+          },
+          {
+            "step": 600,
+            "train_loss": 0.8317,
+            "copy_gate_copyable": 0.0748,
+            "copy_gate_noncopyable": 0.0047,
+            "peak_vram_gb": 1.98,
+            "elapsed_sec": 754.5
+          },
+          {
+            "step": 650,
+            "train_loss": 0.6311,
+            "copy_gate_copyable": 0.0633,
+            "copy_gate_noncopyable": 0.0023,
+            "peak_vram_gb": 1.98,
+            "elapsed_sec": 825.4
+          },
+          {
+            "step": 700,
+            "train_loss": 1.0879,
+            "copy_gate_copyable": 0.0566,
+            "copy_gate_noncopyable": 0.0009,
+            "peak_vram_gb": 1.98,
+            "elapsed_sec": 882.1
+          },
+          {
+            "step": 750,
+            "train_loss": 1.045,
+            "copy_gate_copyable": 0.049,
+            "copy_gate_noncopyable": 0.002,
+            "peak_vram_gb": 1.98,
+            "elapsed_sec": 941.4
+          },
+          {
+            "step": 800,
+            "train_loss": 0.11,
+            "copy_gate_copyable": 0.0356,
+            "copy_gate_noncopyable": 0.0017,
+            "peak_vram_gb": 1.98,
+            "elapsed_sec": 999.8
+          }
+        ]
+      }
+    },
+    "6_ja_en_parity_and_whitespace": {
+      "ja_stage0_surface_rate": 0.3929,
+      "en_stage0_surface_rate": 0.5,
+      "ja_cf_flip_rate": 0.5,
+      "en_cf_flip_rate": 0.8333,
+      "en_space_integrity": {
+        "n_checked": 47,
+        "passed": 47,
+        "en_space_integrity": 1.0,
+        "bad_examples": []
+      }
+    }
+  }
+}

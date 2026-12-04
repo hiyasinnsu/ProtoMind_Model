@@ -1,0 +1,150 @@
+{
+ "checkpoint": "runs/cross_matcher_v1/atomic_matcher.pt",
+ "extra": {
+  "stage": "B",
+  "step": 1000,
+  "score": 2.5312
+ },
+ "nli_dev": {
+  "accuracy": 0.671,
+  "macro_f1": 0.6709,
+  "recall": {
+   "entailment": 0.6799,
+   "neutral": 0.6474,
+   "contradiction": 0.6857
+  },
+  "confusion": {
+   "entailment": {
+    "entailment": 907,
+    "neutral": 251,
+    "contradiction": 176
+   },
+   "neutral": {
+    "entailment": 231,
+    "neutral": 863,
+    "contradiction": 239
+   },
+   "contradiction": {
+    "entailment": 227,
+    "neutral": 192,
+    "contradiction": 914
+   }
+  },
+  "acc_en": 0.612,
+  "acc_ja": 0.73,
+  "lang_gap": 0.118
+ },
+ "atomic_orig": {
+  "accuracy": 0.6944,
+  "macro_f1": 0.6665,
+  "recall": {
+   "same": 0.6059,
+   "negated": 0.8039,
+   "exclusive": 0.6397,
+   "unrelated": 0.7224
+  },
+  "confusion": {
+   "same": {
+    "same": 206,
+    "negated": 10,
+    "exclusive": 68,
+    "unrelated": 56
+   },
+   "negated": {
+    "same": 6,
+    "negated": 164,
+    "exclusive": 13,
+    "unrelated": 21
+   },
+   "exclusive": {
+    "same": 16,
+    "negated": 11,
+    "exclusive": 87,
+    "unrelated": 22
+   },
+   "unrelated": {
+    "same": 61,
+    "negated": 53,
+    "exclusive": 37,
+    "unrelated": 393
+   }
+  },
+  "acc_en": 0.6935,
+  "acc_ja": 0.6952,
+  "lang_gap": 0.0017,
+  "same_plus_exclusive_recall": 1.2456
+ },
+ "atomic_with_contrast": {
+  "accuracy": 0.6674,
+  "macro_f1": 0.6653,
+  "recall": {
+   "same": 0.6225,
+   "negated": 0.8039,
+   "exclusive": 0.5931,
+   "unrelated": 0.7224
+  },
+  "confusion": {
+   "same": {
+    "same": 381,
+    "negated": 23,
+    "exclusive": 122,
+    "unrelated": 86
+   },
+   "negated": {
+    "same": 6,
+    "negated": 164,
+    "exclusive": 13,
+    "unrelated": 21
+   },
+   "exclusive": {
+    "same": 77,
+    "negated": 33,
+    "exclusive": 242,
+    "unrelated": 56
+   },
+   "unrelated": {
+    "same": 61,
+    "negated": 53,
+    "exclusive": 37,
+    "unrelated": 393
+   }
+  },
+  "acc_en": 0.6762,
+  "acc_ja": 0.6601,
+  "lang_gap": 0.0161,
+  "same_plus_exclusive_recall": 1.2156
+ },
+ "one_vs_many_orig": {
+  "gold_negated": {
+   "own": 29,
+   "other": 13,
+   "wrong_rel": 4,
+   "none": 1
+  },
+  "gold_same": {
+   "own": 38,
+   "other": 12,
+   "wrong_rel": 12,
+   "none": 8
+  },
+  "gold_unrelated": {
+   "none": 43,
+   "wrong_rel": 39,
+   "other": 10
+  },
+  "gold_exclusive": {
+   "own": 24,
+   "wrong_rel": 3,
+   "none": 2,
+   "other": 2
+  },
+  "n_clauses": 240,
+  "pool_size": {
+   "en": 117,
+   "ja": 142
+  },
+  "other_wins_rate_on_settling_clauses": 0.1824,
+  "false_settle_rate_on_unrelated_clauses": 0.5326,
+  "wrong_polarity_rate_on_settling_clauses": 0.0946
+ }
+}

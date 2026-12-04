@@ -55,6 +55,10 @@ BASE_ARTIFACT_FILES = (
     "unit_tokenizer.json",
     "vocab.json",
     "lang_stats.json",
+    "neural_extractor.pt",
+    "neural_extractor_config.json",
+    "concept_jepa.pt",
+    "concept_jepa_config.json",
 )
 
 
@@ -525,6 +529,7 @@ def main() -> None:
     ap.add_argument("--show-trace", action="store_true")
     ap.add_argument("--no-judge", action="store_true", help="Disable DeepSeek judge and run offline chat with persistent LTM")
     ap.add_argument("--personality-file", default="", help="Optional UTF-8 text/JSON seed to load into personality layer")
+    ap.add_argument("--extractor-mode", default="auto", choices=["auto", "statistical", "neural", "hybrid"])
     ap.add_argument("--seed", type=int, default=20261203)
     args = ap.parse_args()
 
@@ -534,6 +539,10 @@ def main() -> None:
 
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     agent = UnifiedProtoMindChat.load(load_dir, device="cpu")
+    if args.extractor_mode != "auto":
+        agent.extractor_mode = args.extractor_mode
+    elif agent.neural_extractor is not None:
+        agent.extractor_mode = "hybrid"
     if args.personality_file:
         pf_path = ROOT / args.personality_file
         if pf_path.exists():
@@ -550,6 +559,14 @@ def main() -> None:
     agent.projector.to(dev)
     agent.embedder.to(dev)
     agent.metacog.to(dev)
+    if agent.neural_extractor is not None:
+        agent.neural_extractor.to(dev).eval()
+        for p in agent.neural_extractor.parameters():
+            p.requires_grad_(False)
+    if agent.concept_jepa is not None:
+        agent.concept_jepa.to(dev).eval()
+        for p in agent.concept_jepa.parameters():
+            p.requires_grad_(False)
     agent.device = dev
 
     sft_path = ROOT / args.sft_cache if args.sft_cache else None
@@ -631,7 +648,7 @@ def main() -> None:
             print(f"[read->knowledge] {info}", flush=True)
             continue
         if line == "/consolidate":
-            c_info = session.agent.core.consolidate_memory(min_confirmations=2)
+            c_info = session.agent.core.consolidate_memory(min_confirmations=2, min_surprise=1.5)
             session.save()
             print(f"[consolidate] {c_info} layers={session.agent.core.ltm.layer_counts()}", flush=True)
             continue
@@ -649,6 +666,7 @@ def main() -> None:
         if show_trace:
             print(f"  [trace] {json.dumps(res['trace'], ensure_ascii=False)}", flush=True)
 
+    session.agent.core.consolidate_memory(min_confirmations=2, min_surprise=1.5)
     session.save()
     print(f"[OnlineRL] Saved weights & LTM to {save_dir}", flush=True)
 

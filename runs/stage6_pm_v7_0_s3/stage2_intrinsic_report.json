@@ -1,0 +1,201 @@
+{
+  "stage": "strategy_x_stage2_intrinsic",
+  "init_from": "runs/stage6_pm_v7_0_s1",
+  "out_dir": "runs/stage6_pm_v7_0_s2",
+  "holdout_leakage_checked": true,
+  "self_confidence_reward_used": false,
+  "cal_weight_drift": 0.2302,
+  "ablation_pre": {
+    "innate_only": {
+      "K=1": {
+        "n_scenarios": 8,
+        "closure_rate": 0.0,
+        "mean_final_tension": 2.0,
+        "mean_ops_used": 1.0,
+        "mean_directness": 1.0
+      },
+      "K=2": {
+        "n_scenarios": 8,
+        "closure_rate": 0.0,
+        "mean_final_tension": 1.0,
+        "mean_ops_used": 2.0,
+        "mean_directness": 0.5
+      },
+      "K=4": {
+        "n_scenarios": 8,
+        "closure_rate": 0.5,
+        "mean_final_tension": 0.5,
+        "mean_ops_used": 4.0,
+        "mean_directness": 0.55
+      },
+      "K=6": {
+        "n_scenarios": 8,
+        "closure_rate": 0.5,
+        "mean_final_tension": 0.5,
+        "mean_ops_used": 5.0,
+        "mean_directness": 0.55
+      }
+    },
+    "learned_policy": {
+      "K=1": {
+        "n_scenarios": 8,
+        "closure_rate": 0.0,
+        "mean_final_tension": 2.0,
+        "mean_ops_used": 1.0,
+        "mean_directness": 1.0
+      },
+      "K=2": {
+        "n_scenarios": 8,
+        "closure_rate": 0.0,
+        "mean_final_tension": 1.0,
+        "mean_ops_used": 2.0,
+        "mean_directness": 0.5
+      },
+      "K=4": {
+        "n_scenarios": 8,
+        "closure_rate": 0.5,
+        "mean_final_tension": 0.5,
+        "mean_ops_used": 4.0,
+        "mean_directness": 0.55
+      },
+      "K=6": {
+        "n_scenarios": 8,
+        "closure_rate": 0.5,
+        "mean_final_tension": 0.5,
+        "mean_ops_used": 5.0,
+        "mean_directness": 0.55
+      }
+    }
+  },
+  "ablation_post": {
+    "innate_only": {
+      "K=1": {
+        "n_scenarios": 8,
+        "closure_rate": 0.0,
+        "mean_final_tension": 2.0,
+        "mean_ops_used": 1.0,
+        "mean_directness": 1.0
+      },
+      "K=2": {
+        "n_scenarios": 8,
+        "closure_rate": 0.0,
+        "mean_final_tension": 1.0,
+        "mean_ops_used": 2.0,
+        "mean_directness": 0.5
+      },
+      "K=4": {
+        "n_scenarios": 8,
+        "closure_rate": 0.5,
+        "mean_final_tension": 0.5,
+        "mean_ops_used": 4.0,
+        "mean_directness": 0.55
+      },
+      "K=6": {
+        "n_scenarios": 8,
+        "closure_rate": 0.5,
+        "mean_final_tension": 0.5,
+        "mean_ops_used": 5.0,
+        "mean_directness": 0.55
+      }
+    },
+    "learned_policy": {
+      "K=1": {
+        "n_scenarios": 8,
+        "closure_rate": 0.0,
+        "mean_final_tension": 2.0,
+        "mean_ops_used": 1.0,
+        "mean_directness": 1.0
+      },
+      "K=2": {
+        "n_scenarios": 8,
+        "closure_rate": 0.0,
+        "mean_final_tension": 1.0,
+        "mean_ops_used": 2.0,
+        "mean_directness": 0.5
+      },
+      "K=4": {
+        "n_scenarios": 8,
+        "closure_rate": 0.5,
+        "mean_final_tension": 0.5,
+        "mean_ops_used": 4.0,
+        "mean_directness": 0.55
+      },
+      "K=6": {
+        "n_scenarios": 8,
+        "closure_rate": 0.5,
+        "mean_final_tension": 0.5,
+        "mean_ops_used": 5.0,
+        "mean_directness": 0.55
+      }
+    }
+  },
+  "dev_masked_reason": [
+    {
+      "id": "bat_ja",
+      "resolved": true,
+      "closed": true,
+      "loss_base": 7.9817,
+      "loss_cal": 2.5552,
+      "nll_gain": 1.5,
+      "jepa_sim": 0.8381,
+      "tension_drop": 1.0,
+      "total_reward": 1.1683
+    },
+    {
+      "id": "cheetah_en",
+      "resolved": true,
+      "closed": true,
+      "loss_base": 4.4391,
+      "loss_cal": 2.26,
+      "nll_gain": 1.5,
+      "jepa_sim": 0.8032,
+      "tension_drop": 1.0,
+      "total_reward": 1.1561
+    }
+  ],
+  "train_logs": [
+    {
+      "epoch": 1,
+      "mean_loss": 1.9707,
+      "mean_reward": 0.8342,
+      "mean_nll_gain": 1.5,
+      "calibration_scale": 0.2587
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 1.8481,
+      "mean_reward": 0.8342,
+      "mean_nll_gain": 1.5,
+      "calibration_scale": 0.259
+    },
+    {
+      "epoch": 3,
+      "mean_loss": 1.7716,
+      "mean_reward": 0.8342,
+      "mean_nll_gain": 1.5,
+      "calibration_scale": 0.2593
+    },
+    {
+      "epoch": 4,
+      "mean_loss": 1.7198,
+      "mean_reward": 0.8342,
+      "mean_nll_gain": 1.5,
+      "calibration_scale": 0.2596
+    },
+    {
+      "epoch": 5,
+      "mean_loss": 1.6742,
+      "mean_reward": 0.8342,
+      "mean_nll_gain": 1.5,
+      "calibration_scale": 0.2599
+    },
+    {
+      "epoch": 6,
+      "mean_loss": 1.6357,
+      "mean_reward": 0.8342,
+      "mean_nll_gain": 1.5,
+      "calibration_scale": 0.2602
+    }
+  ],
+  "sec": 422.7
+}

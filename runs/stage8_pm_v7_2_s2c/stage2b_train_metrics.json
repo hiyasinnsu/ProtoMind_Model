@@ -1,0 +1,53 @@
+{
+  "stage": "v7.2_stage2b_natural_neural_jepa",
+  "principle7_no_manual_negation_labels": true,
+  "init_from": "runs/stage8_pm_v7_2_s2a",
+  "out_dir": "runs/stage8_pm_v7_2_s2c",
+  "leak_hits": 0,
+  "forbidden_term_count": 42,
+  "train_counts": {
+    "total": 5384,
+    "ja": 2765,
+    "en": 2619,
+    "ja_neg": 896,
+    "en_neg": 661,
+    "ja_q": 558,
+    "en_q": 558,
+    "causal_tr": 702,
+    "contrast_pairs": 400,
+    "jepa_pos": 1500,
+    "jepa_sym_pos": 1182,
+    "jepa_hn": 1200,
+    "jepa_hn_pred": 600,
+    "jepa_hn_tax": 600
+  },
+  "dev_counts": {
+    "total": 840,
+    "ja": 444,
+    "en": 396,
+    "contrast_pairs": 80,
+    "jepa_pos": 250,
+    "jepa_sym_pos": 202,
+    "jepa_hn": 200
+  },
+  "best_dev_metrics": {
+    "epoch": 14,
+    "dev_act_acc": 0.975,
+    "dev_pol_acc": 0.981,
+    "dev_pol_acc_ja": 0.9662,
+    "dev_pol_acc_en": 0.9975,
+    "dev_rel_acc": 0.9119,
+    "dev_span_tok_acc": 0.819,
+    "counterfactual_pol_flip_rate": 0.987,
+    "jepa_dev_top1": 0.125,
+    "jepa_dev_sym_pos_cos": 0.7674,
+    "jepa_dev_hn_mean_cos": 0.2393,
+    "jepa_dev_hn_viol_rate": 0.1875,
+    "unseen_syn_cos": 0.6798,
+    "unseen_excl_cos": 0.5796,
+    "exclusive_unseen_fpr_at_085": 0.1
+  },
+  "unified_agent_isascii": 40,
+  "protomind_core_isascii": 5,
+  "sec": 1393.7
+}

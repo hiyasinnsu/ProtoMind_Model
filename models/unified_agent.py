@@ -25,7 +25,9 @@ import torch
 
 from models.branching_units import GrowingUnitTree
 from models.char_lm import DOC_SEP, TURN_A, TURN_B, CharVocab
+from models.concept_jepa import ConceptJEPA
 from models.conceptual_loop import MetacognitiveController, ProvenanceTrace, TensionVector
+from models.neural_extractor import NeuralWorkspaceExtractor
 from models.protomind_core import (
     ACT_ASK_WH,
     ACT_ASK_YN,
@@ -155,6 +157,20 @@ def _split_sentences_keep_punct(text: str) -> list[str]:
     return out
 
 
+def _attach_sentence_context(props: list[Proposition], text: str) -> None:
+    """Give every proposition the whole sentence its clause came from (read by the atomic matcher)."""
+    sents = _split_sentences_keep_punct(text) or [text.strip()]
+    for p in props:
+        raw = (p.raw_text or "").strip()
+        if not raw:
+            continue
+        core_raw = _strip_punct(raw)
+        host = next((s for s in sents if raw in s), None)
+        if host is None and core_raw:
+            host = next((s for s in sents if core_raw in s), None)
+        p.context_text = host or raw
+
+
 def _split_clauses_raw(text: str) -> list[str]:
     out: list[str] = []
     buf: list[str] = []
@@ -251,6 +267,71 @@ def _resolve_thought_slot_strings(tb: ThoughtBox, registry: ConceptRegistry) -> 
     return ent_str, el_str
 
 
+def build_workspace_copy_ids(
+    tb: ThoughtBox,
+    registry: ConceptRegistry,
+    vocab: AnySubwordTokenizer | CharVocab,
+    *,
+    max_tokens: int = 32,
+    stop_ids: set[int] | None = None,
+    ws_tok_ids: set[int] | None = None,
+) -> list[int]:
+    """Collect language-agnostic vocabulary token IDs for active ThoughtBox slots.
+
+    Returns an empty list for `STATE_UNKNOWN` / `STATE_SOCIAL` so Pointer-Generator
+    generation has zero factual workspace tokens to copy when epistemic evidence is absent.
+    """
+    if tb.epistemic_state not in (STATE_KNOWN, STATE_DERIVED, STATE_CONTRADICTORY, STATE_REVISED):
+        return []
+    stop_s = stop_ids or set()
+    ws_s = ws_tok_ids or set()
+
+    raw_surfaces: list[str] = []
+    ent_str, el_str = _resolve_thought_slot_strings(tb, registry)
+    for s in (ent_str, el_str):
+        if s and s not in ("?", "IS_A"):
+            raw_surfaces.append(s)
+    if tb.answer_entity_id is not None:
+        anm = registry.concept_name(tb.answer_entity_id)
+        if anm and anm != "?":
+            raw_surfaces.append(anm)
+    if tb.element_id is not None and tb.element_id != REL_IS_A:
+        esurf = registry.element_surface(tb.element_id) or registry.element_name(tb.element_id)
+        if esurf and esurf not in ("?", "IS_A"):
+            raw_surfaces.append(esurf)
+    for ce_id, _ in list(tb.loop_chain_elements) + list(tb.loop_dual_elements):
+        csurf = registry.element_surface(ce_id) or registry.element_name(ce_id)
+        if csurf and csurf not in ("?", "IS_A"):
+            raw_surfaces.append(csurf)
+
+    # Expand both full phrases and space-delimited chunks + leading-space variants uniformly.
+    variants: list[str] = []
+    seen_str: set[str] = set()
+    for surf in raw_surfaces:
+        # NOTE(interim Stage 2A): whitespace-delimiter check; to be replaced in Stage 2B by learned contextual extraction.
+        parts = [surf] + ([w for w in surf.split() if w] if " " in surf else [])
+        for part in parts:
+            clean_p = part.strip()
+            if not clean_p or clean_p in ("?", "IS_A"):
+                continue
+            for v in (clean_p, " " + clean_p):
+                if v not in seen_str:
+                    seen_str.add(v)
+                    variants.append(v)
+
+    copy_ids: list[int] = []
+    seen_ids: set[int] = set()
+    for v in variants:
+        for tid in vocab.encode(v):
+            if tid in stop_s or tid in ws_s or tid in seen_ids:
+                continue
+            seen_ids.add(tid)
+            copy_ids.append(int(tid))
+            if len(copy_ids) >= max_tokens:
+                return copy_ids
+    return copy_ids
+
+
 def select_turn_focus_tbs(
     props: list[Proposition],
     step_tbs: list[ThoughtBox],
@@ -281,23 +362,31 @@ def select_turn_focus_tbs(
             cand_indices = list(dict.fromkeys(cand_indices + con_idxs))
     active_tbs = [step_tbs[i] for i in cand_indices if step_tbs[i].has_desk_evidence()]
 
+    _state_priority = {
+        STATE_CONTRADICTORY: 5,
+        STATE_REVISED: 4,
+        STATE_DERIVED: 3,
+        STATE_KNOWN: 3,
+        STATE_UNKNOWN: 1,
+        STATE_ACCEPT: 0,
+        STATE_SOCIAL: 0,
+    }
     primary_tb: ThoughtBox | None = None
     primary_had_ent = False
-    primary_rank: tuple[int, int] = (-1, -1)
+    primary_rank: tuple[int, int, int] = (-1, -1, -1)
     for i in cand_indices:
         p = props[i]
         cand_tb = step_tbs[i]
+        has_ev = cand_tb.has_desk_evidence() or cand_tb.speech_act == ACT_REVISE
+        pri = _state_priority.get(cand_tb.epistemic_state, 0)
         if (
             cand_tb.epistemic_state in (STATE_KNOWN, STATE_DERIVED, STATE_CONTRADICTORY, STATE_REVISED)
-            and (cand_tb.has_desk_evidence() or cand_tb.speech_act == ACT_REVISE)
+            and not has_ev
+            and cand_tb.epistemic_state != STATE_CONTRADICTORY
         ):
-            tier = 2
-        elif cand_tb.has_desk_evidence():
-            tier = 1
-        else:
-            tier = 0
-        cand_rank = (tier, 1 if p.element_id != REL_IS_A else 0)
-        if primary_tb is None or cand_rank >= primary_rank:
+            pri = 1
+        cand_rank = (pri, 1 if has_ev else 0, 1 if p.element_id != REL_IS_A else 0)
+        if primary_tb is None or cand_rank > primary_rank:
             primary_tb = cand_tb
             primary_had_ent = p.entity_id is not None
             primary_rank = cand_rank
@@ -447,6 +536,7 @@ class UnsupervisedLanguageStats:
     topic_connectors: list[str] = field(default_factory=list)
     rel_connectors: list[str] = field(default_factory=list)
     neg_units: list[str] = field(default_factory=list)
+    bound_neg_units: list[str] = field(default_factory=list)
     neg_base: str = ""
     inflection_suffixes: list[str] = field(default_factory=list)
     copula_endings: list[str] = field(default_factory=list)
@@ -507,6 +597,34 @@ class UnsupervisedLanguageStats:
             force_break = False
         return out_w
 
+    @staticmethod
+    def _demote_compound_topic_connectors(
+        topic_connectors: list[str],
+        connectors: list[str],
+        rel_connectors: list[str],
+    ) -> tuple[list[str], list[str]]:
+        """Demote compound `rel + topic` forms (e.g. `には` = `に` + `は`) from `topic_connectors` to `rel_connectors`."""
+        raw_topic_low = {c.lower() for c in topic_connectors if c}
+        non_topic_low = {c.lower() for c in (connectors + rel_connectors) if c and c.lower() not in raw_topic_low}
+        comp_demote = {
+            c.lower()
+            for c in topic_connectors
+            if len(c) >= 2
+            and any(
+                c.lower() == rc + tc2
+                for rc in non_topic_low
+                for tc2 in raw_topic_low
+                if rc and tc2 and tc2 != c.lower()
+            )
+        }
+        if not comp_demote or len(comp_demote) >= len(topic_connectors):
+            return topic_connectors, rel_connectors
+        demoted = [c for c in topic_connectors if c.lower() in comp_demote]
+        new_topic = [c for c in topic_connectors if c.lower() not in comp_demote]
+        rel_seen = {r.lower() for r in rel_connectors if r}
+        new_rel = list(rel_connectors) + [c for c in demoted if c.lower() not in rel_seen]
+        return new_topic, new_rel
+
     def derive_connector_roles(
         self,
         texts: Iterable[str],
@@ -518,6 +636,7 @@ class UnsupervisedLanguageStats:
             return [], []
         cs = {c.lower() for c in cands}
         one_c = [c.lower() for c in cands if len(c) == 1]
+        use_subword_np = isinstance(tokenizer, MinimalSubstitutionTokenizer)
         verb_tails = {t.lower() for t in (self.copula_endings + self.inflection_suffixes) if t}
         start_c: Counter[str] = Counter()
         q_open_c: Counter[str] = Counter()
@@ -569,7 +688,10 @@ class UnsupervisedLanguageStats:
                             fp[u] = idx_u
                             mid_c[u] += 1
                             pos_sum[u] += idx_u / (n - 1)
-                        if idx_u + 2 < n and us[idx_u + 2] in cs:
+                        if use_subword_np:
+                            if any(us[k_np] in cs for k_np in range(idx_u + 2, min(n, idx_u + 4))):
+                                np_link[u] += 1
+                        elif idx_u + 2 < n and us[idx_u + 2] in cs:
                             np_link[u] += 1
                 if len(fp) >= 2:
                     ord_c = sorted(fp.items(), key=lambda kv: kv[1])
@@ -577,10 +699,11 @@ class UnsupervisedLanguageStats:
                         for b_i in range(a_i + 1, len(ord_c)):
                             prec_wins[ord_c[a_i][0]][ord_c[b_i][0]] += 1
 
+        adnom_thr = 0.60 if use_subword_np else 0.48
         adnominal = {
             u.lower()
             for u in cands
-            if mid_c[u.lower()] >= 50 and (np_link[u.lower()] / mid_c[u.lower()]) >= 0.48
+            if mid_c[u.lower()] >= 50 and (np_link[u.lower()] / mid_c[u.lower()]) >= adnom_thr
         }
         non_adnom = [u.lower() for u in cands if u.lower() not in adnominal]
         is_inv: dict[str, bool] = {}
@@ -612,6 +735,7 @@ class UnsupervisedLanguageStats:
         topic_connectors = [c for _, c in topic_scored]
         if not topic_connectors:
             topic_connectors = [c for c in cands if c.lower() not in adnominal][:3] or cands[:3]
+        topic_connectors, _ = self._demote_compound_topic_connectors(topic_connectors, cands, [])
         topic_low = {c.lower() for c in topic_connectors}
         one_char_inf = {s.lower() for s in self.inflection_suffixes if len(s) == 1}
         rel_connectors = [
@@ -624,6 +748,40 @@ class UnsupervisedLanguageStats:
         if not rel_connectors:
             rel_connectors = [c for c in cands if c.lower() not in topic_low and c.lower() not in one_char_inf][:8] or [c for c in cands if c.lower() not in topic_low][:8]
         return topic_connectors, rel_connectors
+
+    def compute_bound_neg_units(self, sample_lines: Iterable[str], tokenizer: Any) -> list[str]:
+        """Unsupervisedly separate attached/bound negators (`ません`, `ない`) from standalone words (`aren't`, `not`)."""
+        neg_set = {n.lower() for n in self.neg_units if n}
+        if not neg_set:
+            self.bound_neg_units = []
+            return []
+        attached_cnt: Counter[str] = Counter()
+        free_cnt: Counter[str] = Counter()
+        max_nu_len = max(len(n) for n in neg_set)
+        for ln in list(sample_lines)[:8000]:
+            items = [it for it in segment_units_with_gaps(_norm_surface(str(ln)), tokenizer, None) if _is_word_unit(it[0])]
+            n_it = len(items)
+            for i in range(n_it):
+                acc = ""
+                for j in range(i, n_it):
+                    if j > i and items[j][1]:
+                        break
+                    acc += items[j][0].lower()
+                    if len(acc) > max_nu_len:
+                        break
+                    if acc in neg_set:
+                        is_word_start = (i == 0) or bool(items[i][1])
+                        is_word_end = (j + 1 == n_it) or bool(items[j + 1][1])
+                        if i > 0 and not items[i][1]:
+                            attached_cnt[acc] += 1
+                        elif is_word_start and is_word_end:
+                            free_cnt[acc] += 1
+        bound = [
+            n for n in self.neg_units
+            if n and attached_cnt[n.lower()] >= 5 and free_cnt[n.lower()] / max(1, attached_cnt[n.lower()] + free_cnt[n.lower()]) < 0.05
+        ]
+        self.bound_neg_units = bound
+        return bound
 
     def discover_discourse_and_polite_neg(
         self,
@@ -710,11 +868,11 @@ class UnsupervisedLanguageStats:
                 any(cand != c_u and cand.endswith(c_u) and len(cand) >= 2 for c_u in (rel_set | topic_set)) and fc == 0
             ):
                 continue
-            if sc >= min_start and cc >= 3 and (cc / sc) >= 0.20 and (sc / tot_c) >= 0.20 and ((cc + fc) / sc) >= 0.35:
+            if sc >= min_start and ((cc >= 3 and (cc / sc) >= 0.20) or (fc >= max(5, min_start) and (fc / sc) >= 0.45)) and (sc / tot_c) >= 0.20 and ((cc + fc) / sc) >= 0.35:
                 open_scored.append((float(cc + fc) * (0.5 + cc / sc), cand))
         open_scored.sort(reverse=True)
         if open_scored:
-            self.discourse_openers = [c for _, c in open_scored[:40]]
+            self.discourse_openers = [c for _, c in open_scored[:60]]
 
         # 3. Polite/alternating clause-final negators via Q->A same-stem tail inversion
         neg_set = {n.lower() for n in self.neg_units if n}
@@ -813,6 +971,7 @@ class UnsupervisedLanguageStats:
         }
         new_negs: set[str] = set()
         strip_from_copula: set[str] = set()
+        confirmed_alt_pairs: list[tuple[str, str]] = []
         for (t_pos, t_cand), s_qa in same_stem_qa.most_common(40):
             if s_qa < 12 or t_pos not in aff_tails or any(nu in t_cand for nu in neg_set):
                 continue
@@ -827,19 +986,54 @@ class UnsupervisedLanguageStats:
             if len(shared_st) >= 3:
                 shared_st.sort(reverse=True)
                 strip_from_copula.add(t_cand)
+                confirmed_alt_pairs.append((t_pos, t_cand))
+                if t_cand not in conn_excl:
+                    # Keep the productive negative tail itself (e.g. `ません`) so any unseen verb stem negates cleanly
+                    new_negs.add(t_cand)
                 for _, s in shared_st[:10]:
                     if (s + t_cand) not in conn_excl:
                         new_negs.add(s + t_cand)
 
+        if confirmed_alt_pairs:
+            # Discover 1-char inflectional linker syllables preceding both `t_pos` and `t_cand` on shared verb roots
+            inf_seen_low = {s.lower() for s in self.inflection_suffixes if s}
+            alt_text_norms = [_norm_surface(ln).lower() for ln in sample_lines[:8000]]
+            for t_pos, t_cand in confirmed_alt_pairs:
+                pos_root_chars: dict[str, set[str]] = defaultdict(set)
+                neg_root_chars: dict[str, set[str]] = defaultdict(set)
+                for st in alt_text_norms:
+                    # NOTE(interim Stage 2A): whitespace-delimiter check; to be replaced in Stage 2B by learned contextual extraction.
+                    if " " in st:
+                        continue
+                    for tail_t, bucket in ((t_pos, pos_root_chars), (t_cand, neg_root_chars)):
+                        idx_t = st.find(tail_t)
+                        while idx_t >= 2:
+                            ch_mid = st[idx_t - 1]
+                            root_pre = st[max(0, idx_t - 3) : idx_t - 1]
+                            if (
+                                _is_word_unit(ch_mid)
+                                and ch_mid not in conn_excl
+                                and len(root_pre) >= 1
+                                and all(_is_word_unit(c) for c in root_pre)
+                            ):
+                                bucket[ch_mid].add(root_pre[-1])
+                            idx_t = st.find(tail_t, idx_t + len(tail_t))
+                for ch_mid, neg_roots in neg_root_chars.items():
+                    shared_roots = neg_roots & pos_root_chars.get(ch_mid, set())
+                    if len(shared_roots) >= 3 and ch_mid not in inf_seen_low:
+                        self.inflection_suffixes.append(ch_mid)
+                        inf_seen_low.add(ch_mid)
+
         if new_negs or strip_from_copula:
-            base_short = sorted({n.lower() for n in self.neg_units if n and len(n) <= 4}, key=len)
+            short_alt = {t_c for t_c in strip_from_copula if len(t_c) <= 4 and t_c not in conn_excl}
+            base_short = sorted(({n.lower() for n in self.neg_units if n and len(n) <= 4} | short_alt), key=len)
             extra_long = sorted(
                 ({n.lower() for n in self.neg_units if n and len(n) > 4} | new_negs) - set(base_short),
                 key=len,
                 reverse=True,
             )
             merged_list = sorted(
-                set(base_short) | set(extra_long[: max(0, 32 - len(base_short))]),
+                set(base_short) | set(extra_long[: max(0, 40 - len(base_short))]),
                 key=lambda s: (-len(s), s),
             )
             self.neg_units = merged_list
@@ -953,9 +1147,14 @@ class UnsupervisedLanguageStats:
         active_conn_set = {c.lower() for c in (self.connectors[:12] + self.topic_connectors + self.rel_connectors) if c}
         inf_low_set = {i.lower() for i in self.inflection_suffixes if i}
         wh_excl_q = {w.lower() for w in self.wh_units if w} | neg_tails | active_conn_set | inf_low_set
+        n_q_sents = 0
+        n_tot_sents = 0
         for raw_ln in sample_lines:
             for sub_s in _split_sentences_keep_punct(str(raw_ln)):
                 is_q_s = _ends_with_question(sub_s)
+                n_tot_sents += 1
+                if is_q_s:
+                    n_q_sents += 1
                 its_q = [it for it in segment_units_with_gaps(_norm_surface(sub_s), tokenizer, None) if _is_word_unit(it[0])]
                 if len(its_q) >= 2 and not its_q[-1][1]:
                     u_last = its_q[-1][0].lower()
@@ -966,18 +1165,23 @@ class UnsupervisedLanguageStats:
                                 cop_q_cnt[u_last] += 1
                         else:
                             nq_bound_cnt[u_last] += 1
+        base_q = n_q_sents / max(1, n_tot_sents)
+        cop_post_thr = max(0.25, min(0.50, 2.5 * base_q))
         kept_q_end = [q for q in self.question_endings if q and not q.isascii()]
         q_seen = {q.lower() for q in kept_q_end}
         for u_q, qc in q_bound_cnt.most_common(30):
             nqc = nq_bound_cnt[u_q]
             post_q = qc / max(1, qc + nqc)
-            is_cop_clitic = cop_q_cnt[u_q] >= 12 and (cop_q_cnt[u_q] / max(1, qc)) >= 0.70 and post_q >= 0.50
+            is_cop_clitic = cop_q_cnt[u_q] >= 12 and (cop_q_cnt[u_q] / max(1, qc)) >= 0.70 and post_q >= cop_post_thr
             if qc >= 8 and (post_q >= 0.78 or is_cop_clitic) and u_q not in wh_excl_q and u_q not in q_seen:
                 kept_q_end.append(u_q)
                 q_seen.add(u_q)
         self.question_endings = kept_q_end
+        if q_seen:
+            self.copula_endings = [c for c in self.copula_endings if c.lower() not in q_seen]
 
         self.discover_clause_links_and_anaphora(sample_lines, tokenizer=tokenizer)
+        self.compute_bound_neg_units(sample_lines, tokenizer=tokenizer)
 
     def discover_clause_links_and_anaphora(
         self,
@@ -1176,8 +1380,11 @@ class UnsupervisedLanguageStats:
 
         kept_wh: list[str] = []
         end_existing = set(self.question_endings)
+        conn_excl_wh = {c.lower() for c in (self.topic_connectors + self.rel_connectors) if c}
         for w in self.wh_units:
             wl = w.lower()
+            if wl in conn_excl_wh:
+                continue
             qc = q_cnt[wl]
             if qc > 0 and (q_end[wl] / qc) >= 0.80:
                 if qc >= 20 and w not in end_existing:
@@ -1186,11 +1393,11 @@ class UnsupervisedLanguageStats:
                 continue
             if qc == 0 or nq_cnt[wl] > 5 * qc:
                 continue
-            if qa_tot[wl] >= 20 and (qa_polar[wl] / qa_tot[wl]) >= 0.50:
+            if qa_tot[wl] >= 10 and (qa_polar[wl] / qa_tot[wl]) >= 0.35:
                 continue
             kept_wh.append(w)
         if kept_wh:
-            self.wh_units = kept_wh
+            self.wh_units = kept_wh[:22]
 
     @classmethod
     def fit(
@@ -1337,7 +1544,7 @@ class UnsupervisedLanguageStats:
             u for u, qc in q_open.items()
             if qc >= max(2, q_n_u // 400)
             and (qc / max(1, start_cnt[u])) >= 0.45
-            and mid_cnt[u] >= (max(5, start_cnt[u], len(unit_seqs) // 250) if len(unit_seqs) >= 5000 else start_cnt[u])
+            and mid_cnt[u] >= (max(5, start_cnt[u], len(unit_seqs) // 600) if len(unit_seqs) >= 5000 else start_cnt[u])
             and (len(unit_seqs) < 5000 or (_entropy(left_u[u]) >= 2.0 and _entropy(right_u[u]) >= 0.8))
         }
         q_open_aux = {
@@ -1394,7 +1601,7 @@ class UnsupervisedLanguageStats:
             aux_follow_ratio = (sum(v for k, v in rq.items() if k in q_open_aux) / max(1, sum(rq.values()))) if rq else 0.0
             if (nq_grams[g] / max(1, nq_n)) > 0.04 and aux_follow_ratio < 0.25:
                 continue
-            if len(q_open_aux) >= 3 and spaced_q_grams[g] >= max(1, c // 2) and q_open[g] < max(2, c // 10):
+            if len(q_open_aux) >= 3 and spaced_q_grams[g] >= max(1, c // 2) and (q_open[g] / max(1, c)) < 0.30:
                 continue
             p_q = (c + 1.0) / (q_n + 20.0 * q_smooth)
             p_nq = (nq_grams[g] + nq_smooth) / (nq_n + 20.0 * nq_smooth)
@@ -1569,8 +1776,8 @@ class UnsupervisedLanguageStats:
             cl_scored.sort(key=lambda x: x[0], reverse=True)
             if cl_scored:
                 best_cl_sc = cl_scored[0][0]
-                for idx_c, (sc_c, fr_c, _, neg_multi) in enumerate(cl_scored[:2]):
-                    if idx_c == 0 or (sc_c >= 0.25 * best_cl_sc and fr_c >= 0.60):
+                for idx_c, (sc_c, fr_c, _, neg_multi) in enumerate(cl_scored[:1]):
+                    if idx_c == 0 or (sc_c >= 0.25 * best_cl_sc and fr_c >= 0.72):
                         if not neg_base:
                             neg_base = min(neg_multi, key=len)
                         expanded_neg.update(neg_multi)
@@ -1637,6 +1844,84 @@ class UnsupervisedLanguageStats:
                 if not neg_base:
                     neg_base = u
 
+        # Unsupervised fused negative auxiliary/connector discovery via (prev, next) frames + Q->A polarity flip
+        aux_bases = {
+            x
+            for x in ({u for _, u in conn_scores[:35]} | set(topic_connectors) | set(connectors) | q_open_aux)
+            if len(x) >= 2 and x not in det_set and x not in early_wh_set
+        }
+        if aux_bases:
+            q_pair_flip: Counter[str] = Counter()
+            q_pair_same: Counter[str] = Counter()
+            for u1, u2 in q_pairs:
+                s1 = set(_whole_or_sub_units(u1))
+                s2 = set(_whole_or_sub_units(u2))
+                if len(s1 & s2) < 2:
+                    continue
+                for x in (s2 - s1):
+                    q_pair_flip[x] += 1
+                for x in (s1 & s2):
+                    q_pair_same[x] += 1
+
+            sub_frame_cnt: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
+            for ln_f, us_f, _ in unit_seqs[:35000]:
+                # NOTE(interim Stage 2A): whitespace-delimiter check; to be replaced in Stage 2B by learned contextual extraction.
+                if " " in _norm_surface(ln_f) and 3 <= len(us_f) <= 12:
+                    for idx_f in range(1, len(us_f) - 1):
+                        sub_frame_cnt[(us_f[idx_f - 1], us_f[idx_f + 1])][us_f[idx_f]] += 1
+
+            suf_bases: dict[str, set[str]] = defaultdict(set)
+            suf_members: dict[str, Counter[str]] = defaultdict(Counter)
+            for cnts_f in sub_frame_cnt.values():
+                present_ax = [x for x in cnts_f if x in aux_bases]
+                if not present_ax:
+                    continue
+                for y, cy in cnts_f.items():
+                    if y in aux_bases or y in conn_exclude or y in det_set:
+                        continue
+                    for x in present_ax:
+                        if not (len(x) + 1 <= len(y) <= len(x) + 3):
+                            continue
+                        c_sufs: list[str] = []
+                        if y.startswith(x):
+                            c_sufs.append(y[len(x):])
+                        if len(x) >= 3 and y.startswith(x[:-1]) and len(y) == len(x) + 1:
+                            c_sufs.append(x[-1] + y[len(x):])
+                        for suf in c_sufs:
+                            if 1 <= len(suf) <= 3:
+                                suf_bases[suf].add(x)
+                                suf_members[suf][y] += min(cy, cnts_f[x])
+
+            for suf, bases in suf_bases.items():
+                if len(bases) < 3:
+                    continue
+                mem_cnt = suf_members[suf]
+                agg_fl = sum(q_pair_flip[m] for m, ov in mem_cnt.items() if ov >= 2)
+                agg_sm = sum(q_pair_same[m] for m, ov in mem_cnt.items() if ov >= 2)
+                if (agg_fl + agg_sm) < 10 or (agg_fl / max(1, agg_fl + agg_sm)) < 0.78:
+                    continue
+                if maj_op is not None and min_ops:
+                    maj_sum = sum(opener_follow_u[maj_op][m] for m in mem_cnt) / max(1, ans_opener_cnt[maj_op])
+                    best_min = max(
+                        sum(opener_follow_u[mo][m] for m in mem_cnt) / max(1, ans_opener_cnt[mo])
+                        for mo in min_ops
+                    )
+                    if best_min < 2.5 * max(maj_sum, 0.003):
+                        continue
+                for m, ov in mem_cnt.items():
+                    if ov < 2:
+                        continue
+                    mq_tot = q_pair_flip[m] + q_pair_same[m]
+                    if mq_tot < 3 or (q_pair_flip[m] / mq_tot) >= 0.70:
+                        expanded_neg.add(m)
+                inv_aux_bases = {a for a in (set(topic_connectors) | q_open_aux) if len(a) >= 2 and a not in det_set}
+                for ax_b in inv_aux_bases:
+                    cand_m = ax_b + suf
+                    if total_seen_cnt.get(cand_m, 0) >= 5 and cand_m not in aux_bases and cand_m not in conn_exclude and cand_m not in det_set:
+                        mq_tot = q_pair_flip[cand_m] + q_pair_same[cand_m]
+                        if mq_tot < 3 or (q_pair_flip[cand_m] / mq_tot) >= 0.70:
+                            expanded_neg.add(cand_m)
+
         if not expanded_neg and pair_flip_in:
             fb_scores: list[tuple[float, str]] = []
             for u, fl in pair_flip_in.most_common(40):
@@ -1701,7 +1986,7 @@ class UnsupervisedLanguageStats:
             if er >= 0.20 and (not _has_latin_or_spaced_words(" ".join([u])) or tree is not None):
                 clause_tail_scores.append(((er * er) * (math.log1p(ec) ** 2), u))
         clause_tail_scores.sort(reverse=True)
-        copula_endings = [u for _, u in clause_tail_scores[:20]]
+        copula_endings = [u for _, u in clause_tail_scores[:32]]
         if tree is not None:
             for cl in clusters[:3]:
                 for u in cl:
@@ -1734,7 +2019,8 @@ class UnsupervisedLanguageStats:
         multi_negs = sorted((nu for nu in neg_units if len(nu) >= 2), key=len, reverse=True)
         if multi_negs:
             neg_stems: set[str] = set()
-            text_norms = [_norm_surface(ln) for ln, _, _ in unit_seqs[:25000]]
+            # NOTE(interim Stage 2A): whitespace-delimiter check; to be replaced in Stage 2B by learned contextual extraction.
+            text_norms = [_norm_surface(ln) for ln, _, _ in unit_seqs[:25000] if " " not in _norm_surface(ln)]
             for st in text_norms:
                 i = 0
                 n_st = len(st)
@@ -1791,15 +2077,6 @@ class UnsupervisedLanguageStats:
         wh_exclude = set(conn_exclude) | det_set | set(neg_units) | inflection_set | set(copula_endings) | q_open_aux
         if isinstance(tokenizer, MinimalSubstitutionTokenizer):
             wh_exclude |= tokenizer.boundary_set | tokenizer.paradigm_suffix_set
-            if tokenizer.paradigm_suffix_set:
-                psuf_low = {s.lower() for s in tokenizer.paradigm_suffix_set if s}
-                stem_paradigms: dict[str, set[str]] = defaultdict(set)
-                for ln_p in sample_lines[:25000]:
-                    its_p = segment_units_with_gaps(ln_p, tokenizer, None)
-                    for idx_p in range(len(its_p) - 1):
-                        if not its_p[idx_p + 1][1] and its_p[idx_p + 1][0].lower() in psuf_low:
-                            stem_paradigms[its_p[idx_p][0].lower()].add(its_p[idx_p + 1][0].lower())
-                wh_exclude |= {st_k for st_k, sset in stem_paradigms.items() if len(sset) >= 2}
 
         wh_scored: list[tuple[float, str]] = []
         for g, c in q_grams.items():
@@ -1809,7 +2086,7 @@ class UnsupervisedLanguageStats:
                 continue
             if (nq_grams[g] / max(1, nq_n)) > 0.04:
                 continue
-            if len(q_open_aux) >= 3 and spaced_q_grams[g] >= max(1, c // 2) and q_open[g] < max(2, c // 10):
+            if len(q_open_aux) >= 3 and spaced_q_grams[g] >= max(1, c // 2) and (q_open[g] / max(1, c)) < 0.30:
                 continue
             p_q = (c + 1.0) / (q_n + 20.0 * q_smooth)
             p_nq = (nq_grams[g] + nq_smooth) / (nq_n + 20.0 * nq_smooth)
@@ -1817,7 +2094,7 @@ class UnsupervisedLanguageStats:
             if ratio >= 2.5:
                 wh_scored.append((ratio * math.log1p(c), g))
         wh_scored.sort(reverse=True)
-        wh_units = [g for _, g in wh_scored[:30]]
+        wh_units = [g for _, g in wh_scored[:45]]
 
         # 5. Question endings & social prototypes
         q_end_scored: list[tuple[float, str]] = []
@@ -1861,6 +2138,7 @@ class UnsupervisedLanguageStats:
         )
         dlg_texts = [[t.get("text", "").strip() for t in d if t.get("text")] for d in docs]
         stats_out.discover_discourse_and_polite_neg(sample_lines[:16000], dlg_texts, tokenizer=tokenizer)
+        stats_out.compute_bound_neg_units(sample_lines[:16000], tokenizer=tokenizer)
         return stats_out
 
     def to_dict(self) -> dict:
@@ -1869,6 +2147,7 @@ class UnsupervisedLanguageStats:
             "topic_connectors": self.topic_connectors,
             "rel_connectors": self.rel_connectors,
             "neg_units": self.neg_units,
+            "bound_neg_units": self.bound_neg_units,
             "neg_base": self.neg_base,
             "inflection_suffixes": self.inflection_suffixes,
             "copula_endings": self.copula_endings,
@@ -1903,18 +2182,19 @@ class UnsupervisedLanguageStats:
         if not items:
             return cls()
         caps = {
-            "connectors": 30,
-            "topic_connectors": 12,
+            "connectors": 36,
+            "topic_connectors": 16,
             "rel_connectors": 24,
-            "neg_units": 36,
+            "neg_units": 48,
+            "bound_neg_units": 48,
             "inflection_suffixes": 80,
             "copula_endings": 64,
-            "wh_units": 40,
+            "wh_units": 48,
             "question_endings": 16,
             "social_prototypes": 160,
             "leading_determiners": 12,
             "low_start_units": 40,
-            "discourse_openers": 64,
+            "discourse_openers": 80,
             "clause_conjunctions": 24,
             "clause_final_linkers": 24,
             "anaphoric_pronouns": 20,
@@ -1937,6 +2217,9 @@ class UnsupervisedLanguageStats:
                 if len(out) >= cap:
                     break
             merged[field_name] = out
+        merged["topic_connectors"], merged["rel_connectors"] = cls._demote_compound_topic_connectors(
+            merged["topic_connectors"], merged["connectors"], merged["rel_connectors"]
+        )
         neg_base = next((s.neg_base for s in items if s.neg_base), "")
         return cls(neg_base=neg_base, **merged)
 
@@ -1961,6 +2244,9 @@ class WorkspaceExtractor:
     def split_sentences(text: str) -> list[str]:
         parts = [p for p in _split_sentences_raw(text) if _strip_punct(p)]
         return parts or ([text.strip()] if text.strip() else [])
+
+    split_clauses = staticmethod(_split_clauses_raw)
+    split_sentences_keep_punct = staticmethod(_split_sentences_keep_punct)
 
     def _is_discourse_opener_clause(self, txt: str) -> bool:
         if not self.stats.discourse_openers:
@@ -2081,14 +2367,26 @@ class WorkspaceExtractor:
 
     def _filtered_wh_units(self) -> list[str]:
         """Return statistically valid interrogative pro-forms, excluding topic-clitic or converb-inflected verbs."""
+        cache_key = (
+            tuple(self.stats.wh_units[:36]),
+            tuple(self.stats.topic_connectors),
+            tuple(self.stats.rel_connectors),
+            tuple(self.stats.neg_units),
+            tuple(self.stats.inflection_suffixes),
+        )
+        cached = getattr(self, "_filtered_wh_cache", None)
+        if cached is not None and cached[0] == cache_key:
+            return cached[1]
         raw = [w.lower() for w in self.stats.wh_units[:36] if w]
         if not raw:
+            self._filtered_wh_cache = (cache_key, [])
             return []
         raw_set = set(raw)
         t_conns = {t.lower() for t in self.stats.topic_connectors if t}
         r_conns = {r.lower() for r in self.stats.rel_connectors if r}
         negs = {n.lower() for n in self.stats.neg_units if n}
         multi_inf = {i.lower() for i in self.stats.inflection_suffixes if len(i) >= 2}
+        one_inf = {i for i in self.stats.inflection_suffixes if len(i) == 1}
         out: list[str] = []
         for w in raw:
             if w in negs or any(len(n) >= 3 and n in w for n in negs):
@@ -2099,11 +2397,10 @@ class WorkspaceExtractor:
             if not w.isascii() and not has_shorter_wh_prefix:
                 if any(len(inf) >= 2 and len(w) > len(inf) and w.endswith(inf) for inf in multi_inf):
                     continue
-                if any(len(rc) >= 1 and len(w) > len(rc) + 1 and w.startswith(rc) for rc in r_conns) and w[-1] in {
-                    i for i in self.stats.inflection_suffixes if len(i) == 1
-                }:
+                if any(len(rc) >= 1 and len(w) > len(rc) + 1 and w.startswith(rc) for rc in r_conns) and w[-1] in one_inf:
                     continue
             out.append(w)
+        self._filtered_wh_cache = (cache_key, out)
         return out
 
     def _unwrap_quotative_epistemic_rhs(
@@ -2143,26 +2440,120 @@ class WorkspaceExtractor:
                 return emb_str, False
         return rhs_raw, False
 
-    def _strip_clause_tails(self, items: list[tuple[str, bool]]) -> list[tuple[str, bool]]:
-        neg_low = {n.lower() for n in self.stats.neg_units if n}
-        wh_low = set(self._filtered_wh_units())
-        tails = sorted(
+    def _runtime_tables(self) -> dict[str, Any]:
+        """Cache pure derived lookup tables from `self.stats` (keyed so tests mutating `stats` stay exact)."""
+        st = self.stats
+        key = (
+            id(st),
+            tuple(st.connectors),
+            tuple(st.topic_connectors),
+            tuple(st.rel_connectors),
+            tuple(st.neg_units),
+            tuple(st.bound_neg_units),
+            tuple(st.inflection_suffixes),
+            tuple(st.copula_endings),
+            tuple(st.clause_final_linkers),
+            tuple(st.question_endings),
+            tuple(st.wh_units[:36]),
+            tuple(st.leading_determiners),
+            tuple(st.discourse_openers),
+        )
+        cached = getattr(self, "_runtime_tables_cache", None)
+        if cached is not None and cached[0] == key:
+            return cached[1]
+        neg_low = frozenset(n.lower() for n in st.neg_units if n)
+        wh_low = frozenset(self._filtered_wh_units())
+        strip_tails = tuple(sorted(
             {
                 t.lower()
-                for t in (self.stats.copula_endings + self.stats.clause_final_linkers)
+                for t in (st.copula_endings + st.clause_final_linkers)
                 if t and t.lower() not in neg_low and t.lower() not in wh_low
             },
             key=len,
             reverse=True,
-        )
-        tail_set = set(tails)
-        bound_q_set = {
+        ))
+        strip_tail_set = frozenset(strip_tails)
+        bound_q_set = frozenset(
             q.lower()
-            for q in self.stats.question_endings
+            for q in st.question_endings
             if q and not q.isascii() and q.lower() not in neg_low and q.lower() not in wh_low
+        )
+        multi_neg_low = frozenset(n for n in neg_low if len(n) >= 2)
+
+        func_base = {
+            u.lower()
+            for u in (
+                st.connectors
+                + st.topic_connectors
+                + st.rel_connectors
+                + st.leading_determiners
+                + st.copula_endings
+                + st.inflection_suffixes
+                + st.neg_units
+                + st.wh_units
+                + st.discourse_openers
+            )
+            if u
         }
+        one_char_conns = tuple(c.lower() for c in st.connectors[:12] if len(c) == 1)
+        one_char_funcs = {
+            u.lower()
+            for u in (st.connectors + st.topic_connectors + st.rel_connectors + st.copula_endings)
+            if len(u) == 1 and not u.isascii()
+        }
+        func_base.update(f1 + f2 for f1 in one_char_funcs for f2 in one_char_funcs)
+        reg_func_set = frozenset(func_base)
+        reg_tails = tuple(sorted(
+            {t.lower() for t in (st.copula_endings + st.inflection_suffixes + st.neg_units) if t},
+            key=len,
+            reverse=True,
+        ))
+        reg_inf_sorted = tuple(sorted(
+            {s.lower() for s in st.inflection_suffixes if len(s) >= 2},
+            key=lambda x: (-len(x), x),
+        ))
+        reg_inf_1char = frozenset(
+            s.lower() for s in st.inflection_suffixes if len(s) == 1 and s.lower() not in reg_func_set
+        )
+        non_entity_set = frozenset(
+            u.lower()
+            for u in (
+                st.connectors
+                + st.topic_connectors
+                + st.rel_connectors
+                + st.neg_units
+                + st.inflection_suffixes
+                + st.copula_endings
+                + st.wh_units
+                + st.leading_determiners
+                + st.discourse_openers
+            )
+            if u
+        )
+        tables = {
+            "neg_low": neg_low,
+            "strip_tails": strip_tails,
+            "strip_tail_set": strip_tail_set,
+            "bound_q_set": bound_q_set,
+            "multi_neg_low": multi_neg_low,
+            "reg_func_set": reg_func_set,
+            "one_char_conns": one_char_conns,
+            "reg_tails": reg_tails,
+            "reg_inf_sorted": reg_inf_sorted,
+            "reg_inf_1char": reg_inf_1char,
+            "non_entity_set": non_entity_set,
+        }
+        self._runtime_tables_cache = (key, tables)
+        return tables
+
+    def _strip_clause_tails(self, items: list[tuple[str, bool]]) -> list[tuple[str, bool]]:
+        tb = self._runtime_tables()
+        neg_low = tb["neg_low"]
+        tails = tb["strip_tails"]
+        tail_set = tb["strip_tail_set"]
+        bound_q_set = tb["bound_q_set"]
         out = list(items)
-        multi_neg_low = {n for n in neg_low if len(n) >= 2}
+        multi_neg_low = tb["multi_neg_low"]
         while len(out) >= 2:
             cur_joined = "".join(u.lower() for u, _ in out)
             if any(cur_joined.endswith(nu) and len(cur_joined) > len(nu) for nu in multi_neg_low):
@@ -2216,6 +2607,10 @@ class WorkspaceExtractor:
 
         neg_sorted = sorted({n.lower() for n in self.stats.neg_units if n}, key=lambda s: (-len(s), s))
         neg_set = set(neg_sorted)
+        bound_neg_sorted = sorted(
+            {n.lower() for n in (self.stats.bound_neg_units or self.stats.neg_units) if n},
+            key=lambda s: (-len(s), s),
+        )
         inf_sorted = sorted(
             {i.lower() for i in self.stats.inflection_suffixes if i and i.lower() not in {c.lower() for c in self.stats.copula_endings}},
             key=lambda s: (-len(s), s),
@@ -2224,15 +2619,31 @@ class WorkspaceExtractor:
 
         # Position-independent negation token removal (handles pre-predicate `not` and standalone `ない`)
         has_gaps = any(sp for _, sp in items)
-        rem_items: list[tuple[str, bool]] = []
-        stripped_neg = False
-        for idx_i, (u, sp) in enumerate(items):
-            whole_tok = (not has_gaps) or ((idx_i == 0 or sp) and (idx_i + 1 == len(items) or items[idx_i + 1][1]))
-            if not stripped_neg and whole_tok and u.lower() in neg_set and len(items) >= 2:
-                pol = -1
-                stripped_neg = True
-                continue
-            rem_items.append((u, sp))
+        if has_gaps:
+            word_groups: list[list[tuple[str, bool]]] = []
+            for idx_i, (u, sp) in enumerate(items):
+                if idx_i == 0 or sp or not word_groups:
+                    word_groups.append([(u, sp)])
+                else:
+                    word_groups[-1].append((u, sp))
+            rem_items: list[tuple[str, bool]] = []
+            stripped_neg = False
+            for grp in word_groups:
+                w_low = "".join(u for u, _ in grp).lower()
+                if not stripped_neg and len(word_groups) >= 2 and w_low in neg_set:
+                    pol = -1
+                    stripped_neg = True
+                    continue
+                rem_items.extend(grp)
+        else:
+            rem_items = []
+            stripped_neg = False
+            for idx_i, (u, sp) in enumerate(items):
+                if not stripped_neg and u.lower() in neg_set and len(items) >= 2:
+                    pol = -1
+                    stripped_neg = True
+                    continue
+                rem_items.append((u, sp))
         items = rem_items or items
         if items:
             items[0] = (items[0][0], False)
@@ -2243,7 +2654,7 @@ class WorkspaceExtractor:
             for inf in inf_sorted:
                 if len(joined_probe) > len(inf) + 2 and joined_probe.endswith(inf):
                     cand_pre = joined_probe[:-len(inf)]
-                    if any(len(nu) >= 2 and len(cand_pre) > len(nu) and cand_pre.endswith(nu) for nu in neg_sorted):
+                    if any(len(nu) >= 2 and len(cand_pre) > len(nu) and cand_pre.endswith(nu) for nu in bound_neg_sorted):
                         items = segment_units_with_gaps(cand_pre, self.tokenizer, self.tree) or [(cand_pre, False)]
                         break
 
@@ -2251,7 +2662,7 @@ class WorkspaceExtractor:
         if not stripped_neg and items:
             joined_low = _join_gap_units(items).lower()
             last_low = items[-1][0].lower()
-            for nu in neg_sorted:
+            for nu in bound_neg_sorted:
                 if len(nu) < 2 or len(joined_low) <= len(nu) or not joined_low.endswith(nu):
                     continue
                 is_exact_tail = any(
@@ -2347,8 +2758,13 @@ class WorkspaceExtractor:
                     bonded[-1] = (bonded[-1][0] + u, bonded[-1][1])
                 else:
                     bonded.append((u, sp))
-            # Decompose orthographic `connector + neg_unit` fusions (`cannot == can + not`) purely from unsupervised sets
+            # Decompose orthographic `connector + neg_unit` fusions (`cannot == can + not`, `dont == do + dont`)
             conn_low_set = {c.lower() for c in conn_list if c}
+            decomp_conns = sorted(
+                {c.lower() for c in (list(conn_list) + list(self.stats.connectors)) if c and len(c) >= 2},
+                key=len,
+                reverse=True,
+            )
             neg_low_set = {nu.lower() for nu in self.stats.neg_units if nu}
             unfused: list[tuple[str, bool]] = []
             for bu, bsp in bonded:
@@ -2358,6 +2774,14 @@ class WorkspaceExtractor:
                     for cl in conn_low_set:
                         if bul.startswith(cl) and bul[len(cl):] in neg_low_set:
                             split_pair = (bu[:len(cl)], bu[len(cl):])
+                            break
+                if split_pair is None and bul in neg_low_set and len(bul) >= 4:
+                    for cl in decomp_conns:
+                        if cl in conn_low_set and (
+                            (bul.startswith(cl) and 1 <= len(bul) - len(cl) <= 2)
+                            or (len(cl) >= 3 and bul.startswith(cl[:-1]) and len(bul) == len(cl) + 1)
+                        ):
+                            split_pair = (cl, bu)
                             break
                 if split_pair is not None:
                     unfused.append((split_pair[0], bsp))
@@ -2540,35 +2964,12 @@ class WorkspaceExtractor:
         items = self._strip_clause_tails(self._strip_leading_determiners(items))
         if not items:
             return []
-        func_set = {
-            u.lower()
-            for u in (
-                self.stats.connectors
-                + self.stats.topic_connectors
-                + self.stats.rel_connectors
-                + self.stats.leading_determiners
-                + self.stats.copula_endings
-                + self.stats.inflection_suffixes
-                + self.stats.neg_units
-                + self.stats.wh_units
-                + self.stats.discourse_openers
-            )
-            if u
-        }
-        one_char_conns = [c.lower() for c in self.stats.connectors[:12] if len(c) == 1]
-        one_char_funcs = {
-            u.lower()
-            for u in (
-                self.stats.connectors
-                + self.stats.topic_connectors
-                + self.stats.rel_connectors
-                + self.stats.copula_endings
-            )
-            if len(u) == 1 and not u.isascii()
-        }
-        func_set.update(f1 + f2 for f1 in one_char_funcs for f2 in one_char_funcs)
-        tails = sorted({t.lower() for t in (self.stats.copula_endings + self.stats.inflection_suffixes + self.stats.neg_units) if t}, key=len, reverse=True)
-        inf_sorted = sorted({s.lower() for s in self.stats.inflection_suffixes if len(s) >= 2}, key=len, reverse=True)
+        tb = self._runtime_tables()
+        func_set = tb["reg_func_set"]
+        one_char_conns = tb["one_char_conns"]
+        tails = tb["reg_tails"]
+        inf_sorted = tb["reg_inf_sorted"]
+        inf_1char = tb["reg_inf_1char"]
 
         runs: list[list[str]] = []
         cur_run: list[str] = []
@@ -2659,6 +3060,11 @@ class WorkspaceExtractor:
                     if len(stemmed) - len(inf) >= 3 and stemmed.endswith(inf):
                         stemmed = stemmed[:-len(inf)]
                         break
+                # NOTE(interim Stage 2A): whitespace-delimiter check; to be replaced in Stage 2B by learned contextual extraction.
+                if (" " not in clean) and len(stemmed) >= 2 and inf_1char and stemmed[-1] in inf_1char:
+                    cand_st1 = stemmed[:-1]
+                    if cand_st1 and cand_st1 not in func_set:
+                        stemmed = cand_st1
                 if subword_cjk and len(stemmed) >= 2:
                     for c in one_char_conns:
                         if stemmed.endswith(c) and (len(stemmed[:-1]) >= 2 or not stemmed[:-1].isascii()) and stemmed[:-1] not in func_set:
@@ -2852,21 +3258,7 @@ class WorkspaceExtractor:
         ck = _canon_key(surf)
         if not ck:
             return False
-        non_entity_set = {
-            u.lower()
-            for u in (
-                self.stats.connectors
-                + self.stats.topic_connectors
-                + self.stats.rel_connectors
-                + self.stats.neg_units
-                + self.stats.inflection_suffixes
-                + self.stats.copula_endings
-                + self.stats.wh_units
-                + self.stats.leading_determiners
-                + self.stats.discourse_openers
-            )
-            if u
-        }
+        non_entity_set = self._runtime_tables()["non_entity_set"]
         if ck in non_entity_set:
             return False
         return bool(self._content_tokens_for_registry(ck))
@@ -2881,7 +3273,12 @@ class WorkspaceExtractor:
             return True
         return False
 
-    def _known_concept_hit(self, items_list: list[tuple[str, bool]]) -> tuple[int, int, int] | None:
+    def _known_concept_hit(
+        self,
+        items_list: list[tuple[str, bool]],
+        *,
+        core: ProtoMindCore | None = None,
+    ) -> tuple[int, int, int] | None:
         """Find longest/earliest known concept in `items_list`, returning `(concept_id, start_idx, end_idx)`."""
         if not items_list or not self.registry.surface_to_concept:
             return None
@@ -2927,12 +3324,83 @@ class WorkspaceExtractor:
                             break
                 if cid is not None:
                     span_len = j_s - i_s
-                    if best_hit is None or span_len > best_hit[0]:
-                        best_hit = (span_len, cid, i_s, j_s)
+                    has_ltm_claims = int(
+                        core is not None
+                        and (bool(core.ltm.entity_elements.get(cid)) or bool(core.ltm.is_a.get(cid)))
+                    )
+                    cand_score = (has_ltm_claims, span_len) if core is not None else (0, span_len)
+                    if best_hit is None or cand_score > best_hit[0]:
+                        best_hit = (cand_score, cid, i_s, j_s)
                     break
         if best_hit is None:
             return None
         return best_hit[1], best_hit[2], best_hit[3]
+
+    def _split_coordinated_subject_items(
+        self,
+        subj_items: list[tuple[str, bool]],
+    ) -> list[list[tuple[str, bool]]] | None:
+        """Split a coordinated subject span `[Det?] NP1 conj NP2` into `[NP1_items, NP2_items]` via unsupervised linkers."""
+        cleaned = self._strip_clause_tails(self._strip_leading_determiners(subj_items))
+        if len(cleaned) < 3 or len(cleaned) > 12:
+            return None
+        full_ck = _canon_key(_join_gap_units(cleaned))
+        if full_ck and full_ck in self.registry.surface_to_concept:
+            return None
+        coord_toks = {c.lower() for c in self.stats.clause_conjunctions if c}
+        coord_toks -= {t.lower() for t in self.stats.topic_connectors if t}
+        coord_toks -= {w.lower() for w in self.stats.wh_units if w}
+        if not coord_toks:
+            return None
+        # NOTE(interim Stage 2A): whitespace-delimiter check will be replaced in Stage 2B by learned contextual extraction.
+        spaced = any(sp for _, sp in cleaned)
+
+        # Expand single-token unspaced coordinator attachments (`シロアルファと` -> `シロアルファ`, `と`)
+        work_items = list(cleaned)
+        if not spaced and isinstance(self.tokenizer, MinimalSubstitutionTokenizer):
+            one_coord = [c for c in coord_toks if len(c) == 1]
+            exp_w: list[tuple[str, bool]] = []
+            for idx_w, (uw, spw) in enumerate(work_items):
+                peel_c = False
+                if 0 <= idx_w < len(work_items) - 1 and len(uw) >= 3 and uw.lower() not in coord_toks:
+                    for oc in one_coord:
+                        if uw.endswith(oc) and len(uw[:-1]) >= 2:
+                            exp_w.extend([(uw[:-1], spw), (oc, False)])
+                            peel_c = True
+                            break
+                if not peel_c:
+                    exp_w.append((uw, spw))
+            work_items = exp_w
+
+        topic_set_low = {t.lower() for t in self.stats.topic_connectors if t}
+        for ci in range(1, len(work_items) - 1):
+            cu = work_items[ci][0].lower()
+            if cu not in coord_toks:
+                continue
+            if spaced and (not work_items[ci][1] or not work_items[ci + 1][1]):
+                continue
+            lhs = self._strip_clause_tails(self._strip_leading_determiners(work_items[:ci]))
+            rhs_raw_it = list(work_items[ci + 1 :])
+            rhs_raw_it[0] = (rhs_raw_it[0][0], False)
+            rhs = self._strip_clause_tails(self._strip_leading_determiners(rhs_raw_it))
+            if not lhs or not rhs:
+                continue
+            # Structural outer-quantifier trim: `[w0 + NP1] conj [NP2]` where `len(NP1) == len(NP2)` (e.g. `Both [A X] and [B X]`)
+            if spaced and len(lhs) >= 2 and len(lhs) == len(rhs) + 1:
+                if lhs[-1][0].lower() == rhs[-1][0].lower():
+                    lhs = list(lhs[1:])
+                    lhs[0] = (lhs[0][0], False)
+            s_a = _canon_key(_join_gap_units(lhs))
+            s_b = _canon_key(_join_gap_units(rhs))
+            if not s_a or not s_b or s_a == s_b:
+                continue
+            if any(u.lower() in topic_set_low for u, _ in lhs + rhs):
+                continue
+            if (not spaced) and (len(s_a) < 2 or len(s_b) < 2):
+                continue
+            if self._is_valid_concept_surface(s_a) and self._is_valid_concept_surface(s_b):
+                return [lhs, rhs]
+        return None
 
     def extract_propositions(
         self,
@@ -3151,10 +3619,14 @@ class WorkspaceExtractor:
                 pred_clean = clean
                 if split is not None and split[0] == 0:
                     pred_clean = _join_gap_units(split[2][1:]) or clean
-                emb_omit = self._known_concept_hit(clean_items) if utterance_topic_id is None else None
+                extra_omit_ent_ids: list[int] = []
+                emb_omit = self._known_concept_hit(clean_items, core=core) if (utterance_topic_id is None or not is_q) else None
+                if emb_omit is not None and utterance_topic_id is not None:
+                    if not (emb_omit[1] == 0 or (spaced and emb_omit[1] == 1 and clean_items[0][0].lower() not in self.registry.surface_to_concept)):
+                        emb_omit = None
                 if emb_omit is not None:
                     utterance_topic_id = emb_omit[0]
-                    if split is None and emb_omit[1] == 0 and 0 < emb_omit[2] < len(clean_items):
+                    if split is None and emb_omit[1] <= 1 and 0 < emb_omit[2] < len(clean_items):
                         rem_p = list(clean_items[emb_omit[2]:])
                         rem_p[0] = (rem_p[0][0], False)
                         rem_txt = _join_gap_units(rem_p).strip()
@@ -3171,7 +3643,49 @@ class WorkspaceExtractor:
                     if rel_svo is not None and rel_svo[0] >= 2:
                         r_idx_svo, _, r_items_svo = rel_svo
                         subj_vp = self._strip_leading_determiners(r_items_svo[:r_idx_svo])
-                        if len(subj_vp) >= 2:
+                        coord_svo_done = False
+                        if len(subj_vp) >= 4:
+                            for sci in range(1, len(subj_vp) - 1):
+                                if subj_vp[sci][0].lower() in clause_conj_set:
+                                    lhs_svo = self._strip_leading_determiners(subj_vp[:sci])
+                                    rhs_svo_tail = list(subj_vp[sci + 1 :])
+                                    if rhs_svo_tail:
+                                        rhs_svo_tail[0] = (rhs_svo_tail[0][0], False)
+                                    rhs_svo_tail = self._strip_leading_determiners(rhs_svo_tail)
+                                    np_len = max(1, len(lhs_svo) - 1) if len(lhs_svo) >= 2 else len(lhs_svo)
+                                    if (
+                                        len(lhs_svo) >= 2
+                                        and len(rhs_svo_tail) > np_len
+                                        and lhs_svo[-1][0].lower() == rhs_svo_tail[np_len - 1][0].lower()
+                                    ):
+                                        lhs_svo = list(lhs_svo[1:])
+                                        lhs_svo[0] = (lhs_svo[0][0], False)
+                                    np_a_items = lhs_svo
+                                    np_b_len = min(len(np_a_items), max(1, len(rhs_svo_tail) - 1))
+                                    np_b_items = rhs_svo_tail[:np_b_len]
+                                    verb_tail_svo = list(rhs_svo_tail[np_b_len:]) + list(r_items_svo[r_idx_svo:])
+                                    sa_svo = _canon_key(_join_gap_units(np_a_items))
+                                    sb_svo = _canon_key(_join_gap_units(np_b_items))
+                                    if (
+                                        sa_svo
+                                        and sb_svo
+                                        and sa_svo not in anaph_pron_set
+                                        and sb_svo not in anaph_pron_set
+                                        and self._is_valid_concept_surface(sa_svo)
+                                        and self._is_valid_concept_surface(sb_svo)
+                                        and verb_tail_svo
+                                    ):
+                                        cid_a_svo = self._get_or_create_concept(sa_svo)
+                                        cid_b_svo = self._get_or_create_concept(sb_svo)
+                                        utterance_topic_id = cid_a_svo
+                                        extra_omit_ent_ids.append(cid_b_svo)
+                                        verb_tail_svo[0] = (verb_tail_svo[0][0], False)
+                                        vt_txt = _join_gap_units(verb_tail_svo).strip()
+                                        if vt_txt:
+                                            pred_clean = vt_txt
+                                        coord_svo_done = True
+                                        break
+                        if not coord_svo_done and len(subj_vp) >= 2:
                             svo_subj = _canon_key(subj_vp[0][0])
                             if svo_subj and svo_subj not in anaph_pron_set and self._is_valid_concept_surface(svo_subj):
                                 utterance_topic_id = self._get_or_create_concept(svo_subj)
@@ -3194,13 +3708,13 @@ class WorkspaceExtractor:
                     pred_clean = f"{sentence_sub_attr} {pred_clean}".strip()
                 stem, el_surf, pol = self.canonical_element_surface(pred_clean)
                 inherited_ent_id = utterance_topic_id if utterance_topic_id is not None else (
-                    (
-                        prev_sent_topic_id
-                        if prev_sent_topic_id is not None
-                        else (core.desk.active_entity_id if core is not None else None)
+                    prev_sent_topic_id
+                    if (prev_sent_topic_id is not None and not sent_had_disc_shift)
+                    else (
+                        core.desk.active_entity_id
+                        if (is_q and not sent_had_disc_shift and core is not None)
+                        else None
                     )
-                    if (is_q and not sent_had_disc_shift)
-                    else None
                 )
                 is_neg_invite_tl = bool(
                     is_q
@@ -3233,6 +3747,7 @@ class WorkspaceExtractor:
                     and sent_idx in q_sent_indices
                     and not clause_raw.strip().endswith(("。", ".", "!", "！", "?", "？"))
                 )
+                omit_prop_start = len(props)
                 props.append(Proposition(
                     speech_act=act,
                     entity_id=inherited_ent_id,
@@ -3260,6 +3775,31 @@ class WorkspaceExtractor:
                         allow_topic_fallback=False,
                         utterance_id=cur_utt_id,
                     )
+                if extra_omit_ent_ids and inherited_ent_id is not None and not is_q:
+                    # Also infer taxonomy link when coordinated subject clauses (`Both A and B ... C`) embed a known concept `C`
+                    if act == ACT_ASSERT and q_pol > 0:
+                        rhs_svo_items = segment_units_with_gaps(pred_clean, self.tokenizer, self.tree)
+                        emb_cat_hit = self._known_concept_hit(rhs_svo_items, core=core) if rhs_svo_items else None
+                        if emb_cat_hit is not None and emb_cat_hit[0] not in (inherited_ent_id, *extra_omit_ent_ids):
+                            cat_svo_id = emb_cat_hit[0]
+                            for target_ent_c in [inherited_ent_id, *extra_omit_ent_ids]:
+                                props.append(Proposition(
+                                    speech_act=ACT_ASSERT,
+                                    entity_id=target_ent_c,
+                                    element_id=REL_IS_A,
+                                    polarity=1,
+                                    target_entity_id=cat_svo_id,
+                                    speaker_id=speaker_id,
+                                    turn_id=turn_id,
+                                    doc_id=doc_id,
+                                    raw_text=clause_raw,
+                                    utterance_id=cur_utt_id,
+                                ))
+                    base_emitted_omit = list(props[omit_prop_start:])
+                    for ex_cid_o in extra_omit_ent_ids:
+                        for bp_o in base_emitted_omit:
+                            if bp_o.entity_id == inherited_ent_id and bp_o.element_id != REL_IS_A:
+                                props.append(replace(bp_o, entity_id=ex_cid_o))
                 continue
 
             assert split is not None
@@ -3295,8 +3835,17 @@ class WorkspaceExtractor:
 
             # Question-initial connector (`Is an apple red?`, `Did you know octopuses have 3 hearts?`)
             if c_idx == 0:
-                trimmed_inv = self._strip_leading_determiners(items_seq[1:])
-                ent_items, rest_items = self._split_entity_and_rest_in_inverted_q(items_seq[1:])
+                inv_tail = items_seq[1:]
+                inv_neg_tok: tuple[str, bool] | None = None
+                if inv_tail and inv_tail[0][0].lower() in {n.lower() for n in self.stats.neg_units if n}:
+                    inv_neg_tok = (inv_tail[0][0], False)
+                    inv_tail = list(inv_tail[1:])
+                    if inv_tail:
+                        inv_tail[0] = (inv_tail[0][0], False)
+                trimmed_inv = self._strip_leading_determiners(inv_tail)
+                ent_items, rest_items = self._split_entity_and_rest_in_inverted_q(inv_tail)
+                if inv_neg_tok is not None:
+                    rest_items = [inv_neg_tok] + ([(rest_items[0][0], True)] + list(rest_items[1:]) if rest_items else [])
                 # Check if `rest_items` embeds a complete SVO complement clause (`Did you know [comp] octopuses have 3 hearts?`)
                 if len(rest_items) >= 4 and (
                     _canon_key(_join_gap_units(ent_items)) in anaph_pron_set
@@ -3561,6 +4110,13 @@ class WorkspaceExtractor:
                             left_items = list(left_items[:k_l])
                             break
 
+            extra_coord_sub_items: list[list[tuple[str, bool]]] = []
+            if not is_q and left_items:
+                coord_subs = self._split_coordinated_subject_items(left_items)
+                if coord_subs is not None and len(coord_subs) >= 2:
+                    left_items = coord_subs[0]
+                    extra_coord_sub_items = coord_subs[1:]
+
             left_raw = _join_gap_units(left_items)
             right_raw = _join_gap_units(right_items)
 
@@ -3588,7 +4144,7 @@ class WorkspaceExtractor:
                     el_surf = ""
                     utterance_topic_id = ent_id
                 else:
-                    r_hit = self._known_concept_hit(r_clean)
+                    r_hit = self._known_concept_hit(r_clean, core=core)
                     left_rem_raw = _norm_surface(left_raw.lower().replace(left_wh, " " if spaced else ""))
                     left_rem_items = self._strip_leading_determiners(
                         self._strip_clause_tails(segment_units_with_gaps(left_rem_raw, self.tokenizer, self.tree))
@@ -3918,6 +4474,7 @@ class WorkspaceExtractor:
                                 rhs_segments = [seg_a, seg_b]
                                 break
 
+            main_prop_start = len(props)
             for seg_rhs in rhs_segments:
                 seg_items = segment_units_with_gaps(seg_rhs, self.tokenizer, self.tree) or right_items
                 stem, el_surf, pol = self.canonical_element_surface(seg_rhs)
@@ -4039,6 +4596,48 @@ class WorkspaceExtractor:
                         raw_text=clause_raw,
                         utterance_id=cur_utt_id,
                     ))
+                    if raw_right_noun not in self.registry.surface_to_concept or right_noun_items:
+                        emb_cat = self._known_concept_hit(right_noun_items, core=core)
+                        if emb_cat is not None and emb_cat[0] not in (ent_id, cat_id):
+                            props.append(Proposition(
+                                speech_act=ACT_ASSERT,
+                                entity_id=ent_id,
+                                element_id=REL_IS_A,
+                                polarity=1,
+                                target_entity_id=emb_cat[0],
+                                speaker_id=speaker_id,
+                                turn_id=turn_id,
+                                doc_id=doc_id,
+                                raw_text=clause_raw,
+                                utterance_id=cur_utt_id,
+                            ))
+                elif (
+                    ent_id is not None
+                    and act == ACT_ASSERT
+                    and pol < 0
+                    and el_surf
+                    and _canon_key(el_surf) != ent_surface
+                ):
+                    el_surf_ck = _canon_key(el_surf)
+                    neg_cat_id = self.registry.surface_to_concept.get(el_surf_ck)
+                    if neg_cat_id is None:
+                        neg_cat_items = segment_units_with_gaps(el_surf_ck, self.tokenizer, self.tree)
+                        emb_neg_cat = self._known_concept_hit(neg_cat_items, core=core) if neg_cat_items else None
+                        if emb_neg_cat is not None and emb_neg_cat[1] == 0:
+                            neg_cat_id = emb_neg_cat[0]
+                    if neg_cat_id is not None and neg_cat_id != ent_id:
+                        props.append(Proposition(
+                            speech_act=ACT_ASSERT,
+                            entity_id=ent_id,
+                            element_id=REL_IS_A,
+                            polarity=-1,
+                            target_entity_id=neg_cat_id,
+                            speaker_id=speaker_id,
+                            turn_id=turn_id,
+                            doc_id=doc_id,
+                            raw_text=clause_raw,
+                            utterance_id=cur_utt_id,
+                        ))
                 elif (
                     ent_id is not None
                     and act == ACT_ASK_YN
@@ -4059,6 +4658,17 @@ class WorkspaceExtractor:
                         raw_text=clause_raw,
                         utterance_id=cur_utt_id,
                     ))
+            if extra_coord_sub_items and ent_id is not None:
+                base_clause_props = list(props[main_prop_start:])
+                for ex_items in extra_coord_sub_items:
+                    ex_clean = self._strip_clause_tails(self._strip_leading_determiners(ex_items))
+                    ex_surf = _canon_key(_join_gap_units(ex_clean))
+                    if ex_surf and self._is_valid_concept_surface(ex_surf):
+                        ex_id = self._get_or_create_concept(ex_surf)
+                        for bp in base_clause_props:
+                            if bp.entity_id == ent_id:
+                                props.append(replace(bp, entity_id=ex_id))
+                        utterance_topic_id = ex_id
         if _prev_meta_si >= 0:
             for _p_m in props[_prev_prop_start:]:
                 _p_m.sent_idx = _prev_meta_si
@@ -4094,6 +4704,9 @@ class UnifiedProtoMindChat:
         lang_stats: UnsupervisedLanguageStats,
         device: torch.device | None = None,
         metacog: MetacognitiveController | None = None,
+        neural_extractor: NeuralWorkspaceExtractor | None = None,
+        concept_jepa: ConceptJEPA | None = None,
+        extractor_mode: str = "auto",
     ) -> None:
         self.vocab = vocab
         self.lm = lm
@@ -4115,8 +4728,14 @@ class UnifiedProtoMindChat:
             else MetacognitiveController(d_model=lm.d_model, calibrated_init=False).to(self.device)
         )
         self.metacog.eval()
+        self.neural_extractor = neural_extractor.to(self.device).eval() if neural_extractor is not None else None
+        self.concept_jepa = concept_jepa.to(self.device).eval() if concept_jepa is not None else None
+        self._extractor_mode: str = "statistical"
+        self.extractor_mode = extractor_mode
         self.history_turns: list[tuple[int, str]] = []
         self.turn_seq = 0
+        self.last_copy_ids_count = 0
+        self.last_copy_gate_mean: float | None = None
         self._long_tok_ids: set[int] = (
             {i for i, b in enumerate(vocab.token_bytes) if i >= vocab.n_special and len(b) >= 4}
             if _is_subword_tokenizer(vocab)
@@ -4532,9 +5151,25 @@ class UnifiedProtoMindChat:
         other_ents: list[str] = []
         other_els: list[str] = []
         ck_user = _canon_key(user_text) if user_text else ""
+        seen_other_cids: list[int] = []
         for p in self.core.desk.propositions:
-            if p.entity_id is not None and p.entity_id not in allowed_ent_ids:
-                onm = _canon_key(reg.concept_name(p.entity_id))
+            if p.entity_id is not None and p.entity_id not in seen_other_cids:
+                seen_other_cids.append(p.entity_id)
+        for (ek, _), recs in self.core.ltm.claims.items():
+            if ek not in seen_other_cids and any(
+                not r.superseded and getattr(r, "memory_layer", "") != LAYER_PERSONALITY for r in recs
+            ):
+                seen_other_cids.append(ek)
+        for (sub_k, _), r_i in self.core.ltm.is_a_claims.items():
+            if (
+                sub_k not in seen_other_cids
+                and not r_i.superseded
+                and getattr(r_i, "memory_layer", "") != LAYER_PERSONALITY
+            ):
+                seen_other_cids.append(sub_k)
+        for cid_o in seen_other_cids:
+            if cid_o not in allowed_ent_ids:
+                onm = _canon_key(reg.concept_name(cid_o))
                 if (
                     len(onm) >= 2
                     and not any(onm in te or te in onm for te in target_ent_surfs)
@@ -4542,6 +5177,7 @@ class UnifiedProtoMindChat:
                     and onm not in other_ents
                 ):
                     other_ents.append(onm)
+        for p in self.core.desk.propositions:
             if p.element_id is not None and p.element_id != REL_IS_A and p.element_id != prefix_tb.element_id:
                 raw_oel = reg.element_name(p.element_id)
                 if raw_oel and raw_oel != "?":
@@ -5365,6 +6001,270 @@ class UnifiedProtoMindChat:
         }
         return tb.element_id in ltm_els
 
+    def _resolve_causal_element_id(self, raw_surf: str) -> int:
+        """Resolve a causal node surface onto existing LTM element IDs before registering a new one."""
+        reg = self.core.registry
+        stem, el_surf, _ = self.extractor.canonical_element_surface(raw_surf)
+        cand_toks = self.extractor._content_tokens_for_registry(raw_surf)
+        for key in (stem, el_surf.lower(), raw_surf.strip().lower()):
+            if key and key in reg.surface_to_element:
+                eid = reg.surface_to_element[key]
+                if eid != REL_IS_A:
+                    return eid
+        if cand_toks:
+            best_eid: int | None = None
+            best_score = 0.0
+            for eid, old_toks in reg.element_tokens.items():
+                if eid == REL_IS_A or not old_toks:
+                    continue
+                hits = sum(
+                    1
+                    for ct in cand_toks
+                    if any(self.core.ltm._token_match_pair(ct, ot) for ot in old_toks)
+                )
+                score = hits / float(max(len(cand_toks), len(old_toks)))
+                if hits >= 1 and (hits == len(old_toks) or hits == len(cand_toks) or score >= 0.50) and score > best_score:
+                    best_score = score
+                    best_eid = eid
+            if best_eid is not None:
+                return best_eid
+        if self.concept_jepa is not None and reg.element_surfaces:
+            best_j_eid: int | None = None
+            best_j_sim = 0.78
+            for eid, old_surf in reg.element_surfaces.items():
+                if eid == REL_IS_A or not old_surf:
+                    continue
+                sim = self.concept_jepa.cosine_similarity_texts(raw_surf, old_surf, self.vocab, self.lm, self.device)
+                if sim > best_j_sim:
+                    best_j_sim = sim
+                    best_j_eid = eid
+            if best_j_eid is not None:
+                return best_j_eid
+        eff_stem = stem or raw_surf.strip().lower()
+        eff_surf = el_surf or raw_surf.strip()
+        return self.extractor._register_element_with_tokens(eff_stem, eff_surf, pol=1, raw_pred=raw_surf)
+
+    def _extract_turn_props_with_mode(self, user_text: str, *, speaker_id: int, turn_id: int, doc_id: str) -> list[Proposition]:
+        """Extract turn propositions according to `self.extractor_mode` (`statistical` / `neural` / `hybrid`)."""
+        use_neural = self.neural_extractor is not None and self.extractor_mode in ("neural", "hybrid")
+        if not use_neural:
+            return self.extractor.extract_propositions(
+                user_text,
+                speaker_id=speaker_id,
+                turn_id=turn_id,
+                doc_id=doc_id,
+                lm=self.lm,
+                projector=self.projector,
+                vocab=self.vocab,
+                device=self.device,
+                core=self.core,
+            )
+
+        assert self.neural_extractor is not None
+        n_props, _, _ = self.neural_extractor.extract_propositions_and_causal(
+            user_text,
+            self.extractor,
+            self.vocab,
+            self.lm,
+            self.device,
+            speaker_id=speaker_id,
+            turn_id=turn_id,
+            doc_id=doc_id,
+        )
+        if self.extractor_mode == "neural":
+            if n_props:
+                return self._align_props_with_jepa_ltm(n_props)
+            return [Proposition(ACT_SOCIAL, speaker_id=speaker_id, turn_id=turn_id, doc_id=doc_id, raw_text=user_text)]
+
+        stat_props = self.extractor.extract_propositions(
+            user_text,
+            speaker_id=speaker_id,
+            turn_id=turn_id,
+            doc_id=doc_id,
+            lm=self.lm,
+            projector=self.projector,
+            vocab=self.vocab,
+            device=self.device,
+            core=self.core,
+        )
+        if not stat_props:
+            return self._align_props_with_jepa_ltm(n_props)
+        merged = list(stat_props)
+        for np in n_props:
+            matched_idx = None
+            for idx_sp, sp in enumerate(merged):
+                if (
+                    sp.sent_idx == np.sent_idx
+                    and sp.entity_id == np.entity_id
+                    and sp.entity_id is not None
+                    and sp.element_id == np.element_id
+                ):
+                    matched_idx = idx_sp
+                    break
+            if matched_idx is None and np.entity_id is not None:
+                if np.speech_act in (ACT_ASK_YN, ACT_ASK_WH):
+                    for idx_sp, sp in enumerate(merged):
+                        if (
+                            sp.sent_idx == np.sent_idx
+                            and sp.entity_id == np.entity_id
+                            and sp.speech_act in (ACT_ASK_YN, ACT_ASK_WH)
+                        ):
+                            matched_idx = idx_sp
+                            break
+                elif np.speech_act == ACT_ASSERT and np.element_id != REL_IS_A:
+                    same_sent_asserts = [
+                        sp for sp in merged
+                        if sp.sent_idx == np.sent_idx
+                        and sp.entity_id == np.entity_id
+                        and sp.speech_act == ACT_ASSERT
+                        and sp.element_id != REL_IS_A
+                    ]
+                    has_neg_assert = any(sp.polarity < 0 for sp in same_sent_asserts)
+                    if not has_neg_assert and len(same_sent_asserts) <= 1:
+                        for idx_sp, sp in enumerate(merged):
+                            if (
+                                sp.sent_idx == np.sent_idx
+                                and sp.entity_id == np.entity_id
+                                and sp.speech_act == ACT_ASSERT
+                                and sp.element_id != REL_IS_A
+                            ):
+                                matched_idx = idx_sp
+                                break
+            if matched_idx is not None:
+                sp_old = merged[matched_idx]
+                if sp_old.speech_act == ACT_ASSERT and sp_old.element_id != REL_IS_A and np.speech_act == ACT_ASSERT and sp_old.polarity > 0 and np.polarity < 0:
+                    merged[matched_idx] = replace(sp_old, polarity=np.polarity, element_id=np.element_id, surface_element=np.surface_element)
+                elif sp_old.speech_act in (ACT_ASK_YN, ACT_ASK_WH) and np.element_id is not None and sp_old.element_id != REL_IS_A and np.element_id == REL_IS_A:
+                    merged[matched_idx] = replace(sp_old, element_id=REL_IS_A, target_entity_id=np.target_entity_id)
+            elif np.entity_id is not None:
+                sent_stat = [sp for sp in stat_props if sp.sent_idx == np.sent_idx]
+                stat_only_q = bool(sent_stat) and all(sp.speech_act in (ACT_ASK_YN, ACT_ASK_WH) for sp in sent_stat)
+                if not (np.speech_act == ACT_ASSERT and stat_only_q):
+                    merged.append(np)
+        return self._align_props_with_jepa_ltm(merged)
+
+    @property
+    def extractor_mode(self) -> str:
+        return self._extractor_mode
+
+    @extractor_mode.setter
+    def extractor_mode(self, mode: str) -> None:
+        if mode == "auto":
+            self._extractor_mode = "hybrid" if self.neural_extractor is not None else "statistical"
+        else:
+            self._extractor_mode = mode
+
+    def attach_atomic_matcher(self, path: str | Path, *, min_confidence: float | None = None) -> None:
+        """Load the learned 1-to-1 atomic proposition matcher and hand it to the thinking core.
+
+        `min_confidence` None -> the dev-selected floor stored in the checkpoint (`extra.min_confidence`, else 0.0)."""
+        from models.atomic_matcher import load_atomic_matcher
+
+        self.atomic_matcher_path = Path(path)
+        self.core.knowledge.atomic_matcher = load_atomic_matcher(self.atomic_matcher_path, self.lm, self.vocab, self.device,
+                                                                 min_confidence=min_confidence)
+
+    def _align_props_with_jepa_ltm(self, props: list[Proposition]) -> list[Proposition]:
+        """Snap paraphrased element expressions to matching LTM elements via `ConceptJEPA` when needed.
+
+        Skipped when the atomic matcher is attached: a symmetric similarity cannot tell a paraphrase from an
+        exclusive alternative (`哺乳類` / `爬虫類`), and the matcher judges paraphrases directionally instead.
+        """
+        if self.concept_jepa is None or self.core.knowledge.atomic_matcher is not None:
+            return props
+        negated_by_ent: dict[int, set[int]] = defaultdict(set)
+        for p in props:
+            if p.entity_id is not None and p.element_id is not None and p.element_id != REL_IS_A and p.polarity < 0:
+                negated_by_ent[p.entity_id].add(p.element_id)
+        out: list[Proposition] = []
+        reg = self.core.registry
+        for p in props:
+            if p.entity_id is not None and p.element_id is not None and p.element_id != REL_IS_A:
+                el_cur = reg.element_surface(p.element_id) or reg.element_name(p.element_id)
+                skip_neg = negated_by_ent.get(p.entity_id, set()) if p.polarity > 0 else set()
+                direct_claims = [
+                    el_old
+                    for (cid_old, el_old), recs in self.core.ltm.claims.items()
+                    if cid_old == p.entity_id
+                    and el_old != REL_IS_A
+                    and el_old not in skip_neg
+                    and any(not r.superseded for r in recs)
+                ]
+                ancestor_claims: list[int] = []
+                if p.element_id not in direct_claims and el_cur:
+                    # Also collect `is_a` ancestor predicates (BFS max depth 4) for inherited slot alignment
+                    seen_anc = {p.entity_id}
+                    bfs_q: list[tuple[int, int]] = [(p.entity_id, 0)]
+                    anc_ids: list[int] = []
+                    while bfs_q:
+                        cur_cid, dep = bfs_q.pop(0)
+                        if dep >= 4:
+                            continue
+                        for par_cid in self.core.ltm.is_a.get(cur_cid, ()):
+                            if par_cid not in seen_anc:
+                                seen_anc.add(par_cid)
+                                anc_ids.append(par_cid)
+                                bfs_q.append((par_cid, dep + 1))
+                    if anc_ids:
+                        anc_set = set(anc_ids)
+                        direct_set = set(direct_claims)
+                        ancestor_claims = [
+                            el_old
+                            for (cid_old, el_old), recs in self.core.ltm.claims.items()
+                            if cid_old in anc_set
+                            and el_old != REL_IS_A
+                            and el_old not in skip_neg
+                            and el_old not in direct_set
+                            and any(not r.superseded for r in recs)
+                        ]
+                if p.element_id not in direct_claims and (direct_claims or ancestor_claims) and el_cur:
+                    best_el = None
+                    best_sim = 0.85
+                    # Prefer direct entity claims first, then fall back to `is_a` ancestor claims
+                    for cand_pool in (direct_claims, ancestor_claims):
+                        for el_old in cand_pool:
+                            old_s = reg.element_surface(el_old) or reg.element_name(el_old)
+                            if old_s:
+                                sim = self.concept_jepa.cosine_similarity_texts(el_cur, old_s, self.vocab, self.lm, self.device)
+                                if sim > best_sim:
+                                    best_sim = sim
+                                    best_el = el_old
+                        if best_el is not None:
+                            break
+                    if best_el is not None:
+                        p = replace(p, element_id=best_el)
+            out.append(p)
+        return out
+
+    @torch.no_grad()
+    def compute_utterance_surprise(self, text: str) -> float:
+        """Compute LM surprisal (mean token NLL) for Titans-style memory salience."""
+        ids = self.vocab.encode(text.strip()) if text.strip() else []
+        if len(ids) < 2:
+            return 0.0
+        ids = ids[: int(self.lm.ctx)]
+        x = torch.tensor(ids, dtype=torch.long, device=self.device).unsqueeze(0)
+        logits = self.lm.forward(x[:, :-1], thought_prefix=None).float()
+        targets = x[:, 1:].reshape(-1)
+        loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.size(-1)), targets)
+        return round(max(0.0, min(10.0, float(loss.item()))), 4)
+
+    def unify_multilingual_aliases(self, *, threshold: float = 0.82) -> list[tuple[str, str, float]]:
+        """Automatically discover & unify multilingual/orthographic aliases using our own ConceptJEPA/LM."""
+        if self.concept_jepa is not None:
+            def _emb(s: str) -> torch.Tensor:
+                return self.concept_jepa.encode_surface(s, self.vocab, self.lm, self.device)
+        else:
+            @torch.no_grad()
+            def _emb(s: str) -> torch.Tensor:
+                ids = self.vocab.encode(s.strip()) if s.strip() else []
+                if not ids:
+                    return torch.zeros(self.lm.d_model, device=self.device)
+                x = torch.tensor(ids[: int(self.lm.ctx)], dtype=torch.long, device=self.device).unsqueeze(0)
+                return self.lm.encode_hidden(x).mean(dim=1).squeeze(0).float()
+
+        return self.core.registry.auto_unify_aliases(self.core.ltm, _emb, threshold=threshold)
+
     def respond(
         self,
         user_text: str,
@@ -5379,17 +6279,17 @@ class UnifiedProtoMindChat:
         self.turn_seq += 1
         self.history_turns.append((0, user_text.strip()))
 
-        props = self.extractor.extract_propositions(
+        props = self._extract_turn_props_with_mode(
             user_text,
             speaker_id=0,
             turn_id=self.turn_seq,
             doc_id="chat",
-            lm=self.lm,
-            projector=self.projector,
-            vocab=self.vocab,
-            device=self.device,
-            core=self.core,
         )
+        _attach_sentence_context(props, user_text)
+        if any(p.speech_act == ACT_ASSERT for p in props):
+            surp = self.compute_utterance_surprise(user_text)
+            for p in props:
+                p.surprise_score = surp
         step_tbs: list[ThoughtBox] = [self.core.step(p, controller=self.metacog) for p in props]
         tb, tb_explicit_entity, focus_active_tbs = select_turn_focus_tbs(props, step_tbs, user_text=user_text)
         if tb is None:
@@ -5604,10 +6504,16 @@ class UnifiedProtoMindChat:
             else None
         )
         desk_focus_prompt_ids: list[int] | None = None
-        has_silent_doc_claims = any(
-            not r.superseded and r.doc_id != "chat"
-            for recs in self.core.ltm.claims.values()
-            for r in recs
+        has_silent_doc_claims = (
+            any(
+                not r.superseded and r.doc_id != "chat"
+                for recs in self.core.ltm.claims.values()
+                for r in recs
+            )
+            or any(
+                not r_i.superseded and r_i.doc_id != "chat"
+                for r_i in self.core.ltm.is_a_claims.values()
+            )
         )
         has_chat_evidence = bool(prefix_tb.evidence_turns) and ("chat" in prefix_tb.evidence_docs)
         is_clean_unk_yn = (
@@ -5662,6 +6568,20 @@ class UnifiedProtoMindChat:
         cands: list[tuple[float, str]] = []
         seen_cand_txts: set[str] = set()
         best_cmi_q = -999.0
+        use_ptr = bool(self.lm.use_pointer_copy)
+        ws_copy_ids: list[int] = (
+            build_workspace_copy_ids(
+                prefix_tb,
+                self.core.registry,
+                self.vocab,
+                stop_ids=stop_ids,
+                ws_tok_ids=self._ws_tok_ids,
+            )
+            if (use_ptr and desk_active_flag)
+            else []
+        )
+        self.last_copy_ids_count = len(ws_copy_ids)
+        last_cand_gate: float | None = 0.0 if use_ptr else None
 
         def _is_substantive_clause(clause_txt: str) -> bool:
             ck_c = _canon_key(clause_txt)
@@ -5676,22 +6596,29 @@ class UnifiedProtoMindChat:
             prompt_override: list[int] | None = None,
             prefix_override: torch.Tensor | None = None,
             use_none_prefix: bool = False,
+            disable_copy: bool = False,
             natural_stop: bool = True,
         ) -> float:
             nonlocal best_cmi_q
             eval_pref = None if use_none_prefix else (prefix_override if prefix_override is not None else prefix)
+            eval_copy = None if (not use_ptr or use_none_prefix or disable_copy or not ws_copy_ids) else ws_copy_ids
+            copy_kw = {"copy_ids": eval_copy} if eval_copy else {}
             cond_score, min_tok_lp = self.lm.score_continuation_with_min(
-                prompt_ids, cand_ids, self.device, thought_prefix=eval_pref
+                prompt_ids, cand_ids, self.device, thought_prefix=eval_pref, **copy_kw
             )
             if "score_continuation" in self.lm.__dict__:
                 cond_score = self.lm.score_continuation(
-                    prompt_ids, cand_ids, self.device, thought_prefix=eval_pref
+                    prompt_ids, cand_ids, self.device, thought_prefix=eval_pref, **copy_kw
                 )
             if desk_focus_prompt_ids is not None and prompt_override is desk_focus_prompt_ids:
-                df_score = self.lm.score_continuation(desk_focus_prompt_ids, cand_ids, self.device, thought_prefix=eval_pref)
+                df_score = self.lm.score_continuation(
+                    desk_focus_prompt_ids, cand_ids, self.device, thought_prefix=eval_pref, **copy_kw
+                )
                 base_ll = 0.45 * cond_score + 0.55 * df_score
             elif q_focus_ctx_ids is not None:
-                q_ctx_score = self.lm.score_continuation(q_focus_ctx_ids, cand_ids, self.device, thought_prefix=eval_pref)
+                q_ctx_score = self.lm.score_continuation(
+                    q_focus_ctx_ids, cand_ids, self.device, thought_prefix=eval_pref, **copy_kw
+                )
                 base_ll = 0.68 * cond_score + 0.32 * q_ctx_score
             else:
                 base_ll = cond_score
@@ -5889,14 +6816,19 @@ class UnifiedProtoMindChat:
             *,
             prefix_override: torch.Tensor | None = None,
             use_none_prefix: bool = False,
+            disable_copy: bool = False,
             slot_copy_ids: set[int] | None = None,
             slot_copy_bias: float = 0.0,
             slot_copy_groups: list[list[list[int]]] | None = None,
         ) -> None:
+            nonlocal last_cand_gate
             active_prompt = prompt_override if prompt_override is not None else prompt_ids
             active_pref = None if use_none_prefix else (prefix_override if prefix_override is not None else prefix)
-            if slot_copy_groups and slot_copy_bias > 0.0:
-                extra_gen_kw: dict = {"slot_copy_groups": slot_copy_groups, "slot_copy_bias": slot_copy_bias}
+            if use_ptr:
+                active_copy = None if (use_none_prefix or disable_copy or not ws_copy_ids) else ws_copy_ids
+                extra_gen_kw: dict = {"copy_ids": active_copy} if active_copy else {}
+            elif slot_copy_groups and slot_copy_bias > 0.0:
+                extra_gen_kw = {"slot_copy_groups": slot_copy_groups, "slot_copy_bias": slot_copy_bias}
             elif slot_copy_ids and slot_copy_bias > 0.0:
                 extra_gen_kw = {"slot_copy_ids": slot_copy_ids, "slot_copy_bias": slot_copy_bias}
             else:
@@ -5916,6 +6848,10 @@ class UnifiedProtoMindChat:
                 whitespace_ids=self._ws_tok_ids,
                 **extra_gen_kw,
             )
+            if use_ptr and not use_none_prefix and not disable_copy:
+                g_val = getattr(self.lm, "last_copy_gate_mean", None)
+                if g_val is not None:
+                    last_cand_gate = float(g_val)
             txt = self.vocab.decode(out_ids).split("\n", 1)[0].strip()
             if not txt:
                 return
@@ -5925,6 +6861,7 @@ class UnifiedProtoMindChat:
                 prompt_override=prompt_override,
                 prefix_override=prefix_override,
                 use_none_prefix=use_none_prefix,
+                disable_copy=disable_copy,
                 natural_stop=(len(out_ids) < max_new_tokens),
             )
             if use_mmi or (desk_active_flag and not prefix_tb.loop_chain_elements):
@@ -5942,11 +6879,16 @@ class UnifiedProtoMindChat:
                     tail_ids = self.vocab.encode(s_tail + "\n")
                     if head_body_ids and head_ids and tail_ids:
                         eval_pref_tr = None if use_none_prefix else (prefix_override if prefix_override is not None else prefix)
+                        tr_copy_kw = (
+                            {"copy_ids": ws_copy_ids}
+                            if (use_ptr and not use_none_prefix and not disable_copy and ws_copy_ids)
+                            else {}
+                        )
                         ll_head = self.lm.score_continuation(
-                            prompt_ids, head_ids, self.device, thought_prefix=eval_pref_tr
+                            prompt_ids, head_ids, self.device, thought_prefix=eval_pref_tr, **tr_copy_kw
                         )
                         ll_tail_cond = self.lm.score_continuation(
-                            prompt_ids + head_body_ids, tail_ids, self.device, thought_prefix=eval_pref_tr
+                            prompt_ids + head_body_ids, tail_ids, self.device, thought_prefix=eval_pref_tr, **tr_copy_kw
                         )
                         tail_cmi_q = 0.20
                         if uncond_prompt_ids and q_focus_single_ids:
@@ -5988,6 +6930,7 @@ class UnifiedProtoMindChat:
                                 prompt_override=prompt_override,
                                 prefix_override=prefix_override,
                                 use_none_prefix=use_none_prefix,
+                                disable_copy=disable_copy,
                                 natural_stop=True,
                             )
                             score_head += 0.36 if tail_low_info else 0.24
@@ -5998,14 +6941,15 @@ class UnifiedProtoMindChat:
 
         el_copy_ids: set[int] = set()
         el_copy_groups: list[list[list[int]]] = []
-        el_copy_bias_val = 2.4
+        el_copy_bias_val = 0.0 if use_ptr else 2.4
         is_spec_neg_copy = (
             prefix_tb.rule_id in ("content_specifier_mismatch", "functional_relation_conflict")
             and prefix_tb.polarity < 0
             and has_chat_evidence
         )
         if (
-            desk_active_flag
+            (not use_ptr)
+            and desk_active_flag
             and prefix_tb.epistemic_state in (STATE_KNOWN, STATE_DERIVED, STATE_CONTRADICTORY)
             and (
                 (prefix_tb.polarity > 0 and (
@@ -6206,6 +7150,7 @@ class UnifiedProtoMindChat:
                 0.35,
                 1.18,
                 prefix_override=self._thought_prefix_from_tbs([], surface_hint=""),
+                disable_copy=True,
             )
 
         if (
@@ -6304,6 +7249,7 @@ class UnifiedProtoMindChat:
             reply = cands[0][1]
         else:
             reply = ""
+        self.last_copy_gate_mean = last_cand_gate
 
         if reply:
             self.history_turns.append((1, reply))
@@ -6320,17 +7266,89 @@ class UnifiedProtoMindChat:
         speaker_id: int = 2,
     ) -> dict:
         """Silent reading ingestion feeding `LongTermMemory` (`knowledge` or `personality`) without corrupting `WorkingDesk`."""
+        use_neural = self.neural_extractor is not None and self.extractor_mode in ("neural", "hybrid")
         props: list[Proposition] = []
-        for sent in self.extractor.split_sentences(text):
-            props.extend(self.extractor.extract_propositions(
-                sent,
+        causal_added = 0
+        if use_neural:
+            assert self.neural_extractor is not None
+            n_props, causal_links, n_raw = self.neural_extractor.extract_propositions_and_causal(
+                text,
+                self.extractor,
+                self.vocab,
+                self.lm,
+                self.device,
                 speaker_id=speaker_id,
                 turn_id=0,
                 doc_id=doc_id,
+            )
+            for src_s, src_pol, dst_s, dst_pol in causal_links:
+                src_eid = self._resolve_causal_element_id(src_s)
+                dst_eid = self._resolve_causal_element_id(dst_s)
+                if src_eid != dst_eid:
+                    self.core.add_causal_link(src_eid, src_pol, dst_eid, dst_pol)
+                    causal_added += 1
+            if self.extractor_mode == "neural":
+                props = n_props
+            else:
+                all_stat = self.extractor.extract_propositions(
+                    text,
+                    speaker_id=speaker_id,
+                    turn_id=0,
+                    doc_id=doc_id,
+                    core=self.core,
+                )
+                stat_by_s: dict[int, list[Proposition]] = defaultdict(list)
+                n_by_s: dict[int, list[Proposition]] = defaultdict(list)
+                for sp in all_stat:
+                    stat_by_s[sp.sent_idx].append(sp)
+                for np in n_props:
+                    n_by_s[np.sent_idx].append(np)
+                all_s_idxs = sorted(set(stat_by_s.keys()) | set(n_by_s.keys()))
+                for s_idx in all_s_idxs:
+                    s_stat = stat_by_s.get(s_idx, [])
+                    n_sent = n_by_s.get(s_idx, [])
+                    if not s_stat:
+                        props.extend(n_sent)
+                        continue
+                    merged_s = list(s_stat)
+                    for np in n_sent:
+                        if np.entity_id is None:
+                            continue
+                        matched_sp = False
+                        for i_sp, sp in enumerate(merged_s):
+                            if (
+                                sp.entity_id == np.entity_id
+                                and sp.element_id == np.element_id
+                                and sp.element_id != REL_IS_A
+                            ):
+                                if sp.polarity > 0 and np.polarity < 0:
+                                    merged_s[i_sp] = replace(sp, polarity=np.polarity)
+                                matched_sp = True
+                                break
+                        if not matched_sp and np.element_id == REL_IS_A and np.target_entity_id is not None:
+                            has_same_isa = any(
+                                sp.entity_id == np.entity_id
+                                and sp.element_id == REL_IS_A
+                                and sp.target_entity_id == np.target_entity_id
+                                for sp in merged_s
+                            )
+                            if not has_same_isa:
+                                merged_s.append(np)
+                    props.extend(merged_s)
+        else:
+            props.extend(self.extractor.extract_propositions(
+                text,
+                speaker_id=speaker_id,
+                turn_id=0,
+                doc_id=doc_id,
+                core=self.core,
             ))
         for p in props:
             p.memory_layer = memory_layer
-        return self.core.read_document(props, doc_id=doc_id, memory_layer=memory_layer)
+        _attach_sentence_context(props, text)
+        rep = self.core.read_document(props, doc_id=doc_id, memory_layer=memory_layer)
+        rep["causal_edges_added"] = causal_added
+        return rep
 
     def load_personality(self, text: str, doc_id: str = "personality") -> dict:
         """Seed or extend the assistant's persistent `personality` LTM layer without polluting `WorkingDesk`."""
@@ -6385,6 +7403,26 @@ class UnifiedProtoMindChat:
         torch.save(self.embedder.state_dict(), d / "embedder.pt")
         torch.save(self.projector.state_dict(), d / "projector.pt")
         torch.save(self.metacog.state_dict(), d / "metacog.pt")
+        if self.neural_extractor is not None:
+            torch.save(self.neural_extractor.state_dict(), d / "neural_extractor.pt")
+            (d / "neural_extractor_config.json").write_text(
+                json.dumps(self.neural_extractor.config(), indent=1), encoding="utf-8"
+            )
+        if self.concept_jepa is not None:
+            torch.save(self.concept_jepa.state_dict(), d / "concept_jepa.pt")
+            (d / "concept_jepa_config.json").write_text(
+                json.dumps(self.concept_jepa.config(), indent=1), encoding="utf-8"
+            )
+        matcher = self.core.knowledge.atomic_matcher
+        if matcher is not None and hasattr(matcher, "adapter"):
+            from models.atomic_matcher import save_cross_encoder
+
+            save_cross_encoder(d / "atomic_matcher.pt", matcher.adapter, matcher.heads,
+                               extra={"min_confidence": getattr(matcher, "min_confidence", 0.0)})
+        elif matcher is not None and hasattr(matcher, "head"):
+            from models.atomic_matcher import save_atomic_matcher
+
+            save_atomic_matcher(d / "atomic_matcher.pt", matcher.head, extra={"min_confidence": getattr(matcher, "min_confidence", 0.0)})
         self.lang_stats.save(d / "lang_stats.json")
         self.core.save(d / "core")
 
@@ -6427,7 +7465,27 @@ class UnifiedProtoMindChat:
 
         metacog = MetacognitiveController(d_model=cfg["d_model"], calibrated_init=False).to(dev)
         if (d / "metacog.pt").exists():
-            metacog.load_state_dict(torch.load(d / "metacog.pt", map_location=dev, weights_only=True))
+            metacog.load_state_dict(torch.load(d / "metacog.pt", map_location=dev, weights_only=True), strict=False)
+
+        neural_ext: NeuralWorkspaceExtractor | None = None
+        if (d / "neural_extractor.pt").exists():
+            ne_cfg = (
+                json.loads((d / "neural_extractor_config.json").read_text(encoding="utf-8"))
+                if (d / "neural_extractor_config.json").exists()
+                else {"d_model": cfg["d_model"]}
+            )
+            neural_ext = NeuralWorkspaceExtractor(**ne_cfg).to(dev)
+            neural_ext.load_state_dict(torch.load(d / "neural_extractor.pt", map_location=dev, weights_only=True))
+
+        concept_jepa: ConceptJEPA | None = None
+        if (d / "concept_jepa.pt").exists():
+            cj_cfg = (
+                json.loads((d / "concept_jepa_config.json").read_text(encoding="utf-8"))
+                if (d / "concept_jepa_config.json").exists()
+                else {"d_model": cfg["d_model"]}
+            )
+            concept_jepa = ConceptJEPA(**cj_cfg).to(dev)
+            concept_jepa.load_state_dict(torch.load(d / "concept_jepa.pt", map_location=dev, weights_only=True))
 
         core = ProtoMindCore.load(d / "core") if (d / "core").exists() else ProtoMindCore()
 
@@ -6446,4 +7504,19 @@ class UnifiedProtoMindChat:
                 corpus_p = Path(__file__).resolve().parent.parent / "data_jpn_llm_g3" / "corpus.jsonl"
             lang_stats = UnsupervisedLanguageStats.fit(corpus_p, tree, tokenizer=None) if corpus_p.exists() else UnsupervisedLanguageStats()
 
-        return cls(vocab, lm, embedder, projector, core, tree, lang_stats, device=dev, metacog=metacog)
+        agent = cls(
+            vocab,
+            lm,
+            embedder,
+            projector,
+            core,
+            tree,
+            lang_stats,
+            device=dev,
+            metacog=metacog,
+            neural_extractor=neural_ext,
+            concept_jepa=concept_jepa,
+        )
+        if (d / "atomic_matcher.pt").exists():
+            agent.attach_atomic_matcher(d / "atomic_matcher.pt")
+        return agent

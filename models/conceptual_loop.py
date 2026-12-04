@@ -173,7 +173,17 @@ class MetacognitiveController(nn.Module):
         nn.init.normal_(self.calibration_net[-1].weight, std=0.02)
         nn.init.zeros_(self.calibration_net[-1].bias)
         self.calibration_scale = nn.Parameter(torch.tensor(0.25 if calibrated_init else 0.0))
+        self.conf_temperature = nn.Parameter(torch.tensor(1.0))
+        self.conf_bias = nn.Parameter(torch.tensor(0.0))
         self.register_buffer("policy_ready", torch.tensor(bool(calibrated_init), dtype=torch.bool))
+
+    def calibrate_confidence(self, raw_conf: float) -> float:
+        """Apply learned monotonic Platt/temperature scaling mapping raw certainty `[0, 1]` -> calibrated probability."""
+        p = max(1e-4, min(1.0 - 1e-4, float(raw_conf)))
+        logit = math.log(p / (1.0 - p))
+        temp = max(0.25, float(self.conf_temperature.item()))
+        z = logit / temp + float(self.conf_bias.item())
+        return float(1.0 / (1.0 + math.exp(-max(-20.0, min(20.0, z)))))
 
     @staticmethod
     def build_step_features(

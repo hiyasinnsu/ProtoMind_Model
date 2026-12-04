@@ -1,0 +1,17 @@
+{
+ "arch": "modern",
+ "d_model": 768,
+ "n_layers": 14,
+ "n_heads": 12,
+ "ctx": 512,
+ "dropout": 0.0,
+ "n_prefix": 10,
+ "n_kv_heads": 4,
+ "d_ff": 2048,
+ "rope_theta": 10000.0,
+ "prefix_scale": 0.036084391824351615,
+ "use_pointer_copy": true,
+ "pointer_copy_dim": 256,
+ "model_type": "protomind",
+ "tokenizer": "dynamic_unit"
+}

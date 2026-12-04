@@ -1,0 +1,72 @@
+{
+ "dropped_forbidden": {
+  "train/mnli": 1379,
+  "train/jsnli": 220,
+  "train/jnli": 18,
+  "dev/mnli": 31,
+  "dev/jsnli": 1,
+  "dev/jnli": 9
+ },
+ "counts": {
+  "train/mnli": {
+   "n": 40000,
+   "labels": {
+    "contradiction": 13333,
+    "entailment": 13334,
+    "neutral": 13333
+   }
+  },
+  "train/jsnli": {
+   "n": 30000,
+   "labels": {
+    "contradiction": 10000,
+    "entailment": 10000,
+    "neutral": 10000
+   }
+  },
+  "train/jnli": {
+   "n": 10000,
+   "labels": {
+    "entailment": 2874,
+    "neutral": 3563,
+    "contradiction": 3563
+   }
+  },
+  "dev/mnli": {
+   "n": 2000,
+   "labels": {
+    "entailment": 667,
+    "neutral": 666,
+    "contradiction": 667
+   }
+  },
+  "dev/jsnli": {
+   "n": 1000,
+   "labels": {
+    "neutral": 333,
+    "contradiction": 333,
+    "entailment": 334
+   }
+  },
+  "dev/jnli": {
+   "n": 1000,
+   "labels": {
+    "entailment": 333,
+    "contradiction": 333,
+    "neutral": 334
+   }
+  }
+ },
+ "leak_hits": 0,
+ "n_forbidden_terms": 73,
+ "lang_mix": {
+  "train": {
+   "en": 40000,
+   "ja": 40000
+  },
+  "dev": {
+   "en": 2000,
+   "ja": 2000
+  }
+ }
+}

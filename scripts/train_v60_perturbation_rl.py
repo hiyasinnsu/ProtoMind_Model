@@ -295,6 +295,15 @@ def main() -> None:
     agent.projector.to(dev)
     agent.embedder.to(dev)
     agent.metacog.to(dev)
+    if agent.neural_extractor is not None:
+        agent.extractor_mode = "hybrid"
+        agent.neural_extractor.to(dev).eval()
+        for p in agent.neural_extractor.parameters():
+            p.requires_grad_(False)
+    if agent.concept_jepa is not None:
+        agent.concept_jepa.to(dev).eval()
+        for p in agent.concept_jepa.parameters():
+            p.requires_grad_(False)
     agent.device = dev
 
     # Freeze `563.15M` LM trunk & projector completely; train `MetacognitiveController` + `ThoughtBoxEmbedder` cleanly in fp32
@@ -521,12 +530,24 @@ def main() -> None:
     # and saving updated `embedder.pt`, `metacog.pt`, and config files!
     out_dir.mkdir(parents=True, exist_ok=True)
     import shutil
-    for fname in ("model.pt", "projector.pt", "model_config.json", "dynamic_unit_tokenizer.json", "lang_stats.json", "ltm.json"):
+    for fname in (
+        "model.pt",
+        "projector.pt",
+        "model_config.json",
+        "dynamic_unit_tokenizer.json",
+        "lang_stats.json",
+        "ltm.json",
+        "neural_extractor.pt",
+        "neural_extractor_config.json",
+        "concept_jepa.pt",
+        "concept_jepa_config.json",
+    ):
         src_f = init_dir / fname
         if src_f.exists():
             shutil.copy2(src_f, out_dir / fname)
     torch.save(agent.embedder.state_dict(), out_dir / "embedder.pt")
     torch.save(agent.metacog.state_dict(), out_dir / "metacog.pt")
+    agent.reset_conversation(clear_memory=True)
     agent.core.save(out_dir / "core")
 
     print(f"[v6.0b-RL] Running blind head-to-head val evaluation ({len(val_scenarios)} scenarios)...", flush=True)

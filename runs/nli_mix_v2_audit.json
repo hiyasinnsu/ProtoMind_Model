@@ -1,0 +1,46 @@
+{
+ "dropped_forbidden": {
+  "train/mnli": 1379,
+  "train/jsnli": 220,
+  "train/jnli": 18
+ },
+ "counts": {
+  "train/mnli": {
+   "n": 120000,
+   "labels": {
+    "contradiction": 40000,
+    "entailment": 40000,
+    "neutral": 40000
+   }
+  },
+  "train/jsnli": {
+   "n": 99945,
+   "labels": {
+    "neutral": 33315,
+    "entailment": 33315,
+    "contradiction": 33315
+   }
+  },
+  "train/jnli": {
+   "n": 20055,
+   "labels": {
+    "neutral": 11185,
+    "contradiction": 5996,
+    "entailment": 2874
+   }
+  },
+  "dev": "same rows as nli_mix_v1 dev"
+ },
+ "leak_hits": 0,
+ "n_forbidden_terms": 73,
+ "lang_mix": {
+  "train": {
+   "en": 120000,
+   "ja": 120000
+  },
+  "dev": {
+   "en": 2000,
+   "ja": 2000
+  }
+ }
+}

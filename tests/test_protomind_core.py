@@ -165,7 +165,7 @@ def test_read_document_persistence_and_transition_engine(tmp_path: Path):
         ],
         doc_id="jawiki:クジラ",
     )
-    assert res == {"doc_id": "jawiki:クジラ", "accepted": 2, "contradictions_held": 1}
+    assert res == {"doc_id": "jawiki:クジラ", "memory_layer": "knowledge", "accepted": 2, "contradictions_held": 1}
 
     core.reset_conversation()
     assert len(core.desk.propositions) == 0 and core.desk.active_entity_id is None

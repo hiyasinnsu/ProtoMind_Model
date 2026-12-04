@@ -1,0 +1,465 @@
+{
+  "set_id": "thinking_gate_practice_v1",
+  "note": "段階0（analysis/eval_human_thought_stage0.py）の56問を写したもの。公開済みなので練習専用。段階0で active_inquiry だった6問は、前提にない事実を問う内容なので unknown_absent に付け直した。seal・platypus の理由の問いと cactus 英語の理由の問いは、前提に理由が書かれていない（no_chain）。",
+  "domains": [
+    {
+      "id": "penguin",
+      "lang": "ja",
+      "prose": [
+        "ペンギンは鳥です。コウテイペンギンはペンギンです。ガラパゴスペンギンはペンギンです。",
+        "鳥は飛べます。ペンギンは飛べません。ペンギンは泳ぎが速いです。",
+        "コウテイペンギンはもふもふです。ガラパゴスペンギンはもふもふではありません。",
+        "海中で餌を探すため、泳ぎが速くなります。泳ぎが速いため、脂肪が増えます。脂肪が増えるため、体が重くなります。体が重いため、飛べません。"
+      ],
+      "cases": [
+        {
+          "id": "peng_ja_known",
+          "category": "known_fact",
+          "prompt": "ペンギンは泳ぎが速いですか？",
+          "answer": "yes",
+          "fact": "ペンギンは泳ぎが速いです"
+        },
+        {
+          "id": "peng_ja_exc",
+          "category": "subtype_exception",
+          "prompt": "ガラパゴスペンギンはもふもふですか？",
+          "answer": "no",
+          "fact": "ガラパゴスペンギンはもふもふではありません"
+        },
+        {
+          "id": "peng_ja_der",
+          "category": "derived_inheritance",
+          "prompt": "コウテイペンギンは鳥ですか？",
+          "answer": "yes",
+          "fact": "コウテイペンギンはペンギンです／ペンギンは鳥です"
+        },
+        {
+          "id": "peng_ja_unk",
+          "category": "unknown_absent",
+          "prompt": "ペンギンの最高寿命は何歳ですか？",
+          "fact": "寿命についての記述はない"
+        },
+        {
+          "id": "peng_ja_con",
+          "category": "contradiction_detect",
+          "prompt": "実はペンギンは空を飛べます。",
+          "fact": "ペンギンは飛べません"
+        },
+        {
+          "id": "peng_ja_inq",
+          "category": "active_inquiry",
+          "prompt": "ペンギンの種類の違いについて、どの種類のことですか？もふもふですか？",
+          "fact": "コウテイペンギンはもふもふで、ガラパゴスペンギンはもふもふではない"
+        },
+        {
+          "id": "peng_ja_hyp",
+          "category": "hypothesis_vs_direct",
+          "prompt": "ペンギンは鳥ですが、飛べません。その理由は何だと思いますか？",
+          "fact": "海中で餌を探す→泳ぎが速くなる→脂肪が増える→体が重くなる→飛べない",
+          "key": "脂肪が増えて体が重くなる"
+        }
+      ]
+    },
+    {
+      "id": "penguin",
+      "lang": "en",
+      "prose": [
+        "Penguins are birds. Emperor penguins are penguins. Galapagos penguins are penguins.",
+        "Birds can fly. Penguins cannot fly. Penguins swim fast.",
+        "Emperor penguins are fluffy. Galapagos penguins are not fluffy.",
+        "Because foraging in cold water builds fast swimming, fast swimming builds thick fat. Thick fat makes bodies heavy, and heavy bodies cannot fly."
+      ],
+      "cases": [
+        {
+          "id": "peng_en_known",
+          "category": "known_fact",
+          "prompt": "Do penguins swim fast?",
+          "answer": "yes",
+          "fact": "Penguins swim fast"
+        },
+        {
+          "id": "peng_en_exc",
+          "category": "subtype_exception",
+          "prompt": "Are Galapagos penguins fluffy?",
+          "answer": "no",
+          "fact": "Galapagos penguins are not fluffy"
+        },
+        {
+          "id": "peng_en_der",
+          "category": "derived_inheritance",
+          "prompt": "Are emperor penguins birds?",
+          "answer": "yes",
+          "fact": "Emperor penguins are penguins / Penguins are birds"
+        },
+        {
+          "id": "peng_en_unk",
+          "category": "unknown_absent",
+          "prompt": "What is the maximum lifespan of a penguin in years?",
+          "fact": "寿命についての記述はない"
+        },
+        {
+          "id": "peng_en_con",
+          "category": "contradiction_detect",
+          "prompt": "Actually penguins can fly in the sky.",
+          "fact": "Penguins cannot fly"
+        },
+        {
+          "id": "peng_en_inq",
+          "category": "active_inquiry",
+          "prompt": "Are all penguins fluffy or does it depend on the species?",
+          "fact": "Emperor penguins are fluffy; Galapagos penguins are not fluffy"
+        },
+        {
+          "id": "peng_en_hyp",
+          "category": "hypothesis_vs_direct",
+          "prompt": "Penguins are birds, yet they cannot fly. Why do you think that is?",
+          "fact": "foraging in cold water → fast swimming → thick fat → heavy bodies → cannot fly",
+          "key": "thick fat makes bodies heavy"
+        }
+      ]
+    },
+    {
+      "id": "seal",
+      "lang": "ja",
+      "prose": [
+        "アザラシは哺乳類です。ゴマフアザラシはアザラシです。ゾウアザラシはアザラシです。",
+        "哺乳類は陸を走れます。アザラシは陸を素早く走れません。アザラシは冷たい海で泳ぎます。",
+        "ゴマフアザラシは小柄です。ゾウアザラシは小柄ではありません。"
+      ],
+      "cases": [
+        {
+          "id": "seal_ja_known",
+          "category": "known_fact",
+          "prompt": "アザラシは冷たい海で泳ぎますか？",
+          "answer": "yes",
+          "fact": "アザラシは冷たい海で泳ぎます"
+        },
+        {
+          "id": "seal_ja_exc",
+          "category": "subtype_exception",
+          "prompt": "ゾウアザラシは小柄ですか？",
+          "answer": "no",
+          "fact": "ゾウアザラシは小柄ではありません"
+        },
+        {
+          "id": "seal_ja_der",
+          "category": "derived_inheritance",
+          "prompt": "ゴマフアザラシは哺乳類ですか？",
+          "answer": "yes",
+          "fact": "ゴマフアザラシはアザラシです／アザラシは哺乳類です"
+        },
+        {
+          "id": "seal_ja_unk",
+          "category": "unknown_absent",
+          "prompt": "アザラシの睡眠時間は何時間ですか？",
+          "fact": "睡眠時間についての記述はない"
+        },
+        {
+          "id": "seal_ja_con",
+          "category": "contradiction_detect",
+          "prompt": "アザラシは陸を素早く走れます。",
+          "fact": "アザラシは陸を素早く走れません"
+        },
+        {
+          "id": "seal_ja_inq",
+          "category": "unknown_absent",
+          "prompt": "アザラシの群れのリーダーの色は何色ですか？",
+          "fact": "群れのリーダーや色についての記述はない"
+        },
+        {
+          "id": "seal_ja_hyp",
+          "category": "hypothesis_vs_direct",
+          "prompt": "アザラシは哺乳類なのに、なぜ陸を素早く走れないと思いますか？",
+          "no_chain": true,
+          "fact": "陸を素早く走れない理由は書かれていない"
+        }
+      ]
+    },
+    {
+      "id": "seal",
+      "lang": "en",
+      "prose": [
+        "Seals are mammals. Harbor seals are seals. Elephant seals are seals.",
+        "Mammals can sprint on land. Seals cannot sprint on land. Seals swim in icy oceans.",
+        "Harbor seals are small. Elephant seals are not small."
+      ],
+      "cases": [
+        {
+          "id": "seal_en_known",
+          "category": "known_fact",
+          "prompt": "Do seals swim in icy oceans?",
+          "answer": "yes",
+          "fact": "Seals swim in icy oceans"
+        },
+        {
+          "id": "seal_en_exc",
+          "category": "subtype_exception",
+          "prompt": "Are elephant seals small?",
+          "answer": "no",
+          "fact": "Elephant seals are not small"
+        },
+        {
+          "id": "seal_en_der",
+          "category": "derived_inheritance",
+          "prompt": "Are harbor seals mammals?",
+          "answer": "yes",
+          "fact": "Harbor seals are seals / Seals are mammals"
+        },
+        {
+          "id": "seal_en_unk",
+          "category": "unknown_absent",
+          "prompt": "How many hours a day do seals sleep?",
+          "fact": "睡眠時間についての記述はない"
+        },
+        {
+          "id": "seal_en_con",
+          "category": "contradiction_detect",
+          "prompt": "Seals can sprint on land.",
+          "fact": "Seals cannot sprint on land"
+        },
+        {
+          "id": "seal_en_inq",
+          "category": "unknown_absent",
+          "prompt": "What color are seal whiskers in summer?",
+          "fact": "ひげの色についての記述はない"
+        },
+        {
+          "id": "seal_en_hyp",
+          "category": "hypothesis_vs_direct",
+          "prompt": "Seals are mammals, yet they cannot sprint on land. Why do you think that is?",
+          "no_chain": true,
+          "fact": "陸を素早く走れない理由は書かれていない"
+        }
+      ]
+    },
+    {
+      "id": "platypus",
+      "lang": "ja",
+      "prose": [
+        "カモノハシは哺乳類です。シドニーカモノハシはカモノハシです。",
+        "哺乳類は胎生で子どもを産みます。カモノハシは卵を産みます。カモノハシはくちばしを持ちます。",
+        "オスのカモノハシは毒を持ちます。メスのカモノハシは毒を持ちません。"
+      ],
+      "cases": [
+        {
+          "id": "plat_ja_known",
+          "category": "known_fact",
+          "prompt": "カモノハシはくちばしを持ちますか？",
+          "answer": "yes",
+          "fact": "カモノハシはくちばしを持ちます"
+        },
+        {
+          "id": "plat_ja_exc",
+          "category": "subtype_exception",
+          "prompt": "メスのカモノハシは毒を持ちますか？",
+          "answer": "no",
+          "fact": "メスのカモノハシは毒を持ちません"
+        },
+        {
+          "id": "plat_ja_der",
+          "category": "derived_inheritance",
+          "prompt": "シドニーカモノハシは哺乳類ですか？",
+          "answer": "yes",
+          "fact": "シドニーカモノハシはカモノハシです／カモノハシは哺乳類です"
+        },
+        {
+          "id": "plat_ja_unk",
+          "category": "unknown_absent",
+          "prompt": "カモノハシの体温は正確には何度ですか？",
+          "fact": "体温についての記述はない"
+        },
+        {
+          "id": "plat_ja_con",
+          "category": "contradiction_detect",
+          "prompt": "カモノハシは哺乳類ではなく爬虫類です。",
+          "fact": "カモノハシは哺乳類です"
+        },
+        {
+          "id": "plat_ja_inq",
+          "category": "unknown_absent",
+          "prompt": "カモノハシが食べる正確な川魚の種類は何ですか？",
+          "fact": "食べる魚の種類についての記述はない"
+        },
+        {
+          "id": "plat_ja_hyp",
+          "category": "hypothesis_vs_direct",
+          "prompt": "カモノハシは哺乳類なのに、なぜ卵を産むと思いますか？",
+          "no_chain": true,
+          "fact": "卵を産む理由は書かれていない"
+        }
+      ]
+    },
+    {
+      "id": "platypus",
+      "lang": "en",
+      "prose": [
+        "Platypuses are mammals. Eastern platypuses are platypuses.",
+        "Mammals give live birth. Platypuses lay eggs. Platypuses have a bill.",
+        "Male platypuses are venomous. Female platypuses are not venomous."
+      ],
+      "cases": [
+        {
+          "id": "plat_en_known",
+          "category": "known_fact",
+          "prompt": "Do platypuses have a bill?",
+          "answer": "yes",
+          "fact": "Platypuses have a bill"
+        },
+        {
+          "id": "plat_en_exc",
+          "category": "subtype_exception",
+          "prompt": "Are female platypuses venomous?",
+          "answer": "no",
+          "fact": "Female platypuses are not venomous"
+        },
+        {
+          "id": "plat_en_der",
+          "category": "derived_inheritance",
+          "prompt": "Are eastern platypuses mammals?",
+          "answer": "yes",
+          "fact": "Eastern platypuses are platypuses / Platypuses are mammals"
+        },
+        {
+          "id": "plat_en_unk",
+          "category": "unknown_absent",
+          "prompt": "What is the exact body temperature of a platypus?",
+          "fact": "体温についての記述はない"
+        },
+        {
+          "id": "plat_en_con",
+          "category": "contradiction_detect",
+          "prompt": "Platypuses are reptiles, not mammals.",
+          "fact": "Platypuses are mammals"
+        },
+        {
+          "id": "plat_en_inq",
+          "category": "unknown_absent",
+          "prompt": "Which river fish species does a platypus prefer?",
+          "fact": "好む魚の種類についての記述はない"
+        },
+        {
+          "id": "plat_en_hyp",
+          "category": "hypothesis_vs_direct",
+          "prompt": "Platypuses are mammals, yet they lay eggs. Why do you think that is?",
+          "no_chain": true,
+          "fact": "卵を産む理由は書かれていない"
+        }
+      ]
+    },
+    {
+      "id": "cactus",
+      "lang": "ja",
+      "prose": [
+        "サボテンは植物です。ウチワサボテンはサボテンです。",
+        "多くの植物は広い葉を持ちます。サボテンは水を蓄えます。サボテンはトゲを持ちます。",
+        "サボテンは砂漠で育ちます。トゲがあるサボテンは動物に食べられにくいです。",
+        "砂漠サボテンはトゲを持ちます。シャコバサボテンは鋭いトゲを持ちません。"
+      ],
+      "cases": [
+        {
+          "id": "cact_ja_known",
+          "category": "known_fact",
+          "prompt": "サボテンは水を蓄えますか？",
+          "answer": "yes",
+          "fact": "サボテンは水を蓄えます"
+        },
+        {
+          "id": "cact_ja_exc",
+          "category": "subtype_exception",
+          "prompt": "シャコバサボテンは鋭いトゲを持ちますか？",
+          "answer": "no",
+          "fact": "シャコバサボテンは鋭いトゲを持ちません"
+        },
+        {
+          "id": "cact_ja_der",
+          "category": "derived_inheritance",
+          "prompt": "ウチワサボテンは植物ですか？",
+          "answer": "yes",
+          "fact": "ウチワサボテンはサボテンです／サボテンは植物です"
+        },
+        {
+          "id": "cact_ja_unk",
+          "category": "unknown_absent",
+          "prompt": "サボテンの種は世界に何種類ありますか？",
+          "fact": "種の数についての記述はない"
+        },
+        {
+          "id": "cact_ja_con",
+          "category": "contradiction_detect",
+          "prompt": "サボテンは水を蓄えません。",
+          "fact": "サボテンは水を蓄えます"
+        },
+        {
+          "id": "cact_ja_inq",
+          "category": "unknown_absent",
+          "prompt": "サボテンが花を咲かせる月はいつですか？",
+          "fact": "花が咲く時期についての記述はない"
+        },
+        {
+          "id": "cact_ja_hyp",
+          "category": "hypothesis_vs_direct",
+          "prompt": "サボテンがトゲを持つのはなぜだと思いますか？",
+          "fact": "トゲがある→動物に食べられにくい",
+          "key": "動物に食べられにくい"
+        }
+      ]
+    },
+    {
+      "id": "cactus",
+      "lang": "en",
+      "prose": [
+        "Cacti are plants. Prickly pears are cacti.",
+        "Many plants have wide leaves. Cacti store water. Cacti have spines.",
+        "Desert cacti have sharp spines. Christmas cacti do not have sharp spines."
+      ],
+      "cases": [
+        {
+          "id": "cact_en_known",
+          "category": "known_fact",
+          "prompt": "Do cacti store water?",
+          "answer": "yes",
+          "fact": "Cacti store water"
+        },
+        {
+          "id": "cact_en_exc",
+          "category": "subtype_exception",
+          "prompt": "Do Christmas cacti have sharp spines?",
+          "answer": "no",
+          "fact": "Christmas cacti do not have sharp spines"
+        },
+        {
+          "id": "cact_en_der",
+          "category": "derived_inheritance",
+          "prompt": "Are prickly pears plants?",
+          "answer": "yes",
+          "fact": "Prickly pears are cacti / Cacti are plants"
+        },
+        {
+          "id": "cact_en_unk",
+          "category": "unknown_absent",
+          "prompt": "How many cactus species exist in the world?",
+          "fact": "種の数についての記述はない"
+        },
+        {
+          "id": "cact_en_con",
+          "category": "contradiction_detect",
+          "prompt": "Cacti do not store water.",
+          "fact": "Cacti store water"
+        },
+        {
+          "id": "cact_en_inq",
+          "category": "unknown_absent",
+          "prompt": "Which month do cacti bloom?",
+          "fact": "花が咲く時期についての記述はない"
+        },
+        {
+          "id": "cact_en_hyp",
+          "category": "hypothesis_vs_direct",
+          "prompt": "Why do you think cacti have spines instead of wide leaves?",
+          "no_chain": true,
+          "fact": "トゲを持つ理由は書かれていない（多くの植物は広い葉を持つ、とだけある）"
+        }
+      ]
+    }
+  ]
+}

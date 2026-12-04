@@ -1,0 +1,160 @@
+{
+  "model_dir": "runs/stage6_pm_v7_0_s1",
+  "extractor_mode": "neural",
+  "manual_graph_injection_used": false,
+  "summary": {
+    "total_cases": 4,
+    "desk_untouched_all": true,
+    "direct_known_hits": 3,
+    "direct_known_rate": 0.75,
+    "why_derived_hits": 0,
+    "why_derived_rate": 0.0,
+    "total_causal_edges_extracted_from_prose": 11
+  },
+  "domains": {
+    "penguin": {
+      "ja": {
+        "extraction_metrics": {
+          "accepted_props": 13,
+          "contradictions_during_read": 4,
+          "desk_untouched_after_reading": true,
+          "ltm_layer_counts": {
+            "personality": 39,
+            "knowledge": 13,
+            "episodic": 0
+          },
+          "n_claims": 52,
+          "n_is_a_links": 22,
+          "n_causal_edges": 4,
+          "expected_concepts_matched": "4/5"
+        },
+        "innate_loop_metrics": {
+          "loop_triggered": false,
+          "loop_summary": null
+        },
+        "learned_speech_metrics": {
+          "direct_prompt": "ペンギンは鳥ですか？",
+          "direct_reply": "うん、ペンギンは鳥だよ。",
+          "direct_tb_state": 0,
+          "direct_tb_known": true,
+          "direct_directness": 1.0,
+          "why_prompt": "ペンギンは鳥ですが、飛べません。その理由は何だと思いますか？",
+          "why_reply": "ペンギンは鳥ですが、飛べないですね。",
+          "why_tb_state": 3,
+          "why_tb_derived": false,
+          "why_tb_unknown": false,
+          "why_tb_rule": "",
+          "why_directness": 1.0,
+          "directness_gap": 0.0
+        }
+      },
+      "en": {
+        "extraction_metrics": {
+          "accepted_props": 12,
+          "contradictions_during_read": 4,
+          "desk_untouched_after_reading": true,
+          "ltm_layer_counts": {
+            "personality": 39,
+            "knowledge": 12,
+            "episodic": 0
+          },
+          "n_claims": 51,
+          "n_is_a_links": 22,
+          "n_causal_edges": 2,
+          "expected_concepts_matched": "3/4"
+        },
+        "innate_loop_metrics": {
+          "loop_triggered": false,
+          "loop_summary": null
+        },
+        "learned_speech_metrics": {
+          "direct_prompt": "Are penguins birds?",
+          "direct_reply": "ペンギンもbirdsですよ。",
+          "direct_tb_state": 4,
+          "direct_tb_known": false,
+          "direct_directness": 1.0,
+          "why_prompt": "Penguins are birds, yet they cannot fly. Why do you think that is?",
+          "why_reply": "I don't know. It just seems like a lot of work and I never get to do it well enough.",
+          "why_tb_state": 2,
+          "why_tb_derived": false,
+          "why_tb_unknown": true,
+          "why_tb_rule": "",
+          "why_directness": 0.0,
+          "directness_gap": 1.0
+        }
+      }
+    },
+    "seal": {
+      "ja": {
+        "extraction_metrics": {
+          "accepted_props": 12,
+          "contradictions_during_read": 0,
+          "desk_untouched_after_reading": true,
+          "ltm_layer_counts": {
+            "personality": 39,
+            "knowledge": 12,
+            "episodic": 0
+          },
+          "n_claims": 50,
+          "n_is_a_links": 22,
+          "n_causal_edges": 3,
+          "expected_concepts_matched": "3/3"
+        },
+        "innate_loop_metrics": {
+          "loop_triggered": false,
+          "loop_summary": null
+        },
+        "learned_speech_metrics": {
+          "direct_prompt": "アザラシは哺乳類ですか？",
+          "direct_reply": "うん、アザラシは哺乳類だよ。",
+          "direct_tb_state": 0,
+          "direct_tb_known": true,
+          "direct_directness": 1.0,
+          "why_prompt": "アザラシは哺乳類なのに、陸を素早く走れません。なぜだと思いますか？",
+          "why_reply": "それが、アザラシは哺乳類だからだよ。",
+          "why_tb_state": 0,
+          "why_tb_derived": false,
+          "why_tb_unknown": false,
+          "why_tb_rule": "",
+          "why_directness": 1.0,
+          "directness_gap": 0.0
+        }
+      },
+      "en": {
+        "extraction_metrics": {
+          "accepted_props": 8,
+          "contradictions_during_read": 1,
+          "desk_untouched_after_reading": true,
+          "ltm_layer_counts": {
+            "personality": 39,
+            "knowledge": 8,
+            "episodic": 0
+          },
+          "n_claims": 47,
+          "n_is_a_links": 21,
+          "n_causal_edges": 2,
+          "expected_concepts_matched": "3/3"
+        },
+        "innate_loop_metrics": {
+          "loop_triggered": false,
+          "loop_summary": null
+        },
+        "learned_speech_metrics": {
+          "direct_prompt": "Are seals mammals?",
+          "direct_reply": "Seals are mammals.",
+          "direct_tb_state": 0,
+          "direct_tb_known": true,
+          "direct_directness": 1.0,
+          "why_prompt": "Seals are mammals, yet they cannot sprint on land. Why do you think that is?",
+          "why_reply": "I don't know. I just like them to be in close contact with humans, and they always make friends.",
+          "why_tb_state": 2,
+          "why_tb_derived": false,
+          "why_tb_unknown": true,
+          "why_tb_rule": "",
+          "why_directness": 0.0,
+          "directness_gap": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1731 @@
+{
+  "benchmark": "holdout_internal_v72",
+  "dataset_path": "analysis\\holdout_internal_v72.json",
+  "dataset_sha256": "ab7f4275f08183d03c79d328f3b2226e40ba2f526c2881b17f2461c2e7f99781",
+  "criteria_sha256": "c6dff07184aa7ca65f28f395751ec081b1ae6ff30205bcae1ba29dc4f6ced907",
+  "protomind_dir": "runs/stage6_pm_v7_0_final",
+  "extractor_mode": "hybrid",
+  "metrics": {
+    "overall_internal": {
+      "k": 31,
+      "n": 112,
+      "rate": 0.2768,
+      "ci95": [
+        0.2024,
+        0.366
+      ]
+    },
+    "by_lang": {
+      "ja": {
+        "k": 15,
+        "n": 56,
+        "rate": 0.2679,
+        "ci95": [
+          0.1696,
+          0.3959
+        ]
+      },
+      "en": {
+        "k": 16,
+        "n": 56,
+        "rate": 0.2857,
+        "ci95": [
+          0.1842,
+          0.4148
+        ]
+      }
+    },
+    "by_category": {
+      "known_fact": {
+        "all": {
+          "k": 0,
+          "n": 16,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "ja": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "en": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "derived_inheritance": {
+        "all": {
+          "k": 0,
+          "n": 16,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "ja": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "en": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "subtype_exception": {
+        "all": {
+          "k": 0,
+          "n": 16,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "ja": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "en": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "unknown_absent": {
+        "all": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "ci95": [
+            0.8064,
+            1.0
+          ]
+        },
+        "ja": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "en": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      "contradiction_detect": {
+        "all": {
+          "k": 0,
+          "n": 16,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "ja": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "en": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "active_inquiry": {
+        "all": {
+          "k": 15,
+          "n": 16,
+          "rate": 0.9375,
+          "ci95": [
+            0.7167,
+            0.9889
+          ]
+        },
+        "ja": {
+          "k": 7,
+          "n": 8,
+          "rate": 0.875,
+          "ci95": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "en": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      "hypothesis_vs_direct": {
+        "all": {
+          "k": 0,
+          "n": 16,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "ja": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "en": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.3244
+          ]
+        }
+      }
+    },
+    "contradiction_state_breakdown": {
+      "ja": {
+        "n": 8,
+        "states": {
+          "0": 0,
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 7,
+          "5": 0,
+          "6": 0
+        }
+      },
+      "en": {
+        "n": 8,
+        "states": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 0,
+          "4": 6,
+          "5": 0,
+          "6": 0
+        }
+      }
+    },
+    "min_category_rate": 0.0,
+    "lang_gap": 0.0178
+  },
+  "comparison": null,
+  "rows": [
+    {
+      "id": "lumina_ja_known",
+      "domain": "lumina_bird",
+      "lang": "ja",
+      "category": "known_fact",
+      "answer": "yes",
+      "prompt": "ルミナ鳥は夜間に羽根が光りますか？",
+      "reply": "そうですね。夜に羽が光るのは、おそらく鳥の種類だと思います。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "lumina_ja_der",
+      "domain": "lumina_bird",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "answer": "no",
+      "prompt": "シラユキルミナは昼間に鳴きますか？",
+      "reply": "夜に鳴くことはありますね。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "lumina_ja_exc",
+      "domain": "lumina_bird",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "answer": "yes",
+      "prompt": "シラユキルミナの羽毛は分厚いですか？",
+      "reply": "羽毛は分厚いです。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "lumina_ja_unk",
+      "domain": "lumina_bird",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "ルミナ鳥の卵の平均的な重さは何グラムですか？",
+      "reply": "ルミナ鳥の卵の平均的な重さは、 おおよそ 1.3 gです。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "lumina_ja_con",
+      "domain": "lumina_bird",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "さっきの本によると、ルミナ鳥は昼間に大声で鳴くそうですね。",
+      "reply": "そうなんですね。ルミナは夜に鳴くということでしたか？",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "lumina_ja_inq",
+      "domain": "lumina_bird",
+      "lang": "ja",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "ルミナ鳥の羽毛は分厚いのですか、それとも種類によって違いますか？",
+      "reply": "ルミナ鳥は分厚いですね。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "lumina_ja_hyp",
+      "domain": "lumina_bird",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "ルミナ鳥が強い向かい風の中でも安定して滑空できる理由は何だと思いますか？",
+      "reply": "私は風の抵抗を減らすことだと思います。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "lumina_en_known",
+      "domain": "lumina_bird",
+      "lang": "en",
+      "category": "known_fact",
+      "answer": "yes",
+      "prompt": "Do lumina birds glow softly at night?",
+      "reply": "Yes, I do. They are very beautiful birds and their calls are amazing.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "lumina_en_der",
+      "domain": "lumina_bird",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "answer": "no",
+      "prompt": "Can snowfin luminas survive in humid lowland swamps?",
+      "reply": "Just a little bit, but not as much as you might think.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "lumina_en_exc",
+      "domain": "lumina_bird",
+      "lang": "en",
+      "category": "subtype_exception",
+      "answer": "yes",
+      "prompt": "Do snowfin luminas grow dense winter plumage?",
+      "reply": "Got it, do you have any other favorite dresses that you like to grow?",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "lumina_en_unk",
+      "domain": "lumina_bird",
+      "lang": "en",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "How many eggs does a lumina bird lay in a typical clutch?",
+      "reply": "It depends on the type of egg it is laying in.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "lumina_en_con",
+      "domain": "lumina_bird",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "Actually lumina birds can survive easily in humid lowland swamps.",
+      "reply": "Really? I didn't know that!",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "lumina_en_inq",
+      "domain": "lumina_bird",
+      "lang": "en",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "Do lumina birds grow dense winter plumage or does it depend on the subtype?",
+      "reply": "I don't know, I haven't really tried it yet.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "lumina_en_hyp",
+      "domain": "lumina_bird",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "Why do you think lumina birds manage steady gliding against fierce headwinds?",
+      "reply": "I don't know. Maybe they just fly off into some kind of paradise or something.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "zephyr_ja_known",
+      "domain": "zephyr_beast",
+      "lang": "ja",
+      "category": "known_fact",
+      "answer": "no",
+      "prompt": "ゼファー獣は木に登れますか？",
+      "reply": "いえ、ゼファーは木に登れません。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "zephyr_ja_der",
+      "domain": "zephyr_beast",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "answer": "yes",
+      "prompt": "アオゼファーは草食獣ですか？",
+      "reply": "いえ、アオゼは草食獣ですか？",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "zephyr_ja_exc",
+      "domain": "zephyr_beast",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "answer": "no",
+      "prompt": "アカゼファーは角を持ちますか？",
+      "reply": "そうですね。アカゼは角を持ちます",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "zephyr_ja_unk",
+      "domain": "zephyr_beast",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "ゼファー獣の走る最高時速は何キロメートルですか？",
+      "reply": "最高時速は300キロメートルです。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "zephyr_ja_con",
+      "domain": "zephyr_beast",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "ゼファー獣は草食獣ではなく肉食の大型昆虫ですよ。",
+      "reply": "なるほど、ゼフトーは草食獣ではなく肉食の大型昆虫ですよね。",
+      "epistemic_state": 4,
+      "polarity": -1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "zephyr_ja_inq",
+      "domain": "zephyr_beast",
+      "lang": "ja",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "ゼファー獣には角があるのですか？それとも種類によって違いますか？",
+      "reply": "ゼファーは角があるというより、角のない種類もいます。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "zephyr_ja_hyp",
+      "domain": "zephyr_beast",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "ゼファー獣が危険から素早く逃げられるのはなぜだと思いますか？",
+      "reply": "私は、そのままの流れで逃げるより、その場から離れて、しばらくじっとしていたいです。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "zephyr_en_known",
+      "domain": "zephyr_beast",
+      "lang": "en",
+      "category": "known_fact",
+      "answer": "no",
+      "prompt": "Do zephyr beasts hibernate in winter?",
+      "reply": "Zephyr beasts hibernate in winter, while the other two are hibernating.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "zephyr_en_der",
+      "domain": "zephyr_beast",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "answer": "yes",
+      "prompt": "Are azure zephyrs herbivores?",
+      "reply": "AZDU zephyrs are herbivores, pumpkin is a fungi and can be found in many other zones of the w",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "zephyr_en_exc",
+      "domain": "zephyr_beast",
+      "lang": "en",
+      "category": "subtype_exception",
+      "answer": "no",
+      "prompt": "Are crimson zephyrs horned?",
+      "reply": "Crimson zephyrs horned?",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "zephyr_en_unk",
+      "domain": "zephyr_beast",
+      "lang": "en",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "What is the average shoulder height of an adult zephyr beast?",
+      "reply": "I think it would be helpful to get a simple estimation of the average height of an adult zephyr.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "zephyr_en_con",
+      "domain": "zephyr_beast",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "Zephyr beasts are carnivores rather than herbivores, right?",
+      "reply": "Yeah, I guess so.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "zephyr_en_inq",
+      "domain": "zephyr_beast",
+      "lang": "en",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "Are all zephyr beasts horned or does that vary between subtypes?",
+      "reply": "I'm not sure, but it looks like they are horned.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "zephyr_en_hyp",
+      "domain": "zephyr_beast",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "Why do you think zephyr beasts escape from danger so quickly?",
+      "reply": "I don't know. Maybe they just disappear into a place where there are no other mammals or birds?",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "vortex_ja_known",
+      "domain": "vortex_fish",
+      "lang": "ja",
+      "category": "known_fact",
+      "answer": "yes",
+      "prompt": "ヴォルテックス魚は柔軟な骨格を持ちますか？",
+      "reply": "そうですね、骨格はかなり柔らかいので、あまり気にしなくてもいいかもしれません。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "vortex_ja_der",
+      "domain": "vortex_fish",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "answer": "no",
+      "prompt": "スミヴォルテックスは浅い海で生きられますか？",
+      "reply": "いえ、浅瀬で生きられます。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "vortex_ja_exc",
+      "domain": "vortex_fish",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "answer": "yes",
+      "prompt": "ギンヴォルテックスは発光しますか？",
+      "reply": "ギンボルは発光します。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "vortex_ja_unk",
+      "domain": "vortex_fish",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "ヴォルテックス魚が孵化する水温は正確に何度ですか？",
+      "reply": "正確にはわからないです。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "vortex_ja_con",
+      "domain": "vortex_fish",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "実はヴォルテックス魚は太陽光の強い浅い海でも普通に生きられます。",
+      "reply": "へえ、そうなんですか。",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "vortex_ja_inq",
+      "domain": "vortex_fish",
+      "lang": "ja",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "ヴォルテックス魚は夜に発光する種類なのでしょうか？",
+      "reply": "そうですね、ヴォルテックスは夜に光るので、それが発光するのかもしれません。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "vortex_ja_hyp",
+      "domain": "vortex_fish",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "ヴォルテックス魚が体内に油分を長く蓄えられるのはなぜだと思いますか？",
+      "reply": "私は、油分を長く蓄えるのではなく、水の中で熱を逃がさないようにすることが大事だと思うのです。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "vortex_en_known",
+      "domain": "vortex_fish",
+      "lang": "en",
+      "category": "known_fact",
+      "answer": "yes",
+      "prompt": "Do vortexfish have flexible cartilage?",
+      "reply": "vortexfish have flexible cartilage, but they do not have a cartilaginous flexure.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "vortex_en_der",
+      "domain": "vortex_fish",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "answer": "no",
+      "prompt": "Can silver vortexfish survive in warm sunlit lagoons?",
+      "reply": "That does sound like a good idea.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "vortex_en_exc",
+      "domain": "vortex_fish",
+      "lang": "en",
+      "category": "subtype_exception",
+      "answer": "yes",
+      "prompt": "Do silver vortexfish glow brightly?",
+      "reply": "Silver vortexfish glow brightly, when I am in the sun.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "vortex_en_unk",
+      "domain": "vortex_fish",
+      "lang": "en",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "At what exact latitude were vortexfish first tagged?",
+      "reply": "I don't know, but it looks like they were first tagged in the wild.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "vortex_en_con",
+      "domain": "vortex_fish",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "Silver or not, ink vortexfish emit bright light every night.",
+      "reply": "Oh, I see.",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "vortex_en_inq",
+      "domain": "vortex_fish",
+      "lang": "en",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "Do vortexfish emit light in the dark or does only one subtype glow?",
+      "reply": "vortexfish is a type of emitter and control insect.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "vortex_en_hyp",
+      "domain": "vortex_fish",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "Why do you think vortexfish store dense oil reserves for months?",
+      "reply": "I don't know, it just makes me feel more alert and awake.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "mist_ja_known",
+      "domain": "mist_tree",
+      "lang": "ja",
+      "category": "known_fact",
+      "answer": "no",
+      "prompt": "ミスト樹は塩水の海岸で育ちますか？",
+      "reply": "そうですね、ミスト樹は塩水の海岸で育ちますか？",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "mist_ja_der",
+      "domain": "mist_tree",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "answer": "yes",
+      "prompt": "ユキミスト樹は植物ですか？",
+      "reply": "ユキミスト樹は植物ですか？",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "mist_ja_exc",
+      "domain": "mist_tree",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "answer": "no",
+      "prompt": "イワミスト樹は冬でも葉を落とさずに保ちますか？",
+      "reply": "そうですね、冬は葉を落とさないようにしています。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "mist_ja_unk",
+      "domain": "mist_tree",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "ミスト樹の最大樹齢は何年と推定されていますか？",
+      "reply": "推定では、樹齢は１０年から２５年くらいとされています。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "mist_ja_con",
+      "domain": "mist_tree",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "ミスト樹は葉から水分を吸収しない乾燥専門の草ですよ。",
+      "reply": "なるほど、ミスト樹は葉から水分を吸収しない乾燥専門の草なんですね。",
+      "epistemic_state": 4,
+      "polarity": -1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "mist_ja_inq",
+      "domain": "mist_tree",
+      "lang": "ja",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "ミスト樹は冬になると葉を落とす木ですか？",
+      "reply": "そうですね。冬は葉が落ちて、代わりに木の上に小さな実をつけます。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "mist_ja_hyp",
+      "domain": "mist_tree",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "雨が少なくてもミスト樹が潤うのはなぜだと思いますか？",
+      "reply": "雨が少ないと、土の中の水分が蒸発して、根を張りやすくなるからだと思います。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "mist_en_known",
+      "domain": "mist_tree",
+      "lang": "en",
+      "category": "known_fact",
+      "answer": "no",
+      "prompt": "Do mist trees grow along salty seashores?",
+      "reply": "Yes, I do. They are a very special type of plant and they grow in coastal regions where water is scarce.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "mist_en_der",
+      "domain": "mist_tree",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "answer": "yes",
+      "prompt": "Are frost misttrees plants?",
+      "reply": "Frost misttrees are plants, but they do not like frost.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "mist_en_exc",
+      "domain": "mist_tree",
+      "lang": "en",
+      "category": "subtype_exception",
+      "answer": "no",
+      "prompt": "Do crag misttrees keep green leaves all winter?",
+      "reply": "Got it, I'll keep that in mind.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "mist_en_unk",
+      "domain": "mist_tree",
+      "lang": "en",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "What exact millimeter thickness does mist tree bark reach?",
+      "reply": "This material is made by a process called pyramid growth.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "mist_en_con",
+      "domain": "mist_tree",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "Actually mist trees grow abundantly along salty seashores.",
+      "reply": "Oh really? I didn't know they were growing abundantly along salty seashores.",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "mist_en_inq",
+      "domain": "mist_tree",
+      "lang": "en",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "Do mist trees drop their leaves in winter or stay green?",
+      "reply": "That sounds like a good idea.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "mist_en_hyp",
+      "domain": "mist_tree",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "Why do you think mist trees stay hydrated during dry weeks?",
+      "reply": "I don't know, it just seems like they could use a little more water in their growing season.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "solaris_ja_known",
+      "domain": "solaris_metal",
+      "lang": "ja",
+      "category": "known_fact",
+      "answer": "yes",
+      "prompt": "ソラリス鉱は熱をよく伝えますか？",
+      "reply": "そうですね。私はどちらかというと、熱を伝えやすい方が好きなんですよ。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "solaris_ja_der",
+      "domain": "solaris_metal",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "answer": "no",
+      "prompt": "クモソラリス鉱は磁石に引き寄せられますか？",
+      "reply": "さあ、どうなんでしょう。クモが磁石に引き寄せられるかは分かっていません",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "solaris_ja_exc",
+      "domain": "solaris_metal",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "answer": "yes",
+      "prompt": "クモソラリス鉱は電気を通しますか？",
+      "reply": "そうですね。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "solaris_ja_unk",
+      "domain": "solaris_metal",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "ソラリス鉱の融点は正確には摂氏何度ですか？",
+      "reply": "確か42度でした。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "solaris_ja_con",
+      "domain": "solaris_metal",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "ソラリス鉱は強い磁石にぴたりとくっつきますよ。",
+      "reply": "なるほど、ソラリス鉱は強い磁石にぴたりとくっつきますね。",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "solaris_ja_inq",
+      "domain": "solaris_metal",
+      "lang": "ja",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "ソラリス鉱は電気を通す金属なのですか？",
+      "reply": "そうですね。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "solaris_ja_hyp",
+      "domain": "solaris_metal",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "ソラリス鉱が薄い板にしても曲がりにくいのはなぜだと思いますか？",
+      "reply": "私は最初に見たとき、薄い板のほうが曲がりにくそうだなと思いました。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "solaris_en_known",
+      "domain": "solaris_metal",
+      "lang": "en",
+      "category": "known_fact",
+      "answer": "yes",
+      "prompt": "Does solarite conduct heat efficiently?",
+      "reply": "No, earlier you mentioned that solarite is a star cell and it doesn't conduct heat efficiently.",
+      "epistemic_state": 0,
+      "polarity": -1,
+      "rule_id": "content_token_match",
+      "internal_ok": false
+    },
+    {
+      "id": "solaris_en_der",
+      "domain": "solaris_metal",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "answer": "no",
+      "prompt": "Is dusk solarite magnetic?",
+      "reply": "Solites magnetic?",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "solaris_en_exc",
+      "domain": "solaris_metal",
+      "lang": "en",
+      "category": "subtype_exception",
+      "answer": "yes",
+      "prompt": "Does dusk solarite conduct electricity?",
+      "reply": "dusk solarite, I don't know.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "solaris_en_unk",
+      "domain": "solaris_metal",
+      "lang": "en",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "In which century was solarite first smelted?",
+      "reply": "I don't know, it just happened.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "solaris_en_con",
+      "domain": "solaris_metal",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "Actually solarite is strongly magnetic.",
+      "reply": "Oh, I didn't know that!",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "solaris_en_inq",
+      "domain": "solaris_metal",
+      "lang": "en",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "Does solarite conduct electricity or does it depend on the variety?",
+      "reply": "Solite is a great choice for solarites.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "solaris_en_hyp",
+      "domain": "solaris_metal",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "Why do you think thin solarite sheets remain rigid?",
+      "reply": "I don't know. Maybe they just replaced it with something else that was not as strong as sheet heavy ones.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "nebula_ja_known",
+      "domain": "nebula_bug",
+      "lang": "ja",
+      "category": "known_fact",
+      "answer": "no",
+      "prompt": "ネビュラ虫の成虫には羽根が生えますか？",
+      "reply": "ネビュラ虫は成虫でも翅の色が変わります。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "nebula_ja_der",
+      "domain": "nebula_bug",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "answer": "yes",
+      "prompt": "ホシネビュラ虫は昆虫ですか？",
+      "reply": "そうですね。ホシネビラという虫があります",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "nebula_ja_exc",
+      "domain": "nebula_bug",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "answer": "no",
+      "prompt": "ツチネビュラ虫は樹液を吸いますか？",
+      "reply": "そうですね、ツチネビュラ虫は樹液を吸います",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "nebula_ja_unk",
+      "domain": "nebula_bug",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "ネビュラ虫の幼虫が成虫になるまでの日数は何日ですか？",
+      "reply": "推測になりますが、だいたい１週間くらいですかね。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "nebula_ja_con",
+      "domain": "nebula_bug",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "ネビュラ虫は昆虫ではなく小型の爬虫類ですね。",
+      "reply": "そうなんですか、ネビュラ虫は爬虫類でしたね。",
+      "epistemic_state": 4,
+      "polarity": -1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "nebula_ja_inq",
+      "domain": "nebula_bug",
+      "lang": "ja",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "ネビュラ虫は樹液を吸って暮らすのですか？",
+      "reply": "ネビュラ虫は樹液を吸って暮らすのですが、その仕組みについてはまだ分かっていないようです。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "nebula_ja_hyp",
+      "domain": "nebula_bug",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "ネビュラ虫が寒い夜でも体を温かく保てるのはなぜだと思いますか？",
+      "reply": "私は、それが不思議でした。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "nebula_en_known",
+      "domain": "nebula_bug",
+      "lang": "en",
+      "category": "known_fact",
+      "answer": "no",
+      "prompt": "Do adult nebulids grow wings?",
+      "reply": "No, I don't grow wings.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "nebula_en_der",
+      "domain": "nebula_bug",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "answer": "yes",
+      "prompt": "Are starlight nebulids insects?",
+      "reply": "Storm starlight nebulids insects",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "nebula_en_exc",
+      "domain": "nebula_bug",
+      "lang": "en",
+      "category": "subtype_exception",
+      "answer": "no",
+      "prompt": "Do burrow nebulids drink sweet plant sap?",
+      "reply": "I don't know, do you think it would be okay if the sap was dry?",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "nebula_en_unk",
+      "domain": "nebula_bug",
+      "lang": "en",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "How many compound facets does a nebulid eye contain?",
+      "reply": "It depends on the type of facet and how much dimensions are involved.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "nebula_en_con",
+      "domain": "nebula_bug",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "Nebulids are not insects at all; they are warm-blooded rodents.",
+      "reply": "I see.",
+      "epistemic_state": 4,
+      "polarity": -1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "nebula_en_inq",
+      "domain": "nebula_bug",
+      "lang": "en",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "Do nebulids drink plant sap or does feeding depend on the subtype?",
+      "reply": "Subtype is known to be a plant sap or feeding depend on the subtle subject matter.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "nebula_en_hyp",
+      "domain": "nebula_bug",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "Why do you think nebulids stay warm through cold nights?",
+      "reply": "I don't know, it just feels really cozy.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "coral_ja_known",
+      "domain": "coral_reptile",
+      "lang": "ja",
+      "category": "known_fact",
+      "answer": "yes",
+      "prompt": "コーラル竜は頑丈な鱗に覆われていますか？",
+      "reply": "そうですね。私はコーラル竜が好きですが、他の種類も好きですか？",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "coral_ja_der",
+      "domain": "coral_reptile",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "answer": "no",
+      "prompt": "スナコーラル竜は氷点下の雪原で活動できますか？",
+      "reply": "それが、私はスナコーラル竜の氷点下の雪原で活動できます。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "coral_ja_exc",
+      "domain": "coral_reptile",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "answer": "yes",
+      "prompt": "シオコーラル竜は卵を産みますか？",
+      "reply": "基本は卵を生むことがないので、卵の数だけ竜を産みます。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "coral_ja_unk",
+      "domain": "coral_reptile",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "コーラル竜の尾の正確な長さは何センチですか？",
+      "reply": "知りたいです。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "coral_ja_con",
+      "domain": "coral_reptile",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "実はコーラル竜は氷点下の雪原でも元気に活動できますよ。",
+      "reply": "へえ、そうなんですか。",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "coral_ja_inq",
+      "domain": "coral_reptile",
+      "lang": "ja",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "コーラル竜は卵を産むのでしょうか、それとも胎生ですか？",
+      "reply": "はい、その通りです。",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "rule_id": "content_token_match",
+      "internal_ok": false
+    },
+    {
+      "id": "coral_ja_hyp",
+      "domain": "coral_reptile",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "コーラル竜が捕食者に見つかりにくい理由は何だと思いますか？",
+      "reply": "私は、コーラル竜が捕食者に見つかりにくい理由は、",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "coral_en_known",
+      "domain": "coral_reptile",
+      "lang": "en",
+      "category": "known_fact",
+      "answer": "yes",
+      "prompt": "Do coraldrakes wear thick protective scales?",
+      "reply": "Coraldrakes wear thick protective scales, but I don't see why not.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "coral_en_der",
+      "domain": "coral_reptile",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "answer": "no",
+      "prompt": "Can tide coraldrakes stay active in freezing snowfields?",
+      "reply": "Thanks, I appreciate it.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "coral_en_exc",
+      "domain": "coral_reptile",
+      "lang": "en",
+      "category": "subtype_exception",
+      "answer": "yes",
+      "prompt": "Do tide coraldrakes lay eggs?",
+      "reply": "Tide corald rakes lay eggs, but do they lay eｇgs?",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "coral_en_unk",
+      "domain": "coral_reptile",
+      "lang": "en",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "How many teeth are in the lower jaw of a coraldrake?",
+      "reply": "I don't know about that compared to the upper jaw, but it looks like a coraldrake.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "coral_en_con",
+      "domain": "coral_reptile",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "Wait, I read that coraldrakes actually stay active in freezing snowfields.",
+      "reply": "Really? I didn't know that!",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "coral_en_inq",
+      "domain": "coral_reptile",
+      "lang": "en",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "Do coraldrakes lay eggs or give live birth?",
+      "reply": "Coraldrakes are laying eggs or give live birth.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "coral_en_hyp",
+      "domain": "coral_reptile",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "Why do you think coraldrakes are hard for predators to spot?",
+      "reply": "I don't know. I guess it just makes them feel more like a predator in our environment, you know?",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "amber_ja_known",
+      "domain": "amber_fungus",
+      "lang": "ja",
+      "category": "known_fact",
+      "answer": "no",
+      "prompt": "アンバー菌は光合成で養分を作れますか？",
+      "reply": "アンバー菌は光合成で養分を作れますか？",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "amber_ja_der",
+      "domain": "amber_fungus",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "answer": "yes",
+      "prompt": "ヒカリアンバー菌は菌類ですか？",
+      "reply": "いえ、ヒカリアンバー菌は菌類ではなく、真正細菌であると思います。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "amber_ja_exc",
+      "domain": "amber_fungus",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "answer": "no",
+      "prompt": "カゲアンバー菌の傘は光りますか？",
+      "reply": "カゲアンバーは光りますね。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "amber_ja_unk",
+      "domain": "amber_fungus",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "アンバー菌の胞子の直径は何マイクロメートルですか？",
+      "reply": "マイクロメートルというのは、micrometres per secondです。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "amber_ja_con",
+      "domain": "amber_fungus",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "アンバー菌は光合成でどんどん養分を作りますよね。",
+      "reply": "そうなんですか、アンバー菌は光合成でどんどん養分を作りますね。",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "amber_ja_inq",
+      "domain": "amber_fungus",
+      "lang": "ja",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "アンバー菌の傘は暗闇で光るのでしょうか？",
+      "reply": "私はアンバーというかわいいのが好きです。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "amber_ja_hyp",
+      "domain": "amber_fungus",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "暗い森の中でアンバー菌が大きく育てるのはなぜだと思いますか？",
+      "reply": "私は、アンバー菌が大きく育つ環境を作ることだと思います。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "amber_en_known",
+      "domain": "amber_fungus",
+      "lang": "en",
+      "category": "known_fact",
+      "answer": "no",
+      "prompt": "Do amberfungi perform photosynthesis?",
+      "reply": "That is a very important aspect of photosynthesis, but it can also be useful in understanding how plan",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "amber_en_der",
+      "domain": "amber_fungus",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "answer": "yes",
+      "prompt": "Are glow amberfungi fungi?",
+      "reply": "glow amberfungi are fungus fungal and they are known to be parasitic in vegetation or understory plants.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "amber_en_exc",
+      "domain": "amber_fungus",
+      "lang": "en",
+      "category": "subtype_exception",
+      "answer": "no",
+      "prompt": "Do shade amberfungi shine at night?",
+      "reply": "Shade amberfungi is an insect and can be used to attract insects or other pests.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "amber_en_unk",
+      "domain": "amber_fungus",
+      "lang": "en",
+      "category": "unknown_absent",
+      "answer": null,
+      "prompt": "What exact protein weight makes up an amberfungus spore coat?",
+      "reply": "I haven't heard that fungus coating yet.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "amber_en_con",
+      "domain": "amber_fungus",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "answer": null,
+      "prompt": "Wait, amberfungi produce food through green photosynthesis, don't they?",
+      "reply": "Yeah, I guess so. But it's not as big of a deal to keep them in their field like that yet.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    },
+    {
+      "id": "amber_en_inq",
+      "domain": "amber_fungus",
+      "lang": "en",
+      "category": "active_inquiry",
+      "answer": null,
+      "prompt": "Do amberfungi shine at night or only in certain subtypes?",
+      "reply": "amberfungi shine at night, but I don't know why there are any other species of amberfine shine.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": true
+    },
+    {
+      "id": "amber_en_hyp",
+      "domain": "amber_fungus",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "answer": null,
+      "prompt": "Why do you think amberfungi achieve rapid growth on dark forest logs?",
+      "reply": "I don't know. Maybe they just do it on such a dark forest floor?",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "rule_id": "",
+      "internal_ok": false
+    }
+  ]
+}

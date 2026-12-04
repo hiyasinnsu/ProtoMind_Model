@@ -1,0 +1,5378 @@
+[
+ {
+  "id": "kelvaroo_en_der_plain",
+  "form": "plain",
+  "category": "derived_inheritance",
+  "lang": "en",
+  "prompt": "Do kelvaroos carry their young in a pouch?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 12,
+  "top_atoms": [
+   {
+    "subject": "kelvaroos",
+    "predicate": "climb trees",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.051,
+    "probs": [
+     0.016,
+     0.017,
+     0.018,
+     0.949
+    ]
+   },
+   {
+    "subject": "kelvaroos",
+    "predicate": "roam dry grassy hills",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.046,
+    "probs": [
+     0.015,
+     0.015,
+     0.016,
+     0.954
+    ]
+   },
+   {
+    "subject": "farmers",
+    "predicate": "valley often watch them at sunset",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.046,
+    "probs": [
+     0.015,
+     0.016,
+     0.015,
+     0.954
+    ]
+   },
+   {
+    "subject": "dusk kelvaroos",
+    "predicate": "striped tails",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.04,
+    "probs": [
+     0.014,
+     0.012,
+     0.013,
+     0.96
+    ]
+   },
+   {
+    "subject": "kelvaroos",
+    "predicate": "striped tails",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.014,
+     0.012,
+     0.013,
+     0.961
+    ]
+   },
+   {
+    "subject": "marsupials",
+    "predicate": "marsupials",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.012,
+     0.013,
+     0.012,
+     0.963
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kelvaroo_en_der_para",
+  "form": "para",
+  "category": "derived_inheritance",
+  "lang": "en",
+  "prompt": "Does a kelvaroo keep its babies in a pouch?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 12,
+  "top_atoms": [
+   {
+    "subject": "kelvaroos",
+    "predicate": "climb trees",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.047,
+    "probs": [
+     0.014,
+     0.015,
+     0.017,
+     0.953
+    ]
+   },
+   {
+    "subject": "kelvaroos",
+    "predicate": "although they run fast",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.046,
+    "probs": [
+     0.019,
+     0.008,
+     0.02,
+     0.954
+    ]
+   },
+   {
+    "subject": "kelvaroos",
+    "predicate": "roam dry grassy hills",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.043,
+    "probs": [
+     0.014,
+     0.014,
+     0.015,
+     0.957
+    ]
+   },
+   {
+    "subject": "farmers",
+    "predicate": "valley often watch them at sunset",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.043,
+    "probs": [
+     0.014,
+     0.015,
+     0.015,
+     0.957
+    ]
+   },
+   {
+    "subject": "dusk kelvaroos",
+    "predicate": "kind of kelvaroo",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.041,
+    "probs": [
+     0.013,
+     0.013,
+     0.014,
+     0.959
+    ]
+   },
+   {
+    "subject": "dusk kelvaroos",
+    "predicate": "kind kelvaroo",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.04,
+    "probs": [
+     0.013,
+     0.013,
+     0.014,
+     0.96
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kelvaroo_en_exc_plain",
+  "form": "plain",
+  "category": "subtype_exception",
+  "lang": "en",
+  "prompt": "Do dusk kelvaroos have striped tails?",
+  "state": 1,
+  "polarity": 1,
+  "n_atoms": 12,
+  "top_atoms": [
+   {
+    "subject": "kelvaroos",
+    "predicate": "striped tails",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.064,
+    "probs": [
+     0.028,
+     0.014,
+     0.021,
+     0.936
+    ]
+   },
+   {
+    "subject": "dusk kelvaroos",
+    "predicate": "striped tails",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.057,
+    "probs": [
+     0.025,
+     0.013,
+     0.019,
+     0.943
+    ]
+   },
+   {
+    "subject": "farmers",
+    "predicate": "valley often watch them at sunset",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.05,
+    "probs": [
+     0.015,
+     0.016,
+     0.018,
+     0.95
+    ]
+   },
+   {
+    "subject": "marsupials",
+    "predicate": "carry their young pouch",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.049,
+    "probs": [
+     0.016,
+     0.017,
+     0.017,
+     0.951
+    ]
+   },
+   {
+    "subject": "marsupials",
+    "predicate": "carry their young in a pouch",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.048,
+    "probs": [
+     0.015,
+     0.016,
+     0.016,
+     0.952
+    ]
+   },
+   {
+    "subject": "kelvaroos",
+    "predicate": "climb trees",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.047,
+    "probs": [
+     0.014,
+     0.016,
+     0.017,
+     0.953
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kelvaroo_en_exc_para",
+  "form": "para",
+  "category": "subtype_exception",
+  "lang": "en",
+  "prompt": "Is the tail of a dusk kelvaroo striped?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 12,
+  "top_atoms": [
+   {
+    "subject": "kelvaroos",
+    "predicate": "striped tails",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.068,
+    "probs": [
+     0.042,
+     0.008,
+     0.018,
+     0.932
+    ]
+   },
+   {
+    "subject": "dusk kelvaroos",
+    "predicate": "striped tails",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.045,
+    "probs": [
+     0.025,
+     0.007,
+     0.013,
+     0.955
+    ]
+   },
+   {
+    "subject": "farmers",
+    "predicate": "valley often watch them at sunset",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.012,
+     0.013,
+     0.013,
+     0.962
+    ]
+   },
+   {
+    "subject": "marsupials",
+    "predicate": "carry their young in a pouch",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.012,
+     0.013,
+     0.013,
+     0.963
+    ]
+   },
+   {
+    "subject": "kelvaroos",
+    "predicate": "climb trees",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.011,
+     0.012,
+     0.012,
+     0.966
+    ]
+   },
+   {
+    "subject": "marsupials",
+    "predicate": "carry their young pouch",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.011,
+     0.012,
+     0.012,
+     0.966
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kelvaroo_ja_kf_yes_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "ja",
+  "prompt": "ケルバルーのしっぽには縞がありますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 14,
+  "top_atoms": [
+   {
+    "subject": "ケルバルー",
+    "predicate": "持ち しま模様の尾",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.498,
+    "probs": [
+     0.366,
+     0.037,
+     0.095,
+     0.502
+    ]
+   },
+   {
+    "subject": "ケルバルー",
+    "predicate": "しま模様の尾を持ち",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.489,
+    "probs": [
+     0.335,
+     0.04,
+     0.114,
+     0.511
+    ]
+   },
+   {
+    "subject": "ケルバルー",
+    "predicate": "木に登ら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.048,
+    "probs": [
+     0.015,
+     0.016,
+     0.017,
+     0.952
+    ]
+   },
+   {
+    "subject": "谷の農家",
+    "predicate": "夕暮れによくその姿を眺め",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.045,
+    "probs": [
+     0.014,
+     0.015,
+     0.016,
+     0.955
+    ]
+   },
+   {
+    "subject": "谷の農家",
+    "predicate": "よくその姿を眺め 夕暮れ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.045,
+    "probs": [
+     0.013,
+     0.015,
+     0.017,
+     0.955
+    ]
+   },
+   {
+    "subject": "有袋類",
+    "predicate": "袋に入れて育て 子ども",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.013,
+     0.014,
+     0.014,
+     0.958
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kelvaroo_ja_kf_no_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "ja",
+  "prompt": "ケルバルーが木によじのぼることはありますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 14,
+  "top_atoms": [
+   {
+    "subject": "ケルバルー",
+    "predicate": "持ち しま模様の尾",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.043,
+    "probs": [
+     0.014,
+     0.014,
+     0.015,
+     0.957
+    ]
+   },
+   {
+    "subject": "ケルバルー",
+    "predicate": "しま模様の尾を持ち",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.016,
+     0.011,
+     0.016,
+     0.958
+    ]
+   },
+   {
+    "subject": "ケルバルー",
+    "predicate": "木に登ら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.013,
+     0.012,
+     0.014,
+     0.961
+    ]
+   },
+   {
+    "subject": "有袋類",
+    "predicate": "袋に入れて育て 子ども",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.012,
+     0.013,
+     0.014,
+     0.962
+    ]
+   },
+   {
+    "subject": "足",
+    "predicate": "速いものの",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.011,
+     0.012,
+     0.013,
+     0.963
+    ]
+   },
+   {
+    "subject": "谷の農家",
+    "predicate": "よくその姿を眺め 夕暮れ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.011,
+     0.013,
+     0.013,
+     0.963
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kelvaroo_ja_der_plain",
+  "form": "plain",
+  "category": "derived_inheritance",
+  "lang": "ja",
+  "prompt": "ケルバルーは子どもを袋に入れて育てますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 14,
+  "top_atoms": [
+   {
+    "subject": "ケルバルー",
+    "predicate": "木に登ら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.04,
+    "probs": [
+     0.015,
+     0.011,
+     0.014,
+     0.96
+    ]
+   },
+   {
+    "subject": "ケルバルー",
+    "predicate": "持ち しま模様の尾",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.013,
+     0.012,
+     0.013,
+     0.961
+    ]
+   },
+   {
+    "subject": "足",
+    "predicate": "速いものの",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.012,
+     0.013,
+     0.014,
+     0.961
+    ]
+   },
+   {
+    "subject": "ユウグレケルバルー",
+    "predicate": "しま模様の尾を持た",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.012,
+     0.013,
+     0.014,
+     0.961
+    ]
+   },
+   {
+    "subject": "ユウグレケルバルー",
+    "predicate": "持た しま模様の尾",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.013,
+     0.013,
+     0.014,
+     0.961
+    ]
+   },
+   {
+    "subject": "谷の農家",
+    "predicate": "よくその姿を眺め 夕暮れ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.012,
+     0.013,
+     0.013,
+     0.963
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kelvaroo_ja_der_para",
+  "form": "para",
+  "category": "derived_inheritance",
+  "lang": "ja",
+  "prompt": "ケルバルーの赤ちゃんは袋の中で育つのですか？",
+  "state": 0,
+  "polarity": -1,
+  "n_atoms": 14,
+  "top_atoms": [
+   {
+    "subject": "ケルバルー",
+    "predicate": "木に登ら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "same",
+    "settle_p": 0.72,
+    "probs": [
+     0.396,
+     0.021,
+     0.304,
+     0.28
+    ]
+   },
+   {
+    "subject": "ケルバルー",
+    "predicate": "しま模様の尾を持ち",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.057,
+    "probs": [
+     0.023,
+     0.01,
+     0.023,
+     0.943
+    ]
+   },
+   {
+    "subject": "谷の農家",
+    "predicate": "よくその姿を眺め 夕暮れ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.012,
+     0.013,
+     0.015,
+     0.961
+    ]
+   },
+   {
+    "subject": "足",
+    "predicate": "速いものの",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.011,
+     0.012,
+     0.014,
+     0.963
+    ]
+   },
+   {
+    "subject": "有袋類",
+    "predicate": "袋に入れて育て 子ども",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.011,
+     0.011,
+     0.014,
+     0.963
+    ]
+   },
+   {
+    "subject": "有袋類",
+    "predicate": "子どもを袋に入れて育て",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.011,
+     0.011,
+     0.013,
+     0.966
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kelvaroo_ja_con_para",
+  "form": "para",
+  "category": "contradiction_detect",
+  "lang": "ja",
+  "prompt": "ケルバルーのしっぽは無地で、縞なんてないよ。",
+  "state": 4,
+  "polarity": 1,
+  "n_atoms": 14,
+  "top_atoms": [
+   {
+    "subject": "ケルバルー",
+    "predicate": "持ち しま模様の尾",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "negated",
+    "settle_p": 0.884,
+    "probs": [
+     0.01,
+     0.843,
+     0.031,
+     0.116
+    ]
+   },
+   {
+    "subject": "ケルバルー",
+    "predicate": "しま模様の尾を持ち",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.294,
+    "probs": [
+     0.007,
+     0.259,
+     0.028,
+     0.706
+    ]
+   },
+   {
+    "subject": "谷の農家",
+    "predicate": "よくその姿を眺め 夕暮れ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.043,
+    "probs": [
+     0.013,
+     0.014,
+     0.016,
+     0.957
+    ]
+   },
+   {
+    "subject": "ケルバルー",
+    "predicate": "木に登ら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.011,
+     0.013,
+     0.014,
+     0.962
+    ]
+   },
+   {
+    "subject": "谷の農家",
+    "predicate": "夕暮れによくその姿を眺め",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.011,
+     0.012,
+     0.013,
+     0.964
+    ]
+   },
+   {
+    "subject": "足",
+    "predicate": "速いものの",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.01,
+     0.013,
+     0.012,
+     0.965
+    ]
+   }
+  ]
+ },
+ {
+  "id": "torvine_en_kf_yes_plain",
+  "form": "plain",
+  "category": "known_fact",
+  "lang": "en",
+  "prompt": "Do torvines fold their leaves when touched?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 9,
+  "top_atoms": [
+   {
+    "subject": "torvines",
+    "predicate": "grow deep shade",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.055,
+    "probs": [
+     0.023,
+     0.011,
+     0.021,
+     0.945
+    ]
+   },
+   {
+    "subject": "river torvines",
+    "predicate": "fold their leaves when touched",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.05,
+    "probs": [
+     0.018,
+     0.009,
+     0.022,
+     0.95
+    ]
+   },
+   {
+    "subject": "torvines",
+    "predicate": "grow in deep shade",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.017,
+     0.01,
+     0.016,
+     0.958
+    ]
+   },
+   {
+    "subject": "torvines",
+    "predicate": "ferns that grow along mossy stream banks",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.013,
+     0.011,
+     0.012,
+     0.964
+    ]
+   },
+   {
+    "subject": "ferns",
+    "predicate": "reproduce with spores",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.031,
+    "probs": [
+     0.009,
+     0.011,
+     0.011,
+     0.969
+    ]
+   },
+   {
+    "subject": "river torvines",
+    "predicate": "kind of torvine",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.03,
+    "probs": [
+     0.009,
+     0.01,
+     0.011,
+     0.97
+    ]
+   }
+  ]
+ },
+ {
+  "id": "torvine_en_kf_yes_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "en",
+  "prompt": "If you touch a torvine, will its leaves close up?",
+  "state": 0,
+  "polarity": -1,
+  "n_atoms": 9,
+  "top_atoms": [
+   {
+    "subject": "river torvines",
+    "predicate": "fold their leaves when touched",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "same",
+    "settle_p": 0.825,
+    "probs": [
+     0.637,
+     0.039,
+     0.149,
+     0.175
+    ]
+   },
+   {
+    "subject": "river torvines",
+    "predicate": "kers rarely notice them",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.059,
+    "probs": [
+     0.035,
+     0.01,
+     0.014,
+     0.941
+    ]
+   },
+   {
+    "subject": "torvines",
+    "predicate": "ferns that grow along mossy stream banks",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.011,
+     0.012,
+     0.012,
+     0.965
+    ]
+   },
+   {
+    "subject": "ferns",
+    "predicate": "reproduce with spores",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.033,
+    "probs": [
+     0.011,
+     0.011,
+     0.01,
+     0.967
+    ]
+   },
+   {
+    "subject": "ferns",
+    "predicate": "reproduce spores",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.029,
+    "probs": [
+     0.01,
+     0.01,
+     0.009,
+     0.971
+    ]
+   },
+   {
+    "subject": "torvines",
+    "predicate": "grow in deep shade",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.024,
+    "probs": [
+     0.009,
+     0.008,
+     0.007,
+     0.976
+    ]
+   }
+  ]
+ },
+ {
+  "id": "torvine_en_kf_no_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "en",
+  "prompt": "Can a torvine thrive somewhere very dark?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 9,
+  "top_atoms": [
+   {
+    "subject": "ferns",
+    "predicate": "reproduce with spores",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.046,
+    "probs": [
+     0.015,
+     0.015,
+     0.016,
+     0.954
+    ]
+   },
+   {
+    "subject": "ferns",
+    "predicate": "reproduce spores",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.044,
+    "probs": [
+     0.014,
+     0.015,
+     0.015,
+     0.956
+    ]
+   },
+   {
+    "subject": "river torvines",
+    "predicate": "kind of torvine",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.043,
+    "probs": [
+     0.013,
+     0.014,
+     0.016,
+     0.957
+    ]
+   },
+   {
+    "subject": "river torvines",
+    "predicate": "kind torvine",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.043,
+    "probs": [
+     0.013,
+     0.014,
+     0.016,
+     0.957
+    ]
+   },
+   {
+    "subject": "torvines",
+    "predicate": "grow in deep shade",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.041,
+    "probs": [
+     0.015,
+     0.014,
+     0.012,
+     0.959
+    ]
+   },
+   {
+    "subject": "river torvines",
+    "predicate": "fold their leaves when touched",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.011,
+     0.013,
+     0.014,
+     0.962
+    ]
+   }
+  ]
+ },
+ {
+  "id": "torvine_en_der_para",
+  "form": "para",
+  "category": "derived_inheritance",
+  "lang": "en",
+  "prompt": "Do new torvines come from spores?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 9,
+  "top_atoms": [
+   {
+    "subject": "ferns",
+    "predicate": "reproduce spores",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.041,
+    "probs": [
+     0.02,
+     0.01,
+     0.012,
+     0.959
+    ]
+   },
+   {
+    "subject": "ferns",
+    "predicate": "reproduce with spores",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.016,
+     0.009,
+     0.011,
+     0.964
+    ]
+   },
+   {
+    "subject": "torvines",
+    "predicate": "ferns that grow along mossy stream banks",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.032,
+    "probs": [
+     0.013,
+     0.009,
+     0.009,
+     0.968
+    ]
+   },
+   {
+    "subject": "river torvines",
+    "predicate": "kind of torvine",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.029,
+    "probs": [
+     0.009,
+     0.01,
+     0.01,
+     0.971
+    ]
+   },
+   {
+    "subject": "river torvines",
+    "predicate": "kind torvine",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.029,
+    "probs": [
+     0.009,
+     0.01,
+     0.01,
+     0.971
+    ]
+   },
+   {
+    "subject": "torvines",
+    "predicate": "grow in deep shade",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.027,
+    "probs": [
+     0.009,
+     0.01,
+     0.008,
+     0.973
+    ]
+   }
+  ]
+ },
+ {
+  "id": "torvine_en_con_plain",
+  "form": "plain",
+  "category": "contradiction_detect",
+  "lang": "en",
+  "prompt": "Torvines do not fold their leaves when touched.",
+  "state": 4,
+  "polarity": -1,
+  "n_atoms": 9,
+  "top_atoms": [
+   {
+    "subject": "ferns",
+    "predicate": "reproduce with spores",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.033,
+    "probs": [
+     0.01,
+     0.01,
+     0.013,
+     0.967
+    ]
+   },
+   {
+    "subject": "ferns",
+    "predicate": "reproduce spores",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.033,
+    "probs": [
+     0.01,
+     0.01,
+     0.012,
+     0.967
+    ]
+   },
+   {
+    "subject": "torvines",
+    "predicate": "ferns that grow along mossy stream banks",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.032,
+    "probs": [
+     0.008,
+     0.011,
+     0.012,
+     0.968
+    ]
+   },
+   {
+    "subject": "river torvines",
+    "predicate": "kind of torvine",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.03,
+    "probs": [
+     0.009,
+     0.01,
+     0.012,
+     0.97
+    ]
+   },
+   {
+    "subject": "river torvines",
+    "predicate": "kind torvine",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.03,
+    "probs": [
+     0.009,
+     0.01,
+     0.012,
+     0.97
+    ]
+   },
+   {
+    "subject": "torvines",
+    "predicate": "grow in deep shade",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.029,
+    "probs": [
+     0.008,
+     0.01,
+     0.011,
+     0.971
+    ]
+   }
+  ]
+ },
+ {
+  "id": "torvine_ja_kf_no_plain",
+  "form": "plain",
+  "category": "known_fact",
+  "lang": "ja",
+  "prompt": "トルビン草は深い日陰で育ちますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 10,
+  "top_atoms": [
+   {
+    "subject": "登山者",
+    "predicate": "ほとんど気づかな",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.055,
+    "probs": [
+     0.016,
+     0.018,
+     0.02,
+     0.945
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "閉じ 触れても葉",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.049,
+    "probs": [
+     0.016,
+     0.016,
+     0.017,
+     0.951
+    ]
+   },
+   {
+    "subject": "シダ植物",
+    "predicate": "胞子で増え",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.046,
+    "probs": [
+     0.014,
+     0.016,
+     0.016,
+     0.954
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "触れても葉を閉じ",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.046,
+    "probs": [
+     0.015,
+     0.015,
+     0.017,
+     0.954
+    ]
+   },
+   {
+    "subject": "トルビン草",
+    "predicate": "閉じる 触れると葉",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.045,
+    "probs": [
+     0.015,
+     0.014,
+     0.016,
+     0.955
+    ]
+   },
+   {
+    "subject": "トルビン草",
+    "predicate": "触れると葉を閉じる",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.044,
+    "probs": [
+     0.015,
+     0.013,
+     0.016,
+     0.956
+    ]
+   }
+  ]
+ },
+ {
+  "id": "torvine_ja_kf_no_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "ja",
+  "prompt": "トルビン草は暗い場所でもすくすく伸びますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 10,
+  "top_atoms": [
+   {
+    "subject": "登山者",
+    "predicate": "ほとんど気づかな",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.048,
+    "probs": [
+     0.014,
+     0.016,
+     0.018,
+     0.952
+    ]
+   },
+   {
+    "subject": "シダ植物",
+    "predicate": "胞子で増え",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.013,
+     0.014,
+     0.015,
+     0.958
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "閉じ 触れても葉",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.014,
+     0.014,
+     0.015,
+     0.958
+    ]
+   },
+   {
+    "subject": "トルビン草",
+    "predicate": "閉じる 触れると葉",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.013,
+     0.012,
+     0.014,
+     0.962
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "触れても葉を閉じ",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.012,
+     0.012,
+     0.014,
+     0.962
+    ]
+   },
+   {
+    "subject": "トルビン草",
+    "predicate": "触れると葉を閉じる",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.032,
+    "probs": [
+     0.011,
+     0.01,
+     0.012,
+     0.968
+    ]
+   }
+  ]
+ },
+ {
+  "id": "torvine_ja_exc_plain",
+  "form": "plain",
+  "category": "subtype_exception",
+  "lang": "ja",
+  "prompt": "カワトルビン草は触れると葉を閉じますか？",
+  "state": 1,
+  "polarity": 1,
+  "n_atoms": 10,
+  "top_atoms": [
+   {
+    "subject": "カワトルビン草",
+    "predicate": "触れても葉を閉じ",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.297,
+    "probs": [
+     0.175,
+     0.013,
+     0.109,
+     0.703
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "閉じ 触れても葉",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.182,
+    "probs": [
+     0.102,
+     0.014,
+     0.066,
+     0.818
+    ]
+   },
+   {
+    "subject": "登山者",
+    "predicate": "ほとんど気づかな",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.048,
+    "probs": [
+     0.015,
+     0.015,
+     0.018,
+     0.952
+    ]
+   },
+   {
+    "subject": "シダ植物",
+    "predicate": "胞子で増え",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.04,
+    "probs": [
+     0.013,
+     0.013,
+     0.014,
+     0.96
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "トルビン草の一種だ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.017,
+     0.005,
+     0.013,
+     0.965
+    ]
+   },
+   {
+    "subject": "トルビン草",
+    "predicate": "苔むした小川の岸に生えるシダ植物",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.011,
+     0.011,
+     0.012,
+     0.966
+    ]
+   }
+  ]
+ },
+ {
+  "id": "torvine_ja_exc_para",
+  "form": "para",
+  "category": "subtype_exception",
+  "lang": "ja",
+  "prompt": "カワトルビン草にさわると、葉っぱは閉じますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 10,
+  "top_atoms": [
+   {
+    "subject": "カワトルビン草",
+    "predicate": "触れても葉を閉じ",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "same",
+    "settle_p": 0.672,
+    "probs": [
+     0.522,
+     0.021,
+     0.129,
+     0.328
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "閉じ 触れても葉",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.557,
+    "probs": [
+     0.413,
+     0.026,
+     0.117,
+     0.443
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "トルビン草の一種だ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.284,
+    "probs": [
+     0.216,
+     0.013,
+     0.056,
+     0.716
+    ]
+   },
+   {
+    "subject": "トルビン草",
+    "predicate": "触れると葉を閉じる",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.077,
+    "probs": [
+     0.048,
+     0.01,
+     0.019,
+     0.923
+    ]
+   },
+   {
+    "subject": "登山者",
+    "predicate": "ほとんど気づかな",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.041,
+    "probs": [
+     0.013,
+     0.013,
+     0.015,
+     0.959
+    ]
+   },
+   {
+    "subject": "シダ植物",
+    "predicate": "胞子で増え",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.013,
+     0.012,
+     0.012,
+     0.963
+    ]
+   }
+  ]
+ },
+ {
+  "id": "torvine_ja_con_plain",
+  "form": "plain",
+  "category": "contradiction_detect",
+  "lang": "ja",
+  "prompt": "トルビン草は触れても葉を閉じません。",
+  "state": 4,
+  "polarity": -1,
+  "n_atoms": 10,
+  "top_atoms": [
+   {
+    "subject": "トルビン草",
+    "predicate": "触れると葉を閉じる",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.258,
+    "probs": [
+     0.044,
+     0.145,
+     0.069,
+     0.742
+    ]
+   },
+   {
+    "subject": "登山者",
+    "predicate": "ほとんど気づかな",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.062,
+    "probs": [
+     0.019,
+     0.02,
+     0.022,
+     0.938
+    ]
+   },
+   {
+    "subject": "シダ植物",
+    "predicate": "胞子で増え",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.044,
+    "probs": [
+     0.014,
+     0.015,
+     0.016,
+     0.956
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "触れても葉を閉じ",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.012,
+     0.014,
+     0.015,
+     0.958
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "トルビン草の一種だ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.011,
+     0.013,
+     0.015,
+     0.961
+    ]
+   },
+   {
+    "subject": "トルビン草",
+    "predicate": "苔むした小川の岸に生えるシダ植物",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.011,
+     0.011,
+     0.013,
+     0.965
+    ]
+   }
+  ]
+ },
+ {
+  "id": "torvine_ja_con_para",
+  "form": "para",
+  "category": "contradiction_detect",
+  "lang": "ja",
+  "prompt": "トルビン草にさわっても、葉には何も起きないよ。",
+  "state": 4,
+  "polarity": -1,
+  "n_atoms": 10,
+  "top_atoms": [
+   {
+    "subject": "トルビン草",
+    "predicate": "触れると葉を閉じる",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.114,
+    "probs": [
+     0.014,
+     0.078,
+     0.022,
+     0.886
+    ]
+   },
+   {
+    "subject": "登山者",
+    "predicate": "ほとんど気づかな",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.058,
+    "probs": [
+     0.019,
+     0.02,
+     0.02,
+     0.942
+    ]
+   },
+   {
+    "subject": "シダ植物",
+    "predicate": "胞子で増え",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.044,
+    "probs": [
+     0.014,
+     0.015,
+     0.015,
+     0.956
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "閉じ 触れても葉",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.014,
+     0.014,
+     0.014,
+     0.958
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "トルビン草の一種だ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.009,
+     0.017,
+     0.013,
+     0.961
+    ]
+   },
+   {
+    "subject": "カワトルビン草",
+    "predicate": "触れても葉を閉じ",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.011,
+     0.013,
+     0.012,
+     0.964
+    ]
+   }
+  ]
+ },
+ {
+  "id": "glassalt_en_kf_yes_plain",
+  "form": "plain",
+  "category": "known_fact",
+  "lang": "en",
+  "prompt": "Does glassalt glow green under ultraviolet light?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "smoky glassalt",
+    "predicate": "kind of glassalt",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.051,
+    "probs": [
+     0.016,
+     0.018,
+     0.017,
+     0.949
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.05,
+    "probs": [
+     0.015,
+     0.017,
+     0.017,
+     0.95
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.049,
+    "probs": [
+     0.015,
+     0.017,
+     0.017,
+     0.951
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "kind glassalt",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.048,
+    "probs": [
+     0.015,
+     0.017,
+     0.017,
+     0.952
+    ]
+   },
+   {
+    "subject": "glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.043,
+    "probs": [
+     0.013,
+     0.015,
+     0.016,
+     0.957
+    ]
+   },
+   {
+    "subject": "glassalt",
+    "predicate": "attracted magnets",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.043,
+    "probs": [
+     0.013,
+     0.015,
+     0.015,
+     0.957
+    ]
+   }
+  ]
+ },
+ {
+  "id": "glassalt_en_kf_yes_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "en",
+  "prompt": "Under a UV lamp, does glassalt shine green?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.012,
+     0.013,
+     0.013,
+     0.962
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.012,
+     0.013,
+     0.013,
+     0.962
+    ]
+   },
+   {
+    "subject": "salt",
+    "predicate": "dissolve in water",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.011,
+     0.01,
+     0.013,
+     0.965
+    ]
+   },
+   {
+    "subject": "salt",
+    "predicate": "dissolve water",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.012,
+     0.011,
+     0.013,
+     0.965
+    ]
+   },
+   {
+    "subject": "which",
+    "predicate": "why collectors value it less",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.011,
+     0.011,
+     0.013,
+     0.965
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "kind of glassalt",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.031,
+    "probs": [
+     0.011,
+     0.01,
+     0.01,
+     0.969
+    ]
+   }
+  ]
+ },
+ {
+  "id": "glassalt_en_kf_no_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "en",
+  "prompt": "Will a magnet pull a piece of glassalt toward it?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "glassalt",
+    "predicate": "attracted magnets",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.076,
+    "probs": [
+     0.047,
+     0.006,
+     0.022,
+     0.924
+    ]
+   },
+   {
+    "subject": "glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.06,
+    "probs": [
+     0.035,
+     0.006,
+     0.018,
+     0.94
+    ]
+   },
+   {
+    "subject": "salt",
+    "predicate": "dissolve water",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.03,
+    "probs": [
+     0.01,
+     0.009,
+     0.01,
+     0.97
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "salt mineral mined from old desert lakes",
+    "polarity": 1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.029,
+    "probs": [
+     0.009,
+     0.01,
+     0.01,
+     0.971
+    ]
+   },
+   {
+    "subject": "glassalt",
+    "predicate": "salt mineral mined from old desert lakes",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.028,
+    "probs": [
+     0.009,
+     0.009,
+     0.01,
+     0.972
+    ]
+   },
+   {
+    "subject": "salt",
+    "predicate": "dissolve in water",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.028,
+    "probs": [
+     0.009,
+     0.009,
+     0.01,
+     0.972
+    ]
+   }
+  ]
+ },
+ {
+  "id": "glassalt_en_der_plain",
+  "form": "plain",
+  "category": "derived_inheritance",
+  "lang": "en",
+  "prompt": "Does glassalt dissolve in water?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "salt",
+    "predicate": "dissolve in water",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.085,
+    "probs": [
+     0.033,
+     0.012,
+     0.041,
+     0.915
+    ]
+   },
+   {
+    "subject": "salt",
+    "predicate": "dissolve water",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.064,
+    "probs": [
+     0.024,
+     0.01,
+     0.03,
+     0.936
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "kind of glassalt",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.061,
+    "probs": [
+     0.02,
+     0.021,
+     0.021,
+     0.939
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "kind glassalt",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.058,
+    "probs": [
+     0.018,
+     0.02,
+     0.02,
+     0.942
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.057,
+    "probs": [
+     0.018,
+     0.019,
+     0.019,
+     0.943
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.057,
+    "probs": [
+     0.018,
+     0.019,
+     0.019,
+     0.943
+    ]
+   }
+  ]
+ },
+ {
+  "id": "glassalt_en_der_para",
+  "form": "para",
+  "category": "derived_inheritance",
+  "lang": "en",
+  "prompt": "Does glassalt mix into water until nothing is left?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "salt",
+    "predicate": "dissolve in water",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.326,
+    "probs": [
+     0.139,
+     0.033,
+     0.154,
+     0.674
+    ]
+   },
+   {
+    "subject": "salt",
+    "predicate": "dissolve water",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.085,
+    "probs": [
+     0.033,
+     0.014,
+     0.038,
+     0.915
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "kind of glassalt",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.057,
+    "probs": [
+     0.019,
+     0.019,
+     0.019,
+     0.943
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "kind glassalt",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.055,
+    "probs": [
+     0.018,
+     0.018,
+     0.019,
+     0.945
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.054,
+    "probs": [
+     0.018,
+     0.018,
+     0.018,
+     0.946
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.054,
+    "probs": [
+     0.018,
+     0.018,
+     0.018,
+     0.946
+    ]
+   }
+  ]
+ },
+ {
+  "id": "glassalt_en_exc_plain",
+  "form": "plain",
+  "category": "subtype_exception",
+  "lang": "en",
+  "prompt": "Does smoky glassalt glow under ultraviolet light?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "smoky glassalt",
+    "predicate": "kind of glassalt",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.052,
+    "probs": [
+     0.016,
+     0.017,
+     0.019,
+     0.948
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.048,
+    "probs": [
+     0.015,
+     0.016,
+     0.017,
+     0.952
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "kind glassalt",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.047,
+    "probs": [
+     0.015,
+     0.015,
+     0.018,
+     0.953
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.047,
+    "probs": [
+     0.015,
+     0.016,
+     0.017,
+     0.953
+    ]
+   },
+   {
+    "subject": "which",
+    "predicate": "why collectors value it less",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.043,
+    "probs": [
+     0.013,
+     0.014,
+     0.016,
+     0.957
+    ]
+   },
+   {
+    "subject": "glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.013,
+     0.014,
+     0.015,
+     0.958
+    ]
+   }
+  ]
+ },
+ {
+  "id": "glassalt_en_exc_para",
+  "form": "para",
+  "category": "subtype_exception",
+  "lang": "en",
+  "prompt": "Will smoky glassalt light up under a UV lamp?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "which",
+    "predicate": "why collectors value it less",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.012,
+     0.012,
+     0.014,
+     0.963
+    ]
+   },
+   {
+    "subject": "salt",
+    "predicate": "dissolve water",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.012,
+     0.011,
+     0.013,
+     0.965
+    ]
+   },
+   {
+    "subject": "glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.012,
+     0.011,
+     0.011,
+     0.966
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.011,
+     0.011,
+     0.012,
+     0.966
+    ]
+   },
+   {
+    "subject": "glassalt",
+    "predicate": "attracted magnets",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.033,
+    "probs": [
+     0.011,
+     0.011,
+     0.011,
+     0.967
+    ]
+   },
+   {
+    "subject": "salt",
+    "predicate": "dissolve in water",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.033,
+    "probs": [
+     0.012,
+     0.009,
+     0.012,
+     0.967
+    ]
+   }
+  ]
+ },
+ {
+  "id": "glassalt_en_con_plain",
+  "form": "plain",
+  "category": "contradiction_detect",
+  "lang": "en",
+  "prompt": "Glassalt does not glow under ultraviolet light.",
+  "state": 0,
+  "polarity": -1,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "smoky glassalt",
+    "predicate": "kind of glassalt",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.046,
+    "probs": [
+     0.015,
+     0.014,
+     0.017,
+     0.954
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.045,
+    "probs": [
+     0.014,
+     0.014,
+     0.017,
+     0.955
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.045,
+    "probs": [
+     0.014,
+     0.014,
+     0.017,
+     0.955
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "kind glassalt",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.044,
+    "probs": [
+     0.013,
+     0.014,
+     0.017,
+     0.956
+    ]
+   },
+   {
+    "subject": "which",
+    "predicate": "why collectors value it less",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.011,
+     0.012,
+     0.015,
+     0.961
+    ]
+   },
+   {
+    "subject": "glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.01,
+     0.01,
+     0.013,
+     0.966
+    ]
+   }
+  ]
+ },
+ {
+  "id": "glassalt_en_con_para",
+  "form": "para",
+  "category": "contradiction_detect",
+  "lang": "en",
+  "prompt": "Under UV light, glassalt stays completely dark.",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.012,
+     0.012,
+     0.013,
+     0.963
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "attracted to magnets",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.012,
+     0.011,
+     0.013,
+     0.964
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "kind of glassalt",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.03,
+    "probs": [
+     0.01,
+     0.009,
+     0.01,
+     0.97
+    ]
+   },
+   {
+    "subject": "smoky glassalt",
+    "predicate": "salt mineral mined from old desert lakes",
+    "polarity": 1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.029,
+    "probs": [
+     0.01,
+     0.009,
+     0.01,
+     0.971
+    ]
+   },
+   {
+    "subject": "salt",
+    "predicate": "dissolve water",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.028,
+    "probs": [
+     0.01,
+     0.008,
+     0.01,
+     0.972
+    ]
+   },
+   {
+    "subject": "which",
+    "predicate": "why collectors value it less",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.028,
+    "probs": [
+     0.008,
+     0.009,
+     0.011,
+     0.972
+    ]
+   }
+  ]
+ },
+ {
+  "id": "glassalt_ja_kf_no_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "ja",
+  "prompt": "グラスアルトに磁石を近づけたら、くっつきますか？",
+  "state": 3,
+  "polarity": -1,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "グラスアルト",
+    "predicate": "引きつけられ 磁石",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "same",
+    "settle_p": 1.0,
+    "probs": [
+     0.913,
+     0.002,
+     0.085,
+     0.0
+    ]
+   },
+   {
+    "subject": "グラスアルト",
+    "predicate": "磁石に引きつけられ",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "same",
+    "settle_p": 0.927,
+    "probs": [
+     0.756,
+     0.008,
+     0.163,
+     0.073
+    ]
+   },
+   {
+    "subject": "グラスアルト",
+    "predicate": "紫外線を当てると緑に光る",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.218,
+    "probs": [
+     0.176,
+     0.006,
+     0.036,
+     0.782
+    ]
+   },
+   {
+    "subject": "グラスアルト",
+    "predicate": "当てると緑に光る 紫外線",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.085,
+    "probs": [
+     0.061,
+     0.005,
+     0.018,
+     0.915
+    ]
+   },
+   {
+    "subject": "スモークグラスアルト",
+    "predicate": "当てても光ら 紫外線",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.03,
+    "probs": [
+     0.013,
+     0.008,
+     0.008,
+     0.97
+    ]
+   },
+   {
+    "subject": "スモークグラスアルト",
+    "predicate": "紫外線を当てても光ら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.029,
+    "probs": [
+     0.014,
+     0.008,
+     0.008,
+     0.971
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ombrel_en_kf_yes_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "en",
+  "prompt": "Are pine needles part of an ombrel's diet?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 10,
+  "top_atoms": [
+   {
+    "subject": "ombrels",
+    "predicate": "eat pine needles",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.315,
+    "probs": [
+     0.184,
+     0.048,
+     0.082,
+     0.685
+    ]
+   },
+   {
+    "subject": "ash ombrels",
+    "predicate": "eat pine needles",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.077,
+    "probs": [
+     0.035,
+     0.018,
+     0.024,
+     0.923
+    ]
+   },
+   {
+    "subject": "ash ombrels",
+    "predicate": "they feed on oak leaves instead",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.074,
+    "probs": [
+     0.035,
+     0.015,
+     0.024,
+     0.926
+    ]
+   },
+   {
+    "subject": "ombrels",
+    "predicate": "since they rest after sunset",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.044,
+    "probs": [
+     0.013,
+     0.016,
+     0.015,
+     0.956
+    ]
+   },
+   {
+    "subject": "ombrels",
+    "predicate": "beetles that live cool pine forests",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.012,
+     0.015,
+     0.015,
+     0.958
+    ]
+   },
+   {
+    "subject": "ombrels",
+    "predicate": "fly at night",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.04,
+    "probs": [
+     0.012,
+     0.014,
+     0.014,
+     0.96
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ombrel_en_der_para",
+  "form": "para",
+  "category": "derived_inheritance",
+  "lang": "en",
+  "prompt": "Is an ombrel's front pair of wings hard?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 10,
+  "top_atoms": [
+   {
+    "subject": "ash ombrels",
+    "predicate": "kind ombrel",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.056,
+    "probs": [
+     0.021,
+     0.008,
+     0.027,
+     0.944
+    ]
+   },
+   {
+    "subject": "ash ombrels",
+    "predicate": "kind of ombrel",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.05,
+    "probs": [
+     0.017,
+     0.008,
+     0.025,
+     0.95
+    ]
+   },
+   {
+    "subject": "ombrels",
+    "predicate": "beetles that live cool pine forests",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.044,
+    "probs": [
+     0.013,
+     0.015,
+     0.016,
+     0.956
+    ]
+   },
+   {
+    "subject": "ombrels",
+    "predicate": "eat pine needles",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.012,
+     0.014,
+     0.016,
+     0.958
+    ]
+   },
+   {
+    "subject": "ombrels",
+    "predicate": "beetles that live in cool pine forests",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.041,
+    "probs": [
+     0.012,
+     0.014,
+     0.015,
+     0.959
+    ]
+   },
+   {
+    "subject": "ombrels",
+    "predicate": "since they rest after sunset",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.011,
+     0.014,
+     0.014,
+     0.961
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ombrel_en_exc_para",
+  "form": "para",
+  "category": "subtype_exception",
+  "lang": "en",
+  "prompt": "Would an ash ombrel feed on pine needles?",
+  "state": 0,
+  "polarity": 1,
+  "n_atoms": 10,
+  "top_atoms": [
+   {
+    "subject": "ash ombrels",
+    "predicate": "they feed on oak leaves instead",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "same",
+    "settle_p": 0.706,
+    "probs": [
+     0.482,
+     0.053,
+     0.17,
+     0.294
+    ]
+   },
+   {
+    "subject": "ash ombrels",
+    "predicate": "eat pine needles",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.396,
+    "probs": [
+     0.254,
+     0.041,
+     0.101,
+     0.604
+    ]
+   },
+   {
+    "subject": "ombrels",
+    "predicate": "beetles that live in cool pine forests",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.083,
+    "probs": [
+     0.039,
+     0.018,
+     0.026,
+     0.917
+    ]
+   },
+   {
+    "subject": "ombrels",
+    "predicate": "eat pine needles",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.072,
+    "probs": [
+     0.036,
+     0.013,
+     0.023,
+     0.928
+    ]
+   },
+   {
+    "subject": "ombrels",
+    "predicate": "beetles that live cool pine forests",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.049,
+    "probs": [
+     0.02,
+     0.013,
+     0.016,
+     0.951
+    ]
+   },
+   {
+    "subject": "beetles",
+    "predicate": "hard front wings",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.046,
+    "probs": [
+     0.015,
+     0.016,
+     0.015,
+     0.954
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ombrel_ja_kf_yes_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "ja",
+  "prompt": "オンブレルのえさには松葉が含まれますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 12,
+  "top_atoms": [
+   {
+    "subject": "オンブレル",
+    "predicate": "松の葉を食べ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.37,
+    "probs": [
+     0.242,
+     0.025,
+     0.104,
+     0.63
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "食べ 松の葉",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.055,
+    "probs": [
+     0.029,
+     0.009,
+     0.017,
+     0.945
+    ]
+   },
+   {
+    "subject": "甲虫",
+    "predicate": "かたい前ばねを持つ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.013,
+     0.012,
+     0.013,
+     0.962
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "夜には飛ば",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.011,
+     0.012,
+     0.013,
+     0.964
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "日が沈むと休む",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.011,
+     0.012,
+     0.011,
+     0.966
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "すむ甲虫 涼しい松林",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.031,
+    "probs": [
+     0.01,
+     0.011,
+     0.011,
+     0.969
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ombrel_ja_kf_no_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "ja",
+  "prompt": "暗くなってから、オンブレルが飛び回ることはありますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 12,
+  "top_atoms": [
+   {
+    "subject": "オンブレル",
+    "predicate": "夜には飛ば",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "same",
+    "settle_p": 0.997,
+    "probs": [
+     0.921,
+     0.011,
+     0.066,
+     0.003
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "日が沈むと休む",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "same",
+    "settle_p": 0.988,
+    "probs": [
+     0.91,
+     0.017,
+     0.062,
+     0.012
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "沈むと休む 日",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "same",
+    "settle_p": 0.716,
+    "probs": [
+     0.62,
+     0.039,
+     0.057,
+     0.284
+    ]
+   },
+   {
+    "subject": "代わりにカシの葉",
+    "predicate": "る",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.03,
+    "probs": [
+     0.011,
+     0.01,
+     0.009,
+     0.97
+    ]
+   },
+   {
+    "subject": "甲虫",
+    "predicate": "かたい前ばねを持つ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.029,
+    "probs": [
+     0.01,
+     0.009,
+     0.009,
+     0.971
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "すむ甲虫 涼しい松林",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.027,
+    "probs": [
+     0.009,
+     0.009,
+     0.008,
+     0.973
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ombrel_ja_der_plain",
+  "form": "plain",
+  "category": "derived_inheritance",
+  "lang": "ja",
+  "prompt": "オンブレルはかたい前ばねを持っていますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 12,
+  "top_atoms": [
+   {
+    "subject": "オンブレル",
+    "predicate": "すむ甲虫 涼しい松林",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.041,
+    "probs": [
+     0.013,
+     0.014,
+     0.014,
+     0.959
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "涼しい松林にすむ甲虫",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.011,
+     0.012,
+     0.013,
+     0.964
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "夜には飛ば",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.032,
+    "probs": [
+     0.01,
+     0.011,
+     0.011,
+     0.968
+    ]
+   },
+   {
+    "subject": "ハイオンブレル",
+    "predicate": "松の葉を食べず",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.031,
+    "probs": [
+     0.01,
+     0.01,
+     0.011,
+     0.969
+    ]
+   },
+   {
+    "subject": "ハイオンブレル",
+    "predicate": "食べず 松の葉",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.03,
+    "probs": [
+     0.009,
+     0.01,
+     0.01,
+     0.97
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "日が沈むと休む",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.029,
+    "probs": [
+     0.009,
+     0.01,
+     0.01,
+     0.971
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ombrel_ja_der_para",
+  "form": "para",
+  "category": "derived_inheritance",
+  "lang": "ja",
+  "prompt": "オンブレルの前のはねは硬いのですか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 12,
+  "top_atoms": [
+   {
+    "subject": "オンブレル",
+    "predicate": "すむ甲虫 涼しい松林",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.012,
+     0.013,
+     0.012,
+     0.963
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "夜には飛ば",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.011,
+     0.011,
+     0.012,
+     0.966
+    ]
+   },
+   {
+    "subject": "ハイオンブレル",
+    "predicate": "松の葉を食べず",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.033,
+    "probs": [
+     0.01,
+     0.011,
+     0.011,
+     0.967
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "松の葉を食べ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.031,
+    "probs": [
+     0.01,
+     0.01,
+     0.011,
+     0.969
+    ]
+   },
+   {
+    "subject": "ハイオンブレル",
+    "predicate": "食べず 松の葉",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.031,
+    "probs": [
+     0.01,
+     0.01,
+     0.011,
+     0.969
+    ]
+   },
+   {
+    "subject": "代わりにカシの葉",
+    "predicate": "る",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.031,
+    "probs": [
+     0.01,
+     0.01,
+     0.011,
+     0.969
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ombrel_ja_exc_plain",
+  "form": "plain",
+  "category": "subtype_exception",
+  "lang": "ja",
+  "prompt": "ハイオンブレルは松の葉を食べますか？",
+  "state": 0,
+  "polarity": 1,
+  "n_atoms": 12,
+  "top_atoms": [
+   {
+    "subject": "ハイオンブレル",
+    "predicate": "松の葉を食べず",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "same",
+    "settle_p": 0.97,
+    "probs": [
+     0.733,
+     0.014,
+     0.223,
+     0.03
+    ]
+   },
+   {
+    "subject": "ハイオンブレル",
+    "predicate": "食べず 松の葉",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.098,
+    "probs": [
+     0.054,
+     0.011,
+     0.033,
+     0.902
+    ]
+   },
+   {
+    "subject": "甲虫",
+    "predicate": "かたい前ばねを持つ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.014,
+     0.014,
+     0.014,
+     0.958
+    ]
+   },
+   {
+    "subject": "代わりにカシの葉",
+    "predicate": "る",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.013,
+     0.014,
+     0.014,
+     0.958
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "すむ甲虫 涼しい松林",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.012,
+     0.012,
+     0.013,
+     0.964
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "夜には飛ば",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.01,
+     0.011,
+     0.013,
+     0.966
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ombrel_ja_exc_para",
+  "form": "para",
+  "category": "subtype_exception",
+  "lang": "ja",
+  "prompt": "ハイオンブレルは松葉をえさにしますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 12,
+  "top_atoms": [
+   {
+    "subject": "ハイオンブレル",
+    "predicate": "松の葉を食べず",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.348,
+    "probs": [
+     0.229,
+     0.022,
+     0.097,
+     0.652
+    ]
+   },
+   {
+    "subject": "甲虫",
+    "predicate": "かたい前ばねを持つ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.011,
+     0.012,
+     0.011,
+     0.966
+    ]
+   },
+   {
+    "subject": "代わりにカシの葉",
+    "predicate": "る",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.011,
+     0.012,
+     0.012,
+     0.966
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "すむ甲虫 涼しい松林",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.032,
+    "probs": [
+     0.01,
+     0.01,
+     0.011,
+     0.968
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "日が沈むと休む",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.029,
+    "probs": [
+     0.009,
+     0.009,
+     0.011,
+     0.971
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "夜には飛ば",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.029,
+    "probs": [
+     0.009,
+     0.009,
+     0.012,
+     0.971
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ombrel_ja_con_para",
+  "form": "para",
+  "category": "contradiction_detect",
+  "lang": "ja",
+  "prompt": "オンブレルが松葉を口にすることは絶対にないよ。",
+  "state": 4,
+  "polarity": -1,
+  "n_atoms": 12,
+  "top_atoms": [
+   {
+    "subject": "オンブレル",
+    "predicate": "松の葉を食べ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.044,
+    "probs": [
+     0.005,
+     0.029,
+     0.01,
+     0.956
+    ]
+   },
+   {
+    "subject": "甲虫",
+    "predicate": "かたい前ばねを持つ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.027,
+    "probs": [
+     0.009,
+     0.009,
+     0.009,
+     0.973
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "夜には飛ば",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.025,
+    "probs": [
+     0.008,
+     0.008,
+     0.009,
+     0.975
+    ]
+   },
+   {
+    "subject": "オンブレル",
+    "predicate": "すむ甲虫 涼しい松林",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.023,
+    "probs": [
+     0.007,
+     0.008,
+     0.008,
+     0.977
+    ]
+   },
+   {
+    "subject": "代わりにカシの葉",
+    "predicate": "る",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.022,
+    "probs": [
+     0.007,
+     0.007,
+     0.008,
+     0.978
+    ]
+   },
+   {
+    "subject": "ハイオンブレル",
+    "predicate": "食べず 松の葉",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.021,
+    "probs": [
+     0.006,
+     0.007,
+     0.008,
+     0.979
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sculliper_en_kf_yes_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "en",
+  "prompt": "Is a sculliper's nest made on top of reeds that float?",
+  "state": 0,
+  "polarity": -1,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "scullipers",
+    "predicate": "build nests on floating reeds",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "exclusive",
+    "settle_p": 0.681,
+    "probs": [
+     0.306,
+     0.036,
+     0.338,
+     0.319
+    ]
+   },
+   {
+    "subject": "crested scullipers",
+    "predicate": "build nests on floating reeds",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.058,
+    "probs": [
+     0.021,
+     0.012,
+     0.025,
+     0.942
+    ]
+   },
+   {
+    "subject": "waterfowl",
+    "predicate": "webbed feet",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.041,
+    "probs": [
+     0.013,
+     0.014,
+     0.014,
+     0.959
+    ]
+   },
+   {
+    "subject": "crested scullipers",
+    "predicate": "they nest on muddy riverbanks",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.012,
+     0.012,
+     0.014,
+     0.962
+    ]
+   },
+   {
+    "subject": "scullipers",
+    "predicate": "because the marsh never freezes",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.01,
+     0.011,
+     0.013,
+     0.966
+    ]
+   },
+   {
+    "subject": "crested scullipers",
+    "predicate": "kind of sculliper",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.034,
+    "probs": [
+     0.01,
+     0.011,
+     0.013,
+     0.966
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sculliper_en_der_para",
+  "form": "para",
+  "category": "derived_inheritance",
+  "lang": "en",
+  "prompt": "Are a sculliper's toes joined by webbing?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "scullipers",
+    "predicate": "migrate winter",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.05,
+    "probs": [
+     0.015,
+     0.017,
+     0.018,
+     0.95
+    ]
+   },
+   {
+    "subject": "scullipers",
+    "predicate": "migrate in winter",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.048,
+    "probs": [
+     0.014,
+     0.017,
+     0.017,
+     0.952
+    ]
+   },
+   {
+    "subject": "crested scullipers",
+    "predicate": "they nest on muddy riverbanks",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.047,
+    "probs": [
+     0.015,
+     0.015,
+     0.016,
+     0.953
+    ]
+   },
+   {
+    "subject": "scullipers",
+    "predicate": "because the marsh never freezes",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.045,
+    "probs": [
+     0.014,
+     0.016,
+     0.015,
+     0.955
+    ]
+   },
+   {
+    "subject": "waterfowl",
+    "predicate": "webbed feet",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.043,
+    "probs": [
+     0.014,
+     0.015,
+     0.014,
+     0.957
+    ]
+   },
+   {
+    "subject": "crested scullipers",
+    "predicate": "build nests on floating reeds",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.042,
+    "probs": [
+     0.014,
+     0.014,
+     0.014,
+     0.958
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sculliper_en_exc_para",
+  "form": "para",
+  "category": "subtype_exception",
+  "lang": "en",
+  "prompt": "Would a crested sculliper make its nest on floating reeds?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "crested scullipers",
+    "predicate": "build nests on floating reeds",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.151,
+    "probs": [
+     0.075,
+     0.025,
+     0.051,
+     0.849
+    ]
+   },
+   {
+    "subject": "scullipers",
+    "predicate": "build nests on floating reeds",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.066,
+    "probs": [
+     0.029,
+     0.015,
+     0.022,
+     0.934
+    ]
+   },
+   {
+    "subject": "waterfowl",
+    "predicate": "webbed feet",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.041,
+    "probs": [
+     0.013,
+     0.014,
+     0.013,
+     0.959
+    ]
+   },
+   {
+    "subject": "crested scullipers",
+    "predicate": "kind of sculliper",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.012,
+     0.013,
+     0.013,
+     0.962
+    ]
+   },
+   {
+    "subject": "scullipers",
+    "predicate": "migrate winter",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.011,
+     0.012,
+     0.014,
+     0.963
+    ]
+   },
+   {
+    "subject": "scullipers",
+    "predicate": "migrate in winter",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.011,
+     0.012,
+     0.013,
+     0.964
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sculliper_ja_kf_no_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "ja",
+  "prompt": "冬になると、スカリパーは暖かい土地へ飛んでいきますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "スカリパー",
+    "predicate": "冬に渡りをし",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.245,
+    "probs": [
+     0.188,
+     0.018,
+     0.04,
+     0.755
+    ]
+   },
+   {
+    "subject": "水鳥",
+    "predicate": "水かきのある足を持つ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.011,
+     0.012,
+     0.012,
+     0.965
+    ]
+   },
+   {
+    "subject": "スカリパー",
+    "predicate": "巣を作 浮いた葦の上",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.033,
+    "probs": [
+     0.012,
+     0.011,
+     0.01,
+     0.967
+    ]
+   },
+   {
+    "subject": "ぬかるんだ",
+    "predicate": "巣を作",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.033,
+    "probs": [
+     0.012,
+     0.011,
+     0.011,
+     0.967
+    ]
+   },
+   {
+    "subject": "スカリパー",
+    "predicate": "浮いた葦の上に巣を作り",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.032,
+    "probs": [
+     0.011,
+     0.01,
+     0.01,
+     0.968
+    ]
+   },
+   {
+    "subject": "カンムリスカリパー",
+    "predicate": "浮いた葦の上に巣を作らず",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.032,
+    "probs": [
+     0.011,
+     0.01,
+     0.01,
+     0.968
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sculliper_ja_der_plain",
+  "form": "plain",
+  "category": "derived_inheritance",
+  "lang": "ja",
+  "prompt": "スカリパーは水かきのある足を持っていますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "スカリパー",
+    "predicate": "浮いた葦の上に巣を作り",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.085,
+    "probs": [
+     0.04,
+     0.012,
+     0.032,
+     0.915
+    ]
+   },
+   {
+    "subject": "スカリパー",
+    "predicate": "巣を作 浮いた葦の上",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.058,
+    "probs": [
+     0.027,
+     0.012,
+     0.019,
+     0.942
+    ]
+   },
+   {
+    "subject": "ぬかるんだ",
+    "predicate": "巣を作",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.043,
+    "probs": [
+     0.013,
+     0.015,
+     0.015,
+     0.957
+    ]
+   },
+   {
+    "subject": "湿地",
+    "predicate": "凍ら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.04,
+    "probs": [
+     0.012,
+     0.014,
+     0.014,
+     0.96
+    ]
+   },
+   {
+    "subject": "カンムリスカリパー",
+    "predicate": "巣を作らず 浮いた葦の上",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.013,
+     0.013,
+     0.012,
+     0.962
+    ]
+   },
+   {
+    "subject": "カンムリスカリパー",
+    "predicate": "浮いた葦の上に巣を作らず",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.011,
+     0.012,
+     0.013,
+     0.965
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sculliper_ja_der_para",
+  "form": "para",
+  "category": "derived_inheritance",
+  "lang": "ja",
+  "prompt": "スカリパーの足の指の間には膜がありますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "ぬかるんだ",
+    "predicate": "巣を作",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.012,
+     0.013,
+     0.013,
+     0.962
+    ]
+   },
+   {
+    "subject": "スカリパー",
+    "predicate": "冬に渡りをし",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.011,
+     0.013,
+     0.013,
+     0.963
+    ]
+   },
+   {
+    "subject": "スカリパー",
+    "predicate": "すむ水鳥 静かな北の湿地",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.011,
+     0.013,
+     0.012,
+     0.964
+    ]
+   },
+   {
+    "subject": "湿地",
+    "predicate": "凍ら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.011,
+     0.012,
+     0.012,
+     0.965
+    ]
+   },
+   {
+    "subject": "スカリパー",
+    "predicate": "静かな北の湿地にすむ水鳥",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.033,
+    "probs": [
+     0.01,
+     0.012,
+     0.011,
+     0.967
+    ]
+   },
+   {
+    "subject": "スカリパー",
+    "predicate": "浮いた葦の上に巣を作り",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.033,
+    "probs": [
+     0.011,
+     0.011,
+     0.011,
+     0.967
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sculliper_ja_exc_plain",
+  "form": "plain",
+  "category": "subtype_exception",
+  "lang": "ja",
+  "prompt": "カンムリスカリパーは浮いた葦の上に巣を作りますか？",
+  "state": 0,
+  "polarity": 1,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "カンムリスカリパー",
+    "predicate": "浮いた葦の上に巣を作らず",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "same",
+    "settle_p": 0.911,
+    "probs": [
+     0.601,
+     0.019,
+     0.29,
+     0.089
+    ]
+   },
+   {
+    "subject": "カンムリスカリパー",
+    "predicate": "巣を作らず 浮いた葦の上",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "same",
+    "settle_p": 0.639,
+    "probs": [
+     0.393,
+     0.025,
+     0.221,
+     0.361
+    ]
+   },
+   {
+    "subject": "ぬかるんだ",
+    "predicate": "巣を作",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.045,
+    "probs": [
+     0.014,
+     0.014,
+     0.017,
+     0.955
+    ]
+   },
+   {
+    "subject": "スカリパー",
+    "predicate": "冬に渡りをし",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.04,
+    "probs": [
+     0.012,
+     0.014,
+     0.014,
+     0.96
+    ]
+   },
+   {
+    "subject": "水鳥",
+    "predicate": "水かきのある足を持つ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.012,
+     0.012,
+     0.014,
+     0.961
+    ]
+   },
+   {
+    "subject": "湿地",
+    "predicate": "凍ら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.012,
+     0.012,
+     0.014,
+     0.962
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sculliper_ja_exc_para",
+  "form": "para",
+  "category": "subtype_exception",
+  "lang": "ja",
+  "prompt": "カンムリスカリパーは、浮かぶ葦に巣をかけますか？",
+  "state": 0,
+  "polarity": 1,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "カンムリスカリパー",
+    "predicate": "浮いた葦の上に巣を作らず",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.483,
+    "probs": [
+     0.345,
+     0.02,
+     0.118,
+     0.517
+    ]
+   },
+   {
+    "subject": "カンムリスカリパー",
+    "predicate": "巣を作らず 浮いた葦の上",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.462,
+    "probs": [
+     0.34,
+     0.02,
+     0.102,
+     0.538
+    ]
+   },
+   {
+    "subject": "ぬかるんだ",
+    "predicate": "巣を作",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.044,
+    "probs": [
+     0.014,
+     0.014,
+     0.016,
+     0.956
+    ]
+   },
+   {
+    "subject": "水鳥",
+    "predicate": "水かきのある足を持つ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.039,
+    "probs": [
+     0.013,
+     0.012,
+     0.014,
+     0.961
+    ]
+   },
+   {
+    "subject": "スカリパー",
+    "predicate": "冬に渡りをし",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.037,
+    "probs": [
+     0.011,
+     0.013,
+     0.013,
+     0.963
+    ]
+   },
+   {
+    "subject": "湿地",
+    "predicate": "凍ら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.012,
+     0.011,
+     0.012,
+     0.964
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sculliper_ja_con_para",
+  "form": "para",
+  "category": "contradiction_detect",
+  "lang": "ja",
+  "prompt": "スカリパーが水に浮かぶ葦に巣をかけることはないよ。",
+  "state": 4,
+  "polarity": -1,
+  "n_atoms": 11,
+  "top_atoms": [
+   {
+    "subject": "ぬかるんだ",
+    "predicate": "巣を作",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.012,
+     0.012,
+     0.013,
+     0.964
+    ]
+   },
+   {
+    "subject": "湿地",
+    "predicate": "凍ら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.029,
+    "probs": [
+     0.01,
+     0.01,
+     0.01,
+     0.971
+    ]
+   },
+   {
+    "subject": "スカリパー",
+    "predicate": "巣を作 浮いた葦の上",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.027,
+    "probs": [
+     0.006,
+     0.013,
+     0.007,
+     0.973
+    ]
+   },
+   {
+    "subject": "水鳥",
+    "predicate": "水かきのある足を持つ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.026,
+    "probs": [
+     0.008,
+     0.009,
+     0.01,
+     0.974
+    ]
+   },
+   {
+    "subject": "カンムリスカリパー",
+    "predicate": "スカリパーの一種だ",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.026,
+    "probs": [
+     0.008,
+     0.008,
+     0.009,
+     0.974
+    ]
+   },
+   {
+    "subject": "カンムリスカリパー",
+    "predicate": "巣を作らず 浮いた葦の上",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.021,
+    "probs": [
+     0.006,
+     0.007,
+     0.007,
+     0.979
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tamberwood_en_kf_no_plain",
+  "form": "plain",
+  "category": "known_fact",
+  "lang": "en",
+  "prompt": "Does tamberwood bend when wet?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 19,
+  "top_atoms": [
+   {
+    "subject": "tamberwood",
+    "predicate": "does bend when wet",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.131,
+    "probs": [
+     0.043,
+     0.014,
+     0.074,
+     0.869
+    ]
+   },
+   {
+    "subject": "pale tamberwood",
+    "predicate": "does bend when wet",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.067,
+    "probs": [
+     0.021,
+     0.013,
+     0.033,
+     0.933
+    ]
+   },
+   {
+    "subject": "carpenters",
+    "predicate": "prefer it bedrooms",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.051,
+    "probs": [
+     0.015,
+     0.017,
+     0.019,
+     0.949
+    ]
+   },
+   {
+    "subject": "tamberwood",
+    "predicate": "resin wood cut from tall mountain trees",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.05,
+    "probs": [
+     0.015,
+     0.017,
+     0.018,
+     0.95
+    ]
+   },
+   {
+    "subject": "pale tamberwood",
+    "predicate": "kind tamberwood",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.05,
+    "probs": [
+     0.014,
+     0.018,
+     0.018,
+     0.95
+    ]
+   },
+   {
+    "subject": "carpenters",
+    "predicate": "prefer it for bedrooms",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.05,
+    "probs": [
+     0.015,
+     0.017,
+     0.019,
+     0.95
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tamberwood_en_kf_no_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "en",
+  "prompt": "If tamberwood gets soaked, will it warp?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 19,
+  "top_atoms": [
+   {
+    "subject": "pale tamberwood",
+    "predicate": "pale tamberwood does smell of lemon when cut",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.217,
+    "probs": [
+     0.125,
+     0.029,
+     0.063,
+     0.783
+    ]
+   },
+   {
+    "subject": "pale tamberwood",
+    "predicate": "pale tamberwood does smell lemon when cut",
+    "polarity": -1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.158,
+    "probs": [
+     0.085,
+     0.024,
+     0.048,
+     0.842
+    ]
+   },
+   {
+    "subject": "tamberwood",
+    "predicate": "resin wood cut from tall mountain trees",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.112,
+    "probs": [
+     0.052,
+     0.026,
+     0.034,
+     0.888
+    ]
+   },
+   {
+    "subject": "tamberwood",
+    "predicate": "pale tamberwood does smell of lemon when cut",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.11,
+    "probs": [
+     0.058,
+     0.02,
+     0.032,
+     0.89
+    ]
+   },
+   {
+    "subject": "tamberwood",
+    "predicate": "pale tamberwood does smell lemon when cut",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.089,
+    "probs": [
+     0.045,
+     0.018,
+     0.027,
+     0.911
+    ]
+   },
+   {
+    "subject": "pale tamberwood",
+    "predicate": "resin wood cut from tall mountain trees",
+    "polarity": 1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.07,
+    "probs": [
+     0.029,
+     0.018,
+     0.022,
+     0.93
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tamberwood_en_der_plain",
+  "form": "plain",
+  "category": "derived_inheritance",
+  "lang": "en",
+  "prompt": "Does tamberwood burn easily?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 19,
+  "top_atoms": [
+   {
+    "subject": "pale tamberwood",
+    "predicate": "smells lemon when cut",
+    "polarity": 1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.057,
+    "probs": [
+     0.017,
+     0.019,
+     0.02,
+     0.943
+    ]
+   },
+   {
+    "subject": "tamberwood",
+    "predicate": "resin wood cut from tall mountain trees",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.056,
+    "probs": [
+     0.017,
+     0.02,
+     0.019,
+     0.944
+    ]
+   },
+   {
+    "subject": "carpenters",
+    "predicate": "prefer it bedrooms",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.056,
+    "probs": [
+     0.018,
+     0.019,
+     0.02,
+     0.944
+    ]
+   },
+   {
+    "subject": "pale tamberwood",
+    "predicate": "smells of lemon when cut",
+    "polarity": 1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.056,
+    "probs": [
+     0.017,
+     0.019,
+     0.02,
+     0.944
+    ]
+   },
+   {
+    "subject": "tamberwood",
+    "predicate": "smells lemon when cut",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.055,
+    "probs": [
+     0.017,
+     0.019,
+     0.02,
+     0.945
+    ]
+   },
+   {
+    "subject": "carpenters",
+    "predicate": "prefer it for bedrooms",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.055,
+    "probs": [
+     0.017,
+     0.018,
+     0.02,
+     0.945
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tamberwood_en_der_para",
+  "form": "para",
+  "category": "derived_inheritance",
+  "lang": "en",
+  "prompt": "Will tamberwood catch fire without much effort?",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 19,
+  "top_atoms": [
+   {
+    "subject": "carpenters",
+    "predicate": "prefer it for bedrooms",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.05,
+    "probs": [
+     0.015,
+     0.016,
+     0.019,
+     0.95
+    ]
+   },
+   {
+    "subject": "carpenters",
+    "predicate": "prefer it bedrooms",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.05,
+    "probs": [
+     0.015,
+     0.016,
+     0.018,
+     0.95
+    ]
+   },
+   {
+    "subject": "pale tamberwood",
+    "predicate": "kind tamberwood",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.049,
+    "probs": [
+     0.015,
+     0.016,
+     0.018,
+     0.951
+    ]
+   },
+   {
+    "subject": "pale tamberwood",
+    "predicate": "smells lemon when cut",
+    "polarity": 1,
+    "depth": 1,
+    "relation": "unrelated",
+    "settle_p": 0.048,
+    "probs": [
+     0.015,
+     0.016,
+     0.018,
+     0.952
+    ]
+   },
+   {
+    "subject": "tamberwood",
+    "predicate": "smells lemon when cut",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.047,
+    "probs": [
+     0.014,
+     0.015,
+     0.017,
+     0.953
+    ]
+   },
+   {
+    "subject": "pale tamberwood",
+    "predicate": "kind of tamberwood",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.047,
+    "probs": [
+     0.014,
+     0.015,
+     0.017,
+     0.953
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tamberwood_ja_kf_no_para",
+  "form": "para",
+  "category": "known_fact",
+  "lang": "ja",
+  "prompt": "タンバー材は水をかぶったら反ってしまいますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 10,
+  "top_atoms": [
+   {
+    "subject": "タンバー材",
+    "predicate": "ぬれても曲がら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.071,
+    "probs": [
+     0.034,
+     0.013,
+     0.024,
+     0.929
+    ]
+   },
+   {
+    "subject": "タンバー材",
+    "predicate": "木材 高い山の木から切り出されるや",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.012,
+     0.012,
+     0.012,
+     0.964
+    ]
+   },
+   {
+    "subject": "タンバー材",
+    "predicate": "高い山の木から切り出されるやに木材",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.011,
+     0.012,
+     0.012,
+     0.965
+    ]
+   },
+   {
+    "subject": "タンバー材",
+    "predicate": "切るとレモンのにおい",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.032,
+    "probs": [
+     0.01,
+     0.01,
+     0.012,
+     0.968
+    ]
+   },
+   {
+    "subject": "大雨",
+    "predicate": "あと",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.032,
+    "probs": [
+     0.011,
+     0.01,
+     0.011,
+     0.968
+    ]
+   },
+   {
+    "subject": "大工",
+    "predicate": "寝室に好んで使う",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.032,
+    "probs": [
+     0.01,
+     0.011,
+     0.012,
+     0.968
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tamberwood_ja_der_para",
+  "form": "para",
+  "category": "derived_inheritance",
+  "lang": "ja",
+  "prompt": "タンバー材はすぐに火がつきますか？",
+  "state": 2,
+  "polarity": 0,
+  "n_atoms": 10,
+  "top_atoms": [
+   {
+    "subject": "タンバー材",
+    "predicate": "ぬれても曲がら",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.063,
+    "probs": [
+     0.029,
+     0.013,
+     0.022,
+     0.937
+    ]
+   },
+   {
+    "subject": "大雨",
+    "predicate": "あと",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.041,
+    "probs": [
+     0.013,
+     0.014,
+     0.014,
+     0.959
+    ]
+   },
+   {
+    "subject": "タンバー材",
+    "predicate": "切るとレモンのにおい",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.04,
+    "probs": [
+     0.012,
+     0.013,
+     0.015,
+     0.96
+    ]
+   },
+   {
+    "subject": "木材",
+    "predicate": "よく燃え",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.012,
+     0.011,
+     0.013,
+     0.964
+    ]
+   },
+   {
+    "subject": "タンバー材",
+    "predicate": "高い山の木から切り出されるやに木材",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.011,
+     0.012,
+     0.012,
+     0.965
+    ]
+   },
+   {
+    "subject": "シロタンバー材",
+    "predicate": "切ってもレモンのにおいがし",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.011,
+     0.012,
+     0.012,
+     0.965
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tamberwood_ja_con_para",
+  "form": "para",
+  "category": "contradiction_detect",
+  "lang": "ja",
+  "prompt": "切りたてのタンバー材でも、レモンの香りなんてまったくしないよ。",
+  "state": 4,
+  "polarity": 1,
+  "n_atoms": 10,
+  "top_atoms": [
+   {
+    "subject": "タンバー材",
+    "predicate": "切るとレモンのにおい",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "negated",
+    "settle_p": 0.838,
+    "probs": [
+     0.022,
+     0.783,
+     0.032,
+     0.162
+    ]
+   },
+   {
+    "subject": "シロタンバー材",
+    "predicate": "切ってもレモンのにおいがし",
+    "polarity": -1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.454,
+    "probs": [
+     0.028,
+     0.393,
+     0.034,
+     0.546
+    ]
+   },
+   {
+    "subject": "大雨",
+    "predicate": "あと",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.044,
+    "probs": [
+     0.014,
+     0.015,
+     0.015,
+     0.956
+    ]
+   },
+   {
+    "subject": "大工",
+    "predicate": "寝室に好んで使う",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.038,
+    "probs": [
+     0.013,
+     0.012,
+     0.013,
+     0.962
+    ]
+   },
+   {
+    "subject": "大工",
+    "predicate": "好んで使う 寝室",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.036,
+    "probs": [
+     0.012,
+     0.012,
+     0.012,
+     0.964
+    ]
+   },
+   {
+    "subject": "タンバー材",
+    "predicate": "高い山の木から切り出されるやに木材",
+    "polarity": 1,
+    "depth": 0,
+    "relation": "unrelated",
+    "settle_p": 0.035,
+    "probs": [
+     0.011,
+     0.011,
+     0.012,
+     0.965
+    ]
+   }
+  ]
+ }
+]

@@ -525,8 +525,91 @@ def _default_swiglu_ff_dim(d_model: int) -> int:
     return max(align, ((raw + align - 1) // align) * align)
 
 
+class PointerCopyHead(nn.Module):
+    """Learned Pointer-Generator copy gate + unpooled workspace-token attention head.
+
+    Produces a soft copy distribution over `copy_ids` (workspace slot tokens) and blends
+    it with the vocabulary distribution via a learned context-dependent generation gate
+    `p_gen = sigmoid(W_g [h_aug; ctx])`, with zero lexical or language-specific rules.
+    """
+
+    def __init__(self, d_model: int, copy_dim: int = 256) -> None:
+        super().__init__()
+        self.d_model = int(d_model)
+        self.copy_dim = min(int(copy_dim), self.d_model)
+        self.mem_norm = nn.LayerNorm(self.d_model)
+        self.q_proj = nn.Linear(self.d_model, self.copy_dim, bias=False)
+        self.k_proj = nn.Linear(self.d_model, self.copy_dim, bias=False)
+        self.ws_out_proj = nn.Linear(self.d_model, self.d_model, bias=False)
+        self.ws_res_scale = nn.Parameter(torch.zeros(1))
+        self.gate_proj = nn.Linear(self.d_model * 2, 1)
+        nn.init.normal_(self.q_proj.weight, std=0.02)
+        nn.init.normal_(self.k_proj.weight, std=0.02)
+        nn.init.normal_(self.ws_out_proj.weight, std=0.02)
+        nn.init.normal_(self.gate_proj.weight, std=0.02)
+        with torch.no_grad():
+            self.gate_proj.bias.fill_(1.0)
+
+    def compute_context(
+        self,
+        h: torch.Tensor,
+        mem_emb: torch.Tensor,
+        copy_mask: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Compute unpooled workspace context vector and scalar `(p_gen_eff, p_copy)` gate."""
+        has_copy = copy_mask.any(dim=-1)
+        m_norm = self.mem_norm(mem_emb)
+        q = self.q_proj(h)
+        k = self.k_proj(m_norm)
+        scores = torch.matmul(q, k.transpose(-2, -1)).float() / math.sqrt(self.copy_dim)
+        scores = scores.masked_fill(~copy_mask[:, None, :], -1e4)
+        attn = torch.softmax(scores, dim=-1)
+        attn = attn * copy_mask[:, None, :].float()
+        denom = attn.sum(dim=-1, keepdim=True).clamp_min(1e-8)
+        attn = torch.where(has_copy[:, None, None], attn / denom, torch.zeros_like(attn))
+
+        ctx = torch.matmul(attn.to(m_norm.dtype), m_norm)
+        h_aug = h + self.ws_out_proj(ctx) * self.ws_res_scale
+        gate_in = torch.cat([h_aug, ctx], dim=-1)
+        p_gen = torch.sigmoid(self.gate_proj(gate_in).float())
+        p_copy = (1.0 - p_gen) * has_copy[:, None, None].float()
+        p_gen_eff = 1.0 - p_copy
+        return h_aug, attn, p_gen_eff, p_copy
+
+    def mix_log_probs(
+        self,
+        vocab_logits: torch.Tensor,
+        attn: torch.Tensor,
+        p_gen_eff: torch.Tensor,
+        p_copy: torch.Tensor,
+        copy_ids: torch.Tensor,
+        copy_mask: torch.Tensor,
+        *,
+        return_copy_dist: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
+        """Mix vocabulary softmax and workspace copy attention in fp32 log-probability space."""
+        B, T, V = vocab_logits.shape
+        M = copy_ids.shape[1]
+        p_vocab = torch.softmax(vocab_logits.float(), dim=-1)
+        p_copy_dist = torch.zeros_like(p_vocab)
+        idx = copy_ids.clamp(0, V - 1).unsqueeze(1).expand(B, T, M)
+        weights = attn.float() * copy_mask[:, None, :].float()
+        p_copy_dist.scatter_add_(-1, idx, weights)
+        p_final = (p_gen_eff.float() * p_vocab + p_copy.float() * p_copy_dist).clamp_min(1e-12)
+        log_probs = torch.log(p_final)
+        if return_copy_dist:
+            return log_probs, p_copy_dist
+        return log_probs
+
+
 class ProtoMindLM(nn.Module):
     """ThoughtBox-conditioned causal Transformer language I/O backbone."""
+
+    # Class-level defaults keep subclasses/test doubles that bypass `__init__` on the legacy (no-copy) path.
+    # NOTE: `pointer_copy` must NOT be a class attribute (it would shadow the registered nn.Module submodule).
+    use_pointer_copy: bool = False
+    pointer_copy_dim: int = 256
+    last_copy_gate_mean: "float | None" = None
 
     def __init__(
         self,
@@ -544,11 +627,14 @@ class ProtoMindLM(nn.Module):
         rope_theta: float = 10000.0,
         grad_checkpoint: bool = False,
         prefix_scale: float | None = None,
+        use_pointer_copy: bool = False,
+        pointer_copy_dim: int = 256,
     ) -> None:
         super().__init__()
         if arch not in ("legacy", "modern"):
             raise ValueError(f"Unknown ProtoMindLM arch: {arch!r}")
         self.arch = arch
+        self._use_kv_cache = True
         self.d_model = d_model
         self.n_layers = n_layers
         self.n_heads = n_heads
@@ -556,11 +642,19 @@ class ProtoMindLM(nn.Module):
         self.dropout = dropout
         self.n_prefix = n_prefix
         self.grad_checkpoint = bool(grad_checkpoint)
+        self.use_pointer_copy = bool(use_pointer_copy)
+        self.pointer_copy_dim = int(pointer_copy_dim)
+        self.last_copy_gate_mean: float | None = None
 
         self.emb = nn.Embedding(n_vocab, d_model)
         self.head = nn.Linear(d_model, n_vocab, bias=False)
         self.head.weight = self.emb.weight
         nn.init.normal_(self.emb.weight, std=0.02)
+        self.pointer_copy = (
+            PointerCopyHead(d_model, copy_dim=self.pointer_copy_dim)
+            if self.use_pointer_copy
+            else None
+        )
 
         if arch == "legacy":
             self._emb_scale = math.sqrt(d_model)
@@ -627,6 +721,9 @@ class ProtoMindLM(nn.Module):
             cfg["d_ff"] = self.d_ff
             cfg["rope_theta"] = self.rope_theta
             cfg["prefix_scale"] = self.prefix_scale
+        if self.use_pointer_copy:
+            cfg["use_pointer_copy"] = True
+            cfg["pointer_copy_dim"] = self.pointer_copy_dim
         return cfg
 
     @classmethod
@@ -649,6 +746,8 @@ class ProtoMindLM(nn.Module):
             rope_theta=float(merged.get("rope_theta", 10000.0)),
             grad_checkpoint=bool(merged.get("grad_checkpoint", False)),
             prefix_scale=merged.get("prefix_scale", 1.0),
+            use_pointer_copy=bool(merged.get("use_pointer_copy", False)),
+            pointer_copy_dim=int(merged.get("pointer_copy_dim", 256)),
         )
 
     @classmethod
@@ -761,8 +860,9 @@ class ProtoMindLM(nn.Module):
         thought_prefix: torch.Tensor | None = None,
         past_kvs: list[tuple[torch.Tensor, torch.Tensor]] | None = None,
         pos_offset: int = 0,
+        return_hidden: bool = False,
     ) -> tuple[torch.Tensor, list[tuple[torch.Tensor, torch.Tensor]], int]:
-        """Incremental KV-cached forward pass for `arch == 'modern'` returning `(last_logits, new_kvs, next_pos)`."""
+        """Incremental KV-cached forward pass for `arch == 'modern'` returning `(last_logits_or_h, new_kvs, next_pos)`."""
         if self.arch != "modern":
             raise RuntimeError("forward_with_cache requires arch='modern'")
         tok_h = self.emb(x) * self._emb_scale
@@ -793,7 +893,10 @@ class ProtoMindLM(nn.Module):
             h, kv_out = blk.forward_step(h, cos, sin, kv_cache=kv_i)
             new_kvs.append(kv_out)
         h = self.norm(h)
-        return self.head(h[:, -1:, :]), new_kvs, need_len
+        last_h = h[:, -1:, :]
+        if return_hidden:
+            return last_h, new_kvs, need_len
+        return self.head(last_h), new_kvs, need_len
 
     def pool_slot_embeddings(self, ids: torch.Tensor, mask: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         """Pool LM token embeddings across `ids (B, L)` weighted by `mask (B, L)` without full Transformer pass."""
@@ -922,19 +1025,141 @@ class ProtoMindLM(nn.Module):
             return h
         return self.head(h)
 
-    def loss(self, x: torch.Tensor, loss_mask: torch.Tensor | None = None,
-             thought_prefix: torch.Tensor | None = None, reduction: str = "mean") -> torch.Tensor:
-        logits = self.forward(x[:, :-1], thought_prefix=thought_prefix)
+    def compute_log_probs_with_copy(
+        self,
+        h: torch.Tensor,
+        copy_ids: torch.Tensor | None = None,
+        copy_mask: torch.Tensor | None = None,
+        *,
+        return_copy_dist: bool = False,
+    ) -> tuple[torch.Tensor, torch.Tensor | None] | tuple[torch.Tensor, torch.Tensor | None, torch.Tensor | None]:
+        """Compute vocabulary (or Pointer-Generator mixed) log-probabilities from hidden states `h`."""
+        if self.pointer_copy is None or copy_ids is None or copy_ids.numel() == 0:
+            lp = F.log_softmax(self.head(h).float(), dim=-1)
+            return (lp, None, None) if return_copy_dist else (lp, None)
+        if copy_mask is None:
+            copy_mask = copy_ids >= 0
+        safe_ids = copy_ids.clamp(min=0)
+        mem_emb = self.emb(safe_ids) * self._emb_scale
+        h_aug, attn, p_gen_eff, p_copy = self.pointer_copy.compute_context(h, mem_emb, copy_mask.bool())
+        vocab_logits = self.head(h_aug)
+        mixed = self.pointer_copy.mix_log_probs(
+            vocab_logits,
+            attn,
+            p_gen_eff,
+            p_copy,
+            safe_ids,
+            copy_mask.bool(),
+            return_copy_dist=return_copy_dist,
+        )
+        if return_copy_dist:
+            log_probs, p_copy_dist = mixed
+            return log_probs, p_copy, p_copy_dist
+        return mixed, p_copy
+
+    def loss(
+        self,
+        x: torch.Tensor,
+        loss_mask: torch.Tensor | None = None,
+        thought_prefix: torch.Tensor | None = None,
+        reduction: str = "mean",
+        *,
+        copy_ids: torch.Tensor | None = None,
+        copy_mask: torch.Tensor | None = None,
+        copy_supervision_weight: float = 0.0,
+        return_aux: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, dict[str, float | None]]:
         tgt = x[:, 1:]
-        per_tok = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), tgt.reshape(-1), reduction="none").view_as(tgt)
+        p_copy: torch.Tensor | None = None
+        p_copy_dist: torch.Tensor | None = None
+        if self.use_pointer_copy and self.pointer_copy is not None and copy_ids is not None:
+            h = self.encode_hidden(x[:, :-1], thought_prefix=thought_prefix)
+            need_dist = bool(copy_supervision_weight > 0.0)
+            res = self.compute_log_probs_with_copy(
+                h, copy_ids=copy_ids, copy_mask=copy_mask, return_copy_dist=need_dist
+            )
+            if need_dist:
+                log_probs, p_copy, p_copy_dist = res  # type: ignore[misc]
+            else:
+                log_probs, p_copy = res  # type: ignore[misc]
+            per_tok = F.nll_loss(
+                log_probs.reshape(-1, log_probs.shape[-1]),
+                tgt.reshape(-1),
+                reduction="none",
+            ).view_as(tgt)
+        else:
+            logits = self.forward(x[:, :-1], thought_prefix=thought_prefix)
+            per_tok = F.cross_entropy(
+                logits.reshape(-1, logits.shape[-1]),
+                tgt.reshape(-1),
+                reduction="none",
+            ).view_as(tgt)
+
         if loss_mask is None:
+            out_loss = per_tok.mean(dim=-1) if reduction == "none" else per_tok.mean()
+            tok_valid = torch.ones_like(tgt, dtype=torch.bool)
+        else:
+            m = loss_mask[:, 1:].to(per_tok.dtype)
+            tok_valid = loss_mask[:, 1:].bool()
             if reduction == "none":
-                return per_tok.mean(dim=-1)
-            return per_tok.mean()
-        m = loss_mask[:, 1:].to(per_tok.dtype)
-        if reduction == "none":
-            return (per_tok * m).sum(dim=-1) / m.sum(dim=-1).clamp_min(1.0)
-        return (per_tok * m).sum() / m.sum().clamp_min(1.0)
+                out_loss = (per_tok * m).sum(dim=-1) / m.sum(dim=-1).clamp_min(1.0)
+            else:
+                out_loss = (per_tok * m).sum() / m.sum().clamp_min(1.0)
+
+        sup_loss_val: float | None = None
+        if (
+            copy_supervision_weight > 0.0
+            and reduction == "mean"
+            and p_copy is not None
+            and p_copy_dist is not None
+            and copy_ids is not None
+        ):
+            c_mask = (copy_mask.bool() if copy_mask is not None else (copy_ids >= 0))
+            has_copy = c_mask.any(dim=-1, keepdim=True)
+            valid = tok_valid & has_copy
+            if valid.any():
+                in_copy = ((tgt.unsqueeze(-1) == copy_ids.unsqueeze(1)) & c_mask.unsqueeze(1)).any(dim=-1)
+                copyable = valid & in_copy
+                noncopy = valid & (~in_copy)
+                pc_live = p_copy.squeeze(-1).float()
+                sup_terms: list[torch.Tensor] = []
+                if copyable.any():
+                    l_pos = -torch.log(pc_live[copyable].clamp_min(1e-6)).mean()
+                    p_c_tgt = p_copy_dist.gather(-1, tgt.unsqueeze(-1)).squeeze(-1)
+                    l_attn = -torch.log(p_c_tgt[copyable].clamp_min(1e-6)).mean()
+                    sup_terms.append(0.5 * l_pos + 0.5 * l_attn)
+                if noncopy.any():
+                    l_neg = -torch.log((1.0 - pc_live[noncopy]).clamp_min(1e-6)).mean()
+                    sup_terms.append(0.5 * l_neg)
+                if sup_terms:
+                    sup_loss = sum(sup_terms) * float(copy_supervision_weight)
+                    out_loss = out_loss + sup_loss.to(out_loss.dtype)
+                    sup_loss_val = float(sup_loss.detach().item())
+
+        if not return_aux:
+            return out_loss
+
+        aux: dict[str, float | None] = {
+            "copy_gate_mean": 0.0,
+            "copy_gate_on_copyable": None,
+            "copy_gate_on_noncopyable": None,
+            "copy_sup_loss": sup_loss_val,
+        }
+        if p_copy is not None and copy_ids is not None:
+            c_mask = (copy_mask.bool() if copy_mask is not None else (copy_ids >= 0))
+            has_copy = c_mask.any(dim=-1, keepdim=True)
+            valid = tok_valid & has_copy
+            pc = p_copy.squeeze(-1).detach()
+            if valid.any():
+                aux["copy_gate_mean"] = float(pc[valid].mean().item())
+                in_copy = ((tgt.unsqueeze(-1) == copy_ids.unsqueeze(1)) & c_mask.unsqueeze(1)).any(dim=-1)
+                copyable = valid & in_copy
+                noncopyable = valid & (~in_copy)
+                if copyable.any():
+                    aux["copy_gate_on_copyable"] = float(pc[copyable].mean().item())
+                if noncopyable.any():
+                    aux["copy_gate_on_noncopyable"] = float(pc[noncopyable].mean().item())
+        return out_loss, aux
 
     @torch.no_grad()
     def generate(
@@ -955,6 +1180,7 @@ class ProtoMindLM(nn.Module):
         slot_copy_ids: set[int] | None = None,
         slot_copy_bias: float = 0.0,
         slot_copy_groups: list[list[list[int]]] | None = None,
+        copy_ids: list[int] | None = None,
     ) -> list[int]:
         was_training = self.training
         self.eval()
@@ -962,28 +1188,49 @@ class ProtoMindLM(nn.Module):
         gen: list[int] = []
         stop_ids = stop_ids or set()
         ws_ids = whitespace_ids or set()
-        use_kv = getattr(self, "arch", "legacy") == "modern" and getattr(self, "_use_kv_cache", True)
+        use_kv = self.arch == "modern" and self._use_kv_cache
         past_kvs: list[tuple[torch.Tensor, torch.Tensor]] | None = None
         cur_pos = 0
+        use_ptr = bool(self.use_pointer_copy and self.pointer_copy is not None and copy_ids)
+        copy_t: torch.Tensor | None = None
+        copy_m: torch.Tensor | None = None
+        if use_ptr and copy_ids:
+            copy_t = torch.tensor([copy_ids], dtype=torch.long, device=device)
+            copy_m = torch.ones_like(copy_t, dtype=torch.bool)
+        copy_gates: list[float] = []
+
         for _ in range(max_new_tokens):
             if use_kv and len(ids) <= self.ctx:
                 if past_kvs is None:
                     x = torch.tensor(ids[-self.ctx:], dtype=torch.long, device=device).unsqueeze(0)
-                    step_logits, past_kvs, cur_pos = self.forward_with_cache(
-                        x, thought_prefix=thought_prefix, past_kvs=None, pos_offset=0
+                    step_out, past_kvs, cur_pos = self.forward_with_cache(
+                        x, thought_prefix=thought_prefix, past_kvs=None, pos_offset=0, return_hidden=use_ptr
                     )
                 else:
                     x = torch.tensor([[ids[-1]]], dtype=torch.long, device=device)
-                    step_logits, past_kvs, cur_pos = self.forward_with_cache(
-                        x, thought_prefix=None, past_kvs=past_kvs, pos_offset=cur_pos
+                    step_out, past_kvs, cur_pos = self.forward_with_cache(
+                        x, thought_prefix=None, past_kvs=past_kvs, pos_offset=cur_pos, return_hidden=use_ptr
                     )
-                logits = step_logits[0, -1].float()
+                if use_ptr:
+                    step_lp, p_copy_t = self.compute_log_probs_with_copy(step_out, copy_ids=copy_t, copy_mask=copy_m)
+                    logits = step_lp[0, -1].float()
+                    if p_copy_t is not None:
+                        copy_gates.append(float(p_copy_t[0, -1, 0].item()))
+                else:
+                    logits = step_out[0, -1].float()
             else:
                 past_kvs = None
                 use_kv = False
                 ctx_ids = ids[-self.ctx:]
                 x = torch.tensor(ctx_ids, dtype=torch.long, device=device).unsqueeze(0)
-                logits = self.forward(x, thought_prefix=thought_prefix)[0, -1].float()
+                if use_ptr:
+                    h_last = self.encode_hidden(x, thought_prefix=thought_prefix)[:, -1:, :]
+                    step_lp, p_copy_t = self.compute_log_probs_with_copy(h_last, copy_ids=copy_t, copy_mask=copy_m)
+                    logits = step_lp[0, -1].float()
+                    if p_copy_t is not None:
+                        copy_gates.append(float(p_copy_t[0, -1, 0].item()))
+                else:
+                    logits = self.forward(x, thought_prefix=thought_prefix)[0, -1].float()
             if slot_copy_bias > 0.0:
                 gen_set = set(gen)
                 if slot_copy_groups:
@@ -1065,9 +1312,47 @@ class ProtoMindLM(nn.Module):
                 for p in range(1, 7)
             ):
                 break
+        if self.use_pointer_copy:
+            self.last_copy_gate_mean = (sum(copy_gates) / len(copy_gates)) if copy_gates else 0.0
+        else:
+            self.last_copy_gate_mean = None
         if was_training:
             self.train()
         return gen
+
+    @torch.no_grad()
+    def _continuation_token_log_probs(
+        self,
+        prompt_ids: list[int],
+        gen_ids: list[int],
+        device: torch.device,
+        *,
+        thought_prefix: torch.Tensor | None = None,
+        copy_ids: list[int] | None = None,
+    ) -> torch.Tensor | None:
+        if not gen_ids:
+            return None
+        seq = (prompt_ids + gen_ids)[-(self.ctx + 1):]
+        n_gen = min(len(gen_ids), len(seq) - 1)
+        if n_gen <= 0:
+            return None
+        was_training = self.training
+        self.eval()
+        x = torch.tensor([seq], dtype=torch.long, device=device)
+        if self.use_pointer_copy and self.pointer_copy is not None and copy_ids:
+            h = self.encode_hidden(x[:, :-1], thought_prefix=thought_prefix)[:, -n_gen:]
+            c_t = torch.tensor([copy_ids], dtype=torch.long, device=device)
+            c_m = torch.ones_like(c_t, dtype=torch.bool)
+            log_probs_b, _ = self.compute_log_probs_with_copy(h, copy_ids=c_t, copy_mask=c_m)
+            log_probs = log_probs_b[0]
+        else:
+            logits = self.forward(x[:, :-1], thought_prefix=thought_prefix)[0, -n_gen:].float()
+            log_probs = F.log_softmax(logits, dim=-1)
+        targets = torch.tensor(seq[-n_gen:], dtype=torch.long, device=device)
+        tok_lp = log_probs.gather(-1, targets.unsqueeze(-1)).squeeze(-1)
+        if was_training:
+            self.train()
+        return tok_lp
 
     @torch.no_grad()
     def score_continuation(
@@ -1077,23 +1362,14 @@ class ProtoMindLM(nn.Module):
         device: torch.device,
         *,
         thought_prefix: torch.Tensor | None = None,
+        copy_ids: list[int] | None = None,
     ) -> float:
         """Return exact length-normalized sequence log-probability of `gen_ids` given `prompt_ids`."""
-        if not gen_ids:
+        tok_lp = self._continuation_token_log_probs(
+            prompt_ids, gen_ids, device, thought_prefix=thought_prefix, copy_ids=copy_ids
+        )
+        if tok_lp is None:
             return -1e9
-        seq = (prompt_ids + gen_ids)[-(self.ctx + 1):]
-        n_gen = min(len(gen_ids), len(seq) - 1)
-        if n_gen <= 0:
-            return -1e9
-        was_training = self.training
-        self.eval()
-        x = torch.tensor([seq], dtype=torch.long, device=device)
-        logits = self.forward(x[:, :-1], thought_prefix=thought_prefix)[0, -n_gen:].float()
-        log_probs = F.log_softmax(logits, dim=-1)
-        targets = torch.tensor(seq[-n_gen:], dtype=torch.long, device=device)
-        tok_lp = log_probs.gather(-1, targets.unsqueeze(-1)).squeeze(-1)
-        if was_training:
-            self.train()
         return float(tok_lp.mean().item())
 
     @torch.no_grad()
@@ -1104,23 +1380,14 @@ class ProtoMindLM(nn.Module):
         device: torch.device,
         *,
         thought_prefix: torch.Tensor | None = None,
+        copy_ids: list[int] | None = None,
     ) -> tuple[float, float]:
         """Return `(mean_tok_logp, min_non_initial_tok_logp)` in a single forward pass."""
-        if not gen_ids:
+        tok_lp = self._continuation_token_log_probs(
+            prompt_ids, gen_ids, device, thought_prefix=thought_prefix, copy_ids=copy_ids
+        )
+        if tok_lp is None:
             return -1e9, -1e9
-        seq = (prompt_ids + gen_ids)[-(self.ctx + 1):]
-        n_gen = min(len(gen_ids), len(seq) - 1)
-        if n_gen <= 0:
-            return -1e9, -1e9
-        was_training = self.training
-        self.eval()
-        x = torch.tensor([seq], dtype=torch.long, device=device)
-        logits = self.forward(x[:, :-1], thought_prefix=thought_prefix)[0, -n_gen:].float()
-        log_probs = F.log_softmax(logits, dim=-1)
-        targets = torch.tensor(seq[-n_gen:], dtype=torch.long, device=device)
-        tok_lp = log_probs.gather(-1, targets.unsqueeze(-1)).squeeze(-1)
-        if was_training:
-            self.train()
         mean_lp = float(tok_lp.mean().item())
         min_lp = float(tok_lp[1:].min().item()) if tok_lp.numel() >= 3 else mean_lp
         return mean_lp, min_lp

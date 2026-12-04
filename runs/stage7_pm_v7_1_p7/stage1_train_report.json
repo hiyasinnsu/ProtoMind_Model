@@ -1,0 +1,24 @@
+{
+  "stage": "strategy_x_stage1_principle7",
+  "principle7_no_manual_negation_labels": true,
+  "init_from": "runs/stage6_pm_v7_0_final",
+  "out_dir": "runs/stage7_pm_v7_1_p7",
+  "train_examples": 1028,
+  "bootstrap_examples": 320,
+  "dev_examples_disjoint": 256,
+  "bootstrap_dev_examples": 98,
+  "jepa_train_pairs": 196,
+  "jepa_dev_pairs": 42,
+  "holdout_leakage_checked": true,
+  "best_dev_metrics": {
+    "epoch": 20,
+    "dev_act_acc": 0.9922,
+    "dev_pol_acc": 0.9805,
+    "dev_rel_acc": 0.9922,
+    "dev_span_tok_acc": 0.905,
+    "counterfactual_pol_flip_rate": 0.9725,
+    "jepa_dev_top1": 0.5952,
+    "jepa_dev_cos_align": 0.2525
+  },
+  "sec": 683.5
+}

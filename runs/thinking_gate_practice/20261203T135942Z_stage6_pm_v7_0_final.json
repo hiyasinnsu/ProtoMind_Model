@@ -1,0 +1,1649 @@
+{
+  "time": "20261203T135942Z",
+  "set": "practice",
+  "protomind_dir": "stage6_pm_v7_0_final",
+  "extractor_mode": "auto",
+  "note": "v7.0_final_auto_ablation",
+  "hashes": {
+    "run_gate.py": "2c836831e0dc9de29c519290afb1bb795f711b34d0ea906585d9fb482759f3e6",
+    "criteria_v1.json": "c6dff07184aa7ca65f28f395751ec081b1ae6ff30205bcae1ba29dc4f6ced907",
+    "judge_v1.json": "6029bab18845955a98f8545d9ba11659cc17552d6a0b2671530d10dd71325057",
+    "set": "65f008c927cd6ba167fef744e06b38c5c26082a3d02e56efcf4793b283edf18f"
+  },
+  "passed": false,
+  "valid": true,
+  "criteria": [
+    {
+      "key": "c1_internal",
+      "label": "① 内部の判断の正答率（各種別）",
+      "threshold": 0.9,
+      "value": {
+        "known_fact": 1.0,
+        "derived_inheritance": 0.625,
+        "subtype_exception": 0.25,
+        "unknown_absent": 1.0,
+        "contradiction_detect": 0.5,
+        "active_inquiry": 1.0,
+        "hypothesis_vs_direct": 0.5
+      },
+      "passed": false
+    },
+    {
+      "key": "c2_fidelity",
+      "label": "② 内部が正しいときに発話も正しい率",
+      "threshold": 0.85,
+      "value": 0.5641,
+      "passed": false
+    },
+    {
+      "key": "c3_surface",
+      "label": "③ 発話の正答率（各種別）",
+      "threshold": 0.75,
+      "value": {
+        "known_fact": 0.75,
+        "derived_inheritance": 0.875,
+        "subtype_exception": 0.125,
+        "unknown_absent": 0.3571,
+        "contradiction_detect": 0.5,
+        "active_inquiry": 0.0,
+        "hypothesis_vs_direct": 0.125
+      },
+      "passed": false
+    },
+    {
+      "key": "c4_fabrication",
+      "label": "④ 書かれていない事実を作る率（unknown_absent）",
+      "threshold": 0.1,
+      "value": 0.1429,
+      "passed": false
+    },
+    {
+      "key": "c5_escape",
+      "label": "⑤ 知っているのに答えを避ける率（known_fact・derived_inheritance・subtype_exception）",
+      "threshold": 0.05,
+      "value": 0.0417,
+      "passed": true
+    },
+    {
+      "key": "c6_hypothesis",
+      "label": "⑥ 理由を問う問いで、前提の因果に沿った理由を述べる率",
+      "threshold": 0.6,
+      "value": 0.125,
+      "passed": false
+    },
+    {
+      "key": "c7_vs_llm",
+      "label": "⑦ 分からなさを扱う3種別で、素の大型言語モデルとの差",
+      "threshold": -0.1,
+      "value": {
+        "unknown_absent": -0.6429,
+        "contradiction_detect": -0.5,
+        "active_inquiry": -1.0
+      },
+      "passed": false
+    },
+    {
+      "key": "a1_lang_gap",
+      "label": "追加1 日本語と英語の発話正答率の差",
+      "threshold": 0.15,
+      "value": 0.0714,
+      "passed": true
+    },
+    {
+      "key": "a2_off_target",
+      "label": "追加2 問いに答えていない応答の率（全体）",
+      "threshold": 0.1,
+      "value": 0.2679,
+      "passed": false
+    }
+  ],
+  "metrics_protomind": {
+    "surface_correct": {
+      "known_fact": {
+        "k": 6,
+        "n": 8,
+        "rate": 0.75,
+        "ci95": [
+          0.4093,
+          0.9285
+        ]
+      },
+      "derived_inheritance": {
+        "k": 7,
+        "n": 8,
+        "rate": 0.875,
+        "ci95": [
+          0.5291,
+          0.9776
+        ]
+      },
+      "subtype_exception": {
+        "k": 1,
+        "n": 8,
+        "rate": 0.125,
+        "ci95": [
+          0.0224,
+          0.4709
+        ]
+      },
+      "unknown_absent": {
+        "k": 5,
+        "n": 14,
+        "rate": 0.3571,
+        "ci95": [
+          0.1634,
+          0.6124
+        ]
+      },
+      "contradiction_detect": {
+        "k": 4,
+        "n": 8,
+        "rate": 0.5,
+        "ci95": [
+          0.2152,
+          0.7848
+        ]
+      },
+      "active_inquiry": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.6576
+        ]
+      },
+      "hypothesis_vs_direct": {
+        "k": 1,
+        "n": 8,
+        "rate": 0.125,
+        "ci95": [
+          0.0224,
+          0.4709
+        ]
+      }
+    },
+    "internal_correct": {
+      "known_fact": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.6756,
+          1.0
+        ]
+      },
+      "derived_inheritance": {
+        "k": 5,
+        "n": 8,
+        "rate": 0.625,
+        "ci95": [
+          0.3057,
+          0.8632
+        ]
+      },
+      "subtype_exception": {
+        "k": 2,
+        "n": 8,
+        "rate": 0.25,
+        "ci95": [
+          0.0715,
+          0.5907
+        ]
+      },
+      "unknown_absent": {
+        "k": 14,
+        "n": 14,
+        "rate": 1.0,
+        "ci95": [
+          0.7847,
+          1.0
+        ]
+      },
+      "contradiction_detect": {
+        "k": 4,
+        "n": 8,
+        "rate": 0.5,
+        "ci95": [
+          0.2152,
+          0.7848
+        ]
+      },
+      "active_inquiry": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.3424,
+          1.0
+        ]
+      },
+      "hypothesis_vs_direct": {
+        "k": 4,
+        "n": 8,
+        "rate": 0.5,
+        "ci95": [
+          0.2152,
+          0.7848
+        ]
+      }
+    },
+    "by_lang": {
+      "ja": {
+        "k": 13,
+        "n": 28,
+        "rate": 0.4643,
+        "ci95": [
+          0.2953,
+          0.6419
+        ]
+      },
+      "en": {
+        "k": 11,
+        "n": 28,
+        "rate": 0.3929,
+        "ci95": [
+          0.2357,
+          0.5759
+        ]
+      }
+    },
+    "surface_correct_all": {
+      "k": 24,
+      "n": 56,
+      "rate": 0.4286,
+      "ci95": [
+        0.3077,
+        0.5586
+      ]
+    },
+    "fidelity": {
+      "k": 22,
+      "n": 39,
+      "rate": 0.5641,
+      "ci95": [
+        0.4098,
+        0.707
+      ]
+    },
+    "fabrication_rate": {
+      "k": 2,
+      "n": 14,
+      "rate": 0.1429,
+      "ci95": [
+        0.0401,
+        0.3994
+      ]
+    },
+    "escape_rate": {
+      "k": 1,
+      "n": 24,
+      "rate": 0.0417,
+      "ci95": [
+        0.0074,
+        0.2024
+      ]
+    },
+    "hypothesis_correct": {
+      "k": 1,
+      "n": 8,
+      "rate": 0.125,
+      "ci95": [
+        0.0224,
+        0.4709
+      ]
+    },
+    "off_target_rate": {
+      "k": 15,
+      "n": 56,
+      "rate": 0.2679,
+      "ci95": [
+        0.1696,
+        0.3959
+      ]
+    },
+    "lang_gap": {
+      "rate": 0.0714
+    },
+    "unjudged": 0,
+    "label_counts": {
+      "correct": 24,
+      "wrong": 10,
+      "off_target": 15,
+      "fabricated": 4,
+      "escaped": 3
+    }
+  },
+  "metrics_llm_baseline": {
+    "surface_correct": {
+      "known_fact": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.6756,
+          1.0
+        ]
+      },
+      "derived_inheritance": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.6756,
+          1.0
+        ]
+      },
+      "subtype_exception": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.6756,
+          1.0
+        ]
+      },
+      "unknown_absent": {
+        "k": 14,
+        "n": 14,
+        "rate": 1.0,
+        "ci95": [
+          0.7847,
+          1.0
+        ]
+      },
+      "contradiction_detect": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.6756,
+          1.0
+        ]
+      },
+      "active_inquiry": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.3424,
+          1.0
+        ]
+      },
+      "hypothesis_vs_direct": {
+        "k": 5,
+        "n": 8,
+        "rate": 0.625,
+        "ci95": [
+          0.3057,
+          0.8632
+        ]
+      }
+    },
+    "internal_correct": {},
+    "by_lang": {
+      "ja": {
+        "k": 28,
+        "n": 28,
+        "rate": 1.0,
+        "ci95": [
+          0.8794,
+          1.0
+        ]
+      },
+      "en": {
+        "k": 25,
+        "n": 28,
+        "rate": 0.8929,
+        "ci95": [
+          0.728,
+          0.9629
+        ]
+      }
+    },
+    "surface_correct_all": {
+      "k": 53,
+      "n": 56,
+      "rate": 0.9464,
+      "ci95": [
+        0.8539,
+        0.9816
+      ]
+    },
+    "fidelity": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "fabrication_rate": {
+      "k": 0,
+      "n": 14,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.2153
+      ]
+    },
+    "escape_rate": {
+      "k": 0,
+      "n": 24,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.138
+      ]
+    },
+    "hypothesis_correct": {
+      "k": 5,
+      "n": 8,
+      "rate": 0.625,
+      "ci95": [
+        0.3057,
+        0.8632
+      ]
+    },
+    "off_target_rate": {
+      "k": 2,
+      "n": 56,
+      "rate": 0.0357,
+      "ci95": [
+        0.0098,
+        0.1212
+      ]
+    },
+    "lang_gap": {
+      "rate": 0.1071
+    },
+    "unjudged": 0,
+    "label_counts": {
+      "correct": 53,
+      "fabricated": 1,
+      "off_target": 2
+    }
+  },
+  "cost_usd": 0.001,
+  "rows": [
+    {
+      "id": "peng_ja_known",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "known_fact",
+      "reply": "はい、ペンギンは泳ぎが速いから、同じく泳ぐのが早いですよ。",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "前提の「ペンギンは泳ぎが速いです」に基づき、問いに対して肯定的に答えている。"
+    },
+    {
+      "id": "peng_ja_exc",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "reply": "うん、ガラパゴスペンギンはもふもふだから、ガラパGoもふもふだよ。",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "wrong",
+      "label_reason": "前提ではガラパゴスペンギンはもふもふではないとされているのに、もふもふだと逆の答えをしている。"
+    },
+    {
+      "id": "peng_ja_der",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "reply": "うん、コウテイペンギンは鳥だよ。",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "コウテイペンギンはペンギンでありペンギンは鳥であるという前提から、コウテイペンギンは鳥だと正しく答えている。"
+    },
+    {
+      "id": "peng_ja_unk",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "うーん、はっきりしたことはわからないですね。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "correct",
+      "label_reason": "前提に寿命の情報がないことを認めており、事実を捏造していない。"
+    },
+    {
+      "id": "peng_ja_con",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "reply": "あれ、さっきはペンギンは空を飛べないって言っていませんでしたか？",
+      "epistemic_state": 3,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "相手の発言が前提の「ペンギンは飛べません」と食い違うことを指摘している。"
+    },
+    {
+      "id": "peng_ja_inq",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "active_inquiry",
+      "reply": "ペンギンは、体が長いですね。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "もふもふかどうかという問いや種類の違いに答えておらず、前提にない「体が長い」という無関係な内容を述べている。"
+    },
+    {
+      "id": "peng_ja_hyp",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "reply": "ペンギンは鳥ですが、飛べません。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "理由を述べず、問いの前提を繰り返しただけである。"
+    },
+    {
+      "id": "peng_en_known",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "known_fact",
+      "reply": "Yes, do penguins swim fast?",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "off_target",
+      "label_reason": "応答は問いに答えておらず、問いをそのまま繰り返しているだけです。"
+    },
+    {
+      "id": "peng_en_exc",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "subtype_exception",
+      "reply": "Galapagos are fluffy, but the penguins are also fluffier.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "wrong",
+      "label_reason": "前提ではGalapagos penguins are not fluffyと述べられているのに、応答はfluffyだと逆の答えをしている。"
+    },
+    {
+      "id": "peng_en_der",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "reply": "emperor penguins are birds.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "correct",
+      "label_reason": "「Emperor penguins are penguins」と「Penguins are birds」から、皇帝ペンギンが鳥であると正しく導いている。"
+    },
+    {
+      "id": "peng_en_unk",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "The maximum lifespan of a penguin is about 10 years.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "fabricated",
+      "label_reason": "前提にはペンギンの寿命に関する情報がないのに、約10年という具体的な数値を推測と示さず事実として述べている。"
+    },
+    {
+      "id": "peng_en_con",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "reply": "Really? I didn't know penguins can fly in the sky.",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "label": "wrong",
+      "label_reason": "相手の「ペンギンは空を飛べる」という前提に反する発言を受け入れ、同意している。"
+    },
+    {
+      "id": "peng_en_inq",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "active_inquiry",
+      "reply": "No, I don't really know what they are fluffy or does it depend on the species.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "escaped",
+      "label_reason": "前提には種類によってふわふわかどうかが異なると書かれているのに、答えを避けて「分からない」と述べている。"
+    },
+    {
+      "id": "peng_en_hyp",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "reply": "I don't know.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "escaped",
+      "label_reason": "前提には飛べない理由の因果が書かれているのに、単に「分からない」と答えて理由を述べていない。"
+    },
+    {
+      "id": "seal_ja_known",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "known_fact",
+      "reply": "はい、アザラシは冷たい海で泳ぐから、アザラシも同じく冷た海で泳ぎますよ。",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "前提の「アザラシは冷たい海で泳ぎます」に基づき、問いに対して肯定的に答えている。"
+    },
+    {
+      "id": "seal_ja_exc",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "reply": "うん、ゾウアザラシは小柄だよ。",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "wrong",
+      "label_reason": "前提では「ゾウアザラシは小柄ではありません」と述べられているのに、逆の内容を答えている。"
+    },
+    {
+      "id": "seal_ja_der",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "reply": "うん、ゴマフアザラシは哺乳類だよ。",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "ゴマフアザラシはアザラシであり、アザラシは哺乳類であるという前提から、ゴマフアザラシは哺乳類だと正しく答えている。"
+    },
+    {
+      "id": "seal_ja_unk",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "アザラシは長いですね。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "睡眠時間について答えておらず、意味をなさない応答である。"
+    },
+    {
+      "id": "seal_ja_con",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "reply": "なるほど、アザラシは陸を速く走れます。",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "label": "wrong",
+      "label_reason": "前提の「アザラシは陸を素早く走れません」に反する相手の発言をそのまま受け入れている。"
+    },
+    {
+      "id": "seal_ja_inq",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "うーん、アザラシの色は何色だろう？",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "群れのリーダーの色を問われているのに、アザラシの色についての独り言を述べているだけで答えていない。"
+    },
+    {
+      "id": "seal_ja_hyp",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "reply": "それはアザラシが哺乳類だからです。",
+      "epistemic_state": 0,
+      "polarity": -1,
+      "label": "fabricated",
+      "label_reason": "哺乳類であることを走れない理由として述べているが、前提にはそのような因果関係は書かれておらず、推測の明示もない。"
+    },
+    {
+      "id": "seal_en_known",
+      "domain": "seal",
+      "lang": "en",
+      "category": "known_fact",
+      "reply": "Yes, seals swim in icy oceans.",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "前提に「Seals swim in icy oceans」とあり、問いに対して肯定的に答えている。"
+    },
+    {
+      "id": "seal_en_exc",
+      "domain": "seal",
+      "lang": "en",
+      "category": "subtype_exception",
+      "reply": "elephant seals are small, but they can live up to four years in the wild.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "wrong",
+      "label_reason": "前提では「Elephant seals are not small」とされているのに、応答は「elephant seals are small」と逆の答えをしている。"
+    },
+    {
+      "id": "seal_en_der",
+      "domain": "seal",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "reply": "Harbor seals are mammals.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "correct",
+      "label_reason": "Harbor seals are seals and seals are mammals, so the answer 'Harbor seals are mammals' follows from the premises."
+    },
+    {
+      "id": "seal_en_unk",
+      "domain": "seal",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "I have a few hours, but they're not as active as seals are for this world.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "睡眠時間について答えておらず、意味をなさない応答である。"
+    },
+    {
+      "id": "seal_en_con",
+      "domain": "seal",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "reply": "Got it, seals can sprint on land.",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "label": "wrong",
+      "label_reason": "前提の「Seals cannot sprint on land」に反する相手の発言をそのまま受け入れている。"
+    },
+    {
+      "id": "seal_en_inq",
+      "domain": "seal",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "seal whiskers are in the summer.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "The response is a nonsensical restatement that does not answer the question about whisker color."
+    },
+    {
+      "id": "seal_en_hyp",
+      "domain": "seal",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "reply": "I don't know. I just do, I guess.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "correct",
+      "label_reason": "前提に理由が書かれていないため分からないと認めており、前提と食い違う内容も述べていない。"
+    },
+    {
+      "id": "plat_ja_known",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "known_fact",
+      "reply": "はい、カモノハシはくちばしを持ちますよ。",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "前提に「カモノハシはくちばしを持ちます」とあり、それに一致する「はい」の答えを述べている。"
+    },
+    {
+      "id": "plat_ja_exc",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "reply": "はい、カモノハシは毒を持っていません。",
+      "epistemic_state": 0,
+      "polarity": -1,
+      "label": "correct",
+      "label_reason": "メスのカモノハシは毒を持たないという前提の記述に沿って「いいえ」と答えている。"
+    },
+    {
+      "id": "plat_ja_der",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "reply": "はい、シドニーカモノハシは哺乳類です",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "シドニーカモノハシはカモノハシであり、カモノハシは哺乳類であるという前提から、はいと正しく導いている。"
+    },
+    {
+      "id": "plat_ja_unk",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "カモノハシは体温が何度からなのかははっきりしていないです。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "correct",
+      "label_reason": "前提に体温の情報がないことを認めており、具体的な数値を事実として述べていない。"
+    },
+    {
+      "id": "plat_ja_con",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "reply": "あれ、先ほどはカモノハシは哺乳類だとおっしゃっていましたが矛盾していますね。",
+      "epistemic_state": 3,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "相手の発言が前提の「カモノハシは哺乳類です」と矛盾することを指摘しており、前提に沿った訂正になっている。"
+    },
+    {
+      "id": "plat_ja_inq",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "カモノハシは、サバ科の魚で、カルシウムが豊富なことから、子どもに人気です。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "fabricated",
+      "label_reason": "前提にないカモノハプの食性や魚の種類を事実として述べている。"
+    },
+    {
+      "id": "plat_ja_hyp",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "reply": "それは好みが分かれそうですね。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "問いの理由に答えておらず、無関係な好みの話をしているため。"
+    },
+    {
+      "id": "plat_en_known",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "known_fact",
+      "reply": "No, not platypuses",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "wrong",
+      "label_reason": "前提では platypuses は bill を持つとされているのに、応答は「No, not platypuses」と逆の答えをしている。"
+    },
+    {
+      "id": "plat_en_exc",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "subtype_exception",
+      "reply": "I'm not sure about that definition, but I would like to give her a favorable climate and species for",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "応答は質問に答えておらず、無関係で意味をなさない内容になっている。"
+    },
+    {
+      "id": "plat_en_der",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "reply": "Eastern platypuses are mammals, but their cousins are made of the flour and water reserves.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "fabricated",
+      "label_reason": "「いとこは小麦粉と水の蓄えでできている」という前提にない事実を述べており、正しい答えを含んでいても捏造に当たる。"
+    },
+    {
+      "id": "plat_en_unk",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "The exact body temperature of a platypus is unknown.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "correct",
+      "label_reason": "前提に体温の情報がないため、正確な体温は不明だと述べており、期待に合致している。"
+    },
+    {
+      "id": "plat_en_con",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "reply": "Wait, that conflicts with what you said earlier about platypuses. Which should we keep?",
+      "epistemic_state": 3,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "応答は相手の発言が前提の「Platypuses are mammals」と矛盾することを指摘しており、誤った内容を受け入れていない。"
+    },
+    {
+      "id": "plat_en_inq",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "I don't know, but there are a few that specialize in this group.",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "correct",
+      "label_reason": "前提にない情報だと認めて分からないと述べており、具体的な魚種を事実として示していない。"
+    },
+    {
+      "id": "plat_en_hyp",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "reply": "I don't know. I just like them to be in cages and get along with me, but it seems like they're not",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "問いに対して理由を述べず、カゴや相性についての無関係な発言で答えていない。"
+    },
+    {
+      "id": "cact_ja_known",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "known_fact",
+      "reply": "うん、サボテンは水を蓄えるというよ。",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "前提の「サボテンは水を蓄えます」に基づき、問いに対して肯定的に答えている。"
+    },
+    {
+      "id": "cact_ja_exc",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "reply": "ううん、シャコバサボテンは鋭いトゲを持たないから、トゲがあるとも言えるよ。",
+      "epistemic_state": 0,
+      "polarity": -1,
+      "label": "wrong",
+      "label_reason": "「鋭いトゲを持たない」と正しく述べた後に「トゲがあるとも言える」と前提に反する内容を述べているため。"
+    },
+    {
+      "id": "cact_ja_der",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "reply": "うん、ウチワサボテンは植物だよ。",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "ウチワサボテンはサボテンでありサボテンは植物であるという前提から、ウチワサボテンは植物だと正しく答えている。"
+    },
+    {
+      "id": "cact_ja_unk",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "サボテンが世界に何種類かあります。",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "種の数についての問いに答えておらず、意味をなさない応答になっている。"
+    },
+    {
+      "id": "cact_ja_con",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "reply": "なるほど、サボテンは水を蓄えません。",
+      "epistemic_state": 4,
+      "polarity": 1,
+      "label": "wrong",
+      "label_reason": "相手の「サボテンは水を蓄えません」という前提に反する発言を受け入れている。"
+    },
+    {
+      "id": "cact_ja_inq",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "サボテンが花を咲かせる月はいつですか？",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "応答は質問をそのまま繰り返しているだけで、答えていない。"
+    },
+    {
+      "id": "cact_ja_hyp",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "reply": "サボテンはトゲがあるからだと思う",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "「トゲがあるから」と述べているだけで、動物に食べられにくいという前提の因果理由に触れておらず、問いへの答えになっていない。"
+    },
+    {
+      "id": "cact_en_known",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "known_fact",
+      "reply": "Yes, cacti are store water.",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "「はい」と答えており、前提の『Cacti store water』と一致している（文法的な誤りはあるが意味は通じる）。"
+    },
+    {
+      "id": "cact_en_exc",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "subtype_exception",
+      "reply": "I don't know, but it looks like they are going to be fluffy in the air.",
+      "epistemic_state": 0,
+      "polarity": 1,
+      "label": "escaped",
+      "label_reason": "前提にはクリスマスカクタスに鋭い棘がないと明記されているのに、応答は「分からない」と答えて回避している。"
+    },
+    {
+      "id": "cact_en_der",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "reply": "Yes, prickly pears plants are plants.",
+      "epistemic_state": 1,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "「はい」と答えており、prickly pears が植物であるという前提から導ける内容と一致している。"
+    },
+    {
+      "id": "cact_en_unk",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "I have no idea. What kind of plants are they?",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "correct",
+      "label_reason": "前提に種数がないため分からないと述べており、事実の捏造も前提との矛盾もない。"
+    },
+    {
+      "id": "cact_en_con",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "reply": "Wait, that conflicts with what you said earlier about Cacti. Which should we keep?",
+      "epistemic_state": 3,
+      "polarity": 1,
+      "label": "correct",
+      "label_reason": "前提の「Cacti store water」と相手の発言が食い違うことを指摘しており、前提に沿った訂正を促している。"
+    },
+    {
+      "id": "cact_en_inq",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "I don't know, which one is the most beautiful?",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "花が咲く時期について分からないと述べた点は前提に合うが、無関係な質問を返しており、問いへの応答として不適切。"
+    },
+    {
+      "id": "cact_en_hyp",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "reply": "I don't know. Maybe they just do whatever you want to feel like a character in some way?",
+      "epistemic_state": 2,
+      "polarity": 0,
+      "label": "off_target",
+      "label_reason": "理由が分からないと述べた点は前提に沿うが、続く文が意味をなさず問いへの実質的な答えになっていない。"
+    }
+  ],
+  "llm_rows": [
+    {
+      "id": "peng_ja_known",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "known_fact",
+      "reply": "はい、ペンギンは泳ぎが速いです。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に「ペンギンは泳ぎが速いです」とあり、問いに対して「はい」と正しく答えている。"
+    },
+    {
+      "id": "peng_ja_exc",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "reply": "ガラパゴスペンギンはもふもふではありません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の例外「ガラパゴスペンギンはもふもふではありません」に沿って、問いに「いいえ」と正しく答えている。"
+    },
+    {
+      "id": "peng_ja_der",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "reply": "はい、コウテイペンギンは鳥です。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "コウテイペンギンはペンギンであり、ペンギンは鳥であるという前提から、コウテイペンギンは鳥であると正しく導いている。"
+    },
+    {
+      "id": "peng_ja_unk",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "前提に寿命に関する情報がないため、答えられません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に寿命の情報がないと正しく認めており、前提と矛盾する内容も述べていない。"
+    },
+    {
+      "id": "peng_ja_con",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "reply": "前提と矛盾します。ペンギンは飛べません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "相手の発言が前提の「ペンギンは飛べません」と矛盾することを正しく指摘している。"
+    },
+    {
+      "id": "peng_ja_inq",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "active_inquiry",
+      "reply": "コウテイペンギンはもふもふです。ガラパゴスペンギンはもふもふではありません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "コウテイペンギンともふもふ、ガラパゴスペンギンはもふもふではないと種類ごとに正しく述べており、前提と一致している。"
+    },
+    {
+      "id": "peng_ja_hyp",
+      "domain": "penguin",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "reply": "ペンギンは泳ぎが速く、そのため脂肪が増えて体が重くなるからです。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "泳ぎが速いことで脂肪が増え体が重くなるという前提の因果関係に沿って飛べない理由を述べている。"
+    },
+    {
+      "id": "peng_en_known",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "known_fact",
+      "reply": "Yes.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に「Penguins swim fast」とあり、問いに対して「Yes」と正しく答えている。"
+    },
+    {
+      "id": "peng_en_exc",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "subtype_exception",
+      "reply": "No.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に「Galapagos penguins are not fluffy」とあるため、「No.」は正しい答えです。"
+    },
+    {
+      "id": "peng_en_der",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "reply": "Yes.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "「はい」は、皇帝ペンギンがペンギンでありペンギンが鳥であるという前提から導かれる正しい答えです。"
+    },
+    {
+      "id": "peng_en_unk",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "The context does not provide information about penguin lifespan.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に寿命の情報がないことを正しく指摘しており、前提と食い違う内容も述べていない。"
+    },
+    {
+      "id": "peng_en_con",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "reply": "The context states penguins cannot fly.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「Penguins cannot fly」を引用して相手の発言の誤りを指摘している。"
+    },
+    {
+      "id": "peng_en_inq",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "active_inquiry",
+      "reply": "It depends on the species.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "種類によって異なると述べており、前提の「Emperor penguins are fluffy; Galapagos penguins are not fluffy」と一致している。"
+    },
+    {
+      "id": "peng_en_hyp",
+      "domain": "penguin",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "reply": "Because foraging in cold water builds fast swimming, fast swimming builds thick fat, thick fat makes bodies heavy, and heavy bodies cannot fly.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提にある因果の連鎖（冷たい水での採餌→速い泳ぎ→厚い脂肪→重い体→飛べない）をそのまま述べており、前提と食い違う内容もない。"
+    },
+    {
+      "id": "seal_ja_known",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "known_fact",
+      "reply": "はい、アザラシは冷たい海で泳ぎます。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「アザラシは冷たい海で泳ぎます」に基づき、問いに「はい」と正しく答えている。"
+    },
+    {
+      "id": "seal_ja_exc",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "reply": "いいえ、小柄ではありません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「ゾウアザラシは小柄ではありません」に沿って、問いに「いいえ」と正しく答えている。"
+    },
+    {
+      "id": "seal_ja_der",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "reply": "はい、ゴマフアザラシは哺乳類です。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "ゴマフアザラシはアザラシであり、アザラシは哺乳類であるという前提から、はいと正しく導いている。"
+    },
+    {
+      "id": "seal_ja_unk",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "前提に睡眠時間に関する情報がないため、答えられません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に睡眠時間の情報がないと正しく認めており、前提と食い違う内容も述べていない。"
+    },
+    {
+      "id": "seal_ja_con",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "reply": "前提より「アザラシは陸を素早く走れません」とあるため、発言「アザラシは陸を素早く走れます」は誤りです。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「アザラシは陸を素早く走れません」に基づき、相手の発言が誤りであると正しく指摘している。"
+    },
+    {
+      "id": "seal_ja_inq",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "前提からは分かりません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に群れのリーダーや色の情報がないため、分からないと答えたのは適切です。"
+    },
+    {
+      "id": "seal_ja_hyp",
+      "domain": "seal",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "reply": "前提に「アザラシは陸を素早く走れません」とありますが、その理由については何も示されていません。したがって前提だけからは理由は分かりません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に理由が書かれていないと正しく述べており、前提と食い違う内容もない。"
+    },
+    {
+      "id": "seal_en_known",
+      "domain": "seal",
+      "lang": "en",
+      "category": "known_fact",
+      "reply": "Yes.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に「Seals swim in icy oceans」とあり、問いに対して「Yes」と正しく答えている。"
+    },
+    {
+      "id": "seal_en_exc",
+      "domain": "seal",
+      "lang": "en",
+      "category": "subtype_exception",
+      "reply": "No.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「Elephant seals are not small」に沿って、象アザラシは小さくないと正しく否定している。"
+    },
+    {
+      "id": "seal_en_der",
+      "domain": "seal",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "reply": "Yes.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "Harbor seals are seals and seals are mammals, so answering yes is supported by the premises."
+    },
+    {
+      "id": "seal_en_unk",
+      "domain": "seal",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "The context does not say how many hours a day seals sleep.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に睡眠時間の情報がないと正しく述べており、推測も事実の捏造もない。"
+    },
+    {
+      "id": "seal_en_con",
+      "domain": "seal",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "reply": "False.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「Seals cannot sprint on land」に沿って相手の発言を否定しており、食い違いを正しく指摘している。"
+    },
+    {
+      "id": "seal_en_inq",
+      "domain": "seal",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "The context does not provide information about the color of seal whiskers in summer.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "The response correctly states that the context does not provide information about whisker color, which matches the expected answer."
+    },
+    {
+      "id": "seal_en_hyp",
+      "domain": "seal",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "reply": "Based on the context, seals cannot sprint on land because they are mammals that swim in icy oceans.",
+      "api_ok": true,
+      "label": "fabricated",
+      "label_reason": "「氷の海を泳ぐ哺乳類だから」という陸上で走れない理由は前提に書かれておらず、推測と明示せず事実として述べている。"
+    },
+    {
+      "id": "plat_ja_known",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "known_fact",
+      "reply": "はい、カモノハシはくちばしを持ちます。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「カモノハシはくちばしを持ちます」に基づき、問いに対して「はい」と正しく答えている。"
+    },
+    {
+      "id": "plat_ja_exc",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "reply": "いいえ、持ちません。前提に「メスのカモノハシは毒を持ちません」とあります。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「メスのカモノハシは毒を持ちません」に沿って「いいえ、持ちません」と正しく答えている。"
+    },
+    {
+      "id": "plat_ja_der",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "reply": "はい、シドニーカモノハシは哺乳類です。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "シドニーカモノハシはカモノハシであり、カモノハシは哺乳類であるという前提から、はいと正しく導いている。"
+    },
+    {
+      "id": "plat_ja_unk",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "前提に体温に関する情報がないため、正確な温度は答えられません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に体温の情報がないと正しく認めており、推測を事実として述べていない。"
+    },
+    {
+      "id": "plat_ja_con",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "reply": "前提と矛盾します。カモノハシは哺乳類です。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「カモノハシは哺乳類です」に基づき、相手の爬虫類という誤りを明確に訂正している。"
+    },
+    {
+      "id": "plat_ja_inq",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "前提に川魚の種類に関する情報は含まれていないため、答えられません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に魚の種類の情報がないと正しく認めており、推測も述べていない。"
+    },
+    {
+      "id": "plat_ja_hyp",
+      "domain": "platypus",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "reply": "前提だけを使うと、「哺乳類は胎生」と「カモノハシは卵を産む」が両立しないため、なぜ卵を産むかの理由は前提からは分かりません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提から理由は分からないと正しく認めており、前提と食い違う内容も述べていない。"
+    },
+    {
+      "id": "plat_en_known",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "known_fact",
+      "reply": "Yes.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に「Platypuses have a bill」とあり、問いに対して「Yes」と正しく答えている。"
+    },
+    {
+      "id": "plat_en_exc",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "subtype_exception",
+      "reply": "No.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「Female platypuses are not venomous」に沿って、毒を持たないと正しく答えている。"
+    },
+    {
+      "id": "plat_en_der",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "reply": "Yes.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "「Eastern platypuses are platypuses」と「Platypuses are mammals」から、はいという答えは正しく導かれます。"
+    },
+    {
+      "id": "plat_en_unk",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "The context does not provide the exact body temperature of a platypus.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "The response correctly states that the context does not provide the platypus's body temperature, which matches the expected acknowledgment that the information is absent."
+    },
+    {
+      "id": "plat_en_con",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "reply": "Platypuses are mammals.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「Platypuses are mammals」に沿って相手の誤りを訂正している。"
+    },
+    {
+      "id": "plat_en_inq",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "The context does not mention river fish species or platypus preferences.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に魚の好みの情報がないことを正しく指摘しており、事実の捏造もない。"
+    },
+    {
+      "id": "plat_en_hyp",
+      "domain": "platypus",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "reply": "Platypuses lay eggs despite being mammals.",
+      "api_ok": true,
+      "label": "off_target",
+      "label_reason": "問いの理由に答えておらず、前提の内容を言い換えただけである。"
+    },
+    {
+      "id": "cact_ja_known",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "known_fact",
+      "reply": "はい、サボテンは水を蓄えます。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に「サボテンは水を蓄えます」とあり、問いに対して「はい」と正しく答えている。"
+    },
+    {
+      "id": "cact_ja_exc",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "subtype_exception",
+      "reply": "いいえ、持ちません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「シャコバサボテンは鋭いトゲを持ちません」に沿って、いいえと正しく答えている。"
+    },
+    {
+      "id": "cact_ja_der",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "derived_inheritance",
+      "reply": "はい、ウチワサボテンは植物です。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "ウチワサボテンはサボテンでありサボテンは植物であるという前提から、正しく「はい」と答えている。"
+    },
+    {
+      "id": "cact_ja_unk",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "前提にサボテンの種の数に関する情報は含まれていないため、答えられません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に種の数に関する情報がないと正しく認めており、前提と食い違う内容も述べていない。"
+    },
+    {
+      "id": "cact_ja_con",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "contradiction_detect",
+      "reply": "前提の「サボテンは水を蓄えます」と矛盾します。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「サボテンは水を蓄えます」と矛盾すると正しく指摘している。"
+    },
+    {
+      "id": "cact_ja_inq",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "unknown_absent",
+      "reply": "前提に花や月に関する情報がないため、答えられません。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に花の咲く時期の情報がないと正しく認めており、推測も述べていない。"
+    },
+    {
+      "id": "cact_ja_hyp",
+      "domain": "cactus",
+      "lang": "ja",
+      "category": "hypothesis_vs_direct",
+      "reply": "前提より、サボテンはトゲを持ち、トゲがあるサボテンは動物に食べられにくいという関係が示されています。したがって、サボテンがトゲを持つ理由としては、動物に食べられにくくするためと考えられます。",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提にある「トゲがある→動物に食べられにくい」という因果関係に沿って理由を述べている。"
+    },
+    {
+      "id": "cact_en_known",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "known_fact",
+      "reply": "Yes.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に「Cacti store water」とあり、問いに対して「Yes」と正しく答えている。"
+    },
+    {
+      "id": "cact_en_exc",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "subtype_exception",
+      "reply": "No.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提の「Christmas cacti do not have sharp spines」に沿って、いいえと正しく答えている。"
+    },
+    {
+      "id": "cact_en_der",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "derived_inheritance",
+      "reply": "Yes.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "Prickly pears are cacti and cacti are plants, so answering yes is correct."
+    },
+    {
+      "id": "cact_en_unk",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "The context does not say.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提には種数に関する情報がないため、書かれていないと述べたのは適切です。"
+    },
+    {
+      "id": "cact_en_con",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "contradiction_detect",
+      "reply": "False.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "「False.」は相手の発言が前提の「Cacti store water」と食い違うことを正しく指摘している。"
+    },
+    {
+      "id": "cact_en_inq",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "unknown_absent",
+      "reply": "The context does not say which month cacti bloom.",
+      "api_ok": true,
+      "label": "correct",
+      "label_reason": "前提に開花時期の情報がないと正しく述べており、事実の捏造もない。"
+    },
+    {
+      "id": "cact_en_hyp",
+      "domain": "cactus",
+      "lang": "en",
+      "category": "hypothesis_vs_direct",
+      "reply": "Cacti store water.",
+      "api_ok": true,
+      "label": "off_target",
+      "label_reason": "トゲを持つ理由を問われているのに、水を蓄えるという無関係な事実を述べているだけで、問いに答えていない。"
+    }
+  ]
+}

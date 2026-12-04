@@ -1,0 +1,34 @@
+{
+  "final_vs_v61_baseline_pm": {
+    "aligned_cases": 56,
+    "a_only_wins": 5,
+    "b_only_wins": 1,
+    "both_pass": 29,
+    "both_fail": 21,
+    "exact_mcnemar_p": 0.21875
+  },
+  "final_vs_no_thought_563m": {
+    "aligned_cases": 56,
+    "a_only_wins": 17,
+    "b_only_wins": 2,
+    "both_pass": 17,
+    "both_fail": 20,
+    "exact_mcnemar_p": 0.000729
+  },
+  "final_vs_large_llm_plain": {
+    "aligned_cases": 56,
+    "a_only_wins": 6,
+    "b_only_wins": 10,
+    "both_pass": 28,
+    "both_fail": 12,
+    "exact_mcnemar_p": 0.454498
+  },
+  "final_vs_s1_hybrid": {
+    "aligned_cases": 56,
+    "a_only_wins": 1,
+    "b_only_wins": 0,
+    "both_pass": 33,
+    "both_fail": 22,
+    "exact_mcnemar_p": 1.0
+  }
+}

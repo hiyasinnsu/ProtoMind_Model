@@ -1,0 +1,211 @@
+{
+  "experiment": "B_speech_only_30m_pilot",
+  "vocab_from": "runs/stage4_pm_v5_5d",
+  "out_dir": "runs/stage7_pm_v7_1_speech30m",
+  "lm_params": 29632098,
+  "total_params": 31214369,
+  "peak_vram_gb": 3.5,
+  "elapsed_total_sec": 1172.0,
+  "phase_b1": {
+    "steps": 1400,
+    "ja_weight": 0.6,
+    "en_weight": 0.4,
+    "grounded_copy_prob": 0.5,
+    "tokens_seen": 5153792,
+    "elapsed_sec": 662.1,
+    "tokens_per_sec": 7784.0,
+    "val_history": [
+      {
+        "ja_val_loss": 9.7794,
+        "ja_gate_copyable": 0.3021,
+        "ja_gate_noncopyable": 0.3047,
+        "en_val_loss": 9.6811,
+        "en_gate_copyable": 0.3829,
+        "en_gate_noncopyable": 0.3743,
+        "step": 0
+      },
+      {
+        "ja_val_loss": 9.7371,
+        "ja_gate_copyable": 0.2901,
+        "ja_gate_noncopyable": 0.2916,
+        "en_val_loss": 9.5229,
+        "en_gate_copyable": 0.3712,
+        "en_gate_noncopyable": 0.3627,
+        "step": 1,
+        "train_loss": 10.3405,
+        "tokens_seen": 3480,
+        "tok_per_sec": 308.6
+      },
+      {
+        "ja_val_loss": 3.8761,
+        "ja_gate_copyable": 0.547,
+        "ja_gate_noncopyable": 0.1542,
+        "en_val_loss": 2.2816,
+        "en_gate_copyable": 0.6611,
+        "en_gate_noncopyable": 0.1965,
+        "step": 400,
+        "train_loss": 3.2695,
+        "tokens_seen": 1482616,
+        "tok_per_sec": 7400.0
+      },
+      {
+        "ja_val_loss": 3.5384,
+        "ja_gate_copyable": 0.6698,
+        "ja_gate_noncopyable": 0.164,
+        "en_val_loss": 1.8621,
+        "en_gate_copyable": 0.7058,
+        "en_gate_noncopyable": 0.124,
+        "step": 800,
+        "train_loss": 2.4671,
+        "tokens_seen": 2959128,
+        "tok_per_sec": 7623.5
+      },
+      {
+        "ja_val_loss": 3.3514,
+        "ja_gate_copyable": 0.6322,
+        "ja_gate_noncopyable": 0.1366,
+        "en_val_loss": 1.6874,
+        "en_gate_copyable": 0.6729,
+        "en_gate_noncopyable": 0.1017,
+        "step": 1200,
+        "train_loss": 2.3874,
+        "tokens_seen": 4424216,
+        "tok_per_sec": 7758.5
+      },
+      {
+        "ja_val_loss": 3.3395,
+        "ja_gate_copyable": 0.6873,
+        "ja_gate_noncopyable": 0.1531,
+        "en_val_loss": 1.6486,
+        "en_gate_copyable": 0.7124,
+        "en_gate_noncopyable": 0.1092,
+        "step": 1400,
+        "train_loss": 1.7714,
+        "tokens_seen": 5153792,
+        "tok_per_sec": 7784.4
+      }
+    ],
+    "final_val": {
+      "ja_val_loss": 3.3395,
+      "ja_gate_copyable": 0.6873,
+      "ja_gate_noncopyable": 0.1531,
+      "en_val_loss": 1.6486,
+      "en_gate_copyable": 0.7124,
+      "en_gate_noncopyable": 0.1092,
+      "step": 1400,
+      "train_loss": 1.7714,
+      "tokens_seen": 5153792,
+      "tok_per_sec": 7784.4
+    }
+  },
+  "phase_b2": {
+    "steps": 1000,
+    "mix_weights": {
+      "chat_ja": 0.245,
+      "chat_en": 0.105,
+      "grounded_ja": 0.225,
+      "grounded_en": 0.225,
+      "unknown_ja": 0.12,
+      "unknown_en": 0.08
+    },
+    "train_bucket_counts": {
+      "chat_ja": 139487,
+      "chat_en": 7573,
+      "grounded_ja": 4208,
+      "grounded_en": 1236,
+      "unknown_ja": 8418,
+      "unknown_en": 509
+    },
+    "val_bucket_counts": {
+      "chat_ja": 5229,
+      "chat_en": 558,
+      "grounded_ja": 431,
+      "grounded_en": 148,
+      "unknown_ja": 928,
+      "unknown_en": 542
+    },
+    "factual_drop_prob": 0.35,
+    "distractor_prob": 0.25,
+    "copy_sup_weight": 0.25,
+    "elapsed_sec": 483.3,
+    "val_history": [
+      {
+        "val_loss_chat_full": 4.4601,
+        "val_loss_chat_drop": 4.4601,
+        "val_loss_grounded_full": 3.3526,
+        "val_loss_grounded_drop": 3.4571,
+        "val_loss_unknown_full": 3.4292,
+        "val_loss_unknown_drop": 3.4292,
+        "copy_gate_on_copyable": 0.4796,
+        "copy_gate_on_noncopyable": 0.233,
+        "grounded_cf_logp_diff": 1.2333,
+        "step": 0
+      },
+      {
+        "val_loss_chat_full": 4.2637,
+        "val_loss_chat_drop": 4.2637,
+        "val_loss_grounded_full": 1.8522,
+        "val_loss_grounded_drop": 1.8562,
+        "val_loss_unknown_full": 2.9765,
+        "val_loss_unknown_drop": 2.9765,
+        "copy_gate_on_copyable": 0.7685,
+        "copy_gate_on_noncopyable": 0.1019,
+        "grounded_cf_logp_diff": 2.57,
+        "step": 300,
+        "train_loss": 2.0334
+      },
+      {
+        "val_loss_chat_full": 4.2096,
+        "val_loss_chat_drop": 4.2096,
+        "val_loss_grounded_full": 1.6094,
+        "val_loss_grounded_drop": 1.6734,
+        "val_loss_unknown_full": 2.7945,
+        "val_loss_unknown_drop": 2.7945,
+        "copy_gate_on_copyable": 0.8087,
+        "copy_gate_on_noncopyable": 0.1051,
+        "grounded_cf_logp_diff": 3.3028,
+        "step": 600,
+        "train_loss": 1.2369
+      },
+      {
+        "val_loss_chat_full": 4.1731,
+        "val_loss_chat_drop": 4.1731,
+        "val_loss_grounded_full": 1.5501,
+        "val_loss_grounded_drop": 1.5715,
+        "val_loss_unknown_full": 2.7222,
+        "val_loss_unknown_drop": 2.7222,
+        "copy_gate_on_copyable": 0.735,
+        "copy_gate_on_noncopyable": 0.0599,
+        "grounded_cf_logp_diff": 3.6786,
+        "step": 900,
+        "train_loss": 1.4412
+      },
+      {
+        "val_loss_chat_full": 4.1656,
+        "val_loss_chat_drop": 4.1656,
+        "val_loss_grounded_full": 1.5383,
+        "val_loss_grounded_drop": 1.5671,
+        "val_loss_unknown_full": 2.7019,
+        "val_loss_unknown_drop": 2.7019,
+        "copy_gate_on_copyable": 0.7656,
+        "copy_gate_on_noncopyable": 0.0683,
+        "grounded_cf_logp_diff": 3.5398,
+        "step": 1000,
+        "train_loss": 1.0913
+      }
+    ],
+    "final_val": {
+      "val_loss_chat_full": 4.1656,
+      "val_loss_chat_drop": 4.1656,
+      "val_loss_grounded_full": 1.5383,
+      "val_loss_grounded_drop": 1.5671,
+      "val_loss_unknown_full": 2.7019,
+      "val_loss_unknown_drop": 2.7019,
+      "copy_gate_on_copyable": 0.7656,
+      "copy_gate_on_noncopyable": 0.0683,
+      "grounded_cf_logp_diff": 3.5398,
+      "step": 1000,
+      "train_loss": 1.0913
+    }
+  }
+}

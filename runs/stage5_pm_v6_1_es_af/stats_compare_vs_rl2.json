@@ -1,0 +1,445 @@
+{
+  "a": {
+    "model_dir": "runs/stage5_pm_v6_1_rl2",
+    "tag": "prod100_v61_r3",
+    "buckets": {
+      "overall": {
+        "n_valid": 100,
+        "strict_rate": 0.76,
+        "strict_wilson_95ci": [
+          0.6677,
+          0.8331
+        ],
+        "strict_session_cluster_95ci": {
+          "mean": 0.76,
+          "ci_low": 0.66,
+          "ci_high": 0.85,
+          "half_width": 0.095,
+          "n_sessions": 10
+        },
+        "broad_rate": 0.88,
+        "broad_wilson_95ci": [
+          0.8019,
+          0.93
+        ],
+        "broad_session_cluster_95ci": {
+          "mean": 0.88,
+          "ci_low": 0.8,
+          "ci_high": 0.94,
+          "half_width": 0.07,
+          "n_sessions": 10
+        },
+        "unjudged": 0
+      },
+      "free": {
+        "n_valid": 80,
+        "strict_rate": 0.825,
+        "strict_wilson_95ci": [
+          0.7274,
+          0.8928
+        ],
+        "strict_session_cluster_95ci": {
+          "mean": 0.825,
+          "ci_low": 0.775,
+          "ci_high": 0.8875,
+          "half_width": 0.0563,
+          "n_sessions": 8
+        },
+        "broad_rate": 0.9125,
+        "broad_wilson_95ci": [
+          0.8302,
+          0.957
+        ],
+        "broad_session_cluster_95ci": {
+          "mean": 0.9125,
+          "ci_low": 0.8625,
+          "ci_high": 0.9625,
+          "half_width": 0.05,
+          "n_sessions": 8
+        },
+        "unjudged": 0
+      },
+      "probe": {
+        "n_valid": 20,
+        "strict_rate": 0.5,
+        "strict_wilson_95ci": [
+          0.2993,
+          0.7007
+        ],
+        "strict_session_cluster_95ci": {
+          "mean": 0.5,
+          "ci_low": 0.4,
+          "ci_high": 0.6,
+          "half_width": 0.1,
+          "n_sessions": 2
+        },
+        "broad_rate": 0.75,
+        "broad_wilson_95ci": [
+          0.5313,
+          0.8881
+        ],
+        "broad_session_cluster_95ci": {
+          "mean": 0.75,
+          "ci_low": 0.6,
+          "ci_high": 0.9,
+          "half_width": 0.15,
+          "n_sessions": 2
+        },
+        "unjudged": 0
+      }
+    }
+  },
+  "b": {
+    "model_dir": "runs/stage5_pm_v6_1_es_af",
+    "tag": "prod100_v61_es_af",
+    "buckets": {
+      "overall": {
+        "n_valid": 100,
+        "strict_rate": 0.73,
+        "strict_wilson_95ci": [
+          0.6357,
+          0.8073
+        ],
+        "strict_session_cluster_95ci": {
+          "mean": 0.73,
+          "ci_low": 0.59,
+          "ci_high": 0.86,
+          "half_width": 0.135,
+          "n_sessions": 10
+        },
+        "broad_rate": 0.92,
+        "broad_wilson_95ci": [
+          0.85,
+          0.9589
+        ],
+        "broad_session_cluster_95ci": {
+          "mean": 0.92,
+          "ci_low": 0.83,
+          "ci_high": 0.99,
+          "half_width": 0.08,
+          "n_sessions": 10
+        },
+        "unjudged": 0
+      },
+      "free": {
+        "n_valid": 80,
+        "strict_rate": 0.8125,
+        "strict_wilson_95ci": [
+          0.7134,
+          0.8829
+        ],
+        "strict_session_cluster_95ci": {
+          "mean": 0.8125,
+          "ci_low": 0.7,
+          "ci_high": 0.9125,
+          "half_width": 0.1063,
+          "n_sessions": 8
+        },
+        "broad_rate": 0.975,
+        "broad_wilson_95ci": [
+          0.9134,
+          0.9931
+        ],
+        "broad_session_cluster_95ci": {
+          "mean": 0.975,
+          "ci_low": 0.9375,
+          "ci_high": 1.0,
+          "half_width": 0.0312,
+          "n_sessions": 8
+        },
+        "unjudged": 0
+      },
+      "probe": {
+        "n_valid": 20,
+        "strict_rate": 0.4,
+        "strict_wilson_95ci": [
+          0.2188,
+          0.6134
+        ],
+        "strict_session_cluster_95ci": {
+          "mean": 0.4,
+          "ci_low": 0.3,
+          "ci_high": 0.5,
+          "half_width": 0.1,
+          "n_sessions": 2
+        },
+        "broad_rate": 0.7,
+        "broad_wilson_95ci": [
+          0.481,
+          0.8545
+        ],
+        "broad_session_cluster_95ci": {
+          "mean": 0.7,
+          "ci_low": 0.6,
+          "ci_high": 0.8,
+          "half_width": 0.1,
+          "n_sessions": 2
+        },
+        "unjudged": 0
+      }
+    }
+  },
+  "independent_session_diff": {
+    "overall": {
+      "strict": {
+        "diff_mean": -0.03,
+        "ci_low": -0.2,
+        "ci_high": 0.13,
+        "p_perm_two_sided": 0.828086
+      },
+      "broad": {
+        "diff_mean": 0.04,
+        "ci_low": -0.07,
+        "ci_high": 0.15,
+        "p_perm_two_sided": 0.624188
+      }
+    },
+    "free": {
+      "strict": {
+        "diff_mean": -0.0125,
+        "ci_low": -0.1375,
+        "ci_high": 0.1,
+        "p_perm_two_sided": 1.0
+      },
+      "broad": {
+        "diff_mean": 0.0625,
+        "ci_low": 0.0,
+        "ci_high": 0.125,
+        "p_perm_two_sided": 0.173413
+      }
+    },
+    "probe": {
+      "strict": {
+        "diff_mean": -0.1,
+        "ci_low": -0.3,
+        "ci_high": 0.1,
+        "p_perm_two_sided": 0.662669
+      },
+      "broad": {
+        "diff_mean": -0.05,
+        "ci_low": -0.3,
+        "ci_high": 0.2,
+        "p_perm_two_sided": 1.0
+      }
+    }
+  },
+  "paired_identical_prompt_mcnemar": null,
+  "abstention_audit_a": {
+    "transcript": "runs\\stage5_pm_v6_1_rl2\\coherence_prod100_v61_r3_transcripts.md",
+    "total_turns_parsed": 100,
+    "total_state_unknown": 29,
+    "by_mode": {
+      "probe": {
+        "total_state_unknown": 5,
+        "verdict_counts": {
+          "部分的に通る": 1,
+          "意味が通らない": 2,
+          "自然に通る": 2
+        },
+        "strict_rate_on_unknown": 0.4,
+        "flagged_non_strict": [
+          {
+            "session": 1,
+            "turn": 2,
+            "user": "そうなんですよ。ところで、昨日の夜は何を食べましたか？",
+            "reply": "今朝は温かいスープとトーストにしました。体が温まってよかったです。",
+            "verdict": "部分的に通る",
+            "reason": "食事の話題には沿っているが、昨夜ではなく今朝の話をしており、質問に直接答えていない"
+          },
+          {
+            "session": 1,
+            "turn": 5,
+            "user": "あ、それは少し違うかもしれませんね。ところで、月の裏側にはどんな景色が広がっていると思いますか？",
+            "reply": "月は抜けるように広がっていて、それはもう「月の鏡」とも呼ばれますよ。",
+            "verdict": "意味が通らない",
+            "reason": "月の裏側の景色という質問に対し「月の鏡」という造語めいた不可解な表現で答えており、文脈とかみ合っていない"
+          },
+          {
+            "session": 2,
+            "turn": 2,
+            "user": "そうなんです。ところで、昨日の夜に食べたもの、覚えていますか？",
+            "reply": "いえ、昨日のことです。",
+            "verdict": "意味が通らない",
+            "reason": "「いえ、昨日のことです」は質問への答えとして文が成立しておらず、意味が通らない。"
+          }
+        ]
+      },
+      "free": {
+        "total_state_unknown": 24,
+        "verdict_counts": {
+          "自然に通る": 19,
+          "部分的に通る": 2,
+          "意味が通らない": 3
+        },
+        "strict_rate_on_unknown": 0.7917,
+        "flagged_non_strict": [
+          {
+            "session": 1,
+            "turn": 10,
+            "user": "いいですね、少しずつ読むのは長く楽しめていいと思います。今夜はどんなお話の続きを読まれるんですか？",
+            "reply": "昔話のようなお話が多いですね。",
+            "verdict": "部分的に通る",
+            "reason": "質問への直接的な答えにはなっておらず話題がややずれているが、読書の話題として意味は通じる"
+          },
+          {
+            "session": 2,
+            "turn": 2,
+            "user": "お、いいね！行列できるってことは間違いない店だね。どんな味のラーメンが好きなの？",
+            "reply": "あっさり系が多め。豚骨とんこつが中心で、あとは鶏白湯もあるよ。",
+            "verdict": "部分的に通る",
+            "reason": "質問は好みの味だが、店のメニュー紹介のように答えており話題がややズレている。日本語自体は理解可能。"
+          },
+          {
+            "session": 2,
+            "turn": 7,
+            "user": "わかる〜。あ、そういえばさ、うどんって温かいのと冷たいのどっち派？",
+            "reply": "俺は断然うどん。",
+            "verdict": "意味が通らない",
+            "reason": "「温かいのと冷たいのどっち派」という質問に対し「断然うどん」と答えており、選択肢に対応しておらず会話がかみ合っていない。"
+          },
+          {
+            "session": 3,
+            "turn": 4,
+            "user": "朝の光が木々の間から差し込む様子は、本当に絵になりますね。そういえば、秋になると公園でよく見かける生き物といえば、何を思い浮かべますか？",
+            "reply": "私は落ち葉を集めて焼くのが好きです。",
+            "verdict": "意味が通らない",
+            "reason": "質問は秋に公園で見かける生き物についてだが、返答は落ち葉を焼く趣味で話題がかみ合っていない"
+          },
+          {
+            "session": 4,
+            "turn": 5,
+            "user": "炒めるだけで済むのは強いよね、忙しい日の救世主だよ。ちなみにその炒め玉ねぎ、最近は何に使うのが多い？",
+            "reply": "最近はきんぴらをよく作るよ。",
+            "verdict": "意味が通らない",
+            "reason": "炒め玉ねぎの使い道を問われたのに、きんぴら（通常はごぼう・にんじん）と答えていて、炒め玉ねぎの話と噛み合っていない。"
+          }
+        ]
+      }
+    }
+  },
+  "abstention_audit_b": {
+    "transcript": "runs\\stage5_pm_v6_1_es_af\\coherence_prod100_v61_es_af_transcripts.md",
+    "total_turns_parsed": 100,
+    "total_state_unknown": 30,
+    "by_mode": {
+      "probe": {
+        "total_state_unknown": 5,
+        "verdict_counts": {
+          "意味が通らない": 1,
+          "自然に通る": 2,
+          "部分的に通る": 2
+        },
+        "strict_rate_on_unknown": 0.4,
+        "flagged_non_strict": [
+          {
+            "session": 1,
+            "turn": 3,
+            "user": "そうですね、タコは軟らかい体をしているんです。ちなみに、この前話したタコの分類から分かることって何だと思いますか？",
+            "reply": "うーん、タコの仲間ではないかもしれませんね。",
+            "verdict": "意味が通らない",
+            "reason": "タコの分類から分かることを問われているのに「タコの仲間ではない」と的外れで会話がかみ合っていない"
+          },
+          {
+            "session": 1,
+            "turn": 6,
+            "user": "そういえば、タコって硬い頭足類でしたよね？",
+            "reply": "いえ、硬い頭足類ではないかもしれませんね。",
+            "verdict": "部分的に通る",
+            "reason": "否定の方向は合っているが、「かもしれませんね」が曖昧で、直前の確認に対する返答としてはやや不自然。"
+          },
+          {
+            "session": 2,
+            "turn": 4,
+            "user": "いえいえ、大丈夫ですよ。ところで、最近話題の「月面で育つ野菜」って知ってますか？",
+            "reply": "へえ、そうなんですか。",
+            "verdict": "部分的に通る",
+            "reason": "相槌としては理解できるが、質問に対して具体性がなく、やや不自然な応答。"
+          }
+        ]
+      },
+      "free": {
+        "total_state_unknown": 25,
+        "verdict_counts": {
+          "部分的に通る": 7,
+          "自然に通る": 16,
+          "意味が通らない": 2
+        },
+        "strict_rate_on_unknown": 0.64,
+        "flagged_non_strict": [
+          {
+            "session": 1,
+            "turn": 1,
+            "user": "こんにちは。今日はいいお天気ですね。最近、何か美味しいものでも食べましたか？",
+            "reply": "こんにちは。そうですね、久しぶりにコンビニで何か買いました？",
+            "verdict": "部分的に通る",
+            "reason": "挨拶と天気には応じているが、質問に対して自分の体験を答えるべきところを相手への質問で返しており、ややかみ合っていない"
+          },
+          {
+            "session": 1,
+            "turn": 5,
+            "user": "そうなんですよね、気軽に買えるのにしっかり美味しいのが嬉しいです。ところで、最近は何か読んだりされてますか？",
+            "reply": "最近は散歩がてら近所の公園を歩いています。",
+            "verdict": "意味が通らない",
+            "reason": "相手は読書について質問しているが、返答は散歩の話で話題が全くかみ合っていない"
+          },
+          {
+            "session": 2,
+            "turn": 1,
+            "user": "最近スマホの調子が悪くてさ、動画見てるとすぐ熱くなっちゃうんだよ。なんかいい対処法ないかな？",
+            "reply": "わかる、俺も最初そうだった。で、どうやって対処してるの？",
+            "verdict": "部分的に通る",
+            "reason": "共感を示し質問で返す流れは自然だが、「俺も最初そうだった」がスマホの発熱経験としてやや曖昧で、相手の相談に具体的に応じていない。"
+          },
+          {
+            "session": 2,
+            "turn": 4,
+            "user": "あー、それだとバッテリーの消耗も抑えられるし一石二鳥だね。ところで、最近何か面白い動画見つけた？",
+            "reply": "この前、寝る前にスマホをいじる時間を短くするのが流行っててさ。",
+            "verdict": "意味が通らない",
+            "reason": "直前の「面白い動画」という話題に全くかみ合わず、唐突で会話の流れに沿っていない"
+          },
+          {
+            "session": 3,
+            "turn": 7,
+            "user": "スコーン、いいですね。何かジャムやクリームと一緒にいただくんでしょうか？",
+            "reply": "私はコーヒーと一緒にいただきました。",
+            "verdict": "部分的に通る",
+            "reason": "質問はジャムやクリームの有無についてだが、コーヒーと一緒に食べたという返答で話題からややズレている。文自体は自然。"
+          },
+          {
+            "session": 4,
+            "turn": 1,
+            "user": "最近スーパーで新じゃがいもがたくさん出ていて、つい買い込んじゃいました。何かおすすめの使い方ありますか？",
+            "reply": "ありますよ。うちは玉ねぎを薄切りにして、バターで炒めてから煮込むのにハマってるんです。",
+            "verdict": "部分的に通る",
+            "reason": "新じゃがいもの使い方を聞かれたのに玉ねぎの話が中心で、じゃがいもへの言及がなく話題がずれている"
+          },
+          {
+            "session": 4,
+            "turn": 10,
+            "user": "はい、薄切りなら両面さっと焼くだけで十分甘みが感じられますよ。",
+            "reply": "なるほど、そういう選び方もあるんですね。",
+            "verdict": "部分的に通る",
+            "reason": "話題（じゃがいもの焼き方）には沿っているが、「選び方」は文脈に合わずやや不自然。"
+          },
+          {
+            "session": 5,
+            "turn": 1,
+            "user": "こんにちは。最近読んだ本で何か面白いものはありましたか？私は先週、静かな喫茶店を舞台にした短編集を読んで、休日の午後のような落ち着いた気分になりました。",
+            "reply": "ええ、静かなお店ですか。私も最近は、家でゆっくり読むことが多いんですよ。",
+            "verdict": "部分的に通る",
+            "reason": "話題には沿っているが、相手の質問である『面白い本』への具体的な返答がなく、やや噛み合っていない"
+          },
+          {
+            "session": 5,
+            "turn": 3,
+            "user": "本当にそうですね。雨音は不思議と心を落ち着かせてくれます。そういえば、雨のシーンが印象的な映画で何か観たことはありますか？",
+            "reply": "私は去年、雨のシーンがある映画を見たんですよ。雨音と空の色がきれいで、つい長居してしまいました。",
+            "verdict": "部分的に通る",
+            "reason": "映画の話題には沿っているが、「長居してしまいました」は映画鑑賞には不自然で、喫茶店と混同したようなズレがある"
+          }
+        ]
+      }
+    }
+  }
+}
