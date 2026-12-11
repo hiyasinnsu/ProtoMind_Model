@@ -32,16 +32,20 @@ def main() -> None:
     ap.add_argument("--matcher", required=True)
     ap.add_argument("--result", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--dataset", default="analysis/pcc_eval_v73.json", help="pcc_eval_v73.json or cer_eval_v74.json")
+    ap.add_argument("--reading-extractor", default="")
     args = ap.parse_args()
 
     res = json.loads(Path(args.result).read_text(encoding="utf-8"))
-    doc = json.loads((ROOT / "analysis" / "pcc_eval_v73.json").read_text(encoding="utf-8"))
+    doc = json.loads((ROOT / args.dataset).read_text(encoding="utf-8"))
     dom = {(d["id"], d["lang"]): d for d in doc["domains"]}
     # failed answerable questions + unanswerable questions that were answered (state 0/1)
     fails = [r for r in res["rows"] if not r["internal_ok"]]
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     agent = UnifiedProtoMindChat.load(Path(args.protomind_dir), device=dev)
     agent.attach_atomic_matcher(args.matcher)
+    if args.reading_extractor:
+        agent.attach_reading_extractor(args.reading_extractor)
     agent.extractor_mode = res.get("mode", "hybrid")
     m = agent.core.knowledge.atomic_matcher
     out: list[dict[str, Any]] = []
@@ -76,7 +80,9 @@ def main() -> None:
                     "probs": [round(float(x), 3) for x in pr],
                 })
             rows_a.sort(key=lambda x: -x["settle_p"])
-        out.append({
+        floor = float(getattr(m, "min_confidence", 0.0))
+        settled = [a_ for a_ in rows_a if a_["relation"] != "unrelated" and max(a_["probs"][:3]) >= floor]
+        out.append({"winner_candidates": settled[:3],
             "id": r["id"], "form": r["form"], "category": r["category"], "lang": r["lang"], "prompt": r["prompt"],
             "answer": r["answer"], "rule_id": r.get("rule_id", ""), "state": r["epistemic_state"], "polarity": r["polarity"],
             "n_atoms": len(rows_a), "top_atoms": rows_a[:8],

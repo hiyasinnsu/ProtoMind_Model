@@ -138,19 +138,33 @@ def _split_sentences_raw(text: str) -> list[str]:
     return out
 
 
+_CLOSE_PUNCT = frozenset({'"', "'", ")", "]", "}"})
+
+
+def _is_closing_punct(ch: str) -> bool:
+    return ch in _CLOSE_PUNCT or unicodedata.category(ch) in ("Pe", "Pf")
+
+
 def _split_sentences_keep_punct(text: str) -> list[str]:
-    """Split text into sentences preserving each sentence's terminal punctuation."""
+    """Split text into sentences preserving terminal and closing punctuation."""
     out: list[str] = []
     buf: list[str] = []
     n = len(text)
+    pending_flush = False
     for idx, ch in enumerate(text):
-        buf.append(ch)
-        is_inner_dot = (ch == "." and idx + 1 < n and not _is_punct_or_space(text[idx + 1]))
-        if _is_sentence_terminator(ch) and not is_inner_dot:
+        if pending_flush:
+            if _is_closing_punct(ch) or _is_sentence_terminator(ch):
+                buf.append(ch)
+                continue
             seg = "".join(buf).strip()
             if _strip_punct(seg):
                 out.append(seg)
             buf = []
+            pending_flush = False
+        buf.append(ch)
+        is_inner_dot = (ch == "." and idx + 1 < n and not _is_punct_or_space(text[idx + 1]))
+        if _is_sentence_terminator(ch) and not is_inner_dot:
+            pending_flush = True
     tail = "".join(buf).strip()
     if _strip_punct(tail):
         out.append(tail)
@@ -161,6 +175,8 @@ def _attach_sentence_context(props: list[Proposition], text: str) -> None:
     """Give every proposition the whole sentence its clause came from (read by the atomic matcher)."""
     sents = _split_sentences_keep_punct(text) or [text.strip()]
     for p in props:
+        if (p.context_text or "").strip():
+            continue
         raw = (p.raw_text or "").strip()
         if not raw:
             continue
@@ -344,22 +360,39 @@ def select_turn_focus_tbs(
     n = min(len(props), len(step_tbs))
     q_idxs = [i for i in range(n) if props[i].speech_act in (ACT_ASK_YN, ACT_ASK_WH)]
     cand_indices = q_idxs if q_idxs else list(range(n))
-    if (
-        q_idxs
-        and not any(step_tbs[i].has_desk_evidence() for i in q_idxs)
-        and any(step_tbs[i].epistemic_state == STATE_CONTRADICTORY for i in range(n))
-    ):
-        sents_u = _split_sentences_keep_punct(user_text.strip()) if user_text.strip() else []
-        last_sent = sents_u[-1] if sents_u else ""
-        bare_tag_q = all(props[i].speech_act == ACT_ASK_YN and props[i].entity_id is None for i in q_idxs)
-        con_idxs = [
-            i
-            for i in range(n)
-            if step_tbs[i].epistemic_state == STATE_CONTRADICTORY
-            and (bare_tag_q or not last_sent or (props[i].raw_text and props[i].raw_text in last_sent))
+    if q_idxs and any(step_tbs[i].epistemic_state == STATE_CONTRADICTORY for i in range(n)):
+        if not any(step_tbs[i].has_desk_evidence() for i in q_idxs):
+            sents_u = _split_sentences_keep_punct(user_text.strip()) if user_text.strip() else []
+            last_sent = sents_u[-1] if sents_u else ""
+            bare_tag_q = all(props[i].speech_act == ACT_ASK_YN and props[i].entity_id is None for i in q_idxs)
+            con_idxs = [
+                i
+                for i in range(n)
+                if step_tbs[i].epistemic_state == STATE_CONTRADICTORY
+                and (bare_tag_q or not last_sent or (props[i].raw_text and props[i].raw_text in last_sent))
+            ]
+        else:
+            con_idxs = []
+        same_fact_con = [
+            c
+            for c in range(n)
+            if step_tbs[c].epistemic_state == STATE_CONTRADICTORY
+            and step_tbs[c].entity_id is not None
+            and step_tbs[c].element_id is not None
+            and any(
+                props[q].speech_act == ACT_ASK_YN
+                and step_tbs[q].entity_id == step_tbs[c].entity_id
+                and step_tbs[q].element_id == step_tbs[c].element_id
+                and (
+                    step_tbs[c].element_id != REL_IS_A
+                    or step_tbs[q].answer_entity_id == step_tbs[c].answer_entity_id
+                )
+                for q in q_idxs
+            )
         ]
-        if con_idxs:
-            cand_indices = list(dict.fromkeys(cand_indices + con_idxs))
+        merged_con = list(dict.fromkeys(con_idxs + same_fact_con))
+        if merged_con:
+            cand_indices = list(dict.fromkeys(cand_indices + merged_con))
     active_tbs = [step_tbs[i] for i in cand_indices if step_tbs[i].has_desk_evidence()]
 
     _state_priority = {
@@ -391,6 +424,33 @@ def select_turn_focus_tbs(
             primary_had_ent = p.entity_id is not None
             primary_rank = cand_rank
     return primary_tb, primary_had_ent, active_tbs
+
+
+def _select_speech_question(
+    user_text: str,
+    props: Sequence[Proposition],
+    step_tbs: Sequence[ThoughtBox],
+    tb: ThoughtBox,
+) -> str:
+    """Pass the winning ACT_ASK_YN proposition's source user sentence to SpeechRealizer."""
+    if tb.speech_act == ACT_ASK_YN:
+        sents = _split_sentences_keep_punct(user_text) or [user_text.strip()]
+        q_sents = [s for s in sents if s.rstrip().endswith(("?", "？"))]
+        for p, stb in zip(props, step_tbs):
+            if stb is tb:
+                raw = (p.raw_text or "").strip()
+                if raw:
+                    core_raw = _strip_punct(raw)
+                    host = next((s for s in q_sents if raw in s), None)
+                    if host is None and core_raw:
+                        host = next((s for s in q_sents if core_raw in s), None)
+                    if host is None:
+                        host = next((s for s in sents if raw in s), None)
+                    if host is None and core_raw:
+                        host = next((s for s in sents if core_raw in s), None)
+                    return (host or raw).strip()
+                break
+    return user_text
 
 
 def _has_latin_or_spaced_words(text: str) -> bool:
@@ -4729,11 +4789,18 @@ class UnifiedProtoMindChat:
         )
         self.metacog.eval()
         self.neural_extractor = neural_extractor.to(self.device).eval() if neural_extractor is not None else None
+        self.reading_extractor = None  # learned memory-entrance extractor (attach_reading_extractor)
+        self.speech_realizer = None
+        self.epistemic_calibrator = None
+        self._v4_fallback_sents = 0
+        self._v4_total_sents = 0
         self.concept_jepa = concept_jepa.to(self.device).eval() if concept_jepa is not None else None
         self._extractor_mode: str = "statistical"
         self.extractor_mode = extractor_mode
         self.history_turns: list[tuple[int, str]] = []
         self.turn_seq = 0
+        self._last_turn_emitted_entity_id: int | None = None
+        self._last_assistant_inquiry_text: str = ""
         self.last_copy_ids_count = 0
         self.last_copy_gate_mean: float | None = None
         self._long_tok_ids: set[int] = (
@@ -6044,8 +6111,204 @@ class UnifiedProtoMindChat:
         eff_surf = el_surf or raw_surf.strip()
         return self.extractor._register_element_with_tokens(eff_stem, eff_surf, pol=1, raw_pred=raw_surf)
 
+    def _record_assistant_inquiry_state(self, tb: ThoughtBox, reply: str) -> None:
+        """Record the assistant's structural UNKNOWN inquiry reply for next-turn ellipsis resolution."""
+        if int(tb.epistemic_state) == STATE_UNKNOWN and (bool(tb.inquiry_text) or tb.inquiry_entity_id is not None):
+            self._last_assistant_inquiry_text = (reply or "").strip()
+        else:
+            self._last_assistant_inquiry_text = ""
+
+    def _should_use_speech_realizer(self, tb: ThoughtBox) -> bool:
+        """Gate for SpeechRealizer v1+: epistemic/grounded turns and grounded WH unknowns (chitchat stays on base LM)."""
+        if self.speech_realizer is None:
+            return False
+        if tb.speech_act == ACT_ASK_WH:
+            if tb.epistemic_state != STATE_UNKNOWN or tb.entity_id is None:
+                return False
+            if (
+                tb.entity_id in self.core.ltm.entity_elements
+                or tb.entity_id in self.core.ltm.is_a
+                or tb.entity_id in self.core.ltm._morph_partners()
+            ):
+                return True
+            ent_nm = (self.core.registry.concept_name(tb.entity_id) or "").strip() if self.core.registry is not None else ""
+            if ent_nm and self.core.morph_suffixes:
+                known_cids = set(self.core.ltm.entity_elements.keys()) | set(self.core.ltm.is_a.keys())
+                for pars in self.core.ltm.is_a.values():
+                    known_cids.update(pars)
+                for recs in self.core.ltm.relations.values():
+                    for rec in recs:
+                        if not rec.superseded and rec.target_entity_id is not None:
+                            known_cids.add(rec.target_entity_id)
+                for cid in known_cids:
+                    pk = (min(tb.entity_id, cid), max(tb.entity_id, cid))
+                    if self.core.ltm.tentative_identity_pairs.get(pk) == "DIFFERENT":
+                        continue
+                    other_nm = (self.core.registry.concept_name(cid) or "").strip()
+                    if other_nm and self.core.ltm.morph_decomposition(ent_nm, other_nm, self.core.morph_suffixes):
+                        return True
+            return False
+        if tb.speech_act not in (ACT_ASK_YN, ACT_ASSERT, ACT_REVISE):
+            return False
+        if tb.epistemic_state not in (
+            STATE_KNOWN,
+            STATE_DERIVED,
+            STATE_UNKNOWN,
+            STATE_CONTRADICTORY,
+            STATE_REVISED,
+        ):
+            return False
+        if tb.epistemic_state != STATE_UNKNOWN:
+            return True
+        if tb.speech_act == ACT_ASK_YN or bool(tb.inquiry_text):
+            return True
+        return tb.entity_id is not None and (
+            tb.entity_id in self.core.ltm.entity_elements or tb.entity_id in self.core.ltm.is_a
+        )
+
     def _extract_turn_props_with_mode(self, user_text: str, *, speaker_id: int, turn_id: int, doc_id: str) -> list[Proposition]:
         """Extract turn propositions according to `self.extractor_mode` (`statistical` / `neural` / `hybrid`)."""
+        if self.reading_extractor is not None and getattr(self.reading_extractor, "version", 3) >= 4:
+            from models.reading_extractor import resolve_prev_subjects
+
+            wants_roster = bool(
+                getattr(self.reading_extractor, "use_roster", False)
+                or getattr(self.reading_extractor, "version", 3) == 5
+            )
+            reg = getattr(getattr(self, "core", None), "registry", None)
+            prev_user = ""
+            for spk_h, txt_h in reversed(self.history_turns[:-1]):
+                if spk_h == 0 and txt_h.strip():
+                    prev_user = txt_h.strip()
+                    break
+            sents = _split_sentences_keep_punct(user_text) or [user_text.strip()]
+            per_sent_props: list[list[Proposition]] = []
+            per_sent_wh_facts: list[list[tuple[dict[str, Any], int | None]]] = []
+            flat_props: list[Proposition] = []
+            prev_turn_eid: int | None = None
+            if prev_user:
+                last_em = getattr(self, "_last_turn_emitted_entity_id", None)
+                prev_turn_eid = (
+                    last_em
+                    if last_em is not None
+                    else getattr(getattr(getattr(self, "core", None), "desk", None), "active_entity_id", None)
+                )
+            last_ent_id: int | None = prev_turn_eid
+            last_subj_str: str | None = (
+                (reg.concept_name(prev_turn_eid) or "").strip() or None
+                if (prev_turn_eid is not None and reg is not None)
+                else None
+            )
+            if last_subj_str == "?":
+                last_subj_str = None
+            asst_inq = (getattr(self, "_last_assistant_inquiry_text", "") or "").strip()
+            if prev_user and asst_inq:
+                prev_u_head = (_split_sentences_keep_punct(prev_user) or [prev_user])[0]
+                prev = f"{prev_u_head} {asst_inq}".strip()
+            else:
+                prev = prev_user or asst_inq
+            for s_idx, sent in enumerate(sents):
+                self._v4_total_sents += 1
+                raw_facts = (
+                    self.reading_extractor.extract(
+                        sent, prev, roster=self._active_ltm_roster(flat_props, sent=sent, prev=prev)
+                    )
+                    if wants_roster
+                    else self.reading_extractor.extract(sent, prev)
+                )
+                facts, last_subj_str = resolve_prev_subjects(raw_facts, last_subj_str)
+                sent_props: list[Proposition] = []
+                sent_wh: list[tuple[dict[str, Any], int | None]] = []
+                for f in facts:
+                    act_f = str(f.get("act", "A") or "A").strip() or "A"
+                    subj_f = str(f.get("subject", "") or "").strip()
+                    if act_f == "W":
+                        if subj_f == "@prev":
+                            ent_w = last_ent_id
+                        elif subj_f and subj_f != "-":
+                            ent_w, cname_w = self._wh_entity_and_name(subj_f)
+                            if ent_w is not None:
+                                last_ent_id = ent_w
+                                if cname_w:
+                                    last_subj_str = cname_w
+                        else:
+                            ent_w = None
+                        sent_wh.append((f, ent_w))
+                        continue
+                    pr = self._reading_fact_to_prop(
+                        f,
+                        sent,
+                        s_idx=s_idx,
+                        doc_id=doc_id,
+                        speaker_id=speaker_id,
+                        turn_id=turn_id,
+                        utterance_id=turn_id,
+                        is_v4=True,
+                        prev_entity_id=last_ent_id,
+                        allow_desk_prev=bool(prev_user),
+                    )
+                    if pr is not None:
+                        sent_props.append(pr)
+                        flat_props.append(pr)
+                        if pr.entity_id is not None:
+                            last_ent_id = pr.entity_id
+                per_sent_wh_facts.append(sent_wh)
+                per_sent_props.append(sent_props)
+                prev = sent
+
+            any_v4 = any(bool(sp) for sp in per_sent_props)
+            out_props: list[Proposition] = []
+            for s_idx, (sent, sent_props, wh_facts) in enumerate(zip(sents, per_sent_props, per_sent_wh_facts)):
+                has_wh = bool(wh_facts)
+                is_q_sent = sent.rstrip().endswith(("?", "\uff1f"))
+                if has_wh or (not sent_props and (not any_v4 or is_q_sent)):
+                    self._v4_fallback_sents += 1
+                    stat_sent = self.extractor.extract_propositions(
+                        sent,
+                        speaker_id=speaker_id,
+                        turn_id=turn_id,
+                        doc_id=doc_id,
+                        lm=self.lm,
+                        projector=self.projector,
+                        vocab=self.vocab,
+                        device=self.device,
+                        core=self.core,
+                    )
+                    for sp in stat_sent:
+                        sp.sent_idx = s_idx
+                        sp.utterance_id = turn_id
+                    if has_wh:
+                        wh_only = [sp for sp in stat_sent if sp.speech_act == ACT_ASK_WH]
+                        if wh_only:
+                            sent_props.extend(wh_only)
+                        else:
+                            for _, ent_w in wh_facts:
+                                sent_props.append(
+                                    Proposition(
+                                        ACT_ASK_WH,
+                                        entity_id=ent_w,
+                                        element_id=None,
+                                        polarity=0,
+                                        speaker_id=speaker_id,
+                                        turn_id=turn_id,
+                                        doc_id=doc_id,
+                                        raw_text=sent,
+                                        sent_idx=s_idx,
+                                        utterance_id=turn_id,
+                                    )
+                                )
+                    else:
+                        sent_props.extend(stat_sent)
+                out_props.extend(sent_props)
+            final_last_eid = last_ent_id
+            if final_last_eid is None:
+                for op in reversed(out_props):
+                    if op.entity_id is not None:
+                        final_last_eid = op.entity_id
+                        break
+            if final_last_eid is not None:
+                self._last_turn_emitted_entity_id = final_last_eid
+            return out_props
         use_neural = self.neural_extractor is not None and self.extractor_mode in ("neural", "hybrid")
         if not use_neural:
             return self.extractor.extract_propositions(
@@ -6163,6 +6426,316 @@ class UnifiedProtoMindChat:
         self.atomic_matcher_path = Path(path)
         self.core.knowledge.atomic_matcher = load_atomic_matcher(self.atomic_matcher_path, self.lm, self.vocab, self.device,
                                                                  min_confidence=min_confidence)
+
+    def attach_reading_extractor(
+        self,
+        path: str | Path,
+        *,
+        resolve_contradiction_beam: bool = False,
+        constrain_subject_span: bool | None = None,
+    ) -> None:
+        """Load the learned reading extractor (extraction-only detachable LoRA); `read_document` then stores the
+        facts it writes instead of the statistical / neural clause merge (memory entrance, 2026-12-05)."""
+        from models.reading_extractor import load_reading_extractor
+
+        self.reading_extractor_path = Path(path)
+        self.reading_extractor = load_reading_extractor(
+            self.reading_extractor_path,
+            self.lm,
+            self.vocab,
+            self.device,
+            constrain_subject_span=constrain_subject_span,
+            resolve_contradiction_beam=bool(resolve_contradiction_beam),
+        )
+
+    def attach_morph_paradigms(self, path: str | Path) -> None:
+        """Hand the unsupervised productive-ending table (`scripts/build_morph_paradigms.py`) to the thinking core:
+        concepts whose names differ only by those endings become TENTATIVE_MORPH hypotheses (2026-12-05)."""
+        self.morph_paradigms_path = Path(path)
+        doc = json.loads(self.morph_paradigms_path.read_text(encoding="utf-8"))
+        self.core.morph_suffixes = frozenset(str(x) for x in doc.get("suffixes", []) if str(x))
+
+    def attach_speech_realizer(self, path: str | Path) -> None:
+        """Load the detachable SpeechRealizer LoRA (`models.speech_realizer`)."""
+        from models.speech_realizer import load_speech_realizer
+
+        self.speech_realizer_path = Path(path)
+        self.speech_realizer = load_speech_realizer(self.speech_realizer_path, self.lm, self.vocab, self.device)
+
+    def attach_epistemic_calibrator(self, path: str | Path) -> None:
+        """Load the compact structural EpistemicCalibrator (`models.epistemic_calibrator`)."""
+        from models.epistemic_calibrator import EpistemicCalibrator
+
+        self.epistemic_calibrator_path = Path(path)
+        self.epistemic_calibrator = EpistemicCalibrator.load(self.epistemic_calibrator_path)
+
+    def _resolve_wh_subject_entity(self, subj_f: str) -> int | None:
+        """Resolve an extracted WH subject to a single concept without substring-scan rescue."""
+        s = (subj_f or "").strip()
+        if not s or s == "-":
+            return None
+        return self.extractor._get_or_create_concept(s.lower()) if self.extractor._is_valid_concept_surface(s) else None
+
+    def _wh_entity_and_name(self, subj_f: str) -> tuple[int | None, str | None]:
+        """Resolve a WH subject to `(entity_id, canonical_concept_name)` so follow-up `@prev` stays aligned."""
+        ent_id = self._resolve_wh_subject_entity(subj_f)
+        if ent_id is None:
+            return None, None
+        reg = getattr(getattr(self, "core", None), "registry", None)
+        cname = reg.concept_name(ent_id) if reg is not None and hasattr(reg, "concept_name") else None
+        return ent_id, (cname or None)
+
+    def _reading_fact_to_prop(
+        self,
+        f: dict,
+        sent: str,
+        *,
+        s_idx: int,
+        doc_id: str,
+        speaker_id: int,
+        turn_id: int = 0,
+        utterance_id: int = 0,
+        is_v4: bool = False,
+        prev_entity_id: int | None = None,
+        allow_desk_prev: bool = True,
+    ) -> Proposition | None:
+        ext = self.extractor
+        act = str(f.get("act", "A")).strip() or "A"
+        if act == "W":
+            return None
+        reg = getattr(getattr(self, "core", None), "registry", None)
+
+        def _concept(surf: str) -> int | None:
+            s_ = surf.strip()
+            return ext._get_or_create_concept(s_.lower()) if s_ and ext._is_valid_concept_surface(s_) else None
+
+        def _fallback_prev_eid() -> int | None:
+            if prev_entity_id is not None:
+                return prev_entity_id
+            if allow_desk_prev and doc_id == "chat":
+                return getattr(getattr(getattr(self, "core", None), "desk", None), "active_entity_id", None)
+            return None
+
+        def _resolve_prev_surf(raw_s: str) -> str:
+            if raw_s != "@prev":
+                return raw_s
+            peid = _fallback_prev_eid()
+            if peid is not None and reg is not None:
+                return (reg.concept_name(peid) or "").strip()
+            return ""
+
+        if act == "C":
+            cond_s = _resolve_prev_surf((f.get("condition_subject") or f.get("subject") or "").strip())
+            cond_t = (f.get("condition_text") or f.get("object") or "").strip()
+            if not cond_t:
+                return None
+            obs_t = f"{cond_s} {cond_t}".strip() if (cond_s and cond_s.lower() not in cond_t.lower()) else cond_t
+            pol = 1 if int(f.get("polarity", 1)) >= 0 else -1
+            return Proposition(
+                ACT_ASSERT,
+                polarity=pol,
+                speaker_id=speaker_id,
+                turn_id=turn_id,
+                doc_id=doc_id,
+                raw_text=sent,
+                sent_idx=s_idx,
+                utterance_id=utterance_id,
+                context_text=obs_t if is_v4 else sent,
+                condition_subject=cond_s,
+                condition_text=cond_t,
+                is_condition_obs=True,
+            )
+
+        subj_s = str(f.get("subject", "")).strip()
+        ent_id = _fallback_prev_eid() if subj_s == "@prev" else _concept(subj_s)
+        if ent_id is None:
+            return None
+        sf = str(f.get("source_frame", "direct") or "direct").strip() or "direct"
+        sa = ACT_ASK_YN if act == "Q" else (ACT_REVISE if (act == "R" or sf == "correction") else ACT_ASSERT)
+        pol = 0 if sa == ACT_ASK_YN else (1 if int(f.get("polarity", 1)) > 0 else -1)
+        if sa == ACT_REVISE and sf == "direct":
+            sf = "correction"
+        exp_u = bool(f.get("explicit_uncertain", False))
+        cs = _resolve_prev_surf(str(f.get("condition_subject", "")).strip())
+        ct = str(f.get("condition_text", "")).strip()
+        ce = bool(f.get("condition_exclusive", False))
+
+        if f.get("relation") == "is_a":
+            raw_tgt = str(f.get("object", "")).strip()
+            if not raw_tgt or raw_tgt == "@prev":
+                return None
+            tgt_id = _concept(raw_tgt)
+            if tgt_id is None or tgt_id == ent_id:
+                return None
+            return Proposition(
+                sa,
+                entity_id=ent_id,
+                element_id=REL_IS_A,
+                polarity=pol,
+                target_entity_id=tgt_id,
+                speaker_id=speaker_id,
+                turn_id=turn_id,
+                doc_id=doc_id,
+                raw_text=sent,
+                sent_idx=s_idx,
+                utterance_id=utterance_id,
+                context_text=sent if is_v4 else "",
+                source_frame=sf,
+                explicit_uncertain=exp_u,
+                condition_subject=cs,
+                condition_text=ct,
+                condition_exclusive=ce,
+            )
+
+        obj = str(f.get("object", "")).strip()
+        if not obj:
+            return None
+        stem = ext.canonical_element_surface(obj)[0] or obj.lower()
+        el_surf = obj
+        el_id = ext._register_element_with_tokens(stem, el_surf, pol=1, raw_pred=obj)
+        reg = getattr(getattr(self, "core", None), "registry", None)
+        canon_subj = ((reg.concept_name(ent_id) if reg is not None else "") or subj_s.lower()).strip()
+        if is_v4:
+            ctx_t = f"{canon_subj} {obj}".strip()
+            aff_ctx = sa != ACT_ASK_YN
+        else:
+            ctx_t = ""
+            aff_ctx = False
+        return Proposition(
+            sa,
+            entity_id=ent_id,
+            element_id=el_id,
+            polarity=pol,
+            speaker_id=speaker_id,
+            turn_id=turn_id,
+            doc_id=doc_id,
+            raw_text=sent,
+            surface_element=el_surf,
+            sent_idx=s_idx,
+            utterance_id=utterance_id,
+            context_text=ctx_t,
+            source_frame=sf,
+            condition_subject=cs,
+            condition_text=ct,
+            condition_exclusive=ce,
+            explicit_uncertain=exp_u,
+            affirmed_context=aff_ctx,
+        )
+
+    def _active_ltm_roster(
+        self,
+        extra_props: list[Proposition] | None = None,
+        *,
+        sent: str = "",
+        prev: str = "",
+    ) -> list[str]:
+        """Collect active non-personality LTM entity names prioritized by context mention and recency."""
+        core = getattr(self, "core", None)
+        if core is None:
+            return []
+        ltm = getattr(core, "ltm", None)
+        reg = getattr(core, "registry", None)
+        if ltm is None or reg is None:
+            return []
+        eids: set[int] = set()
+        latest_turn: dict[int, int] = {}
+        for (eid, _), recs in ltm.claims.items():
+            act_recs = [c for c in recs if (not c.superseded) and c.memory_layer != LAYER_PERSONALITY]
+            if act_recs:
+                eids.add(eid)
+                max_tid = max(int(getattr(c, "turn_id", 0)) for c in act_recs)
+                if max_tid > latest_turn.get(eid, -1):
+                    latest_turn[eid] = max_tid
+        for sub in list(eids):
+            sub_tid = latest_turn.get(sub, 0)
+            for par in ltm.is_a.get(sub, ()):
+                eids.add(par)
+                if sub_tid > latest_turn.get(par, -1):
+                    latest_turn[par] = sub_tid
+        extra_order: dict[int, int] = {}
+        if extra_props:
+            for idx_p, p in enumerate(extra_props):
+                if p.entity_id is not None:
+                    pid_e = int(p.entity_id)
+                    eids.add(pid_e)
+                    extra_order[pid_e] = idx_p + 1
+                if p.target_entity_id is not None:
+                    tid_e = int(p.target_entity_id)
+                    eids.add(tid_e)
+                    extra_order[tid_e] = idx_p + 1
+        sent_l = sent.strip().casefold()
+        prev_l = prev.strip().casefold()
+        ranked: list[tuple[tuple[int, int, int, int, int], str]] = []
+        seen: set[str] = set()
+        for eid in sorted(eids, reverse=True):
+            nm = (reg.concept_name(eid) or "").strip()
+            if not nm or nm == "?" or nm.casefold() in seen:
+                continue
+            seen.add(nm.casefold())
+            nm_l = nm.casefold()
+            in_sent = 1 if (sent_l and nm_l in sent_l) else 0
+            in_prev = 1 if (prev_l and nm_l in prev_l) else 0
+            ex_rank = extra_order.get(eid, 0)
+            t_rank = latest_turn.get(eid, 0)
+            ranked.append(((in_sent, in_prev, ex_rank, t_rank, eid), nm))
+        ranked.sort(key=lambda it: it[0], reverse=True)
+        return [nm for _, nm in ranked]
+
+    def _reading_props(
+        self,
+        text: str,
+        *,
+        doc_id: str,
+        speaker_id: int,
+        turn_id: int = 0,
+        utterance_id: int = 0,
+        prev_init: str = "",
+    ) -> list[Proposition]:
+        """Facts written by the reading extractor, one sentence at a time (previous sentence as context)."""
+        from models.reading_extractor import resolve_prev_subjects
+
+        assert self.reading_extractor is not None
+        is_v4 = getattr(self.reading_extractor, "version", 3) >= 4
+        wants_roster = bool(getattr(self.reading_extractor, "use_roster", False) or getattr(self.reading_extractor, "version", 3) == 5)
+        props: list[Proposition] = []
+        last_ent_id: int | None = None
+        last_subj_str: str | None = None
+        prev = prev_init.strip()
+        for s_idx, sent in enumerate(_split_sentences_keep_punct(text) or [text.strip()]):
+            raw_facts_out = (
+                self.reading_extractor.extract(sent, prev, roster=self._active_ltm_roster(props, sent=sent, prev=prev))
+                if wants_roster
+                else self.reading_extractor.extract(sent, prev)
+            )
+            facts_out, last_subj_str = resolve_prev_subjects(raw_facts_out, last_subj_str)
+            for f in facts_out:
+                act_f = str(f.get("act", "A") or "A").strip() or "A"
+                subj_f = str(f.get("subject", "") or "").strip()
+                if act_f == "W":
+                    if subj_f and subj_f not in ("-", "@prev"):
+                        ent_rw, cname_rw = self._wh_entity_and_name(subj_f)
+                        if ent_rw is not None:
+                            last_ent_id = ent_rw
+                            if cname_rw:
+                                last_subj_str = cname_rw
+                    continue
+                pr = self._reading_fact_to_prop(
+                    f,
+                    sent,
+                    s_idx=s_idx,
+                    doc_id=doc_id,
+                    speaker_id=speaker_id,
+                    turn_id=turn_id,
+                    utterance_id=utterance_id,
+                    is_v4=is_v4,
+                    prev_entity_id=last_ent_id,
+                )
+                if pr is not None:
+                    props.append(pr)
+                    if pr.entity_id is not None:
+                        last_ent_id = pr.entity_id
+            prev = sent
+        return props
 
     def _align_props_with_jepa_ltm(self, props: list[Proposition]) -> list[Proposition]:
         """Snap paraphrased element expressions to matching LTM elements via `ConceptJEPA` when needed.
@@ -6317,6 +6890,24 @@ class UnifiedProtoMindChat:
                 unknown_kind=merged_unk,
             )
 
+        if self.epistemic_calibrator is not None:
+            from models.epistemic_calibrator import EPISTEMIC_CALIBRATOR_STATES, apply_calibrator
+
+            if int(tb.epistemic_state) in EPISTEMIC_CALIBRATOR_STATES or int(tb.epistemic_state) == STATE_ACCEPT:
+                if tb.raw_epistemic_confidence is None:
+                    tb.raw_epistemic_confidence = float(tb.confidence)
+                tb.confidence = float(apply_calibrator(self.epistemic_calibrator, tb))
+
+        if self._should_use_speech_realizer(tb):
+            sr_q = _select_speech_question(user_text, props, step_tbs, tb)
+            reply = self.speech_realizer.generate(sr_q, tb, registry=self.core.registry)
+            if reply:
+                self.history_turns.append((1, reply))
+                self._record_assistant_inquiry_state(tb, reply)
+                if not self.core.desk.pending_conflict:
+                    self.core.consolidate_memory(min_confirmations=2)
+                return reply, tb
+
         is_desk_mode = bool(getattr(self.embedder, "desk_mode", False))
         if is_desk_mode:
             active_tbs = ([tb] if tb.has_desk_evidence() else []) if override_thought is not None else focus_active_tbs
@@ -6427,6 +7018,7 @@ class UnifiedProtoMindChat:
             reply = self.vocab.decode(out_ids).split("\n", 1)[0].strip()
             if reply:
                 self.history_turns.append((1, reply))
+            self._record_assistant_inquiry_state(tb, reply)
             return reply, tb
 
         recent_assistant_texts = [t for sp, t in self.history_turns if sp == 1][-5:]
@@ -7253,6 +7845,7 @@ class UnifiedProtoMindChat:
 
         if reply:
             self.history_turns.append((1, reply))
+        self._record_assistant_inquiry_state(tb, reply)
         if not self.core.desk.pending_conflict:
             self.core.consolidate_memory(min_confirmations=2)
         return reply, tb
@@ -7343,6 +7936,9 @@ class UnifiedProtoMindChat:
                 doc_id=doc_id,
                 core=self.core,
             ))
+        if self.reading_extractor is not None:
+            # memory entrance: the learned reading extractor writes the facts (causal links above are kept)
+            props = self._reading_props(text, doc_id=doc_id, speaker_id=speaker_id)
         for p in props:
             p.memory_layer = memory_layer
         _attach_sentence_context(props, text)
@@ -7362,6 +7958,8 @@ class UnifiedProtoMindChat:
     ) -> None:
         self.history_turns.clear()
         self.turn_seq = 0
+        self._last_turn_emitted_entity_id = None
+        self._last_assistant_inquiry_text = ""
         if not clear_memory:
             self.core.reset_conversation()
             return
@@ -7375,12 +7973,16 @@ class UnifiedProtoMindChat:
             self.extractor.registry = self.core.registry
             return
         prev_trans = self.core._transition
+        prev_morph = self.core.morph_suffixes
+        prev_matcher = self.core.knowledge.atomic_matcher
         self.core = ProtoMindCore(
             transition_cfg=self.core._transition_cfg,
             init_transition=False,
             enable_innate_inheritance=self.core.knowledge.enable_innate_inheritance,
         )
         self.core._transition = prev_trans
+        self.core.morph_suffixes = prev_morph
+        self.core.knowledge.atomic_matcher = prev_matcher
         self.extractor.registry = self.core.registry
 
     def save(self, out_dir: str | Path) -> None:
@@ -7423,6 +8025,27 @@ class UnifiedProtoMindChat:
             from models.atomic_matcher import save_atomic_matcher
 
             save_atomic_matcher(d / "atomic_matcher.pt", matcher.head, extra={"min_confidence": getattr(matcher, "min_confidence", 0.0)})
+        if getattr(self, "reading_extractor", None) is not None:
+            from models.reading_extractor import save_reading_extractor
+
+            save_reading_extractor(
+                d / "reading_extractor.pt",
+                self.reading_extractor.adapter,
+                extra={"version": int(getattr(self.reading_extractor, "version", 3))},
+            )
+        if getattr(self, "speech_realizer", None) is not None:
+            from models.speech_realizer import save_speech_realizer
+
+            save_speech_realizer(
+                d / "speech_realizer.pt",
+                self.speech_realizer.adapter,
+                extra={
+                    "max_new": int(getattr(self.speech_realizer, "max_new", 40)),
+                    "version": int(getattr(self.speech_realizer, "version", 1)),
+                },
+            )
+        if getattr(self, "epistemic_calibrator", None) is not None:
+            self.epistemic_calibrator.save(d / "epistemic_calibrator.json")
         self.lang_stats.save(d / "lang_stats.json")
         self.core.save(d / "core")
 
@@ -7519,4 +8142,10 @@ class UnifiedProtoMindChat:
         )
         if (d / "atomic_matcher.pt").exists():
             agent.attach_atomic_matcher(d / "atomic_matcher.pt")
+        if (d / "reading_extractor.pt").exists():
+            agent.attach_reading_extractor(d / "reading_extractor.pt")
+        if (d / "speech_realizer.pt").exists():
+            agent.attach_speech_realizer(d / "speech_realizer.pt")
+        if (d / "epistemic_calibrator.json").exists():
+            agent.attach_epistemic_calibrator(d / "epistemic_calibrator.json")
         return agent

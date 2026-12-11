@@ -60,6 +60,19 @@ FORBIDDEN_SUBSTRINGS = (
     # pcc_eval_v73 (paraphrase / complex / contradiction development set)
     "kelvaroo", "torvine", "glassalt", "ombrel", "sculliper", "tamberwood",
     "ケルバルー", "トルビン", "グラスアルト", "オンブレル", "スカリパー", "タンバー材",
+    # cer_eval_v74 (complex sentence / exception / memory registration development set, 2026-12-05)
+    "brindlemok", "drossle", "kestrine", "tolvane", "sollet", "wenlow",
+    "ブリンドルモク", "ドロッスル", "ケストライン", "トルベイン", "ソレット", "ウェンロウ",
+    # cma_eval_v75 (asymmetric entailment / name-sharing subtype development set, 2026-12-06; subtype names contain these)
+    "pelthrin", "dovmire", "zarrick", "orvekite", "brevvin", "hollicap",
+    "ペルスリン", "ドヴマイア", "ザリック", "オルベカイト", "ブレヴィン", "ホリキャップ",
+    # meta_eval_v1 (5-axis metacognition benchmark held-out + dev + alt, 2026-12-07)
+    "vornak", "thessil", "keltrox", "mardrix", "calveth", "nyvorn",
+    "ヴォルナク", "テッシル", "ケルトロクス", "マードリクス", "カルヴェス", "ナイヴォルン",
+    "bexlor", "sornite", "faldren",
+    "ベクスロア", "ソーナイト", "ファルドレン",
+    "dralen", "pelnor", "zavrik",
+    "ドラレン", "ペルノル", "ザヴリク",
 )
 
 CATEGORIES = (
@@ -167,20 +180,21 @@ def _extract_json_array(content: str) -> list:
     return arr if isinstance(arr, list) else []
 
 
-def _call(prompt: str, usage: dict, lock: threading.Lock, cap: float) -> list:
+def _call(prompt: str, usage: dict, lock: threading.Lock, cap: float, max_tokens: int = 2600, *,
+          system_prompt: str = SYSTEM_PROMPT, max_attempts: int = 4) -> list:
     with lock:
         if usage["list_cost_usd"] >= cap:
             return []
     payload = json.dumps({
         "model": MODEL,
-        "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": prompt}],
-        "max_tokens": 2600,
+        "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": prompt}],
+        "max_tokens": int(max_tokens),
         "temperature": 0.9,
         "thinking": {"type": "disabled"},
     }).encode("utf-8")
     from baby_mind.caregiver_env import OPENCODE_ENDPOINT
 
-    for attempt in range(4):
+    for attempt in range(max_attempts):
         req = urllib.request.Request(
             OPENCODE_ENDPOINT, data=payload, method="POST",
             headers={
@@ -206,7 +220,8 @@ def _call(prompt: str, usage: dict, lock: threading.Lock, cap: float) -> list:
         except Exception:
             with lock:
                 usage["api_error"] += 1
-            time.sleep(2 * (attempt + 1))
+            if attempt + 1 < max_attempts:
+                time.sleep(2 * (attempt + 1))
     return []
 
 

@@ -89,6 +89,40 @@ def test_select_turn_focus_tbs_preserves_contradiction_over_known_and_revise() -
     assert tb_con in active
 
 
+def test_select_turn_focus_tbs_same_fact_vs_distinct_fact_with_desk_evidence() -> None:
+    # 1. Positive: contradicting claim + follow-up YN question resolving to SAME (entity_id, element_id)
+    p_con = Proposition(ACT_ASSERT, entity_id=1, element_id=10, polarity=-1, turn_id=2, doc_id="chat", raw_text="A never glows.")
+    p_q_same = Proposition(ACT_ASK_YN, entity_id=1, element_id=99, polarity=0, turn_id=2, doc_id="chat", raw_text="Is that right?")
+    tb_con = ThoughtBox(
+        speech_act=ACT_ASSERT, epistemic_state=STATE_CONTRADICTORY, meta_class=2,
+        entity_id=1, element_id=10, polarity=1, evidence_docs=["doc"], evidence_text="A holds a glow when damp.",
+    )
+    tb_q_same = ThoughtBox(
+        speech_act=ACT_ASK_YN, epistemic_state=STATE_KNOWN, meta_class=0,
+        entity_id=1, element_id=10, polarity=1, evidence_docs=["doc"], evidence_text="A holds a glow when damp.",
+    )
+    prim1, _, act1 = select_turn_focus_tbs([p_con, p_q_same], [tb_con, tb_q_same], user_text="A never glows. Is that right?")
+    assert prim1 is tb_con and tb_con in act1
+
+    # 2. Negative 1: same source sentence (`evidence_text` matches) but DISTINCT element_id -> keep STATE_KNOWN answer
+    p_q_diff_el = Proposition(ACT_ASK_YN, entity_id=1, element_id=11, polarity=0, turn_id=2, doc_id="chat", raw_text="Does A fly?")
+    tb_q_diff_el = ThoughtBox(
+        speech_act=ACT_ASK_YN, epistemic_state=STATE_KNOWN, meta_class=0,
+        entity_id=1, element_id=11, polarity=1, evidence_docs=["doc"], evidence_text="A holds a glow when damp.",
+    )
+    prim2, _, act2 = select_turn_focus_tbs([p_con, p_q_diff_el], [tb_con, tb_q_diff_el], user_text="A never glows. Does A fly?")
+    assert prim2 is tb_q_diff_el and tb_con not in act2
+
+    # 3. Negative 2: unrelated contradiction on another entity in same turn -> keep STATE_KNOWN answer
+    p_q_other = Proposition(ACT_ASK_YN, entity_id=2, element_id=10, polarity=0, turn_id=2, doc_id="chat", raw_text="Does B glow?")
+    tb_q_other = ThoughtBox(
+        speech_act=ACT_ASK_YN, epistemic_state=STATE_KNOWN, meta_class=0,
+        entity_id=2, element_id=10, polarity=1, evidence_docs=["doc"], evidence_text="B holds a glow.",
+    )
+    prim3, _, act3 = select_turn_focus_tbs([p_con, p_q_other], [tb_con, tb_q_other], user_text="A never glows. Does B glow?")
+    assert prim3 is tb_q_other and tb_con not in act3
+
+
 def test_extractor_mode_property_resolves_auto_assignment() -> None:
     chat_with_ne = _tiny_chat(with_neural=True)
     assert chat_with_ne.extractor_mode == "hybrid"

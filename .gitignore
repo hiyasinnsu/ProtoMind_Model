@@ -58,4 +58,13 @@ runs/**/core/
 
 # 画面への出力の記録（作業した場所の名前が入る。結果は json と md に残す）
 *.log
+runs/meta_v1/step2b_v4s_error_traces.json
 *.out
+
+# 封印評価データ・封印結果（漏洩・誤コミット防止）
+runs/sealed_results/
+analysis/meta_eval_v1.json
+analysis/meta_eval_v1_alt.json
+scripts/make_meta_eval_v1.py
+scripts/make_meta_eval_v1_alt.py
+analysis/thinking_gate/

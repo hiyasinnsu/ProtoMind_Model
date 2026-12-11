@@ -26,9 +26,8 @@ from scripts.build_atomic_contrast_data import CONTRAST_FIELDS  # noqa: E402
 from scripts.train_cross_matcher import (CONTRAST, NLI_IDS, RAW, _is_dev, build_pairs, extractor_forms,  # noqa: E402
                                          load_items, load_nli, macro_report, predict)
 
-N_MATCH = len(MATCH_NAMES)
 UNREL = 3
-SIGN = {0: 1, 1: -1, 2: -1}
+SIGN = {0: 1, 1: -1, 2: -1, 4: 1}  # 4 = entailed (5-way heads only); argmax runs over each row's own width
 
 
 def main() -> None:
@@ -40,6 +39,8 @@ def main() -> None:
     ap.add_argument("--ovm-clauses", type=int, default=240)
     ap.add_argument("--seed", type=int, default=20261204)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--taus", default="0,0.5,0.6,0.7,0.8,0.9,0.95", help="confidence floors to sweep")
+    ap.add_argument("--sweep-only", action="store_true", help="skip the NLI / train-sample fit and only sweep the floors")
     args = ap.parse_args()
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     agent = UnifiedProtoMindChat.load(ROOT / args.model_dir, device=dev)
@@ -65,7 +66,7 @@ def main() -> None:
     for ck in args.checkpoints:
         m = load_cross_encoder(torch.load(ROOT / ck, map_location=dev, weights_only=True), lm, agent.vocab, dev)
         out: dict = {}
-        for name, rows in (("nli_train_sample", nli_tr_s), ("nli_dev", nli_dev)):
+        for name, rows in (() if args.sweep_only else (("nli_train_sample", nli_tr_s), ("nli_dev", nli_dev))):
             pr = predict(lm, m.adapter, m.heads, [inp.nli(r["premise"], r["hypothesis"]) for r in rows], dev, "nli")
             pred = [max(range(3), key=lambda k: p[k]) for p in pr]
             out[name] = round(sum(int(pred[i] == NLI_IDS[r["label"]]) for i, r in enumerate(rows)) / len(rows), 4)
@@ -73,9 +74,10 @@ def main() -> None:
                 for v in sorted({r[key] for r in rows}):
                     ix = [i for i, r in enumerate(rows) if r[key] == v]
                     out[f"{name}_{v}"] = round(sum(int(pred[i] == NLI_IDS[rows[i]["label"]]) for i in ix) / len(ix), 4)
-        pr = predict(lm, m.adapter, m.heads, [inp.atomic(p["clause"], p["subject"], p["predicate"]) for p in atom_tr], dev, "atomic")
-        rep = macro_report([p["label"] for p in atom_tr], [max(range(N_MATCH), key=lambda k: p[k]) for p in pr], MATCH_NAMES)
-        out["atomic_train_sample"] = {"accuracy": rep["accuracy"], "macro_f1": rep["macro_f1"], "recall": rep["recall"]}
+        if not args.sweep_only:
+            pr = predict(lm, m.adapter, m.heads, [inp.atomic(p["clause"], p["subject"], p["predicate"]) for p in atom_tr], dev, "atomic")
+            rep = macro_report([p["label"] for p in atom_tr], [max(range(len(p)), key=lambda k: p[k]) for p in pr], MATCH_NAMES)
+            out["atomic_train_sample"] = {"accuracy": rep["accuracy"], "macro_f1": rep["macro_f1"], "recall": rep["recall"]}
         out["confidence_sweep"] = sweep(lm, m, inp, dev, dev_items, dev_orig, devset, forms, args)
         report[ck] = out
         print(ck, json.dumps({k: v for k, v in out.items() if k != "confidence_sweep"}, ensure_ascii=False), flush=True)
@@ -105,7 +107,7 @@ def sweep(lm, m, inp, dev, dev_items, dev_orig, devset, forms, args) -> list[dic
         probs = predict(lm, m.adapter, m.heads, [inp.atomic(p["clause"], s_, q_) for _, s_, q_ in pool], dev, "atomic")
         bi, bc, br = -1, -1.0, UNREL
         for i, pr in enumerate(probs):
-            r = max(range(N_MATCH), key=lambda k: pr[k])
+            r = max(range(len(pr)), key=lambda k: pr[k])
             if r != UNREL and pr[r] > bc:
                 bi, bc, br = i, pr[r], r
         best.append((p, pool[bi][0] if bi >= 0 else "", br, bc))
@@ -113,7 +115,7 @@ def sweep(lm, m, inp, dev, dev_items, dev_orig, devset, forms, args) -> list[dic
     for name, rows in (("orig", dev_orig), ("contrast", devset)):
         one[name] = (rows, predict(lm, m.adapter, m.heads, [inp.atomic(p["clause"], p["subject"], p["predicate"]) for p in rows], dev, "atomic"))
     out = []
-    for tau in (0.0, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95):
+    for tau in [float(x) for x in args.taus.split(",") if x.strip()]:
         n_set = n_un = other = false = wrong_pol = 0
         other_kind: dict[str, int] = defaultdict(int)
         for p, iid, r, c in best:
@@ -133,7 +135,7 @@ def sweep(lm, m, inp, dev, dev_items, dev_orig, devset, forms, args) -> list[dic
         for name, (rows, probs) in one.items():
             pred = []
             for pr in probs:
-                r = max(range(N_MATCH), key=lambda k: pr[k])
+                r = max(range(len(pr)), key=lambda k: pr[k])
                 pred.append(r if r == UNREL or pr[r] >= tau else UNREL)
             rep = macro_report([p["label"] for p in rows], pred, MATCH_NAMES)
             row[f"{name}_f1"] = rep["macro_f1"]

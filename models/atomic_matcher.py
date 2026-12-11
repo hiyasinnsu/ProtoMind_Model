@@ -8,6 +8,11 @@ to the remembered content:
 - `MATCH_NEGATED`   : the clause states / asks the negation of that content
 - `MATCH_EXCLUSIVE` : the clause states / asks an incompatible alternative value
 - `MATCH_UNRELATED` : the remembered content does not settle the clause (other property, other subject)
+- `MATCH_ENTAILED`  : the remembered content is more specific and implies the clause content (asymmetric; the
+                      reverse direction, a clause adding a detail the memory lacks, is UNRELATED). 5-way heads only.
+
+A head carries its own number of relations (`n_match`): 4-way checkpoints (cross_matcher_v1..v3) keep reading as
+4-way (never answering ENTAILED), 5-way checkpoints as 5-way. A config without `n_match` is a 4-way checkpoint.
 
 The matcher is polarity-free on the memory side: combining the relation with the stored claim
 polarity, inheritance (`is_a` BFS), exception precedence and provenance stay in ProtoMind
@@ -28,11 +33,13 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from models.protomind_core import (
+    MATCH_ENTAILED,
     MATCH_EXCLUSIVE,
     MATCH_NEGATED,
     MATCH_SAME,
     MATCH_UNRELATED,
     N_MATCH,
+    verdict_from_probs,
 )
 
 SEG_SUBJECT = 0
@@ -44,8 +51,11 @@ MATCH_NAMES = {
     MATCH_NEGATED: "negated",
     MATCH_EXCLUSIVE: "exclusive",
     MATCH_UNRELATED: "unrelated",
+    MATCH_ENTAILED: "entailed",
 }
 MATCH_IDS = {v: k for k, v in MATCH_NAMES.items()}
+# Number of relations of the checkpoints written before the 5th relation existed (and of a config without `n_match`).
+LEGACY_N_MATCH = 4
 
 
 def _masked_mean_max(x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
@@ -70,8 +80,12 @@ class AtomicMatcherHead(nn.Module):
         dropout: float = 0.1,
         n_self_layers: int = 0,
         max_pos: int = 256,
+        n_match: int = LEGACY_N_MATCH,
     ) -> None:
         super().__init__()
+        if n_match not in (LEGACY_N_MATCH, N_MATCH):
+            raise ValueError(f"n_match must be {LEGACY_N_MATCH} or {N_MATCH}, got {n_match}")
+        self.n_match = int(n_match)
         self.d_model = int(d_model)
         self.d_hid = int(d_hid)
         self.n_heads = int(n_heads)
@@ -102,12 +116,12 @@ class AtomicMatcherHead(nn.Module):
             nn.Dropout(dropout),
             nn.Linear(2 * self.d_hid, self.d_hid),
             nn.GELU(),
-            nn.Linear(self.d_hid, N_MATCH),
+            nn.Linear(self.d_hid, self.n_match),
         )
 
     def config(self) -> dict[str, Any]:
         return {"d_model": self.d_model, "d_hid": self.d_hid, "n_heads": self.n_heads, "dropout": self.dropout_p,
-                "n_self_layers": self.n_self_layers, "max_pos": self.max_pos}
+                "n_self_layers": self.n_self_layers, "max_pos": self.max_pos, "n_match": self.n_match}
 
     def _contextualize(self, x: torch.Tensor, mask: torch.Tensor, encoder: nn.Module) -> torch.Tensor:
         t = min(x.shape[1], self.max_pos)
@@ -123,7 +137,7 @@ class AtomicMatcherHead(nn.Module):
         cl_h: torch.Tensor,
         cl_mask: torch.Tensor,
     ) -> torch.Tensor:
-        """`mem_h` (B, Tm, D) subject++predicate states, `cl_h` (B, Tc, D) clause states -> logits (B, N_MATCH)."""
+        """`mem_h` (B, Tm, D) subject++predicate states, `cl_h` (B, Tc, D) clause states -> logits (B, n_match)."""
         m = self.drop(self.proj(self.in_norm(mem_h.float()))) + self.seg(mem_seg)
         seg_cl = torch.full(cl_h.shape[:2], SEG_CLAUSE, dtype=torch.long, device=cl_h.device)
         c = self.drop(self.proj(self.in_norm(cl_h.float()))) + self.seg(seg_cl)
@@ -215,16 +229,18 @@ class LMStateCache:
 
 
 def floor_settling(probs: torch.Tensor, min_confidence: float) -> list[tuple[int, float]]:
-    """argmax relation per row; a SETTLING relation (same / negated / exclusive) whose probability is below
+    """argmax relation per row; a SETTLING relation (same / negated / exclusive / entailed) whose probability is below
     `min_confidence` is read as `MATCH_UNRELATED` (returned with the unrelated probability). Language-independent:
-    it only looks at the matcher's own probabilities. `min_confidence` <= 0 keeps the plain argmax."""
+    it only looks at the matcher's own probabilities. `min_confidence` <= 0 keeps the plain argmax. Works for any
+    head width (4-way rows never contain ENTAILED)."""
     p_max, idx = probs.max(dim=-1)
     out: list[tuple[int, float]] = []
     for row, r, pm in zip(probs.tolist(), idx.tolist(), p_max.tolist()):
-        if min_confidence > 0.0 and int(r) != MATCH_UNRELATED and pm < min_confidence:
+        ri, pf = int(r), float(pm)
+        if min_confidence > 0.0 and ri != MATCH_UNRELATED and pf < min_confidence:
             out.append((MATCH_UNRELATED, float(row[MATCH_UNRELATED])))
         else:
-            out.append((int(r), float(pm)))
+            out.append((ri, pf))
     return out
 
 
@@ -240,12 +256,12 @@ class NeuralAtomicMatcher:
         self.min_confidence = float(min_confidence)
 
     @torch.no_grad()
-    def relate_many(self, atoms: Sequence[tuple[str, str]], clause: str) -> list[tuple[int, float]]:
-        """`atoms` = [(subject_surface, predicate_surface)], `clause` = raw user clause -> [(relation, prob)]."""
+    def relate_many_probs(self, atoms: Sequence[tuple[str, str]], clause: str) -> list[list[float]]:
+        """`atoms` = [(subject_surface, predicate_surface)], `clause` = raw user clause -> softmax probability rows."""
         if not atoms:
             return []
         cl = self.cache.states(clause)
-        out: list[tuple[int, float]] = []
+        out: list[list[float]] = []
         for i in range(0, len(atoms), self.batch_size):
             chunk = atoms[i : i + self.batch_size]
             subj = [self.cache.states(s) for s, _ in chunk]
@@ -253,20 +269,36 @@ class NeuralAtomicMatcher:
             mem_h, mem_seg, mem_mask = build_memory_side(subj, pred, self.device)
             cl_h, cl_mask = pad_states([cl] * len(chunk), self.device)
             probs = F.softmax(self.head(mem_h, mem_seg, mem_mask, cl_h, cl_mask), dim=-1)
-            out.extend(floor_settling(probs, self.min_confidence))
+            out.extend(probs.tolist())
         return out
+
+    @torch.no_grad()
+    def relate_many(self, atoms: Sequence[tuple[str, str]], clause: str) -> list[tuple[int, float]]:
+        """`atoms` = [(subject_surface, predicate_surface)], `clause` = raw user clause -> [(relation, prob)]."""
+        prob_rows = self.relate_many_probs(atoms, clause)
+        if not prob_rows:
+            return []
+        return floor_settling(torch.tensor(prob_rows, dtype=torch.float32), self.min_confidence)
 
 
 def load_atomic_matcher(path: Any, lm: nn.Module, vocab: Any, device: torch.device, *,
                         min_confidence: float | None = None) -> Any:
     """`min_confidence` None -> the value stored in the checkpoint's `extra` (selected on dev), else 0.0."""
     blob = torch.load(path, map_location=device, weights_only=True)
-    floor = float((blob.get("extra") or {}).get("min_confidence", 0.0)) if min_confidence is None else float(min_confidence)
     if blob.get("kind") == "cross_encoder_lora":
-        return load_cross_encoder(blob, lm, vocab, device, min_confidence=floor)
-    head = AtomicMatcherHead(**blob["config"])
+        return load_cross_encoder(blob, lm, vocab, device, min_confidence=min_confidence)
+    floor = float((blob.get("extra") or {}).get("min_confidence", 0.0)) if min_confidence is None else float(min_confidence)
+    cfg = dict(blob["config"])
+    cfg.setdefault("n_match", int(blob["state_dict"][_head_out_key(blob["state_dict"])].shape[0]))
+    head = AtomicMatcherHead(**cfg)
     head.load_state_dict(blob["state_dict"])
     return NeuralAtomicMatcher(head, lm, vocab, device, min_confidence=floor)
+
+
+def _head_out_key(state: dict) -> str:
+    """Key of the final (relation) layer weight of an `AtomicMatcherHead` state dict."""
+    keys = [k for k in state if k.startswith("mlp.") and k.endswith(".weight")]
+    return max(keys, key=lambda k: int(k.split(".")[1]))
 
 
 def save_atomic_matcher(path: Any, head: AtomicMatcherHead, extra: dict | None = None) -> None:
@@ -329,36 +361,44 @@ class LoRAAdapter(nn.Module):
 
     @contextlib.contextmanager
     def active(self, lm: nn.Module):
-        patched: list[nn.Module] = []
+        # (module, instance-level forward that was there before) -- restored in reverse order on exit, so another
+        # adapter that is already active on the same module (e.g. the reading extractor's LoRA) keeps its patch when
+        # this context ends, and the class method is back once every context has ended.
+        patched: list[tuple[nn.Module, Any]] = []
         try:
             for key, delta in self.deltas.items():
                 li, t = key.split("__")
                 mod = getattr(lm.blocks[int(li)], t)
+                prev = mod.__dict__.get("forward")
                 base_forward = mod.forward
 
                 def _fwd(x, _base=base_forward, _d=delta):
                     return _base(x) + _d(x)
 
                 mod.forward = _fwd  # instance attribute shadows the class method only inside this context
-                patched.append(mod)
+                patched.append((mod, prev))
             yield
         finally:
-            for mod in patched:
-                if "forward" in mod.__dict__:
-                    del mod.__dict__["forward"]
+            for mod, prev in reversed(patched):
+                if prev is None:
+                    mod.__dict__.pop("forward", None)
+                else:
+                    mod.__dict__["forward"] = prev
 
 
 class CrossEncoderHeads(nn.Module):
-    def __init__(self, d_model: int, d_hid: int = 512, dropout: float = 0.1) -> None:
+    def __init__(self, d_model: int, d_hid: int = 512, dropout: float = 0.1, n_match: int = LEGACY_N_MATCH) -> None:
         super().__init__()
-        self.d_model, self.d_hid, self.dropout_p = int(d_model), int(d_hid), float(dropout)
+        if n_match not in (LEGACY_N_MATCH, N_MATCH):
+            raise ValueError(f"n_match must be {LEGACY_N_MATCH} or {N_MATCH}, got {n_match}")
+        self.d_model, self.d_hid, self.dropout_p, self.n_match = int(d_model), int(d_hid), float(dropout), int(n_match)
         self.norm = nn.LayerNorm(2 * self.d_model)
         self.trunk = nn.Sequential(nn.Linear(2 * self.d_model, self.d_hid), nn.GELU(), nn.Dropout(dropout))
-        self.atomic = nn.Linear(self.d_hid, N_MATCH)
+        self.atomic = nn.Linear(self.d_hid, self.n_match)
         self.nli = nn.Linear(self.d_hid, N_NLI)
 
     def config(self) -> dict[str, Any]:
-        return {"d_model": self.d_model, "d_hid": self.d_hid, "dropout": self.dropout_p}
+        return {"d_model": self.d_model, "d_hid": self.d_hid, "dropout": self.dropout_p, "n_match": self.n_match}
 
     def forward(self, h: torch.Tensor, lengths: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         """`h` (B, T, D) final LM states (right padded), `lengths` (B,) -> (atomic logits, nli logits)."""
@@ -432,15 +472,24 @@ class CrossEncoderAtomicMatcher:
         self.min_confidence = float(min_confidence)
 
     @torch.no_grad()
-    def relate_many(self, atoms: Sequence[tuple[str, str]], clause: str) -> list[tuple[int, float]]:
-        out: list[tuple[int, float]] = []
+    def relate_many_probs(self, atoms: Sequence[tuple[str, str]], clause: str) -> list[list[float]]:
+        if not atoms:
+            return []
+        out: list[list[float]] = []
         for i in range(0, len(atoms), self.batch_size):
             chunk = atoms[i : i + self.batch_size]
             seqs = [self.inp.atomic(clause, s, p) for s, p in chunk]
             logits, _ = run_cross_encoder(self.lm, self.adapter, self.heads, seqs, self.device)
             probs = F.softmax(logits.float(), dim=-1)
-            out.extend(floor_settling(probs, self.min_confidence))
+            out.extend(probs.tolist())
         return out
+
+    @torch.no_grad()
+    def relate_many(self, atoms: Sequence[tuple[str, str]], clause: str) -> list[tuple[int, float]]:
+        prob_rows = self.relate_many_probs(atoms, clause)
+        if not prob_rows:
+            return []
+        return floor_settling(torch.tensor(prob_rows, dtype=torch.float32), self.min_confidence)
 
 
 def save_cross_encoder(path: Any, adapter: LoRAAdapter, heads: CrossEncoderHeads, extra: dict | None = None) -> None:
@@ -448,11 +497,45 @@ def save_cross_encoder(path: Any, adapter: LoRAAdapter, heads: CrossEncoderHeads
                 "heads_config": heads.config(), "heads_state": heads.state_dict(), "extra": extra or {}}, path)
 
 
+def cross_heads_config(blob: dict) -> dict[str, Any]:
+    """Heads config of a saved cross-encoder; a config written before `n_match` existed gets it from the weights."""
+    cfg = dict(blob["heads_config"])
+    cfg.setdefault("n_match", int(blob["heads_state"]["atomic.weight"].shape[0]))
+    return cfg
+
+
 def load_cross_encoder(blob: dict, lm: nn.Module, vocab: Any, device: torch.device, *,
-                       min_confidence: float = 0.0) -> CrossEncoderAtomicMatcher:
+                       min_confidence: float | None = None) -> CrossEncoderAtomicMatcher:
+    if min_confidence is None:
+        min_confidence = (blob.get("extra") or {}).get("min_confidence", 0.0)
     ac = blob["adapter_config"]
     adapter = LoRAAdapter(lm, ac["layers"], r=ac["r"], alpha=ac["alpha"], dropout=ac["dropout"], targets=ac["targets"])
     adapter.load_state_dict(blob["adapter_state"])
-    heads = CrossEncoderHeads(**blob["heads_config"])
+    heads = CrossEncoderHeads(**cross_heads_config(blob))
     heads.load_state_dict(blob["heads_state"])
     return CrossEncoderAtomicMatcher(lm, vocab, adapter, heads, device, min_confidence=min_confidence)
+
+
+def init_cross_encoder_from(blob: dict, adapter: LoRAAdapter, heads: CrossEncoderHeads) -> dict[str, Any]:
+    """Continue training from a saved cross-encoder (`--init-from`).
+
+    The adapter must have the same layers and rank (ValueError otherwise). The relation head may be WIDER than the
+    saved one (4-way v3 -> 5-way): the saved rows 0..n_old-1 are copied unchanged and the new rows (ENTAILED) keep the
+    fresh initialisation of `heads`. A narrower head than the saved one is refused (relations would be dropped)."""
+    ac = blob["adapter_config"]
+    if list(ac["layers"]) != list(adapter.layers) or int(ac["r"]) != int(adapter.r):
+        raise ValueError(f"--init-from has layers={ac['layers']} r={ac['r']}, run asks layers={adapter.layers} r={adapter.r}")
+    adapter.load_state_dict(blob["adapter_state"])
+    state = dict(blob["heads_state"])
+    n_old = int(state["atomic.weight"].shape[0])
+    n_new = int(heads.n_match)
+    if n_old > n_new:
+        raise ValueError(f"--init-from has a {n_old}-way relation head, run asks a narrower {n_new}-way head")
+    if n_old < n_new:
+        w = heads.atomic.weight.detach().clone()
+        b = heads.atomic.bias.detach().clone()
+        w[:n_old] = state["atomic.weight"].to(w.dtype)
+        b[:n_old] = state["atomic.bias"].to(b.dtype)
+        state["atomic.weight"], state["atomic.bias"] = w, b
+    heads.load_state_dict(state)
+    return {"n_match_from": n_old, "n_match_to": n_new, "expanded": n_old < n_new}
