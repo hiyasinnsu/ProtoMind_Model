@@ -1954,7 +1954,8 @@ def test_cross_entity_hit_channel_and_grown_gate_bilingual() -> None:
         a = core.registry.get_or_create_concept(known)
         b = core.registry.get_or_create_concept(other)
         link = core.ltm.identity_links.get((min(a, b), max(a, b)))
-        assert link is not None and abs(link - (1.0 - pkt.p_unr)) < 1e-6
+        # the asked concept has no memory of its own: identity is scored by the matcher on the remembered predicate
+        assert link is not None and link >= core.knowledge.atomic_matcher.min_confidence
         assert core.ltm.tentative_identity_pairs.get((min(a, b), max(a, b))) is None  # nothing merged or asserted
         back = type(core.ltm).from_dict(core.ltm.to_dict())
         assert back.identity_links == core.ltm.identity_links
@@ -1976,3 +1977,42 @@ def test_cross_entity_hit_channel_and_grown_gate_bilingual() -> None:
     grown.load_epistemic_gate_state(sd_old)
     w = grown.epistemic_gate_linear.weight.detach()
     assert torch.all(w[:, -1] == 0) and torch.allclose(w[:, :-1], sd_old["epistemic_gate_linear.weight"])
+
+
+def test_identity_hypothesis_answers_coreferent_and_abstains_on_unrelated_bilingual() -> None:
+    """Step 3A (A)-2: a concept with no memory of its own is read as a remembered concept only when the matcher's
+    identity score reaches its confidence level; the answer is DERIVED (never KNOWN). An unrelated new concept with
+    the same predicate gets a low identity score and no answer (no confabulation from another concept's memory)."""
+
+    coref = {("パン屋", "そのパン屋"), ("community pool", "the pool")}
+
+    class _IdentityAwareMatcher:
+        min_confidence = 0.66
+
+        def relate_many_probs(self, pairs, clause):
+            rows = []
+            for subj, pred in pairs:
+                head = clause.split(pred)[0].strip() if pred in clause else None
+                same = head is not None and (head == subj or (subj, head) in coref)
+                rows.append(_mock_prob_row(MATCH_SAME, 0.9) if same else _mock_prob_row(MATCH_UNRELATED, 0.95))
+            return rows
+
+    for known, other, unrelated, pred in (("パン屋", "そのパン屋", "図書館", "朝に開く"),
+                                          ("community pool", "the pool", "library", "open at nine")):
+        core = ProtoMindCore()
+        core.knowledge.atomic_matcher = _IdentityAwareMatcher()
+        _assert_prop(core, known, pred, +1, layer=LAYER_EPISODIC, silent=False, turn_id=1)
+        tb = _ask_yn(core, other, pred, turn_id=2)
+        assert tb.epistemic_state == STATE_DERIVED and tb.polarity == +1
+        assert tb.rule_id == "identity_hypothesis"
+        a, b = core.registry.get_or_create_concept(known), core.registry.get_or_create_concept(other)
+        assert core.ltm.identity_links[(min(a, b), max(a, b))] >= 0.66
+        assert core.ltm.tentative_identity_pairs.get((min(a, b), max(a, b))) is None
+
+        core2 = ProtoMindCore()
+        core2.knowledge.atomic_matcher = _IdentityAwareMatcher()
+        _assert_prop(core2, known, pred, +1, layer=LAYER_EPISODIC, silent=False, turn_id=1)
+        tb2 = _ask_yn(core2, unrelated, pred, turn_id=2)
+        assert tb2.epistemic_state not in (STATE_KNOWN, STATE_DERIVED)
+        a2, b2 = core2.registry.get_or_create_concept(known), core2.registry.get_or_create_concept(unrelated)
+        assert core2.ltm.identity_links.get((min(a2, b2), max(a2, b2)), 0.0) < 0.66

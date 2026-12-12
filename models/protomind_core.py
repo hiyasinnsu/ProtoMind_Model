@@ -1578,6 +1578,8 @@ class KnowledgeEngine:
         self._last_obs_sel_prob: float = 0.0
         self._last_obs_sel_probs: list | None = None
         self._atom_prob_rows: dict[int, list] = {}
+        # (asked concept, concept whose memory was read as the same thing, identity score) of the last selection
+        self._last_identity_hyp: tuple[int, int, float] | None = None
         self._last_atomic_diag: dict[str, Any] = {
             "candidate_atom_count": 0,
             "min_unrelated_prob": 0.0,
@@ -1742,6 +1744,7 @@ class KnowledgeEngine:
         ancestor beats a farther one (subtype exceptions); active conditions beat defaults; direct beats hearsay.
         """
         self._last_atomic_diag = {"candidate_atom_count": 0, "min_unrelated_prob": 0.0, "best_prob": 0.0}
+        self._last_identity_hyp = None
         clause = (prop.context_text or prop.raw_text or "").strip()
         if self.atomic_matcher is None or registry is None or not clause:
             return None
@@ -1812,6 +1815,12 @@ class KnowledgeEngine:
             cur = best_by_subject.get(a.subject_id)
             if cur is None or rank > cur[0]:
                 best_by_subject[a.subject_id] = (rank, pol, a, int(rel), float(p))
+        if prop.entity_id is not None and not is_write_check:
+            m_adj = ltm._morph_partners()
+            if not ((prop.entity_id in ltm.is_a) or (prop.entity_id in ltm.entity_elements) or (prop.entity_id in m_adj)):
+                hyp = self._identity_hypothesis_select(prop, clause, atoms, ltm, registry)
+                if hyp is not None:
+                    return hyp
         if not best_by_subject:
             return None
         if prop.entity_id is not None:
@@ -1828,6 +1837,68 @@ class KnowledgeEngine:
             elif in_ltm_or_morph or is_write_check:
                 return None
         _, pol, atom, rel, p = max(best_by_subject.values(), key=lambda v: (v[0][0], v[0][1], v[4]))
+        return pol, atom, rel, p
+
+    def _identity_hypothesis_select(
+        self,
+        prop: Proposition,
+        clause: str,
+        atoms: list[MemoryAtom],
+        ltm: LongTermMemory,
+        registry: ConceptRegistry,
+    ) -> tuple[int, MemoryAtom, int, float] | None:
+        """(A)-2: a concept with no memory of its own may be another remembered concept under a new description.
+
+        Identity is a continuous score from the matcher itself: how strongly "<asked concept> <their predicate>" restates
+        a remembered atom of the other concept (1 - P(UNR)). Only when that identity reaches the matcher's own
+        confidence level is the clause re-read with the other concept as its subject, and the verdict must reach it too.
+        Nothing is merged; the score is kept in `ltm.identity_links` and the answer is DERIVED, never KNOWN.
+        """
+        asked_name = (registry.concept_name(prop.entity_id) or "").strip() if prop.entity_id is not None else ""
+        if not asked_name or asked_name == "?" or asked_name not in clause:
+            return None
+        tau = float(getattr(self.atomic_matcher, "min_confidence", 0.0))
+        by_subj: dict[int, list[MemoryAtom]] = {}
+        for a in atoms:
+            if a.subject_id != prop.entity_id and not a.chain:
+                by_subj.setdefault(int(a.subject_id), []).append(a)
+        best: tuple[float, int] | None = None
+        for sid, s_atoms in by_subj.items():
+            s_name = (registry.concept_name(sid) or "").strip()
+            if not s_name or s_name == "?":
+                continue
+            ident = 0.0
+            for a in s_atoms:
+                pred = self._atom_predicate_surface(a.claim, registry)
+                if not pred:
+                    continue
+                probs = self.atomic_matcher.relate_many_probs([(s_name, pred)], f"{asked_name} {pred}")
+                if probs:
+                    ident = max(ident, 1.0 - float(probs[0][MATCH_UNRELATED]))
+            pk = (min(int(prop.entity_id), sid), max(int(prop.entity_id), sid))
+            ltm.identity_links[pk] = max(float(ltm.identity_links.get(pk, 0.0)), ident)
+            if best is None or ident > best[0]:
+                best = (ident, sid)
+        if best is None or best[0] < tau:
+            return None
+        ident, sid = best
+        s_name = (registry.concept_name(sid) or "").strip()
+        s_atoms = by_subj[sid]
+        hyp_clause = clause.replace(asked_name, s_name, 1)
+        pairs = [(s_name, self._atom_predicate_surface(a.claim, registry)) for a in s_atoms]
+        rows: list = []
+        rels = _relate_with_polarities(self.atomic_matcher, pairs, hyp_clause, [a.claim.polarity for a in s_atoms], rows_out=rows)
+        cands = []
+        for a, (rel, p), row in zip(s_atoms, rels, rows):
+            pol = atomic_verdict_polarity(int(rel), a.claim.polarity)
+            if pol != 0 and float(p) >= tau:
+                prov_rank = 0 if a.claim.source_frame == "hearsay_or_draft" else 1
+                cands.append(((prov_rank, float(p)), pol, a, int(rel), float(p), row))
+        if not cands:
+            return None
+        _, pol, atom, rel, p, row = max(cands, key=lambda v: v[0])
+        self._atom_prob_rows[id(atom)] = row
+        self._last_identity_hyp = (int(prop.entity_id), sid, float(ident))
         return pol, atom, rel, p
 
     @staticmethod
@@ -2375,7 +2446,7 @@ class KnowledgeEngine:
             else:
                 pkt.neg_same, pkt.neg_ent, pkt.neg_neg_rel, pkt.neg_exc_rel = ps, pe, pn, px
             pkt.p_unr = pu
-            if pkt.cross_entity_hit > 0.0 and sel_atom is not None and eff_ent_id is not None:
+            if pkt.cross_entity_hit > 0.0 and sel_atom is not None and eff_ent_id is not None and self._last_identity_hyp is None:
                 # Identity hypothesis between the asked concept and the concept whose memory settled the clause,
                 # kept as the matcher's continuous situation-level probability (no identity is asserted).
                 pk_link = (min(int(eff_ent_id), int(sel_atom.subject_id)), max(int(eff_ent_id), int(sel_atom.subject_id)))
@@ -2907,12 +2978,16 @@ class KnowledgeEngine:
         self._last_obs_sel_probs = self._atom_prob_rows.get(id(atom))
         via_isa = any(link.element_id == REL_IS_A for link in atom.chain)
         via_morph = any(link.element_id == REL_MORPH for link in atom.chain)
-        inherited = (atom.depth > 0) or via_morph
+        ident_hyp = self._last_identity_hyp
+        inherited = (atom.depth > 0) or via_morph or ident_hyp is not None
         c_surf = registry.element_surface(c.element_id) or ""
         q_surf = resolved_el_surf or c_surf
         rule = ("innate_is_a_inheritance" if via_isa else ("tentative_morph_identity" if via_morph else "atomic_match")) if inherited else "atomic_match"
         if via_isa and via_morph:
             rule += "+tentative_morph"
+        if ident_hyp is not None:
+            rule = "identity_hypothesis"
+            p = float(p) * float(ident_hyp[2])
         tb = self._reify_and_verify(
             prop=replace(prop, entity_id=atom.subject_id, element_id=c.element_id, target_entity_id=c.target_entity_id),
             ev_claims=list(atom.chain) + [c],

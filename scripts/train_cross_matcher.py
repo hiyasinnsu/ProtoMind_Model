@@ -422,8 +422,12 @@ def load_bags(path: str, limit: int, seed: int, errors_only: bool, dev_domains: 
     `limit` training bags are drawn with a fixed seed (nested: a larger limit contains every smaller one)."""
     rows = [json.loads(ln) for ln in Path(path).read_text(encoding="utf-8").splitlines() if ln.strip()]
     rows = [r for r in rows if r.get("instances")]
-    dev_b = [r for r in rows if r["ep"].rsplit("_", 2)[0] in dev_domains and int(r.get("k", 0)) == 0]
-    tr = [r for r in rows if r["ep"].rsplit("_", 2)[0] not in dev_domains and (r.get("error") or not errors_only)]
+    def _dom(r: dict) -> str:
+        # the world a bag came from: stored explicitly; older rows fall back to the episode-id prefix
+        return str(r.get("dom") or next((d for d in dev_domains if str(r["ep"]).startswith(d + "_")), ""))
+
+    dev_b = [r for r in rows if _dom(r) in dev_domains and int(r.get("k", 0)) == 0]
+    tr = [r for r in rows if _dom(r) not in dev_domains and (r.get("error") or not errors_only)]
     random.Random(seed).shuffle(tr)
     return (tr[:limit] if limit > 0 else tr), dev_b
 

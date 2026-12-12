@@ -17,6 +17,7 @@ Output (jsonl, one bag per yes/no turn and trajectory):
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import sys
 import time
@@ -80,6 +81,8 @@ def main() -> None:
     ap.add_argument("--sigma", type=float, default=0.15, help="reader LoRA weight noise, relative to each tensor's std")
     ap.add_argument("--seed", type=int, default=20261213)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--packets-out", default="", help="also write (sensor packet, action implied by the heard answer)")
+    ap.add_argument("--splits", default="train,cal", help="which training splits to experience")
     args = ap.parse_args()
 
     runner = ProtoMindRunner(
@@ -113,12 +116,15 @@ def main() -> None:
     agent.core.step = _tagged_step  # type: ignore[method-assign]
 
     domains = []
-    for sp in TRAIN_SPLITS:
+    for sp in [x for x in TRAIN_SPLITS if any(f"small_world_{t}." in x for t in args.splits.split(","))]:
         domains += [dict(json.loads(ln), _split=sp) for ln in (ROOT / sp).read_text(encoding="utf-8").splitlines() if ln.strip()]
     out_p = ROOT / args.out
     out_p.parent.mkdir(parents=True, exist_ok=True)
     stats = {"bags": 0, "dropped_misheard": 0, "dropped_no_query": 0, "errors": 0}
     t0 = time.time()
+    from models.conceptual_loop import EPISTEMIC_ACT_ABSTAIN_UNKNOWN, EPISTEMIC_ACT_ANSWER
+
+    pk_f = (ROOT / args.packets_out).open("a", encoding="utf-8") if args.packets_out else None
     with out_p.open("a", encoding="utf-8") as fo:
         for k in range(args.k_start, args.k_end):
             perturb_reader(reader, clean, args.sigma if k > 0 else 0.0, args.seed + k)
@@ -131,6 +137,7 @@ def main() -> None:
                     runner.reset_and_load(d, list(d.get("prose", [])))
                     for ti, turn in enumerate(case["turns"]):
                         queries.clear()
+                        agent.core.knowledge.last_sensor_packet = None
                         reply, tb = agent.respond(turn["prompt"], n_candidates=1, temperature=0.0, max_new_tokens=96)
                         beh = str(turn.get("expected_behavior", ""))
                         if beh not in ANSWERED and beh != "abstain":
@@ -159,14 +166,25 @@ def main() -> None:
                         err = decided != heard
                         inst = [[q["clause"], s, p, pol] for q in queries for (s, p, pol) in q["atoms"]]
                         fo.write(json.dumps({
-                            "ep": f"{d['id']}_{case['id']}_t{ti}", "k": k, "lang": lang, "truth": heard,
+                            "ep": f"{d['id']}_{case['id']}_t{ti}", "dom": d["id"], "k": k, "lang": lang, "truth": heard,
                             "agent_state": int(tb.epistemic_state), "agent_pol": int(tb.polarity), "error": bool(err),
                             "feedback": fb_text, "instances": inst,
                         }, ensure_ascii=False) + "\n")
                         stats["bags"] += 1
                         stats["errors"] += int(err)
+                        pkt = getattr(agent.core.knowledge, "last_sensor_packet", None)
+                        if pk_f is not None and pkt is not None:
+                            # What the heard answer implies the gate should have done: answer when the partner's answer
+                            # was settled, abstain when it was "not known". (Asking is learned from the replay set.)
+                            target = EPISTEMIC_ACT_ANSWER if heard != 0 else EPISTEMIC_ACT_ABSTAIN_UNKNOWN
+                            pd = {f.name: getattr(pkt, f.name) for f in dataclasses.fields(pkt)
+                                  if isinstance(getattr(pkt, f.name), (int, float)) and not isinstance(getattr(pkt, f.name), bool)}
+                            pk_f.write(json.dumps({"ep": f"{d['id']}_{case['id']}_t{ti}", "dom": d["id"], "k": k, "packet": pd,
+                                                   "label4": int(target), "agent_error": bool(err)}, ensure_ascii=False) + "\n")
                 fo.flush()
             print(json.dumps({"k": k, **stats, "elapsed_s": round(time.time() - t0, 1)}, ensure_ascii=False), flush=True)
+    if pk_f is not None:
+        pk_f.close()
     perturb_reader(reader, clean, 0.0, 0)
     pmc._relate_with_polarities = orig_relate
 

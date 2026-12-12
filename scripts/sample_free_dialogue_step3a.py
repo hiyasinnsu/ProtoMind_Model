@@ -45,6 +45,16 @@ DIALOGUES = {
         "Hi there! How are you doing today?",
         "What's my sister's name?",
     ],
+    "ja_greet_backchannel": [
+        "こんにちは。今日はいい天気ですね。",
+        "ありがとう、助かりました。",
+        "最近どうですか。",
+    ],
+    "en_greet_backchannel": [
+        "Hi there! How are you doing today?",
+        "Thanks, that helps a lot.",
+        "Nice weather today, isn't it?",
+    ],
 }
 
 
@@ -53,25 +63,31 @@ def main() -> None:
     ap.add_argument("--reading-extractor", default="runs/reading_extractor_v4w/ckpt_step_2400.pt")
     ap.add_argument("--speech-realizer", default="runs/speech_realizer_v3g/speech_realizer.pt")
     ap.add_argument("--out", default="runs/step3a_eval/free_dialogue_samples.json")
+    ap.add_argument("--matcher", default="runs/cross_matcher_v4_iter5/atomic_matcher.pt")
     args = ap.parse_args()
     runner = ProtoMindRunner(
-        ROOT / "runs/stage8_pm_v7_2_s2c", ROOT / "runs/cross_matcher_v4_iter5/atomic_matcher.pt", "hybrid",
+        ROOT / "runs/stage8_pm_v7_2_s2c", ROOT / args.matcher, "hybrid",
         ROOT / args.reading_extractor, ROOT / "runs/morph/morph_paradigms.json", 0.70,
         ROOT / args.speech_realizer, None,
     )
     agent = runner.agent
     agent.metacog.set_eval_frozen(True)
     out = {"config": {"reading_extractor": args.reading_extractor, "speech_realizer": args.speech_realizer,
-                      "matcher": "runs/cross_matcher_v4_iter5/atomic_matcher.pt", "tau": 0.70, "greedy": True},
+                      "matcher": args.matcher, "tau": 0.70, "greedy": True},
            "dialogues": {}}
     for name, turns in DIALOGUES.items():
         runner.reset_and_load({"prose": [], "lang": "ja" if name.startswith("ja") else "en", "id": name}, [])
         log = []
         for u in turns:
+            agent.core.knowledge.last_sensor_packet = None
             reply, tb = agent.respond(u, n_candidates=GEN["n_candidates"], temperature=GEN["temperature"],
                                       max_new_tokens=GEN["max_new_tokens"])
             log.append({"user": u, "reply": reply, "state": int(tb.epistemic_state), "polarity": int(tb.polarity),
                         "unknown_kind": tb.unknown_kind, "rule": tb.rule_id})
+            pkt = getattr(agent.core.knowledge, "last_sensor_packet", None)
+            if pkt is not None:
+                log[-1]["sensor"] = {"p_unr": round(float(pkt.p_unr), 3), "cross_entity_hit": float(pkt.cross_entity_hit),
+                                     "is_direct_hit": float(pkt.is_direct_hit)}
             print(f"[{name}] U: {u}\n    A: {reply}  (state={tb.epistemic_state} pol={tb.polarity} uk={tb.unknown_kind} rule={tb.rule_id})", flush=True)
         out["dialogues"][name] = log
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

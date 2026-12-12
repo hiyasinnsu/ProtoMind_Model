@@ -73,3 +73,21 @@ def test_heard_polarity_bilingual() -> None:
     assert heard_polarity([f(1)]) == 1 and heard_polarity([f(-1)]) == -1
     assert heard_polarity([]) == 0 and heard_polarity([f(1, unc=True)]) == 0 and heard_polarity([f(0, act="Q")]) == 0
     assert heard_polarity([f(1), f(-1)]) is None
+
+
+def test_gate_packets_dev_split_and_accuracy(tmp_path) -> None:
+    from models.conceptual_loop import EPISTEMIC_ACT_ABSTAIN_UNKNOWN, EPISTEMIC_ACT_ANSWER, MetacognitiveController
+    from scripts.train_gate_dialogue_error import accuracy, load_packets
+
+    rows = [
+        {"ep": "sw_ja_106_c1_t0", "k": 0, "packet": {"pos_same": 0.9, "p_unr": 0.05, "has_winning_claim": 1.0}, "label4": EPISTEMIC_ACT_ANSWER},
+        {"ep": "sw_en_206_c2_t0", "k": 3, "packet": {"p_unr": 0.95}, "label4": EPISTEMIC_ACT_ABSTAIN_UNKNOWN},
+        {"ep": "sw_en_301_abs_unknown_t0", "k": 0, "packet": {"p_unr": 0.95, "cross_entity_hit": 0.0}, "label4": EPISTEMIC_ACT_ABSTAIN_UNKNOWN},
+        {"ep": "sw_en_301_c3_t0", "k": 2, "packet": {"p_unr": 0.95}, "label4": EPISTEMIC_ACT_ABSTAIN_UNKNOWN},
+    ]
+    p = tmp_path / "pk.jsonl"
+    p.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+    tr, dv = load_packets(p, {"sw_en_301"})
+    assert len(tr) == 2 and len(dv) == 1  # dev worlds: unperturbed trajectory only
+    rep = accuracy(MetacognitiveController(d_model=32, calibrated_init=False), tr)
+    assert rep["n"] == 2 and 0.0 <= rep["acc"] <= 1.0

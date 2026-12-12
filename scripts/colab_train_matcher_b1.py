@@ -26,17 +26,19 @@ NEW = [f"{D}/nli_mix_v1.jsonl", f"{D}/atomic_match_raw.jsonl", f"{D}/atomic_matc
        f"{D}/atomic_match_v4_raw.jsonl", f"{D}/atomic_match_v4b_raw.jsonl", f"{D}/atomic_match_v4c_raw.jsonl",
        f"{D}/atomic_match_v4d_verified.jsonl", f"{D}/atomic_match_v4e_runtime_aug.jsonl", f"{D}/small_world_cal.jsonl",
        "runs/cross_matcher_v4/v3b_forms.json", "runs/cross_matcher_v4/frozen_orig_dev.json",
-       "runs/cross_matcher_v4/frozen_orig_dev.json.sha256", "runs/step3a_b1/dialogue_bags.jsonl"]
+       "runs/cross_matcher_v4/frozen_orig_dev.json.sha256", "runs/step3a_b1/dialogue_bags.jsonl",
+       "runs/reading_extractor_v3b/reading_extractor.pt"]
 MODEL_DIR = "runs/stage8_pm_v7_2_s2c"
 MODEL_FILES = ["model.pt", "model_config.json", "embedder.pt", "metacog.pt", "dynamic_unit_tokenizer.json", "concept_jepa.pt",
                "concept_jepa_config.json", "neural_extractor.pt", "neural_extractor_config.json", "lang_stats.json",
                "epistemic_gate_step3a.pt", "core/ltm.json", "core/registry.json"]
 INIT = "runs/cross_matcher_v4_iter5/atomic_matcher.pt"
-SEALED = ("small_world_val3", "meta_eval_v1", "sealed_results")
+SEALED = ("small_world_val3", "small_world_val4", "meta_eval_v1", "sealed_results")
 CHUNK = 60 * 1024 * 1024
 REMOTE = "/content/pm"
 COMMON_ARGS = ("--model-dir runs/stage8_pm_v7_2_s2c --layers 7,8,9,10 --r 16 --alpha 32 --batch 16 --stage-a-steps 0 "
-               "--stage-b-epochs 1 --nli-mix-b 0.15 --n-random-neg 3 --lr-b 3e-05 --n-match 5 --family-key subject "
+               "--stage-b-epochs 2 --nli-mix data_jpn_v2/nli_mix_v1.jsonl --max-premise 96 --hard-neg-k 3 --hard-neg-pool 16 "
+               "--reading-extractor runs/reading_extractor_v3b/reading_extractor.pt --nli-mix-b 0.15 --n-random-neg 3 --lr-b 3e-05 --n-match 5 --family-key subject "
                "--extra-raw data_jpn_v2/atomic_match_v4_raw.jsonl,data_jpn_v2/atomic_match_v4b_raw.jsonl,"
                "data_jpn_v2/atomic_match_v4c_raw.jsonl,data_jpn_v2/atomic_match_v4d_verified.jsonl,"
                "data_jpn_v2/atomic_match_v4e_runtime_aug.jsonl --v3b-forms runs/cross_matcher_v4/v3b_forms.json "
