@@ -243,15 +243,20 @@ def test_matcher_cannot_create_inheritance_without_is_a_edges_ja_en() -> None:
 
 
 def test_matcher_sees_the_same_ancestors_as_derive_inherited_including_alias_bridge_ja_en() -> None:
-    """照合器に渡す継承の原子命題は、既存の継承（`derive_inherited`）と同じたどり方（別名の橋渡しを含む）で作る。"""
+    """照合器に渡す継承の原子命題は、既存の継承（`derive_inherited`）と同じ明示的 `is_a` 連鎖だけで作る（名前文字列だけの別名橋渡しは撤去済み）。"""
     for child, cat, parent, pred, q in (
         ("ハマシオ石", "岩塩の鉱物", "岩塩", "水に溶ける", "ハマシオ石は水に溶けますか？"),
         ("brine crystals", "salt mineral", "salt", "dissolve in water", "Do brine crystals dissolve in water?"),
     ):
-        core, ids = _core_with([(parent, pred, 1)], isa=[(child, cat)])
+        core_no_link, ids_no = _core_with([(parent, pred, 1)], isa=[(child, cat)])
+        el_no = core_no_link.registry.get_or_create_element(pred)
+        pol_no, _ = core_no_link.ltm.derive_inherited(ids_no[child], el_no, registry=core_no_link.registry)
+        assert pol_no == 0  # Ledger #3 撤去: 名前包含だけでは継承しない
+
+        core, ids = _core_with([(parent, pred, 1)], isa=[(child, cat), (cat, parent)])
         el = core.registry.get_or_create_element(pred)
         pol, _ = core.ltm.derive_inherited(ids[child], el, registry=core.registry)
-        assert pol == 1  # 既存の継承は「分類名（性質なし）→ 同名の分類（性質あり）」の橋渡しで届く
+        assert pol == 1
         atoms = core.ltm.memory_atoms(include_inherited=True, registry=core.registry)
         assert any(a.subject_id == ids[child] and a.claim.entity_id == ids[parent] for a in atoms), atoms
         core.knowledge.atomic_matcher = TableMatcher({(child, pred, q): MATCH_SAME})

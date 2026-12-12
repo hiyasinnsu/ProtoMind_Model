@@ -430,7 +430,7 @@ def test_reading_fact_to_prop_c2_canonical_case_and_c4_condition_subject() -> No
     )
     assert p_bare is not None and p_bare.context_text == "specimen b bloom"
 
-    # 3. C4: condition_subject and condition_text stay cleanly separated (context_text keeps full clause)
+    # 3. C4: condition_subject and condition_text stay cleanly separated
     p_c_ja = agent._reading_fact_to_prop(
         {"act": "C", "subject": "霜", "relation": "none", "object": "降りた", "polarity": 1},
         "霜が降りた。",
@@ -439,7 +439,7 @@ def test_reading_fact_to_prop_c2_canonical_case_and_c4_condition_subject() -> No
     assert p_c_ja is not None and p_c_ja.is_condition_obs is True
     assert p_c_ja.condition_subject == "霜"
     assert p_c_ja.condition_text == "降りた"
-    assert p_c_ja.context_text == "霜 降りた"
+    assert p_c_ja.context_text == "降りた"
 
     p_c_en = agent._reading_fact_to_prop(
         {"act": "C", "subject": "night frost", "relation": "none", "object": "Night frost lingers", "polarity": 1},

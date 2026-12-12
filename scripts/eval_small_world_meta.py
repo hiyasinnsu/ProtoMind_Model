@@ -82,6 +82,8 @@ def main() -> None:
     ap.add_argument("--morph-paradigms", default="runs/morph/morph_paradigms.json")
     ap.add_argument("--speech-realizer", default="runs/speech_realizer_v3d/ckpt_step_600.pt")
     ap.add_argument("--calibrator", default="")
+    ap.add_argument("--epistemic-gate", default="")
+    ap.add_argument("--use-raw-text", action="store_true")
     ap.add_argument("--baseline-json", default="")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -89,18 +91,28 @@ def main() -> None:
     data_p = ROOT / args.data if not Path(args.data).is_absolute() else Path(args.data)
     doc, sha = normalize_small_world_doc(data_p)
 
-    factory = lambda: ProtoMindRunner(
-        ROOT / args.protomind_dir,
-        (ROOT / args.matcher) if args.matcher else None,
-        args.mode,
-        ROOT / args.reading_extractor,
-        (ROOT / args.morph_paradigms) if args.morph_paradigms else None,
-        args.min_confidence,
-        (ROOT / args.speech_realizer) if args.speech_realizer else None,
-        (ROOT / args.calibrator) if args.calibrator else None,
-        resolve_contradiction_beam=bool(args.beam_contradiction),
-        constrain_subject_span=(True if args.constrain_subject_span else None),
-    )
+    def _build_runner() -> ProtoMindRunner:
+        runner = ProtoMindRunner(
+            ROOT / args.protomind_dir,
+            (ROOT / args.matcher) if args.matcher else None,
+            args.mode,
+            ROOT / args.reading_extractor,
+            (ROOT / args.morph_paradigms) if args.morph_paradigms else None,
+            args.min_confidence,
+            (ROOT / args.speech_realizer) if args.speech_realizer else None,
+            (ROOT / args.calibrator) if args.calibrator else None,
+            resolve_contradiction_beam=bool(args.beam_contradiction),
+            constrain_subject_span=(True if args.constrain_subject_span else None),
+        )
+        if args.epistemic_gate:
+            gate_p = ROOT / args.epistemic_gate if not Path(args.epistemic_gate).is_absolute() else Path(args.epistemic_gate)
+            runner.agent.attach_epistemic_gate(gate_p)
+        if args.use_raw_text:
+            runner.agent.metacog.epistemic_gate_use_raw_text.fill_(True)
+        runner.agent.metacog.set_eval_frozen(True)
+        return runner
+
+    factory = _build_runner
     ts = time.time()
     rows = run_benchmark(doc, factory)
     m = compute_metrics(rows, backend="protomind")

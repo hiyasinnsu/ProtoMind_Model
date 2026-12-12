@@ -67,8 +67,56 @@ AnySubwordTokenizer = UnitTokenizer | MinimalSubstitutionTokenizer
 def _is_subword_tokenizer(tok: object) -> bool:
     return isinstance(tok, (UnitTokenizer, MinimalSubstitutionTokenizer))
 
-_ALPHA_TOKEN_RE = re.compile(r"[0-9A-Za-zÀ-ÖØ-öø-ÿ'_-]+|[^\s]")
-_MIXED_SPAN_RE = re.compile(r"[0-9A-Za-zÀ-ÖØ-öø-ÿ'_-]+|[^0-9A-Za-zÀ-ÖØ-öø-ÿ'_\s-]+")
+def _is_cased_or_digit_word_char(ch: str) -> bool:
+    return unicodedata.category(ch) in ("Lu", "Ll", "Nd") or ch in ("'", "-", "_")
+
+
+def _iter_script_tokens(chunk: str) -> list[str]:
+    out: list[str] = []
+    i, n = 0, len(chunk)
+    while i < n:
+        ch = chunk[i]
+        if _is_cased_or_digit_word_char(ch):
+            j = i + 1
+            while j < n and _is_cased_or_digit_word_char(chunk[j]):
+                j += 1
+            out.append(chunk[i:j])
+            i = j
+        else:
+            if not ch.isspace():
+                out.append(ch)
+            i += 1
+    return out
+
+
+def _iter_mixed_spans(chunk: str) -> list[str]:
+    out: list[str] = []
+    i, n = 0, len(chunk)
+    while i < n:
+        ch = chunk[i]
+        if ch.isspace():
+            i += 1
+            continue
+        if _is_cased_or_digit_word_char(ch):
+            j = i + 1
+            while j < n and _is_cased_or_digit_word_char(chunk[j]):
+                j += 1
+            out.append(chunk[i:j])
+            i = j
+        elif ch == "-":
+            i += 1
+        else:
+            j = i + 1
+            while (
+                j < n
+                and not chunk[j].isspace()
+                and chunk[j] != "-"
+                and not _is_cased_or_digit_word_char(chunk[j])
+            ):
+                j += 1
+            out.append(chunk[i:j])
+            i = j
+    return out
 
 
 @lru_cache(maxsize=16384)
@@ -85,32 +133,22 @@ def _strip_punct(s: str) -> str:
     return s[i:j]
 
 
-@lru_cache(maxsize=16384)
-def _is_question_mark(ch: str) -> bool:
-    if not unicodedata.category(ch).startswith("P"):
-        return False
-    return unicodedata.normalize("NFKC", ch) == "?" or "QUESTION MARK" in unicodedata.name(ch, "")
-
-
-def _ends_with_question(s: str) -> bool:
-    rs = s.rstrip()
-    return bool(rs) and _is_question_mark(rs[-1])
-
-
-@lru_cache(maxsize=16384)
-def _is_sentence_terminator(ch: str) -> bool:
+def _is_sentence_terminator(ch: str, terminators: frozenset[str] | set[str] | None = None) -> bool:
     if ch == "\n":
         return True
+    if terminators:
+        return ch in terminators
     if not unicodedata.category(ch).startswith("P"):
         return False
     if unicodedata.normalize("NFKC", ch) in (".", "!", "?"):
         return True
     nm = unicodedata.name(ch, "")
-    return any(k in nm for k in ("FULL STOP", "EXCLAMATION MARK", "QUESTION MARK"))
+    return "FULL STOP" in nm or "EXCLAMATION MARK" in nm
 
 
-@lru_cache(maxsize=16384)
-def _is_clause_separator(ch: str) -> bool:
+def _is_clause_separator(ch: str, separators: frozenset[str] | set[str] | None = None) -> bool:
+    if separators:
+        return ch in separators
     if not unicodedata.category(ch).startswith("P"):
         return False
     if unicodedata.normalize("NFKC", ch) in (",", ":", ";"):
@@ -119,13 +157,16 @@ def _is_clause_separator(ch: str) -> bool:
     return any(k in nm for k in ("COMMA", "COLON", "SEMICOLON", "EM DASH", "HORIZONTAL BAR"))
 
 
-def _split_sentences_raw(text: str) -> list[str]:
+def _split_sentences_raw(
+    text: str,
+    terminators: frozenset[str] | set[str] | None = None,
+) -> list[str]:
     out: list[str] = []
     buf: list[str] = []
     n = len(text)
     for idx, ch in enumerate(text):
         is_inner_dot = (ch == "." and idx + 1 < n and not _is_punct_or_space(text[idx + 1]))
-        if _is_sentence_terminator(ch) and not is_inner_dot:
+        if _is_sentence_terminator(ch, terminators) and not is_inner_dot:
             seg = "".join(buf).strip()
             if seg:
                 out.append(seg)
@@ -145,7 +186,10 @@ def _is_closing_punct(ch: str) -> bool:
     return ch in _CLOSE_PUNCT or unicodedata.category(ch) in ("Pe", "Pf")
 
 
-def _split_sentences_keep_punct(text: str) -> list[str]:
+def _split_sentences_keep_punct(
+    text: str,
+    terminators: frozenset[str] | set[str] | None = None,
+) -> list[str]:
     """Split text into sentences preserving terminal and closing punctuation."""
     out: list[str] = []
     buf: list[str] = []
@@ -153,7 +197,7 @@ def _split_sentences_keep_punct(text: str) -> list[str]:
     pending_flush = False
     for idx, ch in enumerate(text):
         if pending_flush:
-            if _is_closing_punct(ch) or _is_sentence_terminator(ch):
+            if _is_closing_punct(ch) or _is_sentence_terminator(ch, terminators):
                 buf.append(ch)
                 continue
             seg = "".join(buf).strip()
@@ -163,7 +207,7 @@ def _split_sentences_keep_punct(text: str) -> list[str]:
             pending_flush = False
         buf.append(ch)
         is_inner_dot = (ch == "." and idx + 1 < n and not _is_punct_or_space(text[idx + 1]))
-        if _is_sentence_terminator(ch) and not is_inner_dot:
+        if _is_sentence_terminator(ch, terminators) and not is_inner_dot:
             pending_flush = True
     tail = "".join(buf).strip()
     if _strip_punct(tail):
@@ -187,11 +231,14 @@ def _attach_sentence_context(props: list[Proposition], text: str) -> None:
         p.context_text = host or raw
 
 
-def _split_clauses_raw(text: str) -> list[str]:
+def _split_clauses_raw(
+    text: str,
+    separators: frozenset[str] | set[str] | None = None,
+) -> list[str]:
     out: list[str] = []
     buf: list[str] = []
     for ch in text:
-        if _is_clause_separator(ch):
+        if _is_clause_separator(ch, separators):
             seg = "".join(buf).strip()
             if seg:
                 out.append(seg)
@@ -527,7 +574,7 @@ def segment_units_with_gaps(
                     need_sp = True
             continue
 
-        for tok in _ALPHA_TOKEN_RE.findall(chunk):
+        for tok in _iter_script_tokens(chunk):
             tc = _strip_punct(tok)
             if not tc:
                 continue
@@ -609,27 +656,250 @@ class UnsupervisedLanguageStats:
     clause_conjunctions: list[str] = field(default_factory=list)
     clause_final_linkers: list[str] = field(default_factory=list)
     anaphoric_pronouns: list[str] = field(default_factory=list)
+    question_terminators: list[str] = field(default_factory=list)
+    sentence_terminators: list[str] = field(default_factory=list)
+    clause_separators: list[str] = field(default_factory=list)
 
-    @staticmethod
-    def _clauses_with_q(line_txt: str) -> list[tuple[str, bool]]:
+    def question_terminators_set(self) -> set[str]:
+        return set(self.question_terminators) | {
+            q for q in self.question_endings if len(q) == 1 and unicodedata.category(q).startswith("P")
+        }
+
+    def sentence_terminators_set(self) -> set[str]:
+        return set(self.sentence_terminators) | self.question_terminators_set()
+
+    def clause_separators_set(self) -> set[str]:
+        return set(self.clause_separators)
+
+    def is_question_terminator(self, ch: str) -> bool:
+        if not ch or not unicodedata.category(ch).startswith("P"):
+            return False
+        qset = self.question_terminators_set()
+        if qset:
+            if ch in qset:
+                return True
+            ch_n = unicodedata.normalize("NFKC", ch)
+            return any(unicodedata.normalize("NFKC", q) == ch_n for q in qset)
+        return unicodedata.normalize("NFKC", ch) == "?"
+
+    def ends_with_question(self, s: str) -> bool:
+        rs = s.rstrip()
+        return bool(rs) and self.is_question_terminator(rs[-1])
+
+    def discover_punctuation_roles(
+        self,
+        lines: Iterable[str],
+        dialogues: Iterable[Iterable[str]] = (),
+    ) -> None:
+        """Unsupervisedly partition Po punctuation into sentence terminators, question terminators, and clause separators."""
+        all_lines = [str(ln).strip() for ln in lines if str(ln).strip()]
+        if not all_lines:
+            return
+        if len(all_lines) > 60000:
+            n_all = len(all_lines)
+            sample = [all_lines[(i * n_all) // 60000] for i in range(60000)]
+        else:
+            sample = all_lines
+        quotes = {"'", '"', "’", "‘", "”", "“"}
+        po_tot: Counter[str] = Counter()
+        po_le: Counter[str] = Counter()
+        b_sp: Counter[str] = Counter()
+        a_sp: Counter[str] = Counter()
+        wl: Counter[str] = Counter()
+        wr: Counter[str] = Counter()
+        l_char: dict[str, Counter[str]] = defaultdict(Counter)
+        r_char: dict[str, Counter[str]] = defaultdict(Counter)
+        last_idx: dict[str, int] = {}
+        gap_sum: Counter[str] = Counter()
+        gap_cnt: Counter[str] = Counter()
+
+        for s in sample:
+            n = len(s)
+            last_idx.clear()
+            for i, ch in enumerate(s):
+                if unicodedata.category(ch) != "Po" or ch in quotes:
+                    continue
+                is_inner_dot = (
+                    ch == "."
+                    and i + 1 < n
+                    and not s[i + 1].isspace()
+                    and not unicodedata.category(s[i + 1]).startswith("P")
+                )
+                if is_inner_dot:
+                    continue
+                po_tot[ch] += 1
+                tail_s = s[i + 1 :].strip()
+                if not tail_s or all(_is_closing_punct(c) or c.isspace() for c in tail_s):
+                    po_le[ch] += 1
+                if i > 0 and s[i - 1].isspace():
+                    b_sp[ch] += 1
+                if i + 1 < n and s[i + 1].isspace():
+                    a_sp[ch] += 1
+                if i > 0 and unicodedata.category(s[i - 1])[0] in ("L", "N"):
+                    wl[ch] += 1
+                if i + 1 < n and unicodedata.category(s[i + 1])[0] in ("L", "N", "Z"):
+                    wr[ch] += 1
+                if i > 0 and i + 1 < n:
+                    l_char[ch][s[i - 1]] += 1
+                    r_char[ch][s[i + 1]] += 1
+                if ch in last_idx:
+                    gap_sum[ch] += i - last_idx[ch] - 1
+                    gap_cnt[ch] += 1
+                last_idx[ch] = i
+
+        if not po_tot:
+            return
+        max_po = max(po_tot.values())
+        min_term = max(2, int(0.003 * max_po))
+        sent_terms = [ch for ch, c in po_tot.most_common() if c >= min_term and (po_le[ch] / c) >= 0.20]
+        term_set = set(sent_terms)
+        min_sep = max(2, int(0.002 * max_po))
+
+        def _char_entropy(cnt: Counter[str]) -> float:
+            tot_e = sum(cnt.values())
+            if tot_e <= 0:
+                return 0.0
+            return -sum((v / tot_e) * math.log(v / tot_e) for v in cnt.values() if v > 0)
+
+        clause_seps: list[str] = []
+        for ch, c in po_tot.most_common():
+            if not (
+                c >= min_sep
+                and ch not in term_set
+                and (po_le[ch] / c) < 0.10
+                and (b_sp[ch] / c) <= 0.15
+                and (wl[ch] / c) >= 0.70
+                and (wr[ch] / c) >= 0.80
+                and not (gap_cnt[ch] >= 20 and (gap_sum[ch] / max(1, gap_cnt[ch])) < 5.0)
+            ):
+                continue
+            a_sp_r = a_sp[ch] / c
+            hl = _char_entropy(l_char[ch])
+            hr = _char_entropy(r_char[ch])
+            if a_sp_r >= 0.08 or (len(all_lines) < 200) or (hl <= 4.30 and hr >= hl + 0.85):
+                clause_seps.append(ch)
+
+        p_diff: Counter[str] = Counter()
+        p_same: Counter[str] = Counter()
+        multi_cnt: Counter[str] = Counter()
+        sent_occ: Counter[str] = Counter()
+        spaced_occ: Counter[str] = Counter()
+
+        def _sent_terms_in_line(txt: str) -> list[str]:
+            found: list[str] = []
+            nn = len(txt)
+            for idx_c, ch_c in enumerate(txt):
+                is_inner = (
+                    ch_c == "."
+                    and idx_c + 1 < nn
+                    and not txt[idx_c + 1].isspace()
+                    and not unicodedata.category(txt[idx_c + 1]).startswith("P")
+                )
+                if ch_c in term_set and not is_inner:
+                    found.append(ch_c)
+            return found
+
+        def _last_term_of_turn(txt: str) -> str:
+            ts = txt.strip()
+            while ts and _is_closing_punct(ts[-1]):
+                ts = ts[:-1].rstrip()
+            return ts[-1] if (ts and ts[-1] in term_set) else ""
+
+        for s in sample:
+            seq_t = _sent_terms_in_line(s)
+            has_sp = " " in s
+            is_mul = len(seq_t) >= 2
+            for ch_s in seq_t:
+                sent_occ[ch_s] += 1
+                if is_mul:
+                    multi_cnt[ch_s] += 1
+                if has_sp:
+                    spaced_occ[ch_s] += 1
+            for k in range(len(seq_t) - 1):
+                c1, c2 = seq_t[k], seq_t[k + 1]
+                if c1 == c2:
+                    p_same[c1] += 1
+                else:
+                    p_diff[c1] += 1
+
+        for dlg in dialogues:
+            turns_clean = [str(t).strip() for t in dlg if str(t).strip()]
+            for i in range(len(turns_clean) - 1):
+                c1 = _last_term_of_turn(turns_clean[i])
+                c2 = _last_term_of_turn(turns_clean[i + 1])
+                if c1 and c2:
+                    if c1 == c2:
+                        p_same[c1] += 1
+                    else:
+                        p_diff[c1] += 1
+
+        # Script/width-bucket dominant terminator (compare multi-sentence chaining within comparable width bucket)
+        def _is_wide_ch(ch_w: str) -> bool:
+            return unicodedata.east_asian_width(ch_w) in ("W", "F")
+
+        dom_by_wide: dict[bool, str] = {}
+        for ch in sent_terms:
+            wb = _is_wide_ch(ch)
+            if wb not in dom_by_wide:
+                dom_by_wide[wb] = ch
+
+        max_term_cnt = max((po_tot[c] for c in sent_terms), default=0)
+        dom_term = sent_terms[0] if sent_terms else ""
+        dom_diff = (p_diff[dom_term] / max(1, p_diff[dom_term] + p_same[dom_term])) if dom_term else 0.0
+        q_terms: list[str] = []
+        for ch in sent_terms:
+            le_r = po_le[ch] / max(1, po_tot[ch])
+            diff_r = p_diff[ch] / max(1, p_diff[ch] + p_same[ch])
+            mul_r = multi_cnt[ch] / max(1, sent_occ[ch])
+            dom_w = dom_by_wide.get(_is_wide_ch(ch), dom_term)
+            dom_mul_r = multi_cnt[dom_w] / max(1, sent_occ[dom_w]) if dom_w else 0.0
+            excess_multi = (ch != dom_w and dom_mul_r > 0.0 and mul_r > 2.0 * dom_mul_r)
+            if le_r >= 0.78 and diff_r >= 0.65 and not excess_multi:
+                q_terms.append(ch)
+            elif (
+                dom_term
+                and ch != dom_term
+                and le_r >= 0.78
+                and diff_r >= 0.25
+                and diff_r >= 3.0 * dom_diff
+                and po_tot[ch] < 0.35 * max_term_cnt
+                and not excess_multi
+            ):
+                q_terms.append(ch)
+
+        self.sentence_terminators = sent_terms
+        self.clause_separators = [
+            ch for ch in clause_seps if not (not q_terms and self.is_question_terminator(ch))
+        ]
+        if q_terms:
+            self.question_terminators = q_terms
+        else:
+            fallback_q = [ch for ch in po_tot if ch not in term_set and self.is_question_terminator(ch)]
+            if fallback_q:
+                self.sentence_terminators = sent_terms + fallback_q
+                self.question_terminators = fallback_q
+
+    def _clauses_with_q(self, line_txt: str) -> list[tuple[str, bool]]:
+        term_set = self.sentence_terminators_set() or None
+        sep_set = self.clause_separators_set() or None
         sents: list[tuple[str, bool]] = []
         buf: list[str] = []
         n_ln = len(line_txt)
         for idx_ch, ch in enumerate(line_txt):
             is_inner_dot = (ch == "." and idx_ch + 1 < n_ln and not _is_punct_or_space(line_txt[idx_ch + 1]))
-            if _is_sentence_terminator(ch) and not is_inner_dot:
+            if (_is_sentence_terminator(ch, term_set) or self.is_question_terminator(ch)) and not is_inner_dot:
                 seg = "".join(buf).strip()
                 if seg:
-                    sents.append((seg, _is_question_mark(ch) or _ends_with_question(seg)))
+                    sents.append((seg, self.is_question_terminator(ch) or self.ends_with_question(seg)))
                 buf = []
             else:
                 buf.append(ch)
         tail = "".join(buf).strip()
         if tail:
-            sents.append((tail, _ends_with_question(tail)))
+            sents.append((tail, self.ends_with_question(tail)))
         res: list[tuple[str, bool]] = []
         for seg, iq in sents:
-            subs = _split_clauses_raw(seg)
+            subs = _split_clauses_raw(seg, sep_set)
             for i_sub, sub in enumerate(subs):
                 if _strip_punct(sub):
                     res.append((sub, iq if i_sub == len(subs) - 1 else False))
@@ -876,9 +1146,11 @@ class UnsupervisedLanguageStats:
             if s_ln:
                 sample_lines.append(s_ln)
 
+        sent_terms_s = self.sentence_terminators_set() or None
+        cls_seps_s = self.clause_separators_set() or None
         for raw_sent_ln in sample_lines:
-            for sent in _split_sentences_raw(raw_sent_ln):
-                subs = [s for s in _split_clauses_raw(sent) if _strip_punct(s)]
+            for sent in _split_sentences_raw(raw_sent_ln, sent_terms_s):
+                subs = [s for s in _split_clauses_raw(sent, cls_seps_s) if _strip_punct(s)]
                 if not subs:
                     continue
                 us_sent = self._whole_or_sub_units(sent, tokenizer)
@@ -939,7 +1211,7 @@ class UnsupervisedLanguageStats:
         conn_excl = topic_set | rel_set | {c.lower() for c in self.connectors if c}
         tail_set = {t.lower() for t in self.copula_endings if t}
         one_tail = {t.lower() for t in self.copula_endings if len(t) == 1}
-        q_mark_tails = {"か", "？", "?"}
+        q_mark_tails = {q.lower() for q in self.question_endings if q} | {q.lower() for q in self.question_terminators if q}
 
         tot_u: Counter[str] = Counter()
         a_flip: Counter[str] = Counter()
@@ -949,7 +1221,16 @@ class UnsupervisedLanguageStats:
 
         def _extract_stem_tail(clause_txt: str, *, strip_q: bool = False) -> tuple[str, str] | None:
             us = self._whole_or_sub_units(clause_txt, tokenizer)
-            while len(us) >= 2 and (us[-1] in one_tail or (strip_q and us[-1] in q_mark_tails)):
+            while len(us) >= 2 and (
+                us[-1] in one_tail
+                or (
+                    strip_q
+                    and (
+                        us[-1] in q_mark_tails
+                        or (len(us[-1]) == 1 and unicodedata.category(us[-1]).startswith("P"))
+                    )
+                )
+            ):
                 us.pop()
             if len(us) >= 2:
                 st_u, tl_u = us[-2], us[-1]
@@ -977,8 +1258,12 @@ class UnsupervisedLanguageStats:
                 break
             t_list = [str(t) for t in turns if t]
             for idx_t, cur in enumerate(t_list):
-                sents_d = _split_sentences_raw(cur)
-                if sents_d and not _ends_with_question(sents_d[0]) and "," not in sents_d[0] and "、" not in sents_d[0]:
+                sents_d = _split_sentences_raw(cur, sent_terms_s)
+                if (
+                    sents_d
+                    and not self.ends_with_question(sents_d[0])
+                    and not any(_is_clause_separator(ch, cls_seps_s) for ch in sents_d[0])
+                ):
                     cl0 = _norm_surface(sents_d[0]).lower()
                     us0 = [u for u, _ in segment_units_with_gaps(cl0, tokenizer) if _is_word_unit(u)]
                     if 1 <= len(us0) <= 2 and cl0 and all(_is_word_unit(ch) for ch in cl0.replace(" ", "")):
@@ -998,7 +1283,7 @@ class UnsupervisedLanguageStats:
                             stem_by_u[tl_u][st_u] += 1
             for i_t in range(len(t_list) - 1):
                 q_t, a_t = t_list[i_t], t_list[i_t + 1]
-                if not (_ends_with_question(q_t) or "?" in q_t or "？" in q_t):
+                if not (self.ends_with_question(q_t) or any(self.is_question_terminator(ch) for ch in q_t)):
                     continue
                 q_low = q_t.lower()
                 q_st_pairs: list[tuple[str, str]] = []
@@ -1210,8 +1495,8 @@ class UnsupervisedLanguageStats:
         n_q_sents = 0
         n_tot_sents = 0
         for raw_ln in sample_lines:
-            for sub_s in _split_sentences_keep_punct(str(raw_ln)):
-                is_q_s = _ends_with_question(sub_s)
+            for sub_s in _split_sentences_keep_punct(str(raw_ln), sent_terms_s):
+                is_q_s = self.ends_with_question(sub_s)
                 n_tot_sents += 1
                 if is_q_s:
                     n_q_sents += 1
@@ -1267,6 +1552,8 @@ class UnsupervisedLanguageStats:
         subj_preds: dict[str, set[str]] = defaultdict(set)
         n_lines_seen = 0
 
+        sent_terms_a = self.sentence_terminators_set() or None
+        cls_seps_a = self.clause_separators_set() or None
         for idx_l, raw_ln in enumerate(lines):
             if idx_l >= 24000:
                 break
@@ -1274,10 +1561,10 @@ class UnsupervisedLanguageStats:
             if not raw_s:
                 continue
             n_lines_seen += 1
-            sents = [s for s in _split_sentences_raw(raw_s) if _strip_punct(s)]
-            is_q_line = _ends_with_question(raw_s)
+            sents = [s for s in _split_sentences_raw(raw_s, sent_terms_a) if _strip_punct(s)]
+            is_q_line = self.ends_with_question(raw_s)
             for s_idx, sent in enumerate(sents):
-                subs = [s for s in _split_clauses_raw(sent) if _strip_punct(s)]
+                subs = [s for s in _split_clauses_raw(sent, cls_seps_a) if _strip_punct(s)]
                 for k_sub, sub in enumerate(subs):
                     clean_s = _norm_surface(sub)
                     spaced_s = _has_latin_or_spaced_words(clean_s)
@@ -1538,7 +1825,11 @@ class UnsupervisedLanguageStats:
             if nc and 1 <= len(nc) <= 16:
                 line_counts[nc] += 1
 
-        _clauses_with_q = cls._clauses_with_q
+        stats_seed = cls()
+        dlg_texts_seed = [[t.get("text", "").strip() for t in d if t.get("text")] for d in docs]
+        stats_seed.discover_punctuation_roles(raw_lines[:60000], dlg_texts_seed)
+        _clauses_with_q = stats_seed._clauses_with_q
+        _cls_seps_fit = stats_seed.clause_separators_set() or None
 
         def _whole_or_sub_units(txt: str) -> list[str]:
             return cls._whole_or_sub_units(txt, tokenizer)
@@ -1583,7 +1874,7 @@ class UnsupervisedLanguageStats:
                 rest_ln = ln.lower().lstrip()
                 if rest_ln.startswith(us[0]):
                     after_u0 = rest_ln[len(us[0]):].lstrip()
-                    if after_u0 and _is_clause_separator(after_u0[0]):
+                    if after_u0 and _is_clause_separator(after_u0[0], _cls_seps_fit):
                         comma_after_start[us[0]] += 1
                 end_cnt[us[-1]] += 1
             if n >= 3:
@@ -1741,7 +2032,7 @@ class UnsupervisedLanguageStats:
         rel_connectors = connectors[2:12]
 
         # 2. Position-independent polarity-flip units (paradigm clusters + clause-internal minimal pairs)
-        q_pairs = [(q, a) for q, a in pairs if _ends_with_question(q)]
+        q_pairs = [(q, a) for q, a in pairs if stats_seed.ends_with_question(q)]
         pair_flip_in: Counter[str] = Counter()
         pair_same: Counter[str] = Counter()
         non_opener_cnt: Counter[str] = Counter()
@@ -2192,6 +2483,9 @@ class UnsupervisedLanguageStats:
             social_prototypes=social_prototypes,
             leading_determiners=leading_determiners,
             low_start_units=low_start_units,
+            question_terminators=stats_seed.question_terminators,
+            sentence_terminators=stats_seed.sentence_terminators,
+            clause_separators=stats_seed.clause_separators,
         )
         stats_out.topic_connectors, stats_out.rel_connectors = stats_out.derive_connector_roles(
             sample_lines[:30000], tokenizer=tokenizer
@@ -2220,6 +2514,9 @@ class UnsupervisedLanguageStats:
             "clause_conjunctions": self.clause_conjunctions,
             "clause_final_linkers": self.clause_final_linkers,
             "anaphoric_pronouns": self.anaphoric_pronouns,
+            "question_terminators": self.question_terminators,
+            "sentence_terminators": self.sentence_terminators,
+            "clause_separators": self.clause_separators,
         }
 
     @classmethod
@@ -2258,6 +2555,9 @@ class UnsupervisedLanguageStats:
             "clause_conjunctions": 24,
             "clause_final_linkers": 24,
             "anaphoric_pronouns": 20,
+            "question_terminators": 16,
+            "sentence_terminators": 24,
+            "clause_separators": 24,
         }
         merged: dict[str, list[str]] = {}
         for field_name, cap in caps.items():
@@ -2315,28 +2615,30 @@ class WorkspaceExtractor:
 
     def _split_clauses_with_punct_info(self, text: str) -> list[tuple[str, bool, bool]]:
         """Split text into `(clause_text, is_question, has_explicit_non_q_punct)` preserving terminators and comma-topics."""
+        term_set = self.stats.sentence_terminators_set() or None
+        sep_set = self.stats.clause_separators_set() or None
         sent_out: list[tuple[str, bool, bool]] = []
         buf: list[str] = []
         n = len(text)
         for idx_ch, ch in enumerate(text):
             is_inner_dot = (ch == "." and idx_ch + 1 < n and not _is_punct_or_space(text[idx_ch + 1]))
-            if _is_sentence_terminator(ch) and not is_inner_dot:
+            if (_is_sentence_terminator(ch, term_set) or self.stats.is_question_terminator(ch)) and not is_inner_dot:
                 seg = "".join(buf).strip()
                 if seg:
-                    sent_out.append((seg, _is_question_mark(ch) or _ends_with_question(seg), True))
+                    sent_out.append((seg, self.stats.is_question_terminator(ch) or self.stats.ends_with_question(seg), True))
                 buf = []
             else:
                 buf.append(ch)
         tail = "".join(buf).strip()
         if tail:
-            sent_out.append((tail, _ends_with_question(tail), False))
+            sent_out.append((tail, self.stats.ends_with_question(tail), False))
 
         out: list[tuple[str, bool, bool, int]] = []
         for s_idx, (seg, is_q_sent, sent_had_term) in enumerate(sent_out):
             sub_entries: list[tuple[str, bool]] = []
             s_buf: list[str] = []
             for ch in seg:
-                if _is_clause_separator(ch):
+                if _is_clause_separator(ch, sep_set):
                     s_cur = "".join(s_buf).strip()
                     if s_cur and _strip_punct(s_cur):
                         sub_entries.append((s_cur, True))
@@ -2356,7 +2658,7 @@ class WorkspaceExtractor:
             while m_idx < len(sub_entries) - 1:
                 cur_s, cur_comma = sub_entries[m_idx]
                 cur_clean = _norm_surface(cur_s)
-                if cur_comma and cur_clean and not _ends_with_question(cur_s) and not self._is_discourse_opener_clause(cur_s) and _canon_key(cur_clean) not in social_set_m and self._detect_wh(cur_clean) is None:
+                if cur_comma and cur_clean and not self.stats.ends_with_question(cur_s) and not self._is_discourse_opener_clause(cur_s) and _canon_key(cur_clean) not in social_set_m and self._detect_wh(cur_clean) is None:
                     ends_topic = False
                     if _has_latin_or_spaced_words(cur_clean):
                         b_words: list[str] = []
@@ -4788,6 +5090,8 @@ class UnifiedProtoMindChat:
             else MetacognitiveController(d_model=lm.d_model, calibrated_init=False).to(self.device)
         )
         self.metacog.eval()
+        self.core.knowledge.metacog = getattr(self, "metacog", None)
+        self.epistemic_gate_path: Path | None = None
         self.neural_extractor = neural_extractor.to(self.device).eval() if neural_extractor is not None else None
         self.reading_extractor = None  # learned memory-entrance extractor (attach_reading_extractor)
         self.speech_realizer = None
@@ -5040,7 +5344,7 @@ class UnifiedProtoMindChat:
 
         pieces: list[str] = []
         for chunk in text.strip().split():
-            for span in _MIXED_SPAN_RE.findall(chunk):
+            for span in _iter_mixed_spans(chunk):
                 sc = _strip_punct(span)
                 if not sc:
                     continue
@@ -5422,8 +5726,8 @@ class UnifiedProtoMindChat:
 
         q_focus_chk = user_text
         if user_text:
-            u_sents_chk = _split_sentences_keep_punct(user_text.strip())
-            if len(u_sents_chk) >= 2 and _ends_with_question(u_sents_chk[-1]):
+            u_sents_chk = _split_sentences_keep_punct(user_text.strip(), self.lang_stats.sentence_terminators_set() or None)
+            if len(u_sents_chk) >= 2 and self.lang_stats.ends_with_question(u_sents_chk[-1]):
                 q_focus_chk = u_sents_chk[-1].strip()
 
         if (
@@ -6469,6 +6773,11 @@ class UnifiedProtoMindChat:
         self.epistemic_calibrator_path = Path(path)
         self.epistemic_calibrator = EpistemicCalibrator.load(self.epistemic_calibrator_path)
 
+    def attach_epistemic_gate(self, path: str | Path) -> None:
+        """Load trained Step 3A `epistemic_gate` weights into `self.metacog`."""
+        self.epistemic_gate_path = Path(path)
+        self.metacog.load_epistemic_gate_state(self.epistemic_gate_path)
+
     def _resolve_wh_subject_entity(self, subj_f: str) -> int | None:
         """Resolve an extracted WH subject to a single concept without substring-scan rescue."""
         s = (subj_f or "").strip()
@@ -6529,7 +6838,7 @@ class UnifiedProtoMindChat:
             cond_t = (f.get("condition_text") or f.get("object") or "").strip()
             if not cond_t:
                 return None
-            obs_t = f"{cond_s} {cond_t}".strip() if (cond_s and cond_s.lower() not in cond_t.lower()) else cond_t
+            obs_t = cond_t
             pol = 1 if int(f.get("polarity", 1)) >= 0 else -1
             return Proposition(
                 ACT_ASSERT,
@@ -7048,12 +7357,13 @@ class UnifiedProtoMindChat:
             p.speech_act in (ACT_ASK_YN, ACT_ASK_WH) for p in props
         )
         uncond_prompt_ids = [self.vocab.stoi[TURN_B]] if TURN_B in self.vocab.stoi else []
-        user_sents_punct = _split_sentences_keep_punct(user_text.strip())
+        sent_terms_u = self.lang_stats.sentence_terminators_set() or None
+        user_sents_punct = _split_sentences_keep_punct(user_text.strip(), sent_terms_u)
         has_multi_sent_q = (
             len(user_sents_punct) >= 2
             and not history_dropout
             and (
-                _ends_with_question(user_sents_punct[-1])
+                self.lang_stats.ends_with_question(user_sents_punct[-1])
                 or (props and props[-1].speech_act in (ACT_ASK_YN, ACT_ASK_WH))
             )
         )
@@ -7075,10 +7385,16 @@ class UnifiedProtoMindChat:
                 and len(self.extractor._content_tokens_for_registry(clauses_last[-1][0])) >= 1
             ):
                 tail_c = clauses_last[-1][0].strip()
-                if q_focus_txt_raw.endswith(("?", "？")):
-                    tail_c += q_focus_txt_raw[-1]
-                else:
-                    tail_c += "?" if tail_c.isascii() else "？"
+                q_focus_rs = q_focus_txt_raw.rstrip()
+                if q_focus_rs and self.lang_stats.is_question_terminator(q_focus_rs[-1]):
+                    tail_c += q_focus_rs[-1]
+                elif self.lang_stats.question_terminators:
+                    q_cands = self.lang_stats.question_terminators
+                    tail_wide = any(unicodedata.east_asian_width(c) in ("W", "F") for c in tail_c)
+                    tail_c += next(
+                        (qt for qt in q_cands if any(unicodedata.east_asian_width(qc) in ("W", "F") for qc in qt) == tail_wide),
+                        q_cands[0],
+                    )
                 q_single_clause = tail_c
         q_focus_single_ids = self._encode_turns_slice([(0, q_single_clause)], history_dropout=False)
         user_ctoks = set(self.extractor._content_tokens_for_registry(user_text))
@@ -7335,7 +7651,7 @@ class UnifiedProtoMindChat:
                     score -= 1.5
             if (
                 has_q_turn
-                and _ends_with_question(txt)
+                and self.lang_stats.ends_with_question(txt)
                 and (max_contig_q >= 4 or self._unit_overlap(txt, q_focus_txt_raw, self.vocab) >= 0.60)
             ):
                 score -= 3.5
@@ -7962,6 +8278,9 @@ class UnifiedProtoMindChat:
         self._last_assistant_inquiry_text = ""
         if not clear_memory:
             self.core.reset_conversation()
+            self.core.knowledge.metacog = getattr(self, "metacog", None)
+            if getattr(getattr(self, "metacog", None), "eval_frozen", False):
+                self.metacog.restore_frozen_snapshot()
             return
         keep = (
             (LAYER_PERSONALITY,)
@@ -7970,6 +8289,9 @@ class UnifiedProtoMindChat:
         )
         if keep:
             self.core.clear_memory_layers(exclude_layers=keep)
+            self.core.knowledge.metacog = getattr(self, "metacog", None)
+            if getattr(getattr(self, "metacog", None), "eval_frozen", False):
+                self.metacog.restore_frozen_snapshot()
             self.extractor.registry = self.core.registry
             return
         prev_trans = self.core._transition
@@ -7983,6 +8305,9 @@ class UnifiedProtoMindChat:
         self.core._transition = prev_trans
         self.core.morph_suffixes = prev_morph
         self.core.knowledge.atomic_matcher = prev_matcher
+        self.core.knowledge.metacog = getattr(self, "metacog", None)
+        if getattr(getattr(self, "metacog", None), "eval_frozen", False):
+            self.metacog.restore_frozen_snapshot()
         self.extractor.registry = self.core.registry
 
     def save(self, out_dir: str | Path) -> None:
@@ -8088,7 +8413,13 @@ class UnifiedProtoMindChat:
 
         metacog = MetacognitiveController(d_model=cfg["d_model"], calibrated_init=False).to(dev)
         if (d / "metacog.pt").exists():
-            metacog.load_state_dict(torch.load(d / "metacog.pt", map_location=dev, weights_only=True), strict=False)
+            sd_meta = torch.load(d / "metacog.pt", map_location=dev, weights_only=True)
+            incompat = metacog.load_state_dict(sd_meta, strict=False)
+            extra_missing = set(incompat.missing_keys) - MetacognitiveController.OPTIONAL_NEW_STATE_KEYS - MetacognitiveController.LEGACY_OPTIONAL_STATE_KEYS
+            if extra_missing or incompat.unexpected_keys:
+                raise RuntimeError(
+                    f"metacog.pt schema mismatch: missing={sorted(extra_missing)}, unexpected={sorted(incompat.unexpected_keys)}"
+                )
 
         neural_ext: NeuralWorkspaceExtractor | None = None
         if (d / "neural_extractor.pt").exists():
@@ -8148,4 +8479,6 @@ class UnifiedProtoMindChat:
             agent.attach_speech_realizer(d / "speech_realizer.pt")
         if (d / "epistemic_calibrator.json").exists():
             agent.attach_epistemic_calibrator(d / "epistemic_calibrator.json")
+        if (d / "epistemic_gate_step3a.pt").exists():
+            agent.attach_epistemic_gate(d / "epistemic_gate_step3a.pt")
         return agent

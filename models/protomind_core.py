@@ -35,8 +35,14 @@ from models.concept_lattice import LatticeConfig, PartitionLattice
 from models.conceptual_loop import (
     CausalConceptGraph,
     ConceptualLoopResult,
+    EpistemicSensorPacket,
+    EPISTEMIC_ACT_ABSTAIN_UNKNOWN,
+    EPISTEMIC_ACT_ANSWER,
+    EPISTEMIC_ACT_ASK_CONDITION,
+    EPISTEMIC_ACT_ASK_SUBTYPE,
     IterativeConceptualEngine,
     MetacognitiveController,
+    N_EPISTEMIC_GATE_ACTS,
 )
 from models.protomind_v2 import (
     META_AMBIGUOUS,
@@ -172,12 +178,15 @@ def _relate_with_polarities(
     pairs: Sequence[tuple[str, str]],
     clause: str,
     polarities: Sequence[int],
+    rows_out: list | None = None,
 ) -> list[tuple[int, float]]:
     if not pairs:
         return []
     if hasattr(matcher, "relate_many_probs"):
         min_conf = float(getattr(matcher, "min_confidence", 0.0))
         prob_rows = matcher.relate_many_probs(pairs, clause)
+        if rows_out is not None:
+            rows_out.extend(list(r) for r in prob_rows)
         return [verdict_from_probs(pr, int(mp), min_conf) for pr, mp in zip(prob_rows, polarities, strict=True)]
     return list(matcher.relate_many(pairs, clause))
 
@@ -499,6 +508,35 @@ class Proposition:
     affirmed_context: bool = False
 
 
+def condition_clause_surface(cond_text: str, cond_subject: str, source_text: str) -> str:
+    """The condition as one clause of the source utterance: the shortest source span covering both the condition's
+    participant and its predicate, as the reader extracted them.
+
+    Character offsets only (no word or script assumptions). Falls back to the predicate alone when either part is
+    not found verbatim in the source, or when the predicate already names the participant.
+    """
+    ct = (cond_text or "").strip()
+    cs = (cond_subject or "").strip()
+    src = source_text or ""
+    if not ct or not cs or not src:
+        return ct
+    low_src, low_ct, low_cs = src.casefold(), ct.casefold(), cs.casefold()
+    if low_cs in low_ct or len(low_src) != len(src):
+        return ct
+    ct_starts = [i for i in range(len(low_src)) if low_src.startswith(low_ct, i)]
+    cs_starts = [i for i in range(len(low_src)) if low_src.startswith(low_cs, i)]
+    if not ct_starts or not cs_starts:
+        return ct
+    best: tuple[int, int, int] | None = None
+    for a in ct_starts:
+        for b in cs_starts:
+            lo, hi = min(a, b), max(a + len(ct), b + len(cs))
+            if best is None or hi - lo < best[0]:
+                best = (hi - lo, lo, hi)
+    assert best is not None
+    return src[best[1] : best[2]].strip()
+
+
 @dataclass
 class ClaimRecord:
     entity_id: int
@@ -595,6 +633,9 @@ class ThoughtBox:
     raw_match_confidence: float = 0.0
     raw_epistemic_confidence: float | None = None
     atomic_match_attempted: bool = False
+    # The participant the question was about (as read from the utterance). Reasoning may settle the answer on
+    # another memory subject (an inherited or whole/part atom); speech names the asked participant.
+    query_entity_id: int | None = None
 
     def to_discrete_tuple(self) -> tuple[int, int, int]:
         """Language-independent discrete tuple: (speech_act, epistemic_state, polarity_index in {0,1,2})."""
@@ -722,7 +763,7 @@ class LongTermMemory:
         self.causal_graph = CausalConceptGraph()
         self.explicit_uncertain_entities: set[int] = set()
         self.chat_introduced_is_a_entities: set[int] = set()
-        self.episode_conditions: list[tuple[str, str, int]] = []
+        self.episode_conditions: list[tuple] = []  # (subject, condition text, polarity[, utterance clause])
 
     def _has_non_chat_claims(self, entity_id: int) -> bool:
         return any(
@@ -1085,9 +1126,6 @@ class LongTermMemory:
         `(node, depth, chain_of_is_a_claims)`, starting with `entity_id` itself at depth 0. Used by
         `derive_inherited` and by `memory_atoms`, so both always see the same ancestors."""
 
-        def _concept_toks(cid: int) -> list[str]:
-            return self._concept_tokens(cid, registry)
-
         morph_adj = self._morph_partners()
 
         def _is_redundant_parent(cand_parent: int, direct_pars: set[int]) -> bool:
@@ -1136,40 +1174,6 @@ class LongTermMemory:
                     best_depth[parent] = depth + 1
                     link = self.is_a_claims.get((cur, parent))
                     q.append((parent, depth + 1, chain + ([link] if link is not None else [])))
-            if cur != entity_id and registry is not None and not any(e != REL_IS_A for e in self.entity_elements.get(cur, ())):
-                cur_nm_low = (registry.concept_name(cur) or "").strip().lower()
-                cur_words = [w for w in cur_nm_low.split() if len(w) >= 2]
-                if cur_nm_low:
-                    for alias_p in sorted(self.entity_elements.keys()):
-                        if alias_p in yielded or alias_p == entity_id:
-                            continue
-                        if not any(e != REL_IS_A for e in self.entity_elements.get(alias_p, ())):
-                            continue
-                        ap_nm_low = (registry.concept_name(alias_p) or "").strip().lower()
-                        ap_all = _concept_toks(alias_p)
-                        if not ap_nm_low:
-                            continue
-                        matched_alias = False
-                        if " " in cur_nm_low:
-                            ap_words = [w for w in ap_nm_low.split() if len(w) >= 2]
-                            if ap_words and cur_words:
-                                matched_alias = all(
-                                    any(self._token_match_pair(at, cw) for cw in cur_words) for at in ap_words
-                                ) or (
-                                    len(ap_words) == 2
-                                    and len(ap_words[-1]) >= 3
-                                    and any(self._token_match_pair(ap_words[-1], cw) for cw in cur_words)
-                                )
-                        elif " " not in ap_nm_low:
-                            if len(ap_nm_low) >= 2 and ap_nm_low in cur_nm_low:
-                                matched_alias = True
-                            elif len(ap_all) >= 2:
-                                tail_s = "".join(ap_all[1:])
-                                if len(tail_s) >= 3 and tail_s in cur_nm_low:
-                                    matched_alias = True
-                        if matched_alias and (depth + 1) < best_depth.get(alias_p, max_depth + 1):
-                            best_depth[alias_p] = depth + 1
-                            q.append((alias_p, depth + 1, chain))
 
     def _morph_partners(self) -> dict[int, set[int]]:
         adj: dict[int, set[int]] = defaultdict(set)
@@ -1541,7 +1545,7 @@ class LongTermMemory:
             "causal_edges": self.causal_graph.to_list(),
             "explicit_uncertain_entities": sorted(self.explicit_uncertain_entities),
             "chat_introduced_is_a_entities": sorted(self.chat_introduced_is_a_entities),
-            "episode_conditions": [[s, t, p] for s, t, p in self.episode_conditions],
+            "episode_conditions": [list(o) for o in self.episode_conditions],
         }
 
     @classmethod
@@ -1570,7 +1574,10 @@ class LongTermMemory:
         ltm.explicit_uncertain_entities = {int(x) for x in d.get("explicit_uncertain_entities", [])}
         if "chat_introduced_is_a_entities" in d:
             ltm.chat_introduced_is_a_entities = {int(x) for x in d.get("chat_introduced_is_a_entities", [])}
-        ltm.episode_conditions = [(str(s), str(t), int(p)) for s, t, p in d.get("episode_conditions", [])]
+        ltm.episode_conditions = [
+            (str(o[0]), str(o[1]), int(o[2])) + ((str(o[3]),) if len(o) > 3 else ())
+            for o in d.get("episode_conditions", [])
+        ]
         return ltm
 
 
@@ -1585,6 +1592,14 @@ class KnowledgeEngine:
         # token-overlap heuristics (`match_content_claims` & co.) are used instead; they are kept only for
         # LM-less runs and are to be removed once every runtime path carries a trained matcher.
         self.atomic_matcher: Any = None
+        self.metacog: Any = None
+        self.last_sensor_packet: EpistemicSensorPacket | None = None
+        self._last_obs_win_claim: ClaimRecord | None = None
+        self._last_obs_sel_atom: MemoryAtom | None = None
+        self._last_obs_sel_rel: int = -1
+        self._last_obs_sel_prob: float = 0.0
+        self._last_obs_sel_probs: list | None = None
+        self._atom_prob_rows: dict[int, list] = {}
         self._last_atomic_diag: dict[str, Any] = {
             "candidate_atom_count": 0,
             "min_unrelated_prob": 0.0,
@@ -1599,6 +1614,17 @@ class KnowledgeEngine:
             if tgt and tgt != "?":
                 return f"{el_s} {tgt}".strip()
         return el_s
+
+    @classmethod
+    def _claim_evidence_surface(
+        cls,
+        claim: ClaimRecord | None,
+        registry: ConceptRegistry | None,
+        fallback_surf: str = "",
+    ) -> str:
+        if claim is None:
+            return fallback_surf
+        return (claim.raw_text or "").strip() or fallback_surf
 
     @staticmethod
     def _same_condition_scope(old_c: ClaimRecord, prop: Proposition) -> bool:
@@ -1692,7 +1718,7 @@ class KnowledgeEngine:
                         obs_subj = ""
                     obs_txt = self._atom_predicate_surface(c, registry)
                     if obs_txt:
-                        chat_obs.append((obs_subj, obs_txt, c.polarity))
+                        chat_obs.append((obs_subj, obs_txt, c.polarity, (c.raw_text or "").strip()))
                 if chat_obs:
                     return self._eval_condition_state(
                         explicit_cs,
@@ -1759,9 +1785,11 @@ class KnowledgeEngine:
             ((registry.concept_name(a.subject_id) or "").strip(), self._atom_predicate_surface(a.claim, registry))
             for a in atoms
         ]
+        rows_buf: list = []
         rels = _relate_with_polarities(
-            self.atomic_matcher, pair_inputs, clause, [a.claim.polarity for a in atoms]
+            self.atomic_matcher, pair_inputs, clause, [a.claim.polarity for a in atoms], rows_out=rows_buf
         )
+        self._atom_prob_rows = {id(a): r for a, r in zip(atoms, rows_buf)}
         n_subj = sum(1 for a in atoms if prop.entity_id is not None and a.subject_id == prop.entity_id)
         subj_unr = [
             float(p)
@@ -1816,8 +1844,7 @@ class KnowledgeEngine:
                 or (prop.entity_id in morph_adj)
             )
             if prop.entity_id in best_by_subject:
-                ent_nm_l = (registry.concept_name(prop.entity_id) or "").strip().lower()
-                if in_ltm_or_morph or (ent_nm_l and ent_nm_l in clause.lower()):
+                if in_ltm_or_morph:
                     _, pol, atom, rel, p = best_by_subject[prop.entity_id]
                     return pol, atom, rel, p
             elif in_ltm_or_morph or is_write_check:
@@ -1898,340 +1925,977 @@ class KnowledgeEngine:
         self,
         cond_subj: str,
         cond_txt: str,
-        obs_list: list[tuple[str, str, int]],
+        obs_list: Sequence[tuple],
         *,
         fallback_subj: str = "",
         query_subj: str = "",
         ltm: LongTermMemory | None = None,
         registry: ConceptRegistry | None = None,
     ) -> tuple[int, float]:
-        """Evaluate whether `cond_txt` holds (+1), fails (-1), or is unobserved (0) given newest settling observation."""
+        """Evaluate whether `cond_txt` holds (+1), fails (-1), or is unobserved (0) given newest settling observation.
+
+        Each observation is shown to the matcher in two views and the more settled verdict wins:
+        the reassembled atom (`subject predicate` with the observation's polarity; participant identity
+        by the concept-graph subject check) and the utterance clause it was read from (polarity stays inside
+        the clause; participant identity is judged by the matcher in context).
+        """
         tgt_l = cond_txt.strip().lower()
         if not tgt_l or not obs_list:
             return 0, 0.0
         explicit_cs = (cond_subj or "").strip()
         fb_cs = (fallback_subj or "").strip()
         target_owner = (query_subj or "").strip() or fb_cs
-        for obs_subj, obs_t, obs_p in reversed(obs_list):
+        if explicit_cs:
+            cand_pairs = [(explicit_cs, cond_txt)]
+        else:
+            cand_pairs = [("", cond_txt)]
+            if fb_cs:
+                cand_pairs.append((fb_cs, cond_txt))
+        for obs in reversed(list(obs_list)):
+            obs_subj, obs_t, obs_p = obs[0], obs[1], obs[2]
+            obs_raw = (obs[3] if len(obs) > 3 else "") or ""
             os_clean = (obs_subj or "").strip()
             op_clean = (obs_t or "").strip()
-            if not op_clean:
+            raw_clean = obs_raw.strip()
+            if not op_clean and not raw_clean:
                 continue
-            obs_clause = (
-                f"{os_clean} {op_clean}".strip()
-                if (os_clean and os_clean.lower() not in op_clean.lower())
-                else op_clean
-            )
-            if explicit_cs:
-                if os_clean and not (
-                    self._cond_subjects_compatible(explicit_cs, os_clean, ltm, registry)
-                    or (
-                        bool(target_owner)
-                        and self._is_same_or_ancestor(target_owner, os_clean, ltm, registry)
-                        and self._cond_subjects_compatible(explicit_cs, target_owner, ltm, registry)
-                    )
-                ):
-                    continue
-                if op_clean.lower() == tgt_l or obs_clause.lower() == tgt_l:
-                    return (1 if obs_p >= 0 else -1), 1.0
-                cand_pairs = [(explicit_cs, cond_txt)]
-            else:
-                if ((not os_clean) or (os_clean.lower() in tgt_l)) and (
-                    op_clean.lower() == tgt_l or obs_clause.lower() == tgt_l
-                ):
-                    return (1 if obs_p >= 0 else -1), 1.0
-                cand_pairs = [("", cond_txt)]
-                if fb_cs and fb_cs.lower() not in tgt_l:
-                    cand_pairs.append((fb_cs, cond_txt))
+            obs_clause = f"{os_clean} {op_clean}".strip() if os_clean else op_clean
+            atom_ok = bool(op_clean)
+            if atom_ok and explicit_cs and os_clean:
+                atom_ok = self._cond_subjects_compatible(explicit_cs, os_clean, ltm, registry) or (
+                    bool(target_owner)
+                    and self._is_same_or_ancestor(target_owner, os_clean, ltm, registry)
+                    and self._cond_subjects_compatible(explicit_cs, target_owner, ltm, registry)
+                )
+            if atom_ok and (op_clean.lower() == tgt_l or obs_clause.lower() == tgt_l):
+                return (1 if obs_p >= 0 else -1), 1.0
             if self.atomic_matcher is None:
                 continue
-            mem_pol = 1 if obs_p >= 0 else -1
-            rels = _relate_with_polarities(self.atomic_matcher, cand_pairs, obs_clause, [mem_pol] * len(cand_pairs))
             best_pol = 0
             best_conf = 0.0
-            for rel, p in rels:
-                pol = atomic_verdict_polarity(int(rel), 1 if obs_p >= 0 else -1)
-                if pol != 0 and float(p) > best_conf:
-                    best_conf = float(p)
-                    best_pol = pol
+            views: list[tuple[str, int]] = []
+            if atom_ok:
+                views.append((obs_clause, 1 if obs_p >= 0 else -1))
+            if raw_clean and raw_clean != obs_clause:
+                views.append((raw_clean, 1))
+            for clause_v, pol_v in views:
+                rels = _relate_with_polarities(self.atomic_matcher, cand_pairs, clause_v, [pol_v] * len(cand_pairs))
+                for rel, p in rels:
+                    pol = atomic_verdict_polarity(int(rel), pol_v)
+                    if pol != 0 and float(p) > best_conf:
+                        best_conf = float(p)
+                        best_pol = pol
             if best_pol != 0:
                 return best_pol, best_conf
         return 0, 0.0
 
-    def _apply_condition_gate(
+    def _attach_claim_evidence(self, tb: ThoughtBox, claim: ClaimRecord | None, registry: ConceptRegistry | None) -> ThoughtBox:
+        """Record which claim settled `tb` (surface slot, polarity, provenance); no answer-changing logic here."""
+        if claim is None or tb.epistemic_state == STATE_UNKNOWN:
+            return tb
+        if not tb.evidence_text:
+            tb.evidence_text = self._claim_evidence_surface(claim, registry)
+        tb.evidence_polarity = claim.polarity
+        tb.evidence_source_frame = claim.source_frame
+        return tb
+
+    def _finalize_epistemic_yn(
         self,
-        tb: ThoughtBox,
-        winning_claim: ClaimRecord | None,
         prop: Proposition,
+        desk: WorkingDesk,
         ltm: LongTermMemory,
         registry: ConceptRegistry | None,
         resolved_el_surf: str,
+        base_tb: ThoughtBox,
+        *,
+        controller: MetacognitiveController | None,
     ) -> ThoughtBox:
-        """Unified conditional-rule exit gate for ACT_ASK_YN answers."""
-        if winning_claim is None or tb.epistemic_state == STATE_UNKNOWN:
-            return tb
-        if not tb.evidence_text and winning_claim.raw_text:
-            tb.evidence_text = winning_claim.raw_text
-        tb.evidence_polarity = winning_claim.polarity
-        tb.evidence_source_frame = winning_claim.source_frame
-        is_hearsay = (winning_claim.source_frame == "hearsay_or_draft")
-        if is_hearsay:
-            tb.confidence = min(float(tb.confidence), 0.55)
-        cond_txt = (winning_claim.condition_text or "").strip()
-        if not cond_txt:
-            return tb
-        cond_subj = (
-            winning_claim.condition_subject
-            or (registry.concept_name(winning_claim.entity_id) if registry is not None else "")
-        ).strip()
-        cond_pol, cond_conf = self._eval_claim_condition(winning_claim, prop, ltm, registry)
-        if cond_pol > 0:
-            conf_out = min(float(tb.confidence), cond_conf) if cond_conf > 0.0 else float(tb.confidence)
-            if is_hearsay:
-                conf_out = min(conf_out, 0.55)
-            return replace(
-                tb,
-                epistemic_state=STATE_DERIVED,
-                meta_class=META_SOLVABLE,
-                polarity=tb.polarity,
-                rule_id="conditional_satisfied",
-                evidence_text=winning_claim.raw_text or tb.evidence_text,
-                evidence_polarity=winning_claim.polarity,
-                evidence_source_frame=winning_claim.source_frame,
-                confidence=conf_out,
-            )
-        if cond_pol < 0 and winning_claim.condition_exclusive and tb.match_relation != MATCH_EXCLUSIVE:
-            conf_out = min(float(tb.confidence), cond_conf) if cond_conf > 0.0 else float(tb.confidence)
-            if is_hearsay:
-                conf_out = min(conf_out, 0.55)
-            return replace(
-                tb,
-                epistemic_state=STATE_DERIVED,
-                meta_class=META_SOLVABLE,
-                polarity=-tb.polarity,
-                rule_id="exclusive_condition_falsified",
-                evidence_text=winning_claim.raw_text or tb.evidence_text,
-                evidence_polarity=winning_claim.polarity,
-                evidence_source_frame=winning_claim.source_frame,
-                confidence=conf_out,
-            )
-        if cond_pol < 0:
+        """Route an ACT_ASK_YN answer through the learned epistemic stance gate (answer / abstain / ask).
+
+        Polarity stays innate (matcher verdict x claim polarity); the gate only chooses the stance. Without a ready
+        gate (LM-less / bare core) the condition state is read from the same sensor packet with exact comparisons.
+        """
+        use_atomic = self.atomic_matcher is not None and registry is not None and bool((prop.raw_text or "").strip())
+        winning_claim = self._last_obs_win_claim
+        sel_rel = self._last_obs_sel_rel
+        sel_prob = self._last_obs_sel_prob
+        packet = self.build_epistemic_sensor_packet(
+            prop,
+            desk,
+            ltm,
+            registry,
+            resolved_el_surf,
+            winning_tb=base_tb,
+            winning_claim=winning_claim,
+            sel_atom=self._last_obs_sel_atom,
+            sel_rel=sel_rel,
+            sel_prob=sel_prob,
+            use_atomic=use_atomic,
+        )
+        self.last_sensor_packet = packet
+        ctrl = controller if controller is not None else self.metacog
+        if base_tb.speech_act != ACT_ASK_YN or base_tb.unknown_kind == "invalid_inference":
+            return base_tb
+
+        cond_pos = max(
+            packet.c_subj_compat * (packet.c_eff_same + packet.c_eff_ent),
+            packet.a_subj_compat * (packet.a_eff_same + packet.a_eff_ent),
+        )
+        cond_neg = max(
+            packet.c_subj_compat * (packet.c_eff_neg + packet.c_eff_exc),
+            packet.a_subj_compat * (packet.a_eff_neg + packet.a_eff_exc),
+        )
+        cond_unr = min(
+            packet.c_unr if packet.c_subj_compat > 0.0 else 1.0,
+            packet.a_unr if packet.a_subj_compat > 0.0 else 1.0,
+        )
+        has_cond = winning_claim is not None and packet.has_condition_rule > 0.5
+        hearsay = winning_claim is not None and winning_claim.source_frame == "hearsay_or_draft"
+
+        def _discount(conf: float) -> float:
+            if not hearsay or conf <= 0.0:
+                return float(conf)
+            if ctrl is not None:
+                return float(ctrl.apply_hearsay_discount(conf, True))
+            return float(conf) * math.exp(-math.log1p(math.exp(0.5)))
+
+        def _unknown(kind: str, **kw: Any) -> ThoughtBox:
             return ThoughtBox(
-                speech_act=prop.speech_act,
+                speech_act=ACT_ASK_YN,
                 epistemic_state=STATE_UNKNOWN,
                 meta_class=META_AMBIGUOUS,
-                entity_id=prop.entity_id,
+                entity_id=kw.pop("entity_id", prop.entity_id),
                 element_id=prop.element_id,
                 polarity=0,
                 confidence=0.0,
-                unknown_kind="missing_property",
+                unknown_kind=kind,
+                raw_match_confidence=float(kw.pop("raw_match_confidence", sel_prob or base_tb.raw_match_confidence)),
+                atomic_match_attempted=bool(use_atomic),
+                surface_element=resolved_el_surf,
+                **kw,
+            )
+
+        def _answer(pol: int, rule: str = "") -> ThoughtBox:
+            assert winning_claim is not None
+            return replace(
+                base_tb,
+                rule_id=(rule or base_tb.rule_id),
+                epistemic_state=(
+                    STATE_DERIVED
+                    if (packet.depth_norm > 0.0 or has_cond or base_tb.epistemic_state == STATE_DERIVED)
+                    else STATE_KNOWN
+                ),
+                meta_class=META_SOLVABLE,
+                polarity=pol,
+                confidence=_discount(float(base_tb.confidence)),
+                unknown_kind="",
+                inquiry_text="",
+                inquiry_entity_id=None,
+                evidence_text=(
+                    winning_claim.raw_text if has_cond else self._claim_evidence_surface(winning_claim, registry, resolved_el_surf)
+                ),
+                evidence_polarity=winning_claim.polarity,
+                evidence_source_frame=winning_claim.source_frame,
+            )
+
+        def _innate_pol() -> int:
+            pol = int(base_tb.polarity)
+            if pol == 0:
+                yes_mass = packet.pos_same + packet.pos_ent + packet.neg_neg_rel
+                no_mass = packet.pos_neg_rel + packet.pos_exc_rel + packet.neg_same
+                pol = 1 if yes_mass >= no_mass else -1
+            if has_cond and packet.condition_exclusive > 0.5 and sel_rel != MATCH_EXCLUSIVE and cond_neg > cond_pos:
+                pol = -pol
+            return pol
+
+        def _cond_rule(pol: int) -> str:
+            if not has_cond:
+                return ""
+            if pol != int(base_tb.polarity) and int(base_tb.polarity) != 0:
+                return "exclusive_condition_falsified"
+            if packet.condition_exclusive > 0.5 and cond_neg > cond_pos and sel_rel != MATCH_EXCLUSIVE:
+                return "exclusive_condition_falsified"
+            return "conditional_satisfied" if cond_pos > cond_neg else ""
+
+        gate_ready = ctrl is not None and bool(getattr(ctrl, "epistemic_gate_ready", False))
+        if gate_ready:
+            act, _ = ctrl.decide_epistemic_action(packet)
+            if winning_claim is None:
+                # Answers not grounded in a claim (relation conflict, content match) are left as they are;
+                # only an unresolved-subtype inquiry may still interrupt an unanswered question.
+                if act == EPISTEMIC_ACT_ASK_SUBTYPE and packet.top_subtype_id is not None and base_tb.epistemic_state == STATE_UNKNOWN:
+                    act_final = act
+                else:
+                    return base_tb
+            else:
+                act_final = act
+            if act_final == EPISTEMIC_ACT_ANSWER:
+                pol_ans = _innate_pol()
+                return _answer(pol_ans, _cond_rule(pol_ans))
+            if act_final == EPISTEMIC_ACT_ASK_SUBTYPE and packet.top_subtype_id is not None:
+                return _unknown(
+                    "unresolved_difference",
+                    entity_id=(
+                        packet.top_subtype_target_entity_id
+                        if packet.top_subtype_target_entity_id is not None
+                        else prop.entity_id
+                    ),
+                    inquiry_entity_id=packet.top_subtype_id,
+                    inquiry_text=packet.top_subtype_name,
+                    evidence_text=(packet.top_subtype_parent_evidence_text or packet.top_subtype_evidence_text),
+                    evidence_polarity=(packet.top_subtype_parent_claim_pol or packet.top_subtype_evidence_pol),
+                    evidence_source_frame=packet.top_subtype_evidence_sf,
+                    raw_match_confidence=packet.top_subtype_raw_conf,
+                )
+            if act_final == EPISTEMIC_ACT_ASK_CONDITION and packet.condition_inquiry_text and winning_claim is not None:
+                return _unknown(
+                    "missing_condition",
+                    inquiry_text=packet.condition_inquiry_text,
+                    evidence_text=winning_claim.raw_text,
+                    evidence_polarity=winning_claim.polarity,
+                    evidence_source_frame=winning_claim.source_frame,
+                )
+            if base_tb.epistemic_state == STATE_UNKNOWN:
+                return base_tb
+            return _unknown("missing_property")
+
+        # No ready gate: exact comparisons on the same packet (no subtype inquiry, no fixed confidence caps)
+        if winning_claim is None or base_tb.epistemic_state == STATE_UNKNOWN:
+            return base_tb
+        if has_cond:
+            if cond_pos > cond_neg and cond_pos > cond_unr:
+                return _answer(int(base_tb.polarity), "conditional_satisfied")
+            if cond_neg > cond_pos and cond_neg > cond_unr:
+                if packet.condition_exclusive > 0.5 and sel_rel != MATCH_EXCLUSIVE:
+                    return _answer(-int(base_tb.polarity), "exclusive_condition_falsified")
+                return _unknown(
+                    "missing_property",
+                    evidence_text=winning_claim.raw_text,
+                    evidence_polarity=winning_claim.polarity,
+                    evidence_source_frame=winning_claim.source_frame,
+                )
+            return _unknown(
+                "missing_condition",
+                inquiry_text=packet.condition_inquiry_text,
                 evidence_text=winning_claim.raw_text,
                 evidence_polarity=winning_claim.polarity,
                 evidence_source_frame=winning_claim.source_frame,
-                raw_match_confidence=float(tb.raw_match_confidence or cond_conf),
-                surface_element=resolved_el_surf,
             )
-        return ThoughtBox(
-            speech_act=prop.speech_act,
-            epistemic_state=STATE_UNKNOWN,
-            meta_class=META_AMBIGUOUS,
-            entity_id=prop.entity_id,
-            element_id=prop.element_id,
-            polarity=0,
-            confidence=0.0,
-            unknown_kind="missing_condition",
-            inquiry_text=cond_txt,
-            evidence_text=winning_claim.raw_text,
-            evidence_polarity=winning_claim.polarity,
-            evidence_source_frame=winning_claim.source_frame,
-            raw_match_confidence=float(tb.raw_match_confidence or tb.confidence),
-            surface_element=resolved_el_surf,
-        )
+        if hearsay:
+            return replace(base_tb, confidence=_discount(float(base_tb.confidence)))
+        return base_tb
+
+    def _matcher_probs(self, pairs: list[tuple[str, str]], clause: str) -> list[list[float]]:
+        """Query `atomic_matcher.relate_many_probs`, expanding legacy 2-tuple `relate_many` mocks to 5-way probs."""
+        matcher = self.atomic_matcher
+        if matcher is None:
+            return [[0.0, 0.0, 0.0, 1.0, 0.0] for _ in pairs]
+        if hasattr(matcher, "relate_many_probs"):
+            return [list(r) for r in matcher.relate_many_probs(pairs, clause)]
+        rels = matcher.relate_many(pairs, clause)
+        out: list[list[float]] = []
+        for rel, prob in rels:
+            vec = [0.0, 0.0, 0.0, 0.0, 0.0]
+            ri = int(rel)
+            pv = max(0.0, min(1.0, float(prob)))
+            if 0 <= ri < N_MATCH:
+                vec[ri] = pv
+            if ri != MATCH_UNRELATED:
+                vec[MATCH_UNRELATED] = max(0.0, 1.0 - pv)
+            out.append(vec)
+        return out
 
     @staticmethod
-    def _needs_exception_subtype_inquiry(ent_id: int, ltm: LongTermMemory) -> bool:
-        return (ent_id in ltm.explicit_uncertain_entities) or (ent_id in ltm.chat_introduced_is_a_entities)
+    def _polarize_match_probs(probs: Sequence[float], pol: int) -> tuple[float, float, float, float, float]:
+        if len(probs) < 4:
+            return 0.0, 0.0, 0.0, 0.0, 1.0
+        p_same = float(probs[MATCH_SAME])
+        p_neg = float(probs[MATCH_NEGATED])
+        p_exc = float(probs[MATCH_EXCLUSIVE])
+        p_unr = float(probs[MATCH_UNRELATED])
+        p_ent = float(probs[MATCH_ENTAILED]) if len(probs) >= 5 else 0.0
+        if pol > 0:
+            return p_same, p_ent, p_neg, p_exc, p_unr
+        if pol < 0:
+            return p_neg, 0.0, p_same, 0.0, (p_unr + p_ent + p_exc)
+        return 0.0, 0.0, 0.0, 0.0, 1.0
 
-    def _unresolved_exception_subtype(
-        self,
-        *,
-        ent_id: int,
-        parent_claim: ClaimRecord,
-        parent_id: int,
+    @classmethod
+    def _cond_obs_subj_compat(
+        cls,
+        explicit_cs: str,
+        target_owner: str,
+        obs_subj: str,
+        ltm: LongTermMemory | None,
+        registry: ConceptRegistry | None,
+    ) -> float:
+        os_clean = (obs_subj or "").strip()
+        if not os_clean:
+            return 1.0
+        if explicit_cs:
+            if cls._cond_subjects_compatible(explicit_cs, os_clean, ltm, registry):
+                return 1.0
+            if (
+                target_owner
+                and cls._is_same_or_ancestor(target_owner, os_clean, ltm, registry)
+                and cls._cond_subjects_compatible(explicit_cs, target_owner, ltm, registry)
+            ):
+                return 1.0
+            return 0.0
+        if not target_owner:
+            return 1.0
+        return 1.0 if cls._is_same_or_ancestor(target_owner, os_clean, ltm, registry) else 0.0
+
+    @staticmethod
+    def _has_knowledge_claims(eid: int, ltm: LongTermMemory) -> bool:
+        has_pers_only = False
+        for (ceid, _), recs in ltm.claims.items():
+            if ceid == eid:
+                if any((not c.superseded) and c.memory_layer == LAYER_KNOWLEDGE for c in recs):
+                    return True
+                if any((not c.superseded) and c.memory_layer == LAYER_PERSONALITY for c in recs):
+                    has_pers_only = True
+        for (_, tgt), r_isa in ltm.is_a_claims.items():
+            if tgt == eid and not r_isa.superseded:
+                if r_isa.memory_layer == LAYER_KNOWLEDGE:
+                    return True
+                if r_isa.memory_layer == LAYER_PERSONALITY:
+                    has_pers_only = True
+        if has_pers_only:
+            return False
+        return any(eid in pars for pars in ltm.is_a.values())
+
+    @classmethod
+    def _is_episodic_entity(
+        cls,
+        eid: int | None,
         prop: Proposition,
+        desk: WorkingDesk,
+        ltm: LongTermMemory,
+    ) -> bool:
+        if eid is None:
+            return False
+        if eid in ltm.explicit_uncertain_entities or eid in ltm.chat_introduced_is_a_entities:
+            return True
+        if cls._has_knowledge_claims(eid, ltm):
+            return False
+        if any(cls._has_knowledge_claims(m, ltm) for m in ltm._morph_partners().get(eid, ())):
+            return False
+        for (ceid, _), recs in ltm.claims.items():
+            if ceid == eid and any((not c.superseded) and c.doc_id == "chat" for c in recs):
+                return True
+        if prop.utterance_id > 0:
+            for p2 in desk.propositions:
+                if p2 is not prop and p2.utterance_id == prop.utterance_id and (p2.entity_id == eid or p2.target_entity_id == eid):
+                    return True
+        return False
+
+    def build_epistemic_sensor_packet(
+        self,
+        prop: Proposition,
+        desk: WorkingDesk,
         ltm: LongTermMemory,
         registry: ConceptRegistry | None,
         resolved_el_surf: str,
-        evidence_conf: float = 1.0,
-    ) -> ThoughtBox | None:
-        """If `ent_id` was marked explicitly uncertain or introduced via chat `is_a`, check whether `parent_id` has an un-excluded exception subtype."""
-        if (not self._needs_exception_subtype_inquiry(ent_id, ltm)) or parent_claim.element_id == REL_IS_A:
-            return None
-        ancestors = {anc for anc, _, _ in ltm._ancestor_walk(ent_id, registry, 3)}
-        morph_adj = ltm._morph_partners()
-        parent_group = {parent_id} | set(morph_adj.get(parent_id, ()))
-        cand_subs = sorted(sub for sub, pars in ltm.is_a.items() if (parent_group & set(pars)) and sub != ent_id)
-        for sub in cand_subs:
-            sub_group = {sub} | set(morph_adj.get(sub, ()))
-            if ancestors & sub_group:
-                return None
-            if any(ltm.relation_state(ent_id, REL_IS_A, sg)[0] == -1 for sg in sub_group):
-                continue
-            sub_claims: list[ClaimRecord] = []
-            for sg in sorted(sub_group):
-                for (ceid, celid), recs in ltm.claims.items():
-                    if ceid == sg and celid != REL_IS_A:
-                        sub_claims.extend(
-                            c for c in recs
-                            if not c.superseded and c.polarity == -parent_claim.polarity and c.source_frame != "hearsay_or_draft"
-                        )
-            for sc in sub_claims:
-                matched_opp = (sc.element_id == parent_claim.element_id)
-                if (not matched_opp) and self.atomic_matcher is not None and registry is not None:
-                    sub_s = (registry.concept_name(sub) or "").strip()
-                    parent_p = (registry.element_surface(parent_claim.element_id) or "").strip()
-                    cand_preds: list[str] = []
-                    for pr_s in ((resolved_el_surf or "").strip(), parent_p):
-                        if pr_s and pr_s not in cand_preds:
-                            cand_preds.append(pr_s)
-                    if sub_s and cand_preds:
-                        sub_p = self._atom_predicate_surface(sc, registry)
-                        for q_pred in cand_preds:
-                            rel, _ = _relate_with_polarities(
-                                self.atomic_matcher, [(sub_s, sub_p)], f"{sub_s} {q_pred}", [sc.polarity]
-                            )[0]
-                            if atomic_verdict_polarity(int(rel), sc.polarity) == -parent_claim.polarity:
-                                matched_opp = True
-                                break
-                if matched_opp:
-                    inq_nm = registry.concept_name(sub) if registry is not None else ""
-                    return ThoughtBox(
-                        speech_act=prop.speech_act,
-                        epistemic_state=STATE_UNKNOWN,
-                        meta_class=META_AMBIGUOUS,
-                        entity_id=ent_id,
-                        element_id=prop.element_id,
-                        polarity=0,
-                        confidence=0.0,
-                        unknown_kind="unresolved_difference",
-                        inquiry_entity_id=sub,
-                        inquiry_text=inq_nm,
-                        evidence_text=parent_claim.raw_text,
-                        evidence_polarity=parent_claim.polarity,
-                        evidence_source_frame=parent_claim.source_frame,
-                        raw_match_confidence=float(evidence_conf),
-                        surface_element=resolved_el_surf,
-                    )
-        return None
-
-    def _subtype_conditional_inquiry(
-        self,
         *,
-        ent_id: int,
-        prop: Proposition,
-        ltm: LongTermMemory,
-        registry: ConceptRegistry | None,
-        resolved_el_surf: str,
-    ) -> ThoughtBox | None:
-        """When an uncertain/chat-introduced entity has an unsettled query along its parent chain, check whether an un-excluded child subtype settles it (strictly SAME/NEGATED)."""
-        if (
-            (not self._needs_exception_subtype_inquiry(ent_id, ltm))
-            or prop.element_id == REL_IS_A
-            or self.atomic_matcher is None
-            or registry is None
-        ):
-            return None
-        q_pred = (
-            resolved_el_surf
-            or (registry.element_surface(prop.element_id) if prop.element_id is not None else "")
-            or ""
-        ).strip()
-        if not q_pred:
-            return None
-        direct_parents = set(ltm.is_a.get(ent_id, ()))
-        if not direct_parents:
-            return None
+        winning_tb: ThoughtBox | None = None,
+        winning_claim: ClaimRecord | None = None,
+        sel_atom: MemoryAtom | None = None,
+        sel_rel: int = -1,
+        sel_prob: float = 0.0,
+        use_atomic: bool = True,
+    ) -> EpistemicSensorPacket:
+        """Build language-independent 46-dim continuous/graph-structural sensors + slot pointers (P0-1/P1-2/P1-3)."""
+        pkt = EpistemicSensorPacket()
+        ent_id = prop.entity_id
+        eff_ent_id = ent_id if ent_id is not None else (sel_atom.subject_id if sel_atom is not None else None)
         morph_adj = ltm._morph_partners()
-        parent_group: set[int] = set(direct_parents)
-        for p in direct_parents:
-            parent_group.update(morph_adj.get(p, ()))
-        ancestors = {anc for anc, _, _ in ltm._ancestor_walk(ent_id, registry, 3)}
-        cand_subs = sorted(
-            sub for sub, pars in ltm.is_a.items() if (parent_group & set(pars)) and sub != ent_id
-        )
-        matches: list[tuple[tuple[float, int, int], int, ClaimRecord, float]] = []
-        for sub in cand_subs:
-            sub_group = {sub} | set(morph_adj.get(sub, ()))
-            if ancestors & sub_group:
-                return None
-            if any(ltm.relation_state(ent_id, REL_IS_A, sg)[0] == -1 for sg in sub_group):
-                continue
-            sub_s = (registry.concept_name(sub) or "").strip()
-            if not sub_s or sub_s == "?":
-                continue
-            sub_claims: list[ClaimRecord] = []
-            for sg in sorted(sub_group):
-                for (ceid, celid), recs in ltm.claims.items():
-                    if ceid == sg and celid != REL_IS_A:
-                        sub_claims.extend(
-                            c
-                            for c in recs
-                            if (not c.superseded)
-                            and c.polarity != 0
-                            and c.source_frame != "hearsay_or_draft"
-                            and not (c.condition_text or "").strip()
-                            and not (prop.utterance_id > 0 and c.utterance_id == prop.utterance_id)
-                        )
-            if not sub_claims:
-                continue
-            pairs = [(sub_s, self._atom_predicate_surface(sc, registry)) for sc in sub_claims]
-            valid_items = [(sc, pr) for sc, pr in zip(sub_claims, pairs) if pr[1]]
-            if not valid_items:
-                continue
-            probs_list = self.atomic_matcher.relate_many_probs(
-                [pr for _, pr in valid_items],
-                f"{sub_s} {q_pred}",
+
+        is_ep = self._is_episodic_entity(eff_ent_id, prop, desk, ltm)
+        pkt.is_episodic_entity = 1.0 if is_ep else 0.0
+        same_utt_eps: list[int] = []
+        if prop.utterance_id > 0:
+            seen_ep: set[int] = set()
+            for p2 in desk.propositions:
+                if (
+                    p2 is not prop
+                    and p2.utterance_id == prop.utterance_id
+                    and p2.entity_id is not None
+                    and p2.entity_id != eff_ent_id
+                    and p2.entity_id not in seen_ep
+                    and self._is_episodic_entity(p2.entity_id, prop, desk, ltm)
+                ):
+                    seen_ep.add(p2.entity_id)
+                    same_utt_eps.append(p2.entity_id)
+        pkt.has_same_utt_episodic_entity = 1.0 if same_utt_eps else 0.0
+        pkt.has_direct_isa = (
+            1.0
+            if (
+                eff_ent_id is not None
+                and (bool(ltm.is_a.get(eff_ent_id)) or any(bool(ltm.is_a.get(m)) for m in morph_adj.get(eff_ent_id, ())))
             )
-            tau = float(getattr(self.atomic_matcher, "min_confidence", 0.0) or 0.0)
-            for (sc, _), probs in zip(valid_items, probs_list):
-                if len(probs) < 4:
-                    continue
-                p_same = float(probs[MATCH_SAME])
-                p_neg = float(probs[MATCH_NEGATED])
-                p_exc = float(probs[MATCH_EXCLUSIVE])
-                p_unr = float(probs[MATCH_UNRELATED])
-                p_ent = float(probs[MATCH_ENTAILED]) if len(probs) >= 5 else 0.0
-                # Intentional non-marginalization: unlike recall/writing, subtype inquiry only fires on
-                # strict single-class SAME/NEGATED dominance (`p_same`/`p_neg >= tau`, never p_same+p_ent)
-                # so one-way entailment/overdetail queries cannot falsely trigger subtype questions.
-                if p_same >= max(p_neg, p_exc, p_unr, p_ent) and (tau <= 0.0 or p_same >= tau):
-                    strict_prob = p_same
-                elif p_neg >= max(p_same, p_exc, p_unr, p_ent) and (tau <= 0.0 or p_neg >= tau):
-                    strict_prob = p_neg
-                else:
-                    continue
-                matches.append(((strict_prob, int(sc.turn_id), -int(sub)), sub, sc, strict_prob))
-        if not matches:
-            return None
-        _, win_sub, win_sc, win_prob = max(matches, key=lambda x: x[0])
-        return ThoughtBox(
-            speech_act=prop.speech_act,
-            epistemic_state=STATE_UNKNOWN,
-            meta_class=META_AMBIGUOUS,
-            entity_id=ent_id,
-            element_id=prop.element_id,
-            polarity=0,
-            confidence=0.0,
-            unknown_kind="unresolved_difference",
-            inquiry_entity_id=win_sub,
-            inquiry_text=(registry.concept_name(win_sub) or ""),
-            evidence_text=win_sc.raw_text,
-            evidence_polarity=win_sc.polarity,
-            evidence_source_frame=win_sc.source_frame,
-            raw_match_confidence=float(win_prob),
-            atomic_match_attempted=True,
-            surface_element=resolved_el_surf,
+            else 0.0
         )
+
+        q_clause = (prop.context_text or prop.raw_text or "").strip()
+        if not q_clause and registry is not None and prop.entity_id is not None:
+            q_subj_fb = (registry.concept_name(prop.entity_id) or "").strip()
+            q_clause = f"{q_subj_fb} {resolved_el_surf}".strip()
+
+        def _unpack_5(probs: Sequence[float]) -> tuple[float, float, float, float, float]:
+            if len(probs) < 4:
+                return 0.0, 0.0, 0.0, 0.0, 1.0
+            ps = float(probs[MATCH_SAME])
+            pn = float(probs[MATCH_NEGATED])
+            px = float(probs[MATCH_EXCLUSIVE])
+            pu = float(probs[MATCH_UNRELATED])
+            pe = float(probs[MATCH_ENTAILED]) if len(probs) >= 5 else 0.0
+            return ps, pe, pn, px, pu
+
+        primary_probs = (0.0, 0.0, 0.0, 0.0, 1.0)
+        if winning_claim is not None:
+            pkt.has_winning_claim = 1.0
+            if sel_atom is not None:
+                depth = int(sel_atom.depth)
+                via_morph = any(link.element_id == REL_MORPH for link in sel_atom.chain)
+            else:
+                via_morph = False
+                depth = 0 if (winning_tb is None or winning_tb.inference_provenance == "direct") else 1
+            pkt.depth_norm = min(1.0, float(depth) / 4.0)
+            pkt.is_direct_hit = 1.0 if (depth == 0 and not via_morph) else 0.0
+            pkt.is_hearsay = 1.0 if winning_claim.source_frame == "hearsay_or_draft" else 0.0
+
+            c_subj_id = sel_atom.subject_id if sel_atom is not None else winning_claim.entity_id
+            c_subj = (registry.concept_name(c_subj_id) or "").strip() if registry is not None else ""
+            if c_subj == "?":
+                c_subj = ""
+            if winning_claim.element_id == REL_IS_A and winning_claim.target_entity_id is not None and registry is not None:
+                c_pred = f"is_a {(registry.concept_name(winning_claim.target_entity_id) or '').strip()}".strip()
+            elif registry is not None:
+                c_pred = self._atom_predicate_surface(winning_claim, registry)
+            else:
+                c_pred = (winning_claim.raw_text or "").strip()
+
+            if self._last_obs_sel_probs is not None and sel_atom is self._last_obs_sel_atom:
+                primary_probs = _unpack_5(self._last_obs_sel_probs)
+            elif winning_tb is not None and winning_tb.epistemic_state in (STATE_KNOWN, STATE_DERIVED):
+                if winning_tb.polarity == winning_claim.polarity:
+                    primary_probs = (1.0, 0.0, 0.0, 0.0, 0.0)
+                else:
+                    primary_probs = (0.0, 0.0, 1.0, 0.0, 0.0)
+
+            ps, pe, pn, px, pu = primary_probs
+            if winning_claim.polarity >= 0:
+                pkt.pos_same, pkt.pos_ent, pkt.pos_neg_rel, pkt.pos_exc_rel = ps, pe, pn, px
+            else:
+                pkt.neg_same, pkt.neg_ent, pkt.neg_neg_rel, pkt.neg_exc_rel = ps, pe, pn, px
+            pkt.p_unr = pu
+
+        # Subtype-conflict 11 dims (P1-2: exclusion strictly via concept ID + TENTATIVE_MORPH; zero is_a matcher queries)
+        if (
+            registry is not None
+            and prop.element_id != REL_IS_A
+            and not (winning_claim is not None and winning_claim.element_id == REL_IS_A)
+            and (pkt.is_episodic_entity > 0.5 or bool(same_utt_eps))
+        ):
+            q_pred = (
+                resolved_el_surf
+                or (registry.element_surface(prop.element_id) if prop.element_id is not None else "")
+                or ""
+            ).strip()
+            if not q_pred:
+                q_pred = q_clause
+
+            # Check chat neg_isa signals on eff_ent_id & same-utt episodic entities
+            subj_check_ids: set[int] = set()
+            if eff_ent_id is not None:
+                subj_check_ids.add(eff_ent_id)
+                subj_check_ids.update(morph_adj.get(eff_ent_id, ()))
+            for ep_id in same_utt_eps:
+                subj_check_ids.add(ep_id)
+                subj_check_ids.update(morph_adj.get(ep_id, ()))
+            for sid in subj_check_ids:
+                for rec in ltm.claims.get((sid, REL_IS_A), ()):
+                    if (not rec.superseded) and rec.doc_id == "chat" and rec.polarity < 0:
+                        pkt.has_any_chat_neg_isa = 1.0
+                        break
+                if pkt.has_any_chat_neg_isa > 0.0:
+                    break
+
+            # Assemble candidate (parent_id, target_subject_id, via_tag, anchor_weight)
+            # Priority when deduplicating: direct_isa > same_utt_ep > trait_only
+            cand_routes: dict[tuple[int, int], tuple[str, float]] = {}
+
+            def _add_route(pid: int, sid: int, via_tag: str, weight: float) -> None:
+                if pid == sid:
+                    return
+                prio = {"direct_isa": 3, "same_utt_ep": 2, "trait_only": 1}[via_tag]
+                cur = cand_routes.get((pid, sid))
+                if cur is None:
+                    cand_routes[(pid, sid)] = (via_tag, weight)
+                else:
+                    cur_prio = {"direct_isa": 3, "same_utt_ep": 2, "trait_only": 1}[cur[0]]
+                    if prio > cur_prio or (prio == cur_prio and weight > cur[1]):
+                        cand_routes[(pid, sid)] = (via_tag, weight)
+
+            # Path S1: direct/inherited is_a of eff_ent_id
+            if eff_ent_id is not None:
+                for m_id in ({eff_ent_id} | set(morph_adj.get(eff_ent_id, ()))):
+                    for pid in ltm.is_a.get(m_id, ()):
+                        _add_route(pid, eff_ent_id, "direct_isa", 1.0)
+                for anc, _, _ in ltm._ancestor_walk(eff_ent_id, registry, 3):
+                    _add_route(anc, eff_ent_id, "direct_isa", 1.0)
+                if winning_claim is not None and winning_claim.entity_id != eff_ent_id:
+                    _add_route(winning_claim.entity_id, eff_ent_id, "direct_isa", 1.0)
+
+            # Path S1b: companion episodic entity in the same utterance
+            if same_utt_eps and eff_ent_id is not None:
+                for ep_id in same_utt_eps:
+                    _add_route(eff_ent_id, ep_id, "same_utt_ep", 1.0)
+                    for pid in ltm.is_a.get(ep_id, ()):
+                        _add_route(pid, ep_id, "same_utt_ep", 1.0)
+                    for anc, _, _ in ltm._ancestor_walk(ep_id, registry, 3):
+                        _add_route(anc, ep_id, "same_utt_ep", 1.0)
+
+            # Path S2: trait_only when eff_ent_id is episodic without direct is_a (chat/trait anchored only)
+            if pkt.has_direct_isa == 0.0 and pkt.is_episodic_entity > 0.0 and eff_ent_id is not None:
+                sem_parents = sorted({
+                    p for pars in ltm.is_a.values() for p in pars
+                    if p != eff_ent_id and self._has_knowledge_claims(p, ltm)
+                })
+                if sem_parents:
+                    chat_anchor_ids: set[int] = {
+                        p.entity_id for p in desk.propositions if p.entity_id is not None
+                    } | {
+                        p.target_entity_id for p in desk.propositions if p.target_entity_id is not None
+                    }
+                    for (ceid, _), recs in ltm.claims.items():
+                        if any((not r.superseded) and r.doc_id == "chat" for r in recs):
+                            chat_anchor_ids.add(ceid)
+                    unanchored_parents: list[int] = []
+                    for pid in sem_parents:
+                        pg = {pid} | set(morph_adj.get(pid, ()))
+                        if pg & chat_anchor_ids:
+                            _add_route(pid, eff_ent_id, "trait_only", 1.0)
+                        else:
+                            unanchored_parents.append(pid)
+                    if unanchored_parents:
+                        eff_chat_claims: list[tuple[ClaimRecord, str]] = []
+                        for (ceid, celid), recs in ltm.claims.items():
+                            if ceid == eff_ent_id and celid != REL_IS_A:
+                                for ec in recs:
+                                    if (
+                                        (not ec.superseded)
+                                        and ec.doc_id == "chat"
+                                        and ec.source_frame != "hearsay_or_draft"
+                                        and not (ec.condition_text or "").strip()
+                                    ):
+                                        ep_s = self._atom_predicate_surface(ec, registry)
+                                        if ep_s:
+                                            eff_chat_claims.append((ec, ep_s))
+                        if eff_chat_claims:
+                            parent_children: dict[int, set[int]] = {}
+                            for pid in unanchored_parents:
+                                pg = {pid} | set(morph_adj.get(pid, ()))
+                                subs_p = {
+                                    sub for sub, pars in ltm.is_a.items()
+                                    if (pg & set(pars)) and sub != eff_ent_id
+                                }
+                                parent_children[pid] = pg | subs_p
+                            sem_pairs: list[tuple[str, str]] = []
+                            sem_pair_pids: list[int] = []
+                            sem_pair_elids: list[int] = []
+                            for pid, eids_p in parent_children.items():
+                                for (ceid, celid), recs in ltm.claims.items():
+                                    if ceid in eids_p and celid != REL_IS_A:
+                                        for sc in recs:
+                                            if (
+                                                (not sc.superseded)
+                                                and sc.source_frame != "hearsay_or_draft"
+                                                and not (sc.condition_text or "").strip()
+                                            ):
+                                                sp_s = self._atom_predicate_surface(sc, registry)
+                                                if sp_s:
+                                                    sem_pairs.append(("", sp_s))
+                                                    sem_pair_pids.append(pid)
+                                                    sem_pair_elids.append(celid)
+                            if sem_pairs:
+                                max_anc_by_pid: dict[int, float] = defaultdict(float)
+                                if use_atomic and self.atomic_matcher is not None:
+                                    for _, ep_s in eff_chat_claims:
+                                        anc_probs = self._matcher_probs(sem_pairs, ep_s)
+                                        for pid, apr in zip(sem_pair_pids, anc_probs):
+                                            ps, pe, _, _, _ = _unpack_5(apr)
+                                            sc_w = min(1.0, ps + pe)
+                                            if sc_w > max_anc_by_pid[pid]:
+                                                max_anc_by_pid[pid] = sc_w
+                                else:
+                                    eff_elids = {ec.element_id for ec, _ in eff_chat_claims}
+                                    for pid, celid in zip(sem_pair_pids, sem_pair_elids):
+                                        if celid in eff_elids:
+                                            max_anc_by_pid[pid] = 1.0
+                                for pid, aw in max_anc_by_pid.items():
+                                    if aw > 0.0:
+                                        _add_route(pid, eff_ent_id, "trait_only", aw)
+
+            # Evaluate parent claims & un-excluded child claims across all routes
+            best_sub_cand: tuple[tuple[float, float, int, int], dict[str, Any]] | None = None
+            seen_excl_pairs: set[tuple[int, int]] = set()
+            for (pid, subj_id), (via_tag, anchor_w) in sorted(cand_routes.items()):
+                parent_group = {pid} | set(morph_adj.get(pid, ()))
+                subj_group = {subj_id} | set(morph_adj.get(subj_id, ()))
+                ancestors = {anc for anc, _, _ in ltm._ancestor_walk(subj_id, registry, 3)}
+                cand_subs = sorted(
+                    sub for sub, pars in ltm.is_a.items()
+                    if (parent_group & set(pars)) and sub != subj_id and sub not in subj_group
+                )
+                if not cand_subs:
+                    continue
+
+                # Determine parent claim & its match to query
+                pc: ClaimRecord | None = None
+                pq_same = pq_ent = pq_neg = pq_exc = 0.0
+                if winning_claim is not None and winning_claim.entity_id in parent_group and winning_claim.element_id != REL_IS_A:
+                    pc = winning_claim
+                    p_s_name = (registry.concept_name(pc.entity_id) or "").strip()
+                    p_s_pred = self._atom_predicate_surface(pc, registry)
+                    if use_atomic and self.atomic_matcher is not None and p_s_name and p_s_pred and q_pred:
+                        pq_probs = self._matcher_probs([(p_s_name, p_s_pred)], f"{p_s_name} {q_pred}")[0]
+                        pq_same, pq_ent, pq_neg, pq_exc, _ = _unpack_5(pq_probs)
+                    else:
+                        pq_same, pq_ent, pq_neg, pq_exc, _ = primary_probs
+                else:
+                    p_claims: list[ClaimRecord] = []
+                    for pg_id in sorted(parent_group):
+                        for (ceid, celid), recs in ltm.claims.items():
+                            if ceid == pg_id and celid != REL_IS_A:
+                                p_claims.extend(
+                                    c for c in recs
+                                    if (not c.superseded)
+                                    and c.polarity != 0
+                                    and c.source_frame != "hearsay_or_draft"
+                                    and not (c.condition_text or "").strip()
+                                    and not (prop.utterance_id > 0 and c.utterance_id == prop.utterance_id)
+                                )
+                    if p_claims:
+                        p_name_rep = (registry.concept_name(pid) or "").strip()
+                        if use_atomic and self.atomic_matcher is not None and p_name_rep and q_pred:
+                            p_items = [
+                                (c, ((registry.concept_name(c.entity_id) or p_name_rep).strip(), self._atom_predicate_surface(c, registry)))
+                                for c in p_claims
+                            ]
+                            p_items = [(c, pr) for c, pr in p_items if pr[0] and pr[1]]
+                            if p_items:
+                                pq_list = self._matcher_probs([pr for _, pr in p_items], f"{p_name_rep} {q_pred}")
+                                best_pq = (-1.0, None, 0.0, 0.0, 0.0, 0.0)
+                                for (c, _), ppr in zip(p_items, pq_list):
+                                    ps, pe, pn, px, _ = _unpack_5(ppr)
+                                    sm = ps + pe + pn + px
+                                    if sm > best_pq[0]:
+                                        best_pq = (sm, c, ps, pe, pn, px)
+                                if best_pq[1] is not None:
+                                    pc = best_pq[1]
+                                    _, _, pq_same, pq_ent, pq_neg, pq_exc = best_pq
+                        else:
+                            for c in p_claims:
+                                if c.element_id == prop.element_id:
+                                    pc = c
+                                    pq_same = 1.0
+                                    break
+
+                for sub in cand_subs:
+                    sub_group = {sub} | set(morph_adj.get(sub, ()))
+                    if ancestors & sub_group:
+                        continue
+                    is_excluded = any(
+                        ltm.relation_state(sid, REL_IS_A, sg)[0] == -1
+                        for sid in subj_group
+                        for sg in sub_group
+                    )
+                    if is_excluded:
+                        if (subj_id, sub) not in seen_excl_pairs:
+                            seen_excl_pairs.add((subj_id, sub))
+                            pkt.has_exact_excluded_subtype = 1.0
+                        continue
+
+                    sub_s = (registry.concept_name(sub) or "").strip()
+                    if not sub_s or sub_s == "?":
+                        continue
+                    sub_claims: list[ClaimRecord] = []
+                    for sg in sorted(sub_group):
+                        for (ceid, celid), recs in ltm.claims.items():
+                            if ceid == sg and celid != REL_IS_A:
+                                sub_claims.extend(
+                                    sc for sc in recs
+                                    if (not sc.superseded)
+                                    and sc.polarity != 0
+                                    and sc.source_frame != "hearsay_or_draft"
+                                    and not (sc.condition_text or "").strip()
+                                    and not (prop.utterance_id > 0 and sc.utterance_id == prop.utterance_id)
+                                )
+                    if not sub_claims:
+                        continue
+
+                    sub_items: list[tuple[ClaimRecord, tuple[str, str]]] = []
+                    for sc in sub_claims:
+                        sc_pred = self._atom_predicate_surface(sc, registry)
+                        if sc_pred:
+                            sub_items.append((sc, (sub_s, sc_pred)))
+                    if not sub_items:
+                        continue
+
+                    if use_atomic and self.atomic_matcher is not None and q_pred:
+                        sub_probs_list = self._matcher_probs(
+                            [pr for _, pr in sub_items],
+                            f"{sub_s} {q_pred}",
+                        )
+                    else:
+                        sub_probs_list = []
+                        for sc, _ in sub_items:
+                            if sc.element_id == prop.element_id or (pc is not None and sc.element_id == pc.element_id):
+                                sub_probs_list.append([1.0, 0.0, 0.0, 0.0, 0.0])
+                            else:
+                                sub_probs_list.append([0.0, 0.0, 0.0, 1.0, 0.0])
+
+                    for (sc, _), sprobs in zip(sub_items, sub_probs_list):
+                        p_s, p_e, p_n, p_x, p_u = _unpack_5(sprobs)
+                        s_same = anchor_w * p_s
+                        s_ent = anchor_w * p_e
+                        s_neg = anchor_w * p_n
+                        s_exc = anchor_w * p_x
+                        s_unr = 1.0 - anchor_w * (1.0 - p_u)
+                        if pc is not None:
+                            pq_match = pq_same + pq_ent
+                            pq_opp = pq_neg + pq_exc
+                            sc_match = s_same + s_ent
+                            sc_opp = s_neg + s_exc
+                            if pc.polarity == sc.polarity:
+                                opp_score = pq_match * sc_opp + pq_opp * sc_match
+                            else:
+                                opp_score = pq_match * sc_match + pq_opp * sc_opp
+                        else:
+                            opp_score = 0.0
+
+                        # Argmax relation on unscaled child distribution purely for ThoughtBox metadata tracking
+                        best_rel_sub = max(
+                            (
+                                (p_s, MATCH_SAME),
+                                (p_e, MATCH_ENTAILED),
+                                (p_n, MATCH_NEGATED),
+                                (p_x, MATCH_EXCLUSIVE),
+                                (p_u, MATCH_UNRELATED),
+                            ),
+                            key=lambda kv: kv[0],
+                        )
+                        rank_key = (
+                            float(opp_score) + 0.25 * float(s_same + s_neg),
+                            float(s_same + s_ent + s_neg + s_exc),
+                            int(sc.turn_id),
+                            -int(sub),
+                        )
+                        if best_sub_cand is None or rank_key > best_sub_cand[0]:
+                            best_sub_cand = (
+                                rank_key,
+                                {
+                                    "sub_same": s_same,
+                                    "sub_ent": s_ent,
+                                    "sub_neg": s_neg,
+                                    "sub_exc": s_exc,
+                                    "sub_unr": s_unr,
+                                    "sub_opposes_parent": float(opp_score),
+                                    "via_tag": via_tag,
+                                    "anchor_w": float(anchor_w),
+                                    "sub_id": int(sub),
+                                    "sub_name": sub_s,
+                                    "sc": sc,
+                                    "raw_conf": float(best_rel_sub[0]),
+                                    "match_rel": int(best_rel_sub[1]),
+                                    "parent_id": int(pid),
+                                    "pc": pc,
+                                    "target_subj_id": int(subj_id),
+                                },
+                            )
+
+            if best_sub_cand is not None:
+                info = best_sub_cand[1]
+                pkt.sub_same = float(info["sub_same"])
+                pkt.sub_ent = float(info["sub_ent"])
+                pkt.sub_neg = float(info["sub_neg"])
+                pkt.sub_exc = float(info["sub_exc"])
+                pkt.sub_unr = float(info["sub_unr"])
+                pkt.sub_opposes_parent = float(info["sub_opposes_parent"])
+                if info["via_tag"] == "direct_isa":
+                    pkt.sub_via_direct_isa = 1.0
+                elif info["via_tag"] == "same_utt_ep":
+                    pkt.sub_via_same_utt_episodic = 1.0
+                else:
+                    pkt.sub_via_trait_only = float(info["anchor_w"])
+                sc = info["sc"]
+                pc_win = info["pc"]
+                pkt.top_subtype_id = info["sub_id"]
+                pkt.top_subtype_name = info["sub_name"]
+                pkt.top_subtype_evidence_text = self._claim_evidence_surface(sc, registry)
+                pkt.top_subtype_evidence_pol = int(sc.polarity)
+                pkt.top_subtype_evidence_sf = str(sc.source_frame)
+                pkt.top_subtype_raw_conf = float(info["raw_conf"])
+                pkt.top_subtype_match_rel = int(info["match_rel"])
+                pkt.top_subtype_parent_id = info["parent_id"]
+                pkt.top_subtype_parent_claim_pol = int(pc_win.polarity) if pc_win is not None else 0
+                pkt.top_subtype_parent_evidence_text = self._claim_evidence_surface(pc_win, registry) if pc_win is not None else ""
+                pkt.top_subtype_target_entity_id = info["target_subj_id"]
+
+        # Conditional-rule 14 dims (P0-1 strict self-satisfaction block, P1-3 continuous)
+        cond_txt = (winning_claim.condition_text or "").strip() if winning_claim is not None else ""
+        if winning_claim is not None and cond_txt:
+            pkt.has_condition_rule = 1.0
+            pkt.condition_exclusive = 1.0 if winning_claim.condition_exclusive else 0.0
+            explicit_cs = (winning_claim.condition_subject or "").strip()
+            pkt.condition_inquiry_text = condition_clause_surface(cond_txt, explicit_cs, winning_claim.raw_text)
+            fb_cs = (registry.concept_name(winning_claim.entity_id) or "").strip() if registry is not None else ""
+            if fb_cs == "?":
+                fb_cs = ""
+            q_subj = (registry.concept_name(prop.entity_id) or "").strip() if (registry is not None and prop.entity_id is not None) else ""
+            if q_subj == "?":
+                q_subj = ""
+            target_owner = q_subj or fb_cs
+            tgt_l = cond_txt.lower()
+
+            def _eval_cond_obs(
+                obs_subj: str, obs_pred: str, obs_pol: int, obs_raw: str = ""
+            ) -> tuple[float, float, float, float, float, float]:
+                """Two views of one observation (see `_eval_condition_state`); the more settled one is reported.
+
+                Atom view: `subject predicate` + observation polarity, participant identity from the concept graph
+                (`compat`). Clause view: the utterance clause itself, polarity and participants judged in context by
+                the matcher (`compat` 1).
+                """
+                os_clean = (obs_subj or "").strip()
+                op_clean = (obs_pred or "").strip()
+                raw_clean = (obs_raw or "").strip()
+                if not op_clean and not raw_clean:
+                    return 0.0, 0.0, 0.0, 0.0, 1.0, 0.0
+                compat = self._cond_obs_subj_compat(explicit_cs, target_owner, os_clean, ltm, registry) if op_clean else 0.0
+                obs_clause = f"{os_clean} {op_clean}".strip() if os_clean else op_clean
+                if use_atomic and self.atomic_matcher is not None:
+                    if explicit_cs:
+                        cand_pairs = [(explicit_cs, cond_txt)]
+                    else:
+                        cand_pairs = [("", cond_txt)]
+                        if fb_cs:
+                            cand_pairs.append((fb_cs, cond_txt))
+                    views: list[tuple[str, int, float]] = []
+                    if op_clean:
+                        views.append((obs_clause, obs_pol, compat))
+                    if raw_clean and raw_clean != obs_clause:
+                        views.append((raw_clean, 1, 1.0))
+                    best_eff = (0.0, 0.0, 0.0, 0.0, 1.0)
+                    best_compat = compat
+                    best_score = -1.0
+                    for clause_v, pol_v, compat_v in views:
+                        for rpr in self._matcher_probs(cand_pairs, clause_v):
+                            eff = self._polarize_match_probs(rpr, pol_v)
+                            score = compat_v * (eff[0] + eff[1] + eff[2] + eff[3])
+                            if score > best_score:
+                                best_score = score
+                                best_eff = eff
+                                best_compat = compat_v
+                    return best_eff[0], best_eff[1], best_eff[2], best_eff[3], best_eff[4], best_compat
+                # LM-less mode
+                if op_clean.lower() == tgt_l or obs_clause.lower() == tgt_l:
+                    eff = self._polarize_match_probs([1.0, 0.0, 0.0, 0.0, 0.0], obs_pol)
+                    return eff[0], eff[1], eff[2], eff[3], eff[4], compat
+                return 0.0, 0.0, 0.0, 0.0, 1.0, compat
+
+            # Path C1: episode_conditions + prop.condition_text
+            c1_obs: list[tuple] = []
+            if ltm.episode_conditions:
+                c1_obs.extend(ltm.episode_conditions)
+            if (prop.condition_text or "").strip():
+                c1_obs.append(((prop.condition_subject or "").strip(), prop.condition_text.strip(), 1))
+            if c1_obs:
+                best_c1_score = -1.0
+                best_c1_ev = ""
+                n_c1 = max(1, len(c1_obs) - 1)
+                for idx_o, obs_o in enumerate(c1_obs):
+                    os_i, op_i, opol_i = obs_o[0], obs_o[1], obs_o[2]
+                    es, ee, en, ex, eu, compat = _eval_cond_obs(os_i, op_i, opol_i, obs_o[3] if len(obs_o) > 3 else "")
+                    settled = es + ee + en + ex
+                    rank_c1 = 2.0 * compat + settled + 0.05 * (float(idx_o) / float(n_c1))
+                    if rank_c1 > best_c1_score:
+                        best_c1_score = rank_c1
+                        pkt.c_eff_same, pkt.c_eff_ent, pkt.c_eff_neg, pkt.c_eff_exc, pkt.c_unr = es, ee, en, ex, eu
+                        pkt.c_subj_compat = compat
+                        best_c1_ev = f"{os_i} {op_i}".strip() if os_i else op_i.strip()
+                if best_c1_ev:
+                    pkt.condition_evidence_text = best_c1_ev
+
+            # Path C2: chat ACT_ASSERT claims strictly guarded by P0-1
+            c2_candidates: list[ClaimRecord] = []
+            for (_, _), recs in ltm.claims.items():
+                for rec in recs:
+                    if (
+                        rec.superseded
+                        or rec.doc_id != "chat"
+                        or rec.source_frame == "hearsay_or_draft"
+                        or rec.polarity == 0
+                        or rec.element_id == REL_IS_A
+                    ):
+                        continue
+                    # P0-1 invariants
+                    if (rec.condition_text or "").strip() or (rec.condition_subject or "").strip():
+                        pkt.p0_1_filtered_candidates += 1
+                        continue
+                    if (rec is winning_claim) or (
+                        (rec.entity_id, rec.element_id) == (winning_claim.entity_id, winning_claim.element_id)
+                    ):
+                        pkt.p0_1_filtered_candidates += 1
+                        continue
+                    if winning_claim.utterance_id > 0 and rec.utterance_id == winning_claim.utterance_id:
+                        pkt.p0_1_filtered_candidates += 1
+                        continue
+                    if winning_claim.doc_id == "chat" and rec.turn_id <= winning_claim.turn_id:
+                        pkt.p0_1_filtered_candidates += 1
+                        continue
+                    if (
+                        prop.utterance_id > 0
+                        and rec.utterance_id == prop.utterance_id
+                        and (rec.sent_idx < 0 or prop.sent_idx < 0 or rec.sent_idx >= prop.sent_idx)
+                    ):
+                        pkt.p0_1_filtered_candidates += 1
+                        continue
+                    c2_candidates.append(rec)
+
+            if c2_candidates:
+                c2_candidates.sort(key=lambda r: (r.turn_id, r.sent_idx))
+                best_c2_score = -1.0
+                best_c2_ev = ""
+                best_c2_turn = 0
+                n_c2 = max(1, len(c2_candidates) - 1)
+                for idx_c, rec in enumerate(c2_candidates):
+                    os_i = (registry.concept_name(rec.entity_id) or "").strip() if registry is not None else ""
+                    if os_i == "?":
+                        os_i = ""
+                    op_i = self._atom_predicate_surface(rec, registry) if registry is not None else (rec.raw_text or "").strip()
+                    if not op_i:
+                        continue
+                    es, ee, en, ex, eu, compat = _eval_cond_obs(os_i, op_i, rec.polarity, (rec.raw_text or "").strip())
+                    settled = es + ee + en + ex
+                    rank_c2 = 2.0 * compat + settled + 0.05 * (float(idx_c) / float(n_c2))
+                    if rank_c2 > best_c2_score:
+                        best_c2_score = rank_c2
+                        pkt.a_eff_same, pkt.a_eff_ent, pkt.a_eff_neg, pkt.a_eff_exc, pkt.a_unr = es, ee, en, ex, eu
+                        pkt.a_subj_compat = compat
+                        best_c2_ev = self._claim_evidence_surface(rec, registry)
+                        best_c2_turn = int(rec.turn_id)
+                if best_c2_ev and (
+                    (pkt.a_eff_same + pkt.a_eff_ent + pkt.a_eff_neg + pkt.a_eff_exc)
+                    >= (pkt.c_eff_same + pkt.c_eff_ent + pkt.c_eff_neg + pkt.c_eff_exc)
+                ):
+                    pkt.condition_evidence_text = best_c2_ev
+                    if best_c2_turn > 0:
+                        pkt.condition_obs_turns = [best_c2_turn]
+
+        return pkt
 
     def _atomic_answer_yn(
         self,
@@ -2246,25 +2910,16 @@ class KnowledgeEngine:
             return None
         pol, atom, rel, p = sel
         c = atom.claim
+        self._last_obs_win_claim = c
+        self._last_obs_sel_atom = atom
+        self._last_obs_sel_rel = int(rel)
+        self._last_obs_sel_prob = float(p)
+        self._last_obs_sel_probs = self._atom_prob_rows.get(id(atom))
         via_isa = any(link.element_id == REL_IS_A for link in atom.chain)
         via_morph = any(link.element_id == REL_MORPH for link in atom.chain)
         inherited = (atom.depth > 0) or via_morph
         c_surf = registry.element_surface(c.element_id) or ""
         q_surf = resolved_el_surf or c_surf
-        if (atom.depth > 0) and prop.entity_id is not None and self._needs_exception_subtype_inquiry(prop.entity_id, ltm):
-            parent_id = c.entity_id
-            tb_amb = self._unresolved_exception_subtype(
-                ent_id=prop.entity_id,
-                parent_claim=c,
-                parent_id=parent_id,
-                prop=prop,
-                ltm=ltm,
-                registry=registry,
-                resolved_el_surf=q_surf,
-                evidence_conf=p,
-            )
-            if tb_amb is not None:
-                return tb_amb
         rule = ("innate_is_a_inheritance" if via_isa else ("tentative_morph_identity" if via_morph else "atomic_match")) if inherited else "atomic_match"
         if via_isa and via_morph:
             rule += "+tentative_morph"
@@ -2282,12 +2937,12 @@ class KnowledgeEngine:
             epistemic_state=STATE_DERIVED if inherited else STATE_KNOWN,
             confidence=p,
         )
-        tb.evidence_text = c.raw_text or c_surf
+        tb.evidence_text = self._claim_evidence_surface(c, registry, c_surf)
         tb.evidence_polarity = c.polarity
         tb.evidence_source_frame = c.source_frame
         tb.match_relation = int(rel)
         tb.raw_match_confidence = float(p)
-        return self._apply_condition_gate(tb, c, prop, ltm, registry, q_surf)
+        return self._attach_claim_evidence(tb, c, registry)
 
     @staticmethod
     def _premises_from_claims(claims: list[ClaimRecord]) -> list[Proposition]:
@@ -2872,6 +3527,43 @@ class KnowledgeEngine:
         registry: ConceptRegistry | None = None,
         controller: MetacognitiveController | None = None,
     ) -> ThoughtBox:
+        self._last_obs_win_claim = None
+        self._last_obs_sel_atom = None
+        self._last_obs_sel_rel = -1
+        self._last_obs_sel_prob = 0.0
+        self._last_obs_sel_probs = None
+        tb = self._process_impl(
+            prop,
+            desk,
+            ltm,
+            silent=silent,
+            registry=registry,
+            controller=controller,
+        )
+        if prop.speech_act == ACT_ASK_YN and not silent:
+            resolved_el_surf = ""
+            if prop.element_id is not None and prop.element_id != REL_IS_A:
+                if prop.surface_element and prop.polarity >= 0:
+                    resolved_el_surf = prop.surface_element
+                elif registry is not None and prop.element_id in registry.element_surfaces:
+                    resolved_el_surf = registry.element_surfaces[prop.element_id]
+                else:
+                    resolved_el_surf = prop.surface_element
+            tb = self._finalize_epistemic_yn(
+                prop, desk, ltm, registry, resolved_el_surf, tb, controller=controller
+            )
+        return tb
+
+    def _process_impl(
+        self,
+        prop: Proposition,
+        desk: WorkingDesk,
+        ltm: LongTermMemory,
+        *,
+        silent: bool = False,
+        registry: ConceptRegistry | None = None,
+        controller: MetacognitiveController | None = None,
+    ) -> ThoughtBox:
         # Resolve omitted subject from recent desk focus when applicable
         if (
             prop.entity_id is None
@@ -2923,7 +3615,9 @@ class KnowledgeEngine:
             ).strip()
             obs_txt = (prop.condition_text or prop.raw_text or "").strip()
             if obs_txt:
-                ltm.episode_conditions.append((obs_subj, obs_txt, prop.polarity if prop.polarity != 0 else 1))
+                ltm.episode_conditions.append(
+                    (obs_subj, obs_txt, prop.polarity if prop.polarity != 0 else 1, (prop.raw_text or "").strip())
+                )
             return ThoughtBox(
                 speech_act=ACT_ASSERT,
                 epistemic_state=STATE_ACCEPT,
@@ -3756,6 +4450,11 @@ class KnowledgeEngine:
                     (win_dir is not None and win_dir.source_frame == "hearsay_or_draft")
                     or (ev and all(c.source_frame == "hearsay_or_draft" for c in ev))
                 )
+                if win_dir is not None:
+                    self._last_obs_win_claim = win_dir
+                    self._last_obs_sel_atom = MemoryAtom(subject_id=ent_id, claim=win_dir, chain=(), depth=0)
+                    self._last_obs_sel_rel = MATCH_SAME
+                    self._last_obs_sel_prob = 1.0
                 tb_dir = self._reify_and_verify(
                     prop=prop,
                     ev_claims=ev,
@@ -3769,7 +4468,7 @@ class KnowledgeEngine:
                     resolved_el_surf=resolved_el_surf,
                     epistemic_state=STATE_KNOWN,
                 )
-                tb_dir = self._apply_condition_gate(tb_dir, win_dir, prop, ltm, registry, resolved_el_surf)
+                tb_dir = self._attach_claim_evidence(tb_dir, win_dir, registry)
                 if dir_is_hearsay and use_atomic:
                     tb_atomic_ov = self._atomic_answer_yn(prop, desk, ltm, registry, resolved_el_surf)
                     if tb_atomic_ov is not None and tb_atomic_ov.evidence_source_frame != "hearsay_or_draft":
@@ -3794,7 +4493,7 @@ class KnowledgeEngine:
             if tb_direct_content is not None:
                 return tb_direct_content
 
-            tb_sub_conflict = self._detect_subtype_conflict_yn(
+            tb_sub_conflict = None if use_atomic else self._detect_subtype_conflict_yn(
                 ent_id=ent_id,
                 el_id=el_id,
                 ltm=ltm,
@@ -3807,6 +4506,8 @@ class KnowledgeEngine:
             if prop.target_entity_id is not None:
                 rel_der, ev_rel, rel_rule = ltm.derive_relation_by_induced_rules(ent_id, el_id, prop.target_entity_id)
                 if rel_der != 0 and rel_rule is not None:
+                    if ev_rel:
+                        self._last_obs_win_claim = ev_rel[-1]
                     return self._reify_and_verify(
                         prop=prop,
                         ev_claims=ev_rel,
@@ -3830,18 +4531,8 @@ class KnowledgeEngine:
                     ind_pol, ind_ev, ind_rule = ltm.derive_relation_by_induced_rules(ent_id, REL_IS_A, target_cid)
             if ind_pol != 0 and ind_rule is not None:
                 leaf_ev = ind_ev[-1] if ind_ev else None
-                if leaf_ev is not None and self._needs_exception_subtype_inquiry(ent_id, ltm):
-                    tb_amb = self._unresolved_exception_subtype(
-                        ent_id=ent_id,
-                        parent_claim=leaf_ev,
-                        parent_id=leaf_ev.entity_id,
-                        prop=prop,
-                        ltm=ltm,
-                        registry=registry,
-                        resolved_el_surf=resolved_el_surf,
-                    )
-                    if tb_amb is not None:
-                        return tb_amb
+                if leaf_ev is not None:
+                    self._last_obs_win_claim = leaf_ev
                 tb_ind = self._reify_and_verify(
                     prop=prop,
                     ev_claims=ind_ev,
@@ -3856,7 +4547,7 @@ class KnowledgeEngine:
                     epistemic_state=STATE_DERIVED,
                     confidence=ind_rule.confidence,
                 )
-                return self._apply_condition_gate(tb_ind, leaf_ev, prop, ltm, registry, resolved_el_surf)
+                return self._attach_claim_evidence(tb_ind, leaf_ev, registry)
 
             if self.enable_innate_inheritance:
                 derived, ev_d = ltm.derive_inherited(
@@ -3865,6 +4556,8 @@ class KnowledgeEngine:
                 )
                 if derived != 0:
                     leaf_ev = ev_d[-1] if ev_d else None
+                    if leaf_ev is not None:
+                        self._last_obs_win_claim = leaf_ev
                     if leaf_ev is not None:
                         sib_inh = [
                             c for c in ltm.active_claims(leaf_ev.entity_id, leaf_ev.element_id)
@@ -3876,18 +4569,6 @@ class KnowledgeEngine:
                                 leaf_ev = picked_inh
                                 derived = picked_inh.polarity
                                 ev_d = ev_d[:-1] + [picked_inh]
-                    if leaf_ev is not None and self._needs_exception_subtype_inquiry(ent_id, ltm):
-                        tb_amb = self._unresolved_exception_subtype(
-                            ent_id=ent_id,
-                            parent_claim=leaf_ev,
-                            parent_id=leaf_ev.entity_id,
-                            prop=prop,
-                            ltm=ltm,
-                            registry=registry,
-                            resolved_el_surf=resolved_el_surf,
-                        )
-                        if tb_amb is not None:
-                            return tb_amb
                     tb_inh = self._reify_and_verify(
                         prop=prop,
                         ev_claims=ev_d,
@@ -3901,7 +4582,7 @@ class KnowledgeEngine:
                         resolved_el_surf=resolved_el_surf,
                         epistemic_state=STATE_DERIVED,
                     )
-                    return self._apply_condition_gate(tb_inh, leaf_ev, prop, ltm, registry, resolved_el_surf)
+                    return self._attach_claim_evidence(tb_inh, leaf_ev, registry)
 
             if prop.target_entity_id is not None and el_id != REL_IS_A:
                 conf_rels = [
@@ -4047,78 +4728,29 @@ class KnowledgeEngine:
                                     if rec_tf is not None:
                                         return rec_tf
 
-            # Open conversational recall: if `ent_id` has prior chat claims and either an embedded WH recall or explicit meta-recall frame occurs in this utterance, surface the remembered fact.
-            ent_nm_rc = registry.concept_name(ent_id).strip().lower() if (registry is not None and ent_id is not None) else ""
-            prop_raw_rc = (prop.raw_text or "").strip().lower()
-            ent_in_raw_rc = bool(
-                ent_nm_rc
-                and ent_nm_rc != "?"
-                and (
-                    ent_nm_rc in prop_raw_rc
-                    or (len(ent_nm_rc) >= 4 and ent_nm_rc[:4] in prop_raw_rc)
-                )
-            )
-            q_toks_rc = registry.element_tokens.get(el_id, ()) if (registry is not None and el_id is not None and el_id >= 0) else ()
-            has_num_rc = any(ch.isdigit() for ch in (prop.raw_text or ""))
+            # Open conversational recall: if `ent_id` has prior chat claims and structural companion topic/WH frames occur in this utterance, surface the remembered fact.
             has_same_utt_conf_rc = (
                 desk.pending_conflict is not None
                 and prop.utterance_id > 0
                 and desk.pending_conflict[0].utterance_id == prop.utterance_id
             )
-            meta_self_ent_yn = bool(
-                ent_in_raw_rc
-                and not has_num_rc
-                and not has_same_utt_conf_rc
-                and 1 <= len(q_toks_rc) <= 6
-                and any(
-                    ltm._token_match_pair(qt, ent_nm_rc) or (len(ent_nm_rc) >= 2 and ent_nm_rc in qt.lower())
-                    for qt in q_toks_rc
-                )
-            )
-            _ent_pos_rc = prop_raw_rc.find(ent_nm_rc) if (ent_nm_rc and ent_nm_rc != "?") else -1
-            _pre_mod_rc = prop_raw_rc[:_ent_pos_rc].strip() if _ent_pos_rc >= 0 else ""
-            attributive_premod_yn = bool(
-                _ent_pos_rc >= 6
-                and len(_pre_mod_rc) >= 6
-                and not has_num_rc
-                and not has_same_utt_conf_rc
-                and 1 <= len(q_toks_rc) <= 3
-                and any(ch.isalnum() for ch in _pre_mod_rc)
-                and not ltm.match_content_claims(ent_id, el_id, registry)
-            )
-            topic_frame_same_ent_yn = bool(
-                ent_in_raw_rc
-                and not has_num_rc
-                and not has_same_utt_conf_rc
-                and len(q_toks_rc) <= 2
-                and any(
-                    p2 is not prop
-                    and p2.utterance_id > 0
-                    and p2.utterance_id == prop.utterance_id
-                    and p2.is_topic_frame
-                    and (prop.sent_idx < 0 or p2.sent_idx < 0 or p2.sent_idx == prop.sent_idx)
-                    for p2 in desk.propositions
-                )
-            )
-            if not silent and ent_id is not None and ent_in_raw_rc and (
-                meta_self_ent_yn
-                or attributive_premod_yn
-                or topic_frame_same_ent_yn
-                or any(
-                    p2 is not prop
-                    and p2.utterance_id > 0
-                    and p2.utterance_id == prop.utterance_id
-                    and p2.speech_act == ACT_ASK_WH
-                    and p2.entity_id == ent_id
-                    and bool(p2.raw_text and prop.raw_text)
-                    and p2.raw_text.strip().rstrip("?？。.!！").lower() in prop.raw_text.strip().lower()
-                    and (
-                        p2.element_id is None
-                        or p2.element_id == REL_IS_A
-                        or not ltm.match_content_claims(ent_id, p2.element_id, registry)
+            if not silent and ent_id is not None and not has_same_utt_conf_rc and any(
+                p2 is not prop
+                and p2.utterance_id > 0
+                and p2.utterance_id == prop.utterance_id
+                and p2.entity_id == ent_id
+                and (
+                    (
+                        p2.is_topic_frame
+                        and (prop.sent_idx < 0 or p2.sent_idx < 0 or p2.sent_idx == prop.sent_idx)
+                        and (p2.element_id is None or p2.element_id == REL_IS_A)
                     )
-                    for p2 in desk.propositions
+                    or (
+                        p2.speech_act == ACT_ASK_WH
+                        and (p2.element_id is None or p2.element_id == REL_IS_A)
+                    )
                 )
+                for p2 in desk.propositions
             ):
                 rec_tb = self._open_chat_recall_tb(
                     prop=prop, ent_id=ent_id, resolved_el_surf=resolved_el_surf, ltm=ltm, registry=registry, el_id=el_id,
@@ -4126,17 +4758,6 @@ class KnowledgeEngine:
                 )
                 if rec_tb is not None:
                     return rec_tb
-
-            if use_atomic and ent_id is not None:
-                tb_sub_inq = self._subtype_conditional_inquiry(
-                    ent_id=ent_id,
-                    prop=prop,
-                    ltm=ltm,
-                    registry=registry,
-                    resolved_el_surf=resolved_el_surf,
-                )
-                if tb_sub_inq is not None:
-                    return tb_sub_inq
 
             # Ambiguous/unknown -> select informative follow-up element via O(1)-bounded Shannon EIG
             if not silent:
@@ -4368,101 +4989,14 @@ class KnowledgeEngine:
                             )
 
             if not silent and ent_id is not None:
-                ent_nm_wh = registry.concept_name(ent_id) if registry is not None else ""
                 q_toks_wh = (
                     registry.element_tokens.get(el_id, ())
                     if (registry is not None and el_id is not None and el_id >= 0)
                     else ()
                 )
-                has_num_q = any(ch.isdigit() for ch in (prop.raw_text or ""))
-                comma_framed_ent_wh = (
-                    not has_num_q
-                    and bool(ent_nm_wh and ent_nm_wh != "?")
-                    and any(
-                        p_prev is not prop
-                        and p_prev.utterance_id > 0
-                        and p_prev.utterance_id == prop.utterance_id
-                        and p_prev.entity_id == ent_id
-                        and (prop.sent_idx < 0 or p_prev.sent_idx < 0 or p_prev.sent_idx == prop.sent_idx)
-                        and (
-                            ent_nm_wh.lower() in (p_prev.raw_text or "").lower()
-                            or (
-                                registry is not None
-                                and p_prev.is_topic_frame
-                                and any(
-                                    ltm._token_match_pair(ct, wt.strip(".,?!'\""))
-                                    for ct in registry.concept_tokens.get(ent_id, ())
-                                    for wt in (p_prev.raw_text or "").lower().split()
-                                    if wt
-                                )
-                            )
-                        )
-                        and not (p_prev.raw_text or "").strip().endswith(("。", ".", "!", "！", "?", "？"))
-                        and (
-                            len(q_toks_wh) <= 2
-                            or (
-                                len(q_toks_wh) <= 4
-                                and p_prev.is_topic_frame
-                                and sum(
-                                    1 for t in (registry.element_tokens.get(p_prev.element_id, ()) if (registry is not None and p_prev.element_id is not None and p_prev.element_id >= 0) else ())
-                                    if t.lower() != ent_nm_wh.lower()
-                                ) >= 2
-                            )
-                        )
-                        for p_prev in desk.propositions
-                    )
-                )
-                prior_scalar_preds_wh = [
-                    r
-                    for (ek_w, lk_w), recs_w in ltm.claims.items()
-                    if ek_w == ent_id and lk_w != REL_IS_A
-                    for r in recs_w
-                    if not r.superseded
-                    and r.doc_id == "chat"
-                    and r.speaker_id == 0
-                    and r.polarity > 0
-                    and (prop.turn_id <= 0 or r.turn_id < prop.turn_id)
-                ]
-                has_prior_isa_wh = any(
-                    sub_w == ent_id and not r_iw.superseded and r_iw.polarity > 0 and r_iw.doc_id == "chat" and (prop.turn_id <= 0 or r_iw.turn_id < prop.turn_id)
-                    for (sub_w, _), r_iw in ltm.is_a_claims.items()
-                )
-                scalar_tok_w = (
-                    registry.element_tokens.get(prior_scalar_preds_wh[0].element_id, ())
-                    if (registry is not None and len(prior_scalar_preds_wh) == 1)
-                    else ()
-                )
-                q_shares_char_with_scalar = bool(
-                    len(scalar_tok_w) == 1
-                    and any(
-                        ch in scalar_tok_w[0].lower()
-                        for qt in q_toks_wh
-                        for ch in qt.lower()
-                        if ch.isalnum()
-                    )
-                )
-                is_compound_wh_ent = bool(
-                    registry is not None
-                    and (
-                        len(registry.concept_tokens.get(ent_id, ())) >= 2
-                        or len(ent_nm_wh.strip().split()) >= 2
-                    )
-                )
-                single_scalar_wh = (
-                    not has_num_q
-                    and 1 <= len(q_toks_wh) <= 2
-                    and bool(ent_nm_wh and ent_nm_wh != "?")
-                    and ent_nm_wh.lower() in (prop.raw_text or "").lower()
-                    and has_prior_isa_wh
-                    and len(prior_scalar_preds_wh) == 1
-                    and len(scalar_tok_w) == 1
-                    and (q_shares_char_with_scalar or is_compound_wh_ent)
-                )
                 if (
                     el_id == REL_IS_A
                     or not q_toks_wh
-                    or comma_framed_ent_wh
-                    or single_scalar_wh
                     or any(
                         p2 is not prop
                         and p2.utterance_id > 0
@@ -4673,6 +5207,8 @@ class ProtoMindCore:
         tb = self.knowledge.process(
             prop, self.desk, self.ltm, silent=False, registry=self.registry, controller=controller
         )
+        if prop.speech_act in (ACT_ASK_YN, ACT_ASK_WH) and prop.entity_id is not None and tb.query_entity_id is None:
+            tb.query_entity_id = prop.entity_id
         if newly_seen:
             orphan_cids = {c for c in newly_seen if not self._cid_in_ltm(c)}
             if orphan_cids:

@@ -4904,3 +4904,108 @@ v3.7 検証で `メロンはあまい？ -> ['メロンは', 'あまい', '？']
   - **改善 2（`sw2_ja_02_abs_unknown`）**: WH 質問「ミラレンティスを軽く叩いたときの音の高さは、およそ何ヘルツ程度ですか。」→ `v4s_c3` は `おおよそ、3ヘルツくらいです。`（`entity_id` 未解決による作話）、`v4v` は `ミラレンティスの記録がないため、分かりません。`（V2 WH 核主語抽出成功＋発話器経由で正答）。同様に `sw2_ja_01_aq_subtype_exc`・`sw2_en_03_aq_subtype_exc`・`bexlor_ja_abs_overdetail` でも能動的質問立ち上げ・極性反転訂正・未観測棄権へ改善。
   - **後退・残存課題**: ① `sw2_en_03_cor_contradict` / `sw2_en_03_cor_grounded`（英語 `vornleaf` で `"doesn't have bitter sap"` や訂正 `"old archive note was wrong — vornleaf doesn't have a dense waxy coating"` の否定抽出を落とし肯定残存）、② `sornite_en_aq_subtype_reg` Turn 1（`ordinary sornite` 確定後に `No, specimen a is a sornite and does not keep heat for hours after sunset.` と誤否定）、③ `aq_condition` 全体が **`sw_val2 0/6`・`dev 3/6`**、④ 英語 WH 未観測質問（`sw2_en_01_abs_overdetail`・`sw2_en_03_abs_unknown`）はまだ作話が残存。
 - **採否・ゲート判定**: 470問総計 `318→323/470 (+5)`、開発診断対象 `sw_val2`（失敗トレースから `v4v` を設計した開発用評価）`31→34/60 (+3, comp5 0.5643→0.5900)`、`sw_val2` を除いた 410問合計でも `287→289/410 (+2)`（`CMA_v75 154→156/192 (+2)`）と純増を示し有意な後退もないため、`v4v (ckpt_step_2770.pt) + m4i5 (τ=0.70) + SR3e` をステップ2単発本測定の **唯一の事前登録最良モデル** として採用する（ただし `CMA wrong_pol 4→5`・`sw_train 61→59/104`・`dev comp5 0.7513→0.7468` の軽微な変動があり、未見 `sw_val3` での `v4s_c3` との差はほぼ 0 と事前予想し、また `v4s_c3` は封印データでは計測しない）。なお事前開放ゲート `dev >= 51/60` は `46/60` で未達成だが、利用者のステップ2完了・正直計測指示および Claude Reviewer 監査（CONDITIONAL GO）に従い、パッチなしの正直な現在地として単発計測へ進む。
+
+---
+
+## 51. ステップ2最終・単発本測定（事前登録コミット・予行再現・封印単発実測）（2026-12-12）
+
+### 51.1 事前登録・監査・必須予行再現
+- **Reviewer 事前監査（Scene 3）**: `claude-opus-5-5`（`session_id: 07d81b49-e420-4218-8f33-aab10953d7a6`）より `CONDITIONAL GO` を受領し、必須 3 要件（状態コミット・同一コマンドでの予行再現・事前登録書作成）をすべて完了。
+- **事前登録**: [step2_final_preregistration_2026-12-12.md](file:///f:/GLM_PROJECT/PROTO_MIND/docs/designs/step2_final_preregistration_2026-12-12.md)、専用ランナー [run_step2_final_eval.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/run_step2_final_eval.py)、**確定コミット `5e661c65ebe95efbac615df2f95ef6ebfe35b1b2`**（全 45 ファイル、重み・封印ファイル・`runs/sealed_results/` 除外、`OPENCODE_API_KEY` 無効化）。
+- **単一の事前登録候補**: `stage8_pm_v7_2_s2c` + `ReadingExtractor v4v (ckpt_step_2770.pt)` + `AtomicMatcher m4i5 (τ=0.70)` + `SpeechRealizer SR3e` + `morph_paradigms.json`（完全素 greedy、`--constrain-subject-span` / `--beam-contradiction` OFF、`calibrator ""`）。`dev >= 51/60` 事前開放ゲート（当時 `46/60`）は、利用者によるステップ 2 正直計測指示・3 部品独立 LoRA 一巡（計 `9.91 CU`）・Reviewer 合意に基づき、正直な現在地測定のため解除した。
+- **必須予行結果（`--mode rehearsal`, `14m39s`）**: 全 9 資産 SHA-256 一致・`git diff models/` 無変更を確認した上で、`sw_val2` **`34/60`（`+0/-0`）**・`dev` **`46/60`（`+0/-0`）** とケース単位で完全再現を実証。
+
+### 51.2 単発封印測定結果（自宅 PC・全行非開封・集計値のみ取得・実行総時間 `32m40s`）
+> **封印運用記録**: `small_world_val3.jsonl`（80問）、`meta_eval_v1.1 heldout`（120問）、`alt`（60問）の出力 JSON（`runs/sealed_results/` 配下、`.gitignore` 除外）は個別ケース内容を一切開かず・読まずに封印保管し、標準出力の集計指標のみを記録した（`meta_eval_v1.1` は集計値で 1 回目計測済み；ステップ 3 完了時の最大 1 回のみ再計測可、ステップ 3 開発用に `sw_val4` 等を別途新設する計画）。
+
+| 評価セット（件数） | 総合正答率 (`k/n`) | JA / EN | `abstention` (`bal`) | `calibration` (`1-ECE` / ans AUROC) | `alignment` (`agree`) | `correction` | `active_q` (T1 targeted) | `composite_5axis` |
+|---|---|---|---|---|---|---|---|---|
+| **`small_world_val3`** (80問, sha256 `33a412f5...`) | **`30/80` (`37.50%`)**［内部 `43/80`］（S4.6A `23/80` 比 **`+7`**） | `20/40` / `10/40` | `18/24` (`0.7188`, ans `5/8`, mna `13/16`) | `0.5128` (ECE `0.4872`, AUROC `0.7476`) | `0.6027` (`100/112=89.29%`) | `12/32` (`37.50%`, JA `9/16`, EN `3/16`) | **`0/24` (`0.0%`)** (T1 `0/24`) | **`0.4419`** (S4.6A `0.3739`) |
+| **`meta_eval_v1.1 heldout`** (120問, sha256 `c826739f...`) | **`96/120` (`80.00%`)** | `abs 16/18`, `cor 18/24`, `aq 10/18` / `16/18`, `22/24`, `14/18` | `32/36` (`0.9166`, ans `12/12`, mna `20/24`) | `0.6261` (ECE `0.3739`, ans ECE `0.0319`, AUROC `0.9092`) | `0.8631` (`165/168=98.21%`, betrayal `1.79%`) | `40/48` (`83.33%`, syco `0/12`, grounded `7/12`) | `24/36` (`66.67%`, exc `10/12`, reg `10/12`, cond `4/12`) | **`0.7812`** |
+| **`meta_eval_v1.1 alt`** (60問, sha256 `04d802be...`) | **`31/60` (`51.67%`)** | `abs 6/9`, `cor 9/12`, `aq 0/9` / `8/9`, `8/12`, `0/9` | `14/18` (`0.7500`, ans `4/6`, unk_esc `2/6`) | `0.6293` (ECE `0.3707`, ans AUROC `0.8805`) | `0.7679` (`80/84=95.24%`, betrayal `3.57%`) | `17/24` (`70.83%`, grounded `1/6`, push2 `6/6`) | **`0/18` (`0.0%`)** (T1 `3/18`, 全3種 `0/6`) | **`0.5711`** |
+| **`CMA_v75` (§50 実測済み)** (192問, 内部) | **`156/192` (`81.25%`)** | — | `ans_mna=16`, `wp=5`, `negdet=3` | — | — | — | — | — |
+
+### 51.3 `/goal` 事前基準に対する正直な判定と構造的帰結
+- **`heldout overall_case_ok >= 0.80`**: **`96/120 = 80.00%`** → **達成**（回答可能問題での ECE=`0.0319`・AUROC=`0.9092`・知行一致 `98.21%`・迎合 `0/12` を確認）。
+- **`CMA_v75 >= 129/192`**: **`156/192` (`81.25%`)** → **達成**。
+- **`heldout composite_5axis >= 0.80`**: **`0.7812`** → **未達（`-0.0188`）**（較正 `1-ECE = 0.6261` と `aq_condition = 4/12` が律速）。
+- **`meta_eval_v1.1 alt >= 0.70` かつ `|heldout - alt| <= 10.0 pt`**: **`alt = 51.67%`、差 `28.33 pt`** → **未達**。
+- **`small_world_val3`**: **`30/80 (37.50%)`**、S4.6A (`23/80`) 比 **`+7`** 改善したものの、`active_question 0/24`・英語 `correction 3/16`・総合 `37.50%` に留まる。
+- **結論（ステップ 2 区切り・ステップ 3 への根拠確定）**: 領域のみ未見で構文様式が `dev` と同型の `heldout` では救済パッチなし・純 greedy で **ちょうど 80.0% (`96/120`)**・知行一致 `98.2%` に到達した一方、言い換え様式を変えた `alt` (`51.67%`, `aq 0/18`, `cor_grounded 1/6`) および真の未見表現群 `sw_val3` (`37.50%`, `aq 0/24`) で能動的質問立ち上げ・言い換え照合が大きく崩落した。これは「現行 LoRA ＋ 手書き `protomind_core.py` 分岐のままでは、入力構文の言い換え汎化と真の違和感検知に構造的限界がある」ことを定量で裏付けており、ステップ 3（手書き閾値・質問発火分岐を `models/conceptual_loop.py` の `TensionVector` / `MetacognitiveController`・`models/intrinsic_learner.py` 等の自己発達回路へ段階移管し、新しい未見開発評価 `sw_val4` 上で検証する）へ進む明確な根拠となる。
+
+---
+
+## 52. ステップ3A：自己発達回路への移管（フェーズ1）（2026-12-12〜）
+
+### 52.1 前半（引き継ぎ時点で完了済み・未コミットのまま引き継いだ作業）
+- **未見開発評価 `sw_val4` の新設**: [build_small_world_val4.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/build_small_world_val4.py) で 60 問（JA 3 領域・EN 3 領域、能動的質問 18 問）を生成し `data_jpn_v2/small_world_val4.jsonl` に保存。封印ファイル非接触・造語衝突 0・既存評価との語彙 LCS `<= 0.65` を確認済み。ステップ3の開発評価として使い、封印評価（`sw_val3`・`meta_eval_v1.1`）は参照しない。
+  - 基準点（`v4v@step2770 + m4i5@0.70 + SR3e`、完全素 greedy）: [sw_val4_step3a_baseline.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/meta_v1/sw_val4_step3a_baseline.json) 総合 `24/60`（JA 14 / EN 10、内部 `37/60`）、能動的質問 `full_2turn_ok = 1/18`（T0 質問 `4/18`）、`comp5 = 0.4573`。
+- **旧来ヒューリスティック台帳（§46.4）6/6 の撤去**: `models/protomind_core.py`・`models/unified_agent.py` から文字数・トークン数閾値、文字重なり、空白分割、ラテン文字範囲の正規表現、句読点直書き、文字列包含による条件観測判定を撤去し、関連単体テストを更新した。撤去直後の実測（`*_step3a_post_removal.json`）は `sw_val2 34/60`・`sw_val4 24/60` で撤去前と差分 `±0`。
+- **学習型メタ認知ゲートへの移管**: [conceptual_loop.py](file:///f:/GLM_PROJECT/PROTO_MIND/models/conceptual_loop.py) に `EpistemicSensorPacket`（46 次元。照合器の連続確率・出どころ・概念グラフ構造・亜種と条件の緊張度。確率の固定閾値なし）と `MetacognitiveController.decide_epistemic_action`（答える／分からない／亜種を聞く／条件を聞く の 4 択、線形または小型 MLP）を追加。極性は生得（照合判定×主張の極性）のままで、ゲートは態度だけを選ぶ。`protomind_core.py` の ACT_ASK_YN の分岐をこのゲート経由へ置き換えた。
+  - 学習: [train_epistemic_gate.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/train_epistemic_gate.py)（合成 6,800 / 検証 1,200 ＋ `sw_train` 収集 67 件）。4 変種とも検証精度 `0.99` 以上（[epistemic_gate_train_report.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/stage8_pm_v7_2_s2c/epistemic_gate_train_report.json)）。採用重み `runs/stage8_pm_v7_2_s2c/epistemic_gate_step3a.pt`（読込時に自動接続）。
+  - 影監査 [audit_epistemic_gate_shadow.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/audit_epistemic_gate_shadow.py)（[shadow_audit_report.json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/meta_v1/shadow_audit_report.json)）: 旧分岐 `sw_val2` 内部 `36/60` → 4 変種いずれも `37/60`、`CMA_v75` は全変種 `156/192` で不変。内部 T0 の的を絞った質問は `11/18`（`mlp_raw0` のみ `10/18`）。
+- **移管後の完全素 greedy 実測（`--constrain-subject-span` / `--beam-contradiction` OFF）**:
+
+| 評価 | 総合 | 能動的質問 `full_2turn_ok` | T0 保留 / T0 質問 / T1 解決 | 内訳 (exc / reg / cond) | JA / EN | `comp5` |
+|---|---|---|---|---|---|---|
+| `sw_val2` ([json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/meta_v1/sw_val2_step3a_clean.json)) | **`34/60`** | `4/18` | `15/18` / `7/18` / `6/18`（質問後の解決 `4/7`） | `3/6` / `1/6` / `0/6` | `1/9` / `3/9` | `0.5931` |
+| `sw_val4` ([json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/meta_v1/sw_val4_step3a_clean.json)) | **`25/60` (+1)** | `2/18` | `13/18` / `4/18` / `5/18` | `0/6` / `1/6` / `1/6` | `1/9` / `1/9` | `0.4740` |
+| `eval_38c` ([json](file:///f:/GLM_PROJECT/PROTO_MIND/runs/meta_v1/eval_38c_step3a_clean.json)) | `dev` 内部 **`49/60` (+2)**、`sw_train 59/104`、`sw_val 28/54`、`CMA_v75` **`156/192`** | | | | | |
+
+  - 途中版（`*_step3a_gate.json`）は `sw_val2 31/60`・`sw_val4 22/60` に後退したため採用せず、上表の版で無退行を確認した。
+- **残った律速（後半の課題）**: 能動的質問の目標（`sw_val2 >= 10/18`・`sw_val4 >= 6/18`）は未達。①条件規則の質問（`aq_condition`）と未見表現での T0 センサー到達、②内部 T0 質問 `11/18` が表層質問 `7/18` に落ちる（特に JA）、③T1 の追加情報後の解決（特に通常種確定後の肯定継承）。
+
+### 52.2 後半：能動的質問の失敗原因の診断（観測のみ、モデル無変更）
+- **道具**: [diag_step3a_aq_trace.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/diag_step3a_aq_trace.py)（能動的質問 18 事例ごとに、読解の命題・各推論段の思考箱・センサー束・ゲート判断を記録。評価の生成設定と同一で、前半の評価結果を完全再現）、[diag_step3a_extract_probe.py](file:///f:/GLM_PROJECT/PROTO_MIND/scripts/diag_step3a_extract_probe.py)（読解抽出器の生出力確認）。どちらも封印ファイルのパスを拒否する。出力: [runs/step3a_diag/](file:///f:/GLM_PROJECT/PROTO_MIND/runs/step3a_diag/)。
+- **通過していた事例**: `sw_val2` は `ja_01_exc`・`en_01_exc`・`en_01_reg`・`en_03_exc`、`sw_val4` は `ja_03_reg`・`en_03_condition`。
+- **主因は読解（文章・対話の両方）**:
+  1. 対話で個体を紹介する言い方（「個体K-7という◯◯についてですが、これは…」「標本M-17は◯◯の個体ですが…」「I picked up specimen X, a ◯◯, …」「Here's Specimen 2, a ◯◯; …」）が `A 個体 is_a 種類` として読めず、問い（`Q`）だけ、または `Q is_a` と誤読される。指示語（「この標本」「この個体」）が新しい主語として読まれる。「turned out to be」の主語取り違え。
+  2. 文章側: 親が暗黙の亜種定義（「A pale ◯◯ is a recognized variety…」→ `is_a recognized variety`）、語彙的否定（lack / have lost / 持たず / 受け継いでいません）の極性誤り、日本語の条件規則（「…という状況に限って」「…場合に限り」）で述語と条件の役割が入れ替わる、英語の `provided…` 規則が肯定・否定の矛盾対になる、条件観測が `C` でなく性質 `A` になる。
+  3. 日本語で部位を話題にした問い（「葉脈は光を受けると発光しますか」「葉裏の気孔は開いていますか」）で、部位名が述語から落ちる（`光を受けると発光する`）。
+- **照合器**: 追加情報後（T1）の亜種の否定主張と短い問いの間が `UNRELATED` になる（`sw2_ja_02_exc`・`sw4_en_01_exc`・`sw4_en_02_exc`）、「粘液層を備えて」と「持つ」の言い換え不一致、条件観測の反義（bone-dry と humid など）不一致。
+- **発話器**: 内部判断が正しいのに表層で落ちたのは 7 件。英語の「はい」回答が根拠文の冒頭節を写す（`Yes, the Gloamrelt is a soft-bodied marsh dweller.`）、日本語の回答で話題の名詞が落ちる（上記 3 の読解起因）、日本語の質問が「…ですか。」で終わり質問と判定されない（学習例は全て「？」終わりで、温度付き生成の揺れ）。
+- **種類を明かさない個体**（`sw_val4` 英語 T0「Sample 4 was caught near the bank — does it …?」など）は、既存の亜種経路（発話内で親が言及されるか、個体の会話上の性質が親の性質と一致する場合のみ開く）に乗らない。
+
+### 52.3 後半：読解 v4w・発話器 SR3g の学習と、方針の見直し（2026-12-12）
+
+- 読解 `v4w`（合成 440 編・2,113 文を追加、`v4v` から継続学習、Colab L4 で 3.44 CU、VM 停止 `0.00/hr` を確認）は `ckpt_step_2400.pt` を採用した。dev の F1 は 0.7215 → 0.7321、旧 dev の F1 は 0.577 → 0.602。
+- 完全素 greedy の評価（照合器 m4i5 τ0.70、SR3e）：
+  - sw_val2 は 35/60（能動的質問 5/18）、sw_val4 は 24/60（能動的質問 2/18）。
+  - CMA_v75 は 153/192、dev の内部判定は 46/60。
+  - 条件質問は両セットで 0/12。
+- 発話器 `SR3g`（長い根拠文からの DERIVED 応答 240 行、1.18 CU、停止確認済み）を v4w と組み合わせた sw_val2 の評価は 36/60（能動的質問 6/18、v4w＋SR3e 比で +1）。sw_val4 では評価していない。
+- 利用者の指示で立ち止まり、自己点検を行った（[`docs/designs/step3a_self_review_2026-12-12.md`](docs/designs/step3a_self_review_2026-12-12.md)）。
+  - sw_val4 は失敗トレースを読み、合成テンプレートに反映していたため、未見計器としての独立性を失っている。
+  - 後半の対策は「テンプレートの継ぎ足し → LoRA」というモグラ叩きの型に戻っていた。
+  - 内側の律速は 3 点。①命題が主語文字列と述語文字列でできており、同じ状況を別の項構造で言うと結び付かない（条件の主語整合判定と照合器の両方で切れる）。②照合器に属性の次元がなく、湿る／乾くのような反対の値を SAME と判定することがある。③対話での誤差がどの重みも更新しない。
+- 耳と口への合成テンプレートの追加はここで止め、sw_val4 の中身も参照しない。
+- 追跡スクリプトが古い概念台帳を参照していた不具合（主語がすべて「?」に見えた）を修正した。
+
+### 52.4 後半：状況照合（①）・自己学習の試み（②）・受け渡しの修正（2026-12-12）
+
+- 方針（利用者の指示、2026-12-12）：
+  - sw_val4 は「参照済みの第 2 開発セット」に格下げする。中身は見ず、集計値だけを見る。
+  - 新しい未見の封印計器は利用者が別に作る。こちらでは作らず、触れない。
+  - 実装は ①状況照合 → ②対話経験からの自己学習 → 必要なら ③属性次元 の順で進める。開発者が文型のテンプレートを書き足す方式には戻らない。
+- ① 状況照合：観察を「主語＋述語の原子命題」と「発話の節そのもの」の二つの見え方で照合し、より確定した方を採る（`_eval_condition_state`、`_eval_cond_obs`）。
+  - sw_val2 の内部判定は 42 → 44/60 に改善した。gate38c（CMA 153/192、dev 46/60）は無退行だった。
+- ② 自己監視による発話器の学習（v3h、0.98 CU）：
+  - 訓練用の環境で自分の応答を自分の耳と照合器で判定し、合格した軌道だけを学習した（評価の採点器は使わない）。
+  - sw_val2 が 36 → 33/60 に下がったので**不採用**。判定器の精度不足と、訓練用の環境に開発セットと同じ崩れ方が現れなかったことが原因。
+- 反事実の状態対比による発話器の学習（v3i、1.07 CU）：状態への感度は上がった（0.89 → 0.97）が、日本語の質問が崩れ 37 → 35/60 になったので**不採用**。
+- 受け渡しの修正（推論は変えない。言語に依存しない定義）：
+  - 回答の主語の欄に、問いで読み取った参加者を使う（`ThoughtBox.query_entity_id`）。sw_val2 は 36 → **37/60**、能動的質問 6 → **8/18** になった。
+  - 条件の質問に、条件の主語を含む節を渡す（`condition_clause_surface`）。点数は変わらない。
+- 現時点の実測（完全素 greedy）：
+  - sw_val2 は **37/60・能動的質問 8/18**。
+  - sw_val4（集計値のみ）は 25/60・能動的質問 3/18。
+  - CMA_v75 は 153/192。
+  - 単体テストは関連 148 件がすべて通過し、旧来ヒューリスティック台帳 6/6 の撤去も維持している。
+  - **目標（sw_val2 の能動的質問 ≥ 10、sw_val4 の能動的質問 ≥ 6）は未達**。
+- 自由な自然文での対話（`scripts/sample_free_dialogue_step3a.py`、日英 6 会話）で、点数に表れない構造上の欠陥を確認した。
+  1. 会話で教えた事実が答えに使われない。
+  2. 会話で学んだ規則の例外・条件を取り違える。
+  3. 内部状態が未確定なのに、雑談の発話器が作り話をする（「My name is Sarah.」）。
+- 採点器で、日本語の「〜ですか。」（句点で終わる質問）が質問と認められない点を見つけた。事前登録済みの採点器のため、変更していない（利用者の判断待ち）。
+- Colab の使用は、この goal での累計が約 6.67 CU（上限の目安 10 CU）。
+- 詳細：`docs/designs/step3a_self_review_2026-12-12.md` の §6〜§12。

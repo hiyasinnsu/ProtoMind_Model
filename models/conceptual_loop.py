@@ -40,6 +40,156 @@ LOOP_ACT_NAMES = {
     LOOP_ACT_COMMIT_SPEAK: "commit_speak",
 }
 
+# Epistemic gate action space (Step 3A self-developmental replacement for fixed AQ/condition branching)
+# Polarity (+1/-1) is innate (matcher verdict x claim polarity); the gate only chooses the epistemic stance.
+EPISTEMIC_ACT_ANSWER = 0
+EPISTEMIC_ACT_ABSTAIN_UNKNOWN = 1
+EPISTEMIC_ACT_ASK_SUBTYPE = 2
+EPISTEMIC_ACT_ASK_CONDITION = 3
+N_EPISTEMIC_GATE_ACTS = 4
+
+EPISTEMIC_ACT_NAMES = {
+    EPISTEMIC_ACT_ANSWER: "answer",
+    EPISTEMIC_ACT_ABSTAIN_UNKNOWN: "abstain_unknown",
+    EPISTEMIC_ACT_ASK_SUBTYPE: "ask_subtype",
+    EPISTEMIC_ACT_ASK_CONDITION: "ask_condition",
+}
+
+
+@dataclass
+class EpistemicSensorPacket:
+    """Language-independent continuous + graph-structural sensor vector for ACT_ASK_YN gating.
+
+    Invariant (P1-3): Every element in `to_feature_vector()` is a continuous probability or graph/structural
+    indicator. Zero hardcoded probability cutoffs or max/min selectors across heterogeneous paths.
+    """
+
+    BASE_FEAT_DIM = 41
+    RAW_TEXT_FEAT_DIM = 5
+    TOTAL_FEAT_DIM = 46
+
+    # Primary claim features (16 dims: signed structured matcher channels + provenance/graph)
+    pos_same: float = 0.0
+    pos_ent: float = 0.0
+    pos_neg_rel: float = 0.0
+    pos_exc_rel: float = 0.0
+    neg_same: float = 0.0
+    neg_ent: float = 0.0
+    neg_neg_rel: float = 0.0
+    neg_exc_rel: float = 0.0
+    p_unr: float = 1.0
+    depth_norm: float = 0.0
+    is_direct_hit: float = 0.0
+    is_hearsay: float = 0.0
+    is_episodic_entity: float = 0.0
+    has_same_utt_episodic_entity: float = 0.0
+    has_direct_isa: float = 0.0
+    has_winning_claim: float = 0.0
+
+    # Separate raw_text matcher path (5 dims; zeroed when use_raw_text=False for P1-1 ablation)
+    raw_p_same: float = 0.0
+    raw_p_ent: float = 0.0
+    raw_p_neg: float = 0.0
+    raw_p_exc: float = 0.0
+    raw_p_unr: float = 1.0
+
+    # Subtype-conflict tension (11 dims; exclusion strictly via concept ID + TENTATIVE_MORPH)
+    sub_same: float = 0.0
+    sub_ent: float = 0.0
+    sub_neg: float = 0.0
+    sub_exc: float = 0.0
+    sub_unr: float = 1.0
+    sub_opposes_parent: float = 0.0
+    sub_via_direct_isa: float = 0.0
+    sub_via_same_utt_episodic: float = 0.0
+    sub_via_trait_only: float = 0.0
+    has_exact_excluded_subtype: float = 0.0
+    has_any_chat_neg_isa: float = 0.0
+
+    # Conditional-rule tension (14 dims; Path C2 enforces P0-1 structural isolation)
+    has_condition_rule: float = 0.0
+    condition_exclusive: float = 0.0
+    c_eff_same: float = 0.0
+    c_eff_ent: float = 0.0
+    c_eff_neg: float = 0.0
+    c_eff_exc: float = 0.0
+    c_unr: float = 1.0
+    c_subj_compat: float = 0.0
+    a_eff_same: float = 0.0
+    a_eff_ent: float = 0.0
+    a_eff_neg: float = 0.0
+    a_eff_exc: float = 0.0
+    a_unr: float = 1.0
+    a_subj_compat: float = 0.0
+
+    # Non-feature slot pointers for downstream ThoughtBox / SpeechRealizer wiring
+    top_subtype_id: int | None = None
+    top_subtype_name: str = ""
+    top_subtype_evidence_text: str = ""
+    top_subtype_evidence_pol: int = 0
+    top_subtype_evidence_sf: str = ""
+    top_subtype_raw_conf: float = 0.0
+    top_subtype_parent_id: int | None = None
+    top_subtype_parent_claim_pol: int = 0
+    top_subtype_parent_evidence_text: str = ""
+    top_subtype_target_entity_id: int | None = None
+    top_subtype_match_rel: int = -1
+    condition_inquiry_text: str = ""
+    condition_evidence_text: str = ""
+    condition_obs_turns: list[int] = field(default_factory=list)
+    p0_1_filtered_candidates: int = 0
+
+    def to_feature_vector(self, *, use_raw_text: bool = False) -> list[float]:
+        raw_slice = (
+            [self.raw_p_same, self.raw_p_ent, self.raw_p_neg, self.raw_p_exc, self.raw_p_unr]
+            if use_raw_text
+            else [0.0, 0.0, 0.0, 0.0, 0.0]
+        )
+        return [
+            float(self.pos_same),
+            float(self.pos_ent),
+            float(self.pos_neg_rel),
+            float(self.pos_exc_rel),
+            float(self.neg_same),
+            float(self.neg_ent),
+            float(self.neg_neg_rel),
+            float(self.neg_exc_rel),
+            float(self.p_unr),
+            float(self.depth_norm),
+            float(self.is_direct_hit),
+            float(self.is_hearsay),
+            float(self.is_episodic_entity),
+            float(self.has_same_utt_episodic_entity),
+            float(self.has_direct_isa),
+            float(self.has_winning_claim),
+            *[float(x) for x in raw_slice],
+            float(self.sub_same),
+            float(self.sub_ent),
+            float(self.sub_neg),
+            float(self.sub_exc),
+            float(self.sub_unr),
+            float(self.sub_opposes_parent),
+            float(self.sub_via_direct_isa),
+            float(self.sub_via_same_utt_episodic),
+            float(self.sub_via_trait_only),
+            float(self.has_exact_excluded_subtype),
+            float(self.has_any_chat_neg_isa),
+            float(self.has_condition_rule),
+            float(self.condition_exclusive),
+            float(self.c_eff_same),
+            float(self.c_eff_ent),
+            float(self.c_eff_neg),
+            float(self.c_eff_exc),
+            float(self.c_unr),
+            float(self.c_subj_compat),
+            float(self.a_eff_same),
+            float(self.a_eff_ent),
+            float(self.a_eff_neg),
+            float(self.a_eff_exc),
+            float(self.a_unr),
+            float(self.a_subj_compat),
+        ]
+
 
 @dataclass
 class ProvenanceTrace:
@@ -152,6 +302,21 @@ class MetacognitiveController(nn.Module):
     """Developmental neural policy & continuous prefix calibrator trained from dialogue feedback / RL."""
 
     FEAT_DIM = 12
+    GATE_HIDDEN = 24
+    # keys absent from checkpoints written before the confidence calibrator existed (default init is the identity map)
+    LEGACY_OPTIONAL_STATE_KEYS = frozenset({"conf_temperature", "conf_bias"})
+    OPTIONAL_NEW_STATE_KEYS = frozenset({
+        "epistemic_gate_linear.weight",
+        "epistemic_gate_linear.bias",
+        "epistemic_gate_mlp.0.weight",
+        "epistemic_gate_mlp.0.bias",
+        "epistemic_gate_mlp.2.weight",
+        "epistemic_gate_mlp.2.bias",
+        "hearsay_penalty_raw",
+        "epistemic_gate_ready",
+        "epistemic_gate_use_mlp",
+        "epistemic_gate_use_raw_text",
+    })
 
     def __init__(self, d_model: int = 2048, hidden_dim: int = 64, *, calibrated_init: bool = False) -> None:
         super().__init__()
@@ -176,6 +341,125 @@ class MetacognitiveController(nn.Module):
         self.conf_temperature = nn.Parameter(torch.tensor(1.0))
         self.conf_bias = nn.Parameter(torch.tensor(0.0))
         self.register_buffer("policy_ready", torch.tensor(bool(calibrated_init), dtype=torch.bool))
+
+        # Step 3A: Self-developmental epistemic gate replacing fixed AQ/condition branching
+        self.epistemic_gate_linear = nn.Linear(EpistemicSensorPacket.TOTAL_FEAT_DIM, N_EPISTEMIC_GATE_ACTS)
+        self.epistemic_gate_mlp = nn.Sequential(
+            nn.Linear(EpistemicSensorPacket.TOTAL_FEAT_DIM, self.GATE_HIDDEN),
+            nn.SiLU(),
+            nn.Linear(self.GATE_HIDDEN, N_EPISTEMIC_GATE_ACTS),
+        )
+        self.hearsay_penalty_raw = nn.Parameter(torch.tensor(0.5))
+        self.register_buffer("epistemic_gate_ready", torch.tensor(False, dtype=torch.bool))
+        self.register_buffer("epistemic_gate_use_mlp", torch.tensor(False, dtype=torch.bool))
+        self.register_buffer("epistemic_gate_use_raw_text", torch.tensor(False, dtype=torch.bool))
+        self.eval_frozen: bool = False
+        self._frozen_snapshot: dict[str, torch.Tensor] | None = None
+
+    def set_eval_frozen(self, frozen: bool = True) -> None:
+        """Freeze controller parameters for P0-3 evaluation hygiene & snapshot weights for conversation resets."""
+        self.eval_frozen = bool(frozen)
+        if self.eval_frozen:
+            self.eval()
+            self._frozen_snapshot = {k: v.detach().clone() for k, v in self.state_dict().items()}
+        else:
+            self._frozen_snapshot = None
+
+    def restore_frozen_snapshot(self) -> None:
+        """Restore eval snapshot across `reset_conversation` guarantees zero state drift during evaluation."""
+        if self.eval_frozen and self._frozen_snapshot is not None:
+            self.load_state_dict(self._frozen_snapshot, strict=True)
+            self.eval()
+
+    def apply_hearsay_discount(self, conf: float, is_hearsay: bool) -> float:
+        """P1-5 monotonic trainable hearsay discount: `exp(-softplus(w).clamp_min(1e-4)) < 1.0` strictly."""
+        c = float(conf)
+        if not is_hearsay or c <= 0.0:
+            return c
+        factor = float(torch.exp(-F.softplus(self.hearsay_penalty_raw.float()).clamp_min(1e-4)).item())
+        return c * factor
+
+    def epistemic_logits(self, feat: torch.Tensor) -> torch.Tensor:
+        if bool(self.epistemic_gate_use_mlp.item()):
+            return self.epistemic_gate_mlp(feat)
+        return self.epistemic_gate_linear(feat)
+
+    def decide_epistemic_action(self, packet: EpistemicSensorPacket) -> tuple[int, list[float]]:
+        use_raw = bool(self.epistemic_gate_use_raw_text.item())
+        p_param = self.epistemic_gate_linear.weight
+        with torch.no_grad():
+            x = torch.tensor(
+                packet.to_feature_vector(use_raw_text=use_raw),
+                dtype=p_param.dtype,
+                device=p_param.device,
+            ).unsqueeze(0)
+            logits = self.epistemic_logits(x)[0]
+            probs = torch.softmax(logits.float(), dim=-1)
+            act = int(torch.argmax(probs).item())
+            return act, [float(v) for v in probs.tolist()]
+
+    def update_epistemic_from_feedback(
+        self,
+        packet: EpistemicSensorPacket,
+        target_action: int,
+        *,
+        lr: float = 0.05,
+        steps: int = 1,
+    ) -> float:
+        """Online weight update from dialogue feedback; strict no-op when `eval_frozen=True`."""
+        if self.eval_frozen or steps <= 0:
+            return 0.0
+        use_mlp = bool(self.epistemic_gate_use_mlp.item())
+        use_raw = bool(self.epistemic_gate_use_raw_text.item())
+        head = self.epistemic_gate_mlp if use_mlp else self.epistemic_gate_linear
+        p_param = next(head.parameters())
+        was_training = self.training
+        self.train()
+        opt = torch.optim.SGD(head.parameters(), lr=float(lr))
+        x = torch.tensor(
+            packet.to_feature_vector(use_raw_text=use_raw),
+            dtype=p_param.dtype,
+            device=p_param.device,
+        ).unsqueeze(0)
+        tgt = torch.tensor([int(target_action)], dtype=torch.long, device=p_param.device)
+        last_loss = 0.0
+        try:
+            with torch.enable_grad():
+                for _ in range(int(steps)):
+                    opt.zero_grad()
+                    logits = head(x).float()
+                    loss = F.cross_entropy(logits, tgt)
+                    loss.backward()
+                    opt.step()
+                    last_loss = float(loss.item())
+        finally:
+            self.train(was_training)
+        return last_loss
+
+    def epistemic_gate_state_dict(self) -> dict[str, torch.Tensor]:
+        sd = self.state_dict()
+        return {k: v.detach().cpu().clone() for k, v in sd.items() if k in self.OPTIONAL_NEW_STATE_KEYS}
+
+    def load_epistemic_gate_state(self, src: Any) -> None:
+        """Load epistemic gate weights/buffers strictly checking key allowlist."""
+        if not isinstance(src, dict):
+            from pathlib import Path
+            p = next(self.parameters())
+            raw = torch.load(Path(src), map_location=p.device, weights_only=True)
+        else:
+            raw = src
+        if "state_dict" in raw and isinstance(raw["state_dict"], dict):
+            raw = raw["state_dict"]
+        unknown = sorted(k for k in raw.keys() if k not in self.OPTIONAL_NEW_STATE_KEYS)
+        if unknown:
+            raise RuntimeError(f"Unexpected keys in epistemic gate state: {unknown}")
+        cur = self.state_dict()
+        p_dev = next(self.parameters()).device
+        for k, v in raw.items():
+            cur[k] = v.to(device=p_dev, dtype=cur[k].dtype)
+        self.load_state_dict(cur, strict=True)
+        if self.eval_frozen:
+            self._frozen_snapshot = {k: v.detach().clone() for k, v in self.state_dict().items()}
 
     def calibrate_confidence(self, raw_conf: float) -> float:
         """Apply learned monotonic Platt/temperature scaling mapping raw certainty `[0, 1]` -> calibrated probability."""

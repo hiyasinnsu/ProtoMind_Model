@@ -59,6 +59,17 @@ def thoughtbox_to_speech_fields(
         if not trait and tb.element_id is not None and tb.element_id != REL_IS_A:
             trait = _clean_field(registry.element_surface(tb.element_id))
 
+    if (
+        int(version) >= 3
+        and registry is not None
+        and int(tb.epistemic_state) in (STATE_KNOWN, STATE_DERIVED)
+        and getattr(tb, "query_entity_id", None) is not None
+    ):
+        # An answer is spoken about the participant that was asked about; the memory subject it was settled on
+        # stays in the evidence field.
+        q_ent = _clean_field(registry.concept_name(tb.query_entity_id))
+        if q_ent and q_ent != "?":
+            ent = q_ent
     uk = _clean_field(tb.unknown_kind) or "none"
     if int(version) >= 2 and int(tb.epistemic_state) == STATE_UNKNOWN and uk in (
         "none",

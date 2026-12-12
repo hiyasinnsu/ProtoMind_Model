@@ -892,3 +892,26 @@ def _canon_key_test(s: str) -> str:
 
 
 
+
+
+def test_answer_fields_name_the_asked_participant_bilingual() -> None:
+    """Step 3A: an answer is spoken about the participant asked about, not the memory subject it was settled on."""
+    from models.protomind_core import ConceptRegistry, ThoughtBox as _TB, ACT_ASK_YN as _YN, META_SOLVABLE as _MS
+
+    for asked, mem, trait in (
+        ("ミラレンティスの葉裏の気孔", "ミラレンティス", "開いている"),
+        ("the thurnwell's outer seams", "thurnwell", "split in frost"),
+    ):
+        reg = ConceptRegistry()
+        a_id = reg.get_or_create_concept(asked)
+        m_id = reg.get_or_create_concept(mem)
+        tb = _TB(speech_act=_YN, epistemic_state=STATE_DERIVED, meta_class=_MS, entity_id=m_id, polarity=1,
+                 surface_element=trait, evidence_text=f"{mem} rule text", query_entity_id=a_id)
+        f3 = thoughtbox_to_speech_fields("q?", tb, registry=reg, version=3)
+        assert f3["entity"] == reg.concept_name(a_id)
+        assert f3["evidence"] == f"{mem} rule text"
+        # older realizer versions keep their trained interface
+        assert thoughtbox_to_speech_fields("q?", tb, registry=reg, version=2)["entity"] == reg.concept_name(m_id)
+        # unanswered states keep the reasoning entity (e.g. the individual a subtype question is about)
+        tb_u = _TB(speech_act=_YN, epistemic_state=STATE_UNKNOWN, meta_class=_MS, entity_id=m_id, query_entity_id=a_id)
+        assert thoughtbox_to_speech_fields("q?", tb_u, registry=reg, version=3)["entity"] == reg.concept_name(m_id)

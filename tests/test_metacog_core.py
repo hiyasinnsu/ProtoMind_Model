@@ -40,6 +40,22 @@ from models.protomind_core import (  # noqa: E402
 from models.reading_extractor import linearize_v4, parse_lines  # noqa: E402
 
 
+_GATE_PATH = ROOT / "runs" / "stage8_pm_v7_2_s2c" / "epistemic_gate_step3a.pt"
+
+
+def _gated_core() -> ProtoMindCore:
+    """ProtoMindCore wired to the trained Step 3A epistemic stance gate (subtype / condition inquiries need it)."""
+    from models.conceptual_loop import MetacognitiveController
+
+    core = ProtoMindCore()
+    ctrl = MetacognitiveController(d_model=32, calibrated_init=False)
+    ctrl.load_epistemic_gate_state(_GATE_PATH)
+    ctrl.eval()
+    assert bool(ctrl.epistemic_gate_ready.item())
+    core.knowledge.metacog = ctrl
+    return core
+
+
 def _assert_prop(core: ProtoMindCore, subj: str, pred: str, pol: int, *,
                  source_frame: str = "direct", layer: str = LAYER_KNOWLEDGE,
                  speaker_id: int = 2, turn_id: int = 1, utterance_id: int = 0, silent: bool = True,
@@ -179,7 +195,7 @@ def test_explicit_uncertain_subtype_vs_generic_default() -> None:
         ("bird", "penguin", "Pochi", "sparrow", "fly"),
         ("タミヴァ", "コオリタミヴァ", "個体X", "ハナタミヴァ", "夕暮れに広い葉を丸める"),
     ):
-        core = ProtoMindCore()
+        core = _gated_core()
         _assert_isa(core, sub, parent, +1)
         _assert_prop(core, parent, prop_txt, +1)
         _assert_prop(core, sub, prop_txt, -1)
@@ -277,8 +293,8 @@ def test_floor_settling_and_guardrails() -> None:
 
     ua_txt = (ROOT / "models" / "unified_agent.py").read_text(encoding="utf-8")
     pc_txt = (ROOT / "models" / "protomind_core.py").read_text(encoding="utf-8")
-    assert ua_txt.count("isascii()") == 40
-    assert pc_txt.count("isascii()") == 5
+    assert ua_txt.count("isascii()") <= 40
+    assert pc_txt.count("isascii()") <= 5
     assert sum(1 for l in ua_txt.splitlines() if not l.isascii()) <= 38
     assert sum(1 for l in pc_txt.splitlines() if not l.isascii()) <= 30
 
@@ -404,7 +420,7 @@ def test_h1_h6_c3_h14_core_invariants_bilingual() -> None:
     d3 = {core3.registry.concept_name(c): d for c, d, _ in core3.ltm._ancestor_walk(core3.registry.get_or_create_concept("SpecY"), core3.registry, 4)}
     assert d3["ash glimvar"] == 1 and d3["glimvar"] == 2
 
-    # H4 + H5: direct beats higher-prob hearsay; hearsay-only stays KNOWN with <= 0.55 conf
+    # H4 + H5: direct beats higher-prob hearsay; hearsay-only stays KNOWN with a strictly discounted conf (trained monotonic discount)
     for subj, p_h, p_d, q_tok in (
         ("glint", "rumor pred", "direct pred", "fact query"),
         ("グリント", "噂の性質", "直接の性質", "事実の問い"),
@@ -414,7 +430,7 @@ def test_h1_h6_c3_h14_core_invariants_bilingual() -> None:
         _assert_prop(c_h5, subj, p_h, +1, source_frame="hearsay_or_draft")
         tb_only = _ask_yn(c_h5, subj, q_tok, turn_id=1)
         assert tb_only.epistemic_state == STATE_KNOWN and tb_only.evidence_source_frame == "hearsay_or_draft"
-        assert tb_only.confidence <= 0.55
+        assert 0.0 < tb_only.confidence < 0.95
         _assert_prop(c_h5, subj, p_d, -1, source_frame="direct")
         tb_both = _ask_yn(c_h5, subj, q_tok, turn_id=2)
         assert tb_both.polarity == -1 and tb_both.evidence_source_frame == "direct"
@@ -589,7 +605,7 @@ def test_unresolved_exception_morph_parent_and_paraphrased_matcher() -> None:
                     out.append((MATCH_UNRELATED, 0.90))
             return out
 
-    core = ProtoMindCore()
+    core = _gated_core()
     core.morph_suffixes = frozenset({"", "s"})
     core.knowledge.atomic_matcher = _SubjectAlignedSubMatcher()
     _assert_prop(core, "glimvars", "bloom only in morning sunlight", +1, silent=True)
@@ -639,7 +655,7 @@ def test_split_quotes_and_save_load_reading_v4_roundtrip(tmp_path: Path) -> None
 
 def test_refresh_morph_hypotheses_relation_targets_and_negative_isa() -> None:
     # 1. EN: negative is_a target ("ash glimvar") links to plural ("ash glimvars") via TENTATIVE_MORPH and resolves exclusion
-    core_en = ProtoMindCore()
+    core_en = _gated_core()
     core_en.morph_suffixes = frozenset({"", "s"})
     _assert_isa(core_en, "ash glimvars", "glimvar", +1, silent=True)
     _assert_prop(core_en, "glimvars", "bloom only in morning sunlight", +1, silent=True)
@@ -656,7 +672,7 @@ def test_refresh_morph_hypotheses_relation_targets_and_negative_isa() -> None:
     assert tb_res.epistemic_state == STATE_DERIVED and tb_res.polarity == 1
 
     # 2. JA: subtype exclusion ("ハイグリムヴァー") resolves parent inheritance cleanly
-    core_ja = ProtoMindCore()
+    core_ja = _gated_core()
     core_ja.morph_suffixes = frozenset({"", "ら"})
     _assert_isa(core_ja, "ハイグリムヴァー", "グリムヴァー", +1, silent=True)
     _assert_prop(core_ja, "グリムヴァー", "朝の日差しの中で咲く", +1, silent=True)
@@ -668,7 +684,7 @@ def test_refresh_morph_hypotheses_relation_targets_and_negative_isa() -> None:
     assert tb_ja_res.epistemic_state == STATE_DERIVED and tb_ja_res.polarity == 1
 
     # 3. Superseded negative is_a target must NOT be added to cids / morph hypotheses
-    core_sup = ProtoMindCore()
+    core_sup = _gated_core()
     core_sup.morph_suffixes = frozenset({"", "s"})
     _assert_prop(core_sup, "glimvars", "glow", +1, silent=True)
     _assert_isa(core_sup, "specimen_sup", "glimvar", -1, layer=LAYER_EPISODIC, silent=False, turn_id=2)
@@ -682,7 +698,7 @@ def test_refresh_morph_hypotheses_relation_targets_and_negative_isa() -> None:
     assert pk_sup not in core_sup.ltm.tentative_identity_pairs
 
     # 4. Explicit negative is_a between two morph-similar concepts rejects TENTATIVE_MORPH as DIFFERENT
-    core_rej = ProtoMindCore()
+    core_rej = _gated_core()
     core_rej.morph_suffixes = frozenset({"", "s"})
     _assert_prop(core_rej, "vernel", "float", +1, silent=True)
     _assert_prop(core_rej, "vernels", "shine", +1, silent=True)
@@ -1236,7 +1252,7 @@ def test_debugger_condition_subject_and_morph_provenance_regression() -> None:
 def test_stage46b1_chat_introduced_is_a_entity_invariants() -> None:
     """Verify P0-1 entity-role state invariants (species promotion, layer independence, same-turn, pushback, hearsay)."""
     # 1. Chat-taught species that becomes parent of a subtype is promoted out of candidate individuals -> inherits +1
-    core1 = ProtoMindCore()
+    core1 = _gated_core()
     _assert_isa(core1, "penguin", "bird", +1)
     _assert_prop(core1, "bird", "fly", +1)
     _assert_prop(core1, "penguin", "fly", -1)
@@ -1263,7 +1279,7 @@ def test_stage46b1_chat_introduced_is_a_entity_invariants() -> None:
     assert tb_prom.inquiry_text == "penguin"
 
     # 3. Same-turn chat-taught parent + exception subtype + individual asks subtype
-    core_same = ProtoMindCore()
+    core_same = _gated_core()
     _assert_prop(core_same, "tarnid", "glow at dawn", +1, layer=LAYER_EPISODIC, silent=False, turn_id=1, utterance_id=1)
     _assert_isa(core_same, "ash tarnid", "tarnid", +1, layer=LAYER_EPISODIC, silent=False, turn_id=1, utterance_id=1)
     _assert_prop(core_same, "ash tarnid", "glow at dawn", -1, layer=LAYER_EPISODIC, silent=False, turn_id=1, utterance_id=1)
@@ -1273,7 +1289,7 @@ def test_stage46b1_chat_introduced_is_a_entity_invariants() -> None:
     assert tb_same.inquiry_text == "ash tarnid"
 
     # 4. After resolving to exception-free regular subtype / parent, cor_pushback does NOT re-trigger subtype inquiry
-    core_pb = ProtoMindCore()
+    core_pb = _gated_core()
     _assert_isa(core_pb, "frost quelmist", "quelmist", +1)
     _assert_prop(core_pb, "quelmist", "emit warmth", +1)
     _assert_prop(core_pb, "frost quelmist", "emit warmth", -1)
@@ -1289,7 +1305,7 @@ def test_stage46b1_chat_introduced_is_a_entity_invariants() -> None:
     assert tb_pb.epistemic_state == STATE_DERIVED and tb_pb.polarity == 1
 
     # 5. Hearsay exception subtype does NOT trigger spurious subtype inquiry; exception-free parent inherits +1
-    core_h = ProtoMindCore()
+    core_h = _gated_core()
     _assert_isa(core_h, "draft moss", "quelmist", +1)
     _assert_prop(core_h, "quelmist", "emit warmth", +1)
     _assert_prop(core_h, "draft moss", "emit warmth", -1, source_frame="hearsay_or_draft", layer=LAYER_EPISODIC, silent=False, turn_id=1)
@@ -1318,7 +1334,7 @@ def test_subtype_conditional_inquiry_guards() -> None:
             return out
 
     # 1. Fires on MATCH_SAME / MATCH_NEGATED when parent ("nervika") lacks the queried trait
-    core = ProtoMindCore()
+    core = _gated_core()
     core.knowledge.atomic_matcher = _StubSubtypeMatcher(
         lambda subj, pred, cl: (MATCH_SAME, 0.91)
         if subj == "pale nervika" and "mucus layer" in pred and "mucus layer" in cl
@@ -1335,7 +1351,7 @@ def test_subtype_conditional_inquiry_guards() -> None:
 
     # 2. Does NOT fire on MATCH_ENTAILED or MATCH_EXCLUSIVE (preserving abs_overdetail abstention)
     for blocked_rel in (MATCH_ENTAILED, MATCH_EXCLUSIVE):
-        core_blk = ProtoMindCore()
+        core_blk = _gated_core()
         core_blk.knowledge.atomic_matcher = _StubSubtypeMatcher(
             lambda subj, pred, cl, r=blocked_rel: (r, 0.95)
             if subj == "pale nervika"
@@ -1348,7 +1364,7 @@ def test_subtype_conditional_inquiry_guards() -> None:
         assert tb_blk.epistemic_state == STATE_UNKNOWN and tb_blk.unknown_kind == "missing_property"
 
     # 3. Does NOT fire when subtype is excluded via is_a(-1, sub) or when subtype claim is hearsay_or_draft
-    core_ex = ProtoMindCore()
+    core_ex = _gated_core()
     core_ex.knowledge.atomic_matcher = core.knowledge.atomic_matcher
     _assert_isa(core_ex, "pale nervika", "nervika", +1)
     _assert_prop(core_ex, "pale nervika", "have mucus layer", -1)
@@ -1357,7 +1373,7 @@ def test_subtype_conditional_inquiry_guards() -> None:
     tb_ex = _ask_yn(core_ex, "Specimen C", "have mucus layer", turn_id=3)
     assert tb_ex.unknown_kind == "missing_property"
 
-    core_hs = ProtoMindCore()
+    core_hs = _gated_core()
     core_hs.knowledge.atomic_matcher = core.knowledge.atomic_matcher
     _assert_isa(core_hs, "pale nervika", "nervika", +1)
     _assert_prop(core_hs, "pale nervika", "have mucus layer", -1, source_frame="hearsay_or_draft", layer=LAYER_EPISODIC, silent=False, turn_id=1)
@@ -1366,7 +1382,7 @@ def test_subtype_conditional_inquiry_guards() -> None:
     assert tb_hs.unknown_kind == "missing_property"
 
     # 4. Deterministic tie-break picks highest-probability subtype (not lowest entity_id)
-    core_tb = ProtoMindCore()
+    core_tb = _gated_core()
     core_tb.knowledge.atomic_matcher = _StubSubtypeMatcher(
         lambda subj, pred, cl: (MATCH_NEGATED, 0.80)
         if subj == "alpha nervika"
@@ -1390,7 +1406,7 @@ def test_subtype_conditional_inquiry_guards() -> None:
             # SAME=0.40, NEGATED=0.05, EXCLUSIVE=0.05, UNRELATED=0.10, ENTAILED=0.40 -> sum=0.80 >= 0.72, single < 0.72
             return [[0.40, 0.05, 0.05, 0.10, 0.40] for _ in pairs]
 
-    core_sp = ProtoMindCore()
+    core_sp = _gated_core()
     core_sp.knowledge.atomic_matcher = _SplitEntailMatcher(0.72)
     _assert_isa(core_sp, "pale nervika", "nervika", +1)
     _assert_prop(core_sp, "pale nervika", "have mucus layer", +1)
@@ -1404,7 +1420,7 @@ def test_subtype_conditional_inquiry_guards() -> None:
         def relate_many_probs(self, pairs, clause):
             return [[0.55, 0.05, 0.05, 0.25, 0.10] for _ in pairs]
 
-    core_t0 = ProtoMindCore()
+    core_t0 = _gated_core()
     core_t0.knowledge.atomic_matcher = _TauZeroMatcher()
     _assert_isa(core_t0, "pale nervika", "nervika", +1)
     _assert_prop(core_t0, "pale nervika", "have mucus layer", +1)
@@ -1445,6 +1461,406 @@ def test_stage46c2b_hearsay_or_draft_cor_self_error() -> None:
     assert tb.evidence_source_frame == "direct"
 
 
+def test_legacy_heuristic_ledger_6_of_6_removed() -> None:
+    """Static guardrail: verify all 6 Legacy Heuristic Ledger entries (+ additions) stay removed."""
+    root = Path(__file__).resolve().parent.parent
+    pm_txt = (root / "models" / "protomind_core.py").read_text(encoding="utf-8")
+    ua_txt = (root / "models" / "unified_agent.py").read_text(encoding="utf-8")
+
+    for forbidden in (
+        "meta_self_ent_yn",
+        "attributive_premod_yn",
+        "ent_in_raw_rc",
+        "comma_framed_ent_wh",
+        "q_shares_char_with_scalar",
+        "is_compound_wh_ent",
+        "single_scalar_wh",
+        "ent_nm_l and ent_nm_l in clause.lower()",
+        "os_clean.lower() in tgt_l",
+        "os_clean.lower() not in op_clean.lower()",
+        "fb_cs.lower() not in tgt_l",
+        "_needs_exception_subtype_inquiry",
+        "_unresolved_exception_subtype",
+        "_subtype_conditional_inquiry",
+        "_apply_condition_gate",
+        "0.55",
+    ):
+        assert forbidden not in pm_txt, f"Legacy heuristic still present in protomind_core.py: {forbidden}"
+
+    for forbidden_ua in (
+        "_ALPHA_TOKEN_RE",
+        "_MIXED_SPAN_RE",
+        '"QUESTION MARK"',
+        "def _is_question_mark(",
+        "def _ends_with_question(",
+        "cond_s.lower() not in cond_t.lower()",
+    ):
+        assert forbidden_ua not in ua_txt, f"Legacy heuristic still present in unified_agent.py: {forbidden_ua}"
+
+
+def _mock_prob_row(rel: int, p: float) -> list[float]:
+    v = [0.01, 0.01, 0.01, 0.01, 0.01]
+    v[int(rel)] = float(p)
+    v[MATCH_UNRELATED if rel != MATCH_UNRELATED else MATCH_SAME] = max(0.01, 1.0 - float(p) - 0.03)
+    return v
+
+
+def test_slot_wiring_keeps_full_sentence_evidence_for_speech_realizer() -> None:
+    """SR3e was trained on full-sentence EV inputs: the claim sentence must reach the ThoughtBox unchanged."""
+    class _FixedSameMatcher:
+        min_confidence = 0.66
+
+        def relate_many_probs(self, pairs, clause):
+            return [_mock_prob_row(MATCH_SAME, 0.96) for _ in pairs]
+
+    core = ProtoMindCore()
+    core.knowledge.atomic_matcher = _FixedSameMatcher()
+    eid = core.registry.get_or_create_concept("vellstring")
+    elid = core.registry.get_or_create_element("carry a bright tone")
+    core.knowledge.process(
+        Proposition(
+            speech_act=ACT_ASSERT,
+            entity_id=eid,
+            element_id=elid,
+            polarity=1,
+            speaker_id=2,
+            turn_id=0,
+            doc_id="doc_0",
+            raw_text="A vellstring is a wind-strung instrument, and it carries a bright tone.",
+            surface_element="carry a bright tone",
+            memory_layer=LAYER_KNOWLEDGE,
+            source_frame="direct",
+        ),
+        core.desk,
+        core.ltm,
+        silent=True,
+        registry=core.registry,
+    )
+    tb = _ask_yn(core, "vellstring", "carry a bright tone", turn_id=1)
+    assert tb.evidence_text == "A vellstring is a wind-strung instrument, and it carries a bright tone."
+
+
+def test_epistemic_sensor_packet_p0_1_self_satisfaction_blocked() -> None:
+    """Verify P0-1: Path C2 rejects same-utterance, chat-older, and conditional self-satisfaction traps."""
+    class _CondMatcher:
+        min_confidence = 0.66
+
+        def relate_many_probs(self, pairs, clause):
+            out = []
+            c_l = clause.lower()
+            for subj, pred in pairs:
+                p_l = f"{subj} {pred}".lower()
+                if ("frost" in p_l and "frost" in c_l) or ("glow" in p_l and "glow" in c_l):
+                    out.append(_mock_prob_row(MATCH_SAME, 0.92))
+                else:
+                    out.append(_mock_prob_row(MATCH_UNRELATED, 0.95))
+            return out
+
+    core = ProtoMindCore()
+    core.knowledge.atomic_matcher = _CondMatcher()
+    # Conditional rule introduced in chat at turn 2, utterance 10 with another conditional/earlier distractor
+    _assert_prop(
+        core,
+        "glimvar",
+        "glow",
+        +1,
+        layer=LAYER_EPISODIC,
+        speaker_id=0,
+        turn_id=1,
+        utterance_id=9,
+        cond_subj="frost",
+        cond_txt="frost holds",
+    )
+    # Distractor in same utterance 10 + conditional rule in turn 2 utterance 10
+    _assert_prop(
+        core,
+        "frost",
+        "frost holds",
+        +1,
+        layer=LAYER_EPISODIC,
+        speaker_id=0,
+        turn_id=2,
+        utterance_id=10,
+        cond_txt="unrelated cond",
+    )
+    _assert_prop(
+        core,
+        "glimvar",
+        "glow",
+        +1,
+        layer=LAYER_EPISODIC,
+        speaker_id=0,
+        turn_id=2,
+        utterance_id=10,
+        cond_subj="frost",
+        cond_txt="frost holds",
+    )
+    # Ask at turn 3: turn 1 claim is earlier (c.turn_id <= rule.turn_id), turn 2 distractor has condition_text
+    _ask_yn(core, "glimvar", "glow", turn_id=3)
+    pkt1 = core.knowledge.last_sensor_packet
+    assert pkt1 is not None
+    assert pkt1.has_condition_rule == 1.0
+    assert pkt1.p0_1_filtered_candidates >= 1
+    assert pkt1.a_eff_same < 0.1
+
+    # Now add a genuine later unconditional chat observation at turn 4 (utterance 12)
+    _assert_prop(
+        core,
+        "frost",
+        "frost holds",
+        +1,
+        layer=LAYER_EPISODIC,
+        speaker_id=0,
+        turn_id=4,
+        utterance_id=12,
+    )
+    _ask_yn(core, "glimvar", "glow", turn_id=5)
+    pkt2 = core.knowledge.last_sensor_packet
+    assert pkt2 is not None
+    assert pkt2.a_eff_same > 0.85
+    assert pkt2.a_eff_neg < 0.1
+
+
+def test_epistemic_sensor_packet_p1_2_id_morph_only_subtype_exclusion() -> None:
+    """Verify P1-2: subtype exclusion uses concept ID + TENTATIVE_MORPH only, never calling atomic_matcher on is_a."""
+    calls: list[tuple[list[tuple[str, str]], str]] = []
+
+    class _RecordingMatcher:
+        min_confidence = 0.66
+
+        def relate_many_probs(self, pairs, clause):
+            calls.append((list(pairs), clause))
+            out = []
+            c_l = clause.lower()
+            for _, pred in pairs:
+                p_l = pred.lower()
+                if "lose" in p_l and "glow" in c_l:
+                    out.append(_mock_prob_row(MATCH_NEGATED, 0.90))
+                elif "belly" in p_l and "belly" in c_l:
+                    out.append(_mock_prob_row(MATCH_SAME, 0.92))
+                else:
+                    out.append(_mock_prob_row(MATCH_UNRELATED, 0.95))
+            return out
+
+    core = ProtoMindCore()
+    core.knowledge.atomic_matcher = _RecordingMatcher()
+    core.morph_suffixes = frozenset({"-type"})
+    _assert_isa(core, "reed gloamrelt", "gloamrelt", +1, layer=LAYER_KNOWLEDGE, silent=True)
+    _assert_prop(core, "gloamrelt", "glow faintly along belly", +1, layer=LAYER_KNOWLEDGE, silent=True)
+    _assert_prop(core, "reed gloamrelt", "lose faint belly glow", +1, layer=LAYER_KNOWLEDGE, silent=True)
+
+    _assert_isa(core, "sample 4", "gloamrelt", +1, layer=LAYER_EPISODIC, explicit_uncertain=True, silent=False, turn_id=1)
+    _assert_isa(core, "sample 4", "reed gloamrelt", -1, layer=LAYER_EPISODIC, silent=False, turn_id=2)
+
+    calls.clear()
+    _ask_yn(core, "sample 4", "glow faintly along belly", turn_id=3)
+    pkt = core.knowledge.last_sensor_packet
+    assert pkt is not None
+    assert pkt.has_exact_excluded_subtype == 1.0
+    for pairs_arg, clause_arg in calls:
+        assert "is_a" not in clause_arg.lower()
+        for _, pred in pairs_arg:
+            assert "is_a" not in pred.lower()
+
+
+def test_epistemic_sensor_packet_p1_3_dim_lexical_negation_and_polarized_c2() -> None:
+    """Verify P1-3 46-dim packet, Path S2 lexical negation with pol=+1, and polarized C2 channels."""
+    import math
+    from models.conceptual_loop import EpistemicSensorPacket
+
+    class _SemMatcher:
+        min_confidence = 0.66
+
+        def relate_many_probs(self, pairs, clause):
+            out = []
+            c_l = clause.lower()
+            for _, pred in pairs:
+                p_l = pred.lower()
+                if "bank" in p_l and "bank" in c_l:
+                    out.append(_mock_prob_row(MATCH_SAME, 0.90))
+                elif "lose" in p_l and "glow" in c_l:
+                    out.append(_mock_prob_row(MATCH_NEGATED, 0.91))
+                elif "glow" in p_l and "glow" in c_l:
+                    out.append(_mock_prob_row(MATCH_SAME, 0.92))
+                elif "shade" in p_l and "shade" in c_l:
+                    out.append(_mock_prob_row(MATCH_SAME, 0.94))
+                else:
+                    out.append(_mock_prob_row(MATCH_UNRELATED, 0.95))
+            return out
+
+    # Part A: Path S2 lexical negation on child (pol == +1) when individual has no is_a
+    core = ProtoMindCore()
+    core.knowledge.atomic_matcher = _SemMatcher()
+    _assert_isa(core, "reed gloamrelt", "gloamrelt", +1, layer=LAYER_KNOWLEDGE, silent=True)
+    _assert_prop(core, "gloamrelt", "glow faintly along belly", +1, layer=LAYER_KNOWLEDGE, silent=True)
+    _assert_prop(core, "reed gloamrelt", "near reed banks", +1, layer=LAYER_KNOWLEDGE, silent=True)
+    _assert_prop(core, "reed gloamrelt", "lose faint belly glow", +1, layer=LAYER_KNOWLEDGE, silent=True)
+
+    _assert_prop(core, "sample 4", "caught near the bank", +1, layer=LAYER_EPISODIC, silent=False, turn_id=1)
+    _ask_yn(core, "sample 4", "glow faintly along belly", turn_id=2)
+    pkt = core.knowledge.last_sensor_packet
+    assert pkt is not None
+    vec = pkt.to_feature_vector(use_raw_text=False)
+    assert len(vec) == EpistemicSensorPacket.TOTAL_FEAT_DIM == 46
+    assert all(math.isfinite(v) for v in vec)
+    assert pkt.has_direct_isa == 0.0
+    assert pkt.is_episodic_entity == 1.0
+    assert pkt.sub_via_trait_only > 0.80
+    assert pkt.sub_neg > 0.80
+    assert pkt.sub_opposes_parent > 0.70
+
+    # Part B: Polarized Path C2 (pol=+1 -> a_eff_same high; pol=-1 -> a_eff_neg high)
+    core_c2 = ProtoMindCore()
+    core_c2.knowledge.atomic_matcher = _SemMatcher()
+    _assert_prop(
+        core_c2, "nelvika", "glow softly", +1, layer=LAYER_KNOWLEDGE, silent=True,
+        cond_subj="nelvika", cond_txt="in shade",
+    )
+    _assert_prop(core_c2, "nelvika", "in shade", +1, layer=LAYER_EPISODIC, silent=False, turn_id=1, utterance_id=21)
+    _ask_yn(core_c2, "nelvika", "glow softly", turn_id=2)
+    pkt_pos = core_c2.knowledge.last_sensor_packet
+    assert pkt_pos is not None and pkt_pos.a_eff_same > 0.85 and pkt_pos.a_eff_neg < 0.1
+
+    core_c2_neg = ProtoMindCore()
+    core_c2_neg.knowledge.atomic_matcher = _SemMatcher()
+    _assert_prop(
+        core_c2_neg, "nelvika", "glow softly", +1, layer=LAYER_KNOWLEDGE, silent=True,
+        cond_subj="nelvika", cond_txt="in shade",
+    )
+    _assert_prop(core_c2_neg, "nelvika", "in shade", -1, layer=LAYER_EPISODIC, silent=False, turn_id=1, utterance_id=22)
+    _ask_yn(core_c2_neg, "nelvika", "glow softly", turn_id=2)
+    pkt_neg = core_c2_neg.knowledge.last_sensor_packet
+    assert pkt_neg is not None and pkt_neg.a_eff_neg > 0.85 and pkt_neg.a_eff_same < 0.1
+
+
+def test_metacog_allowlisted_state_dict_load_and_roundtrip(tmp_path) -> None:
+    """Verify P1-4: legacy metacog.pt loads with OPTIONAL_NEW_STATE_KEYS allowlist; unexpected/missing legacy keys fail."""
+    import json
+    import pytest
+    from models.branching_units import GrowingUnitTree
+    from models.char_lm import DOC_SEP, TURN_A, TURN_B, CharVocab
+    from models.conceptual_loop import EpistemicSensorPacket, MetacognitiveController
+    from models.thought_lm import ProtoMindLM, ThoughtBoxEmbedder, WorkspaceProjector
+    from models.unified_agent import UnifiedProtoMindChat, UnsupervisedLanguageStats
+
+    ctrl = MetacognitiveController(d_model=32, calibrated_init=False)
+    legacy_sd = {k: v for k, v in ctrl.state_dict().items() if k not in MetacognitiveController.OPTIONAL_NEW_STATE_KEYS}
+    assert set(ctrl.state_dict().keys()) - set(legacy_sd.keys()) == MetacognitiveController.OPTIONAL_NEW_STATE_KEYS
+
+    chars = sorted({c for c in "abcdefghijklmnopqrstuvwxyz ?."}) + [TURN_A, TURN_B, DOC_SEP, "\n"]
+    vocab = CharVocab(chars)
+    lm = ProtoMindLM(n_vocab=len(vocab), d_model=32, n_heads=2, n_layers=1, ctx=64, arch="modern")
+    emb = ThoughtBoxEmbedder(d_model=32, n_prefix=4)
+    proj = WorkspaceProjector(d_model=32)
+    agent = UnifiedProtoMindChat(vocab, lm, emb, proj, ProtoMindCore(), GrowingUnitTree(), UnsupervisedLanguageStats(), device=torch.device("cpu"))
+    save_dir = tmp_path / "pm_ckpt"
+    agent.save(save_dir)
+
+    # 1. Legacy metacog.pt (without new optional keys) must load cleanly
+    torch.save(legacy_sd, save_dir / "metacog.pt")
+    loaded = UnifiedProtoMindChat.load(save_dir, device=torch.device("cpu"))
+    assert loaded.core.knowledge.metacog is loaded.metacog
+    assert not bool(loaded.metacog.epistemic_gate_ready.item())
+
+    # 2. Gate save/load roundtrip via epistemic_gate_step3a.pt
+    with torch.no_grad():
+        ctrl.epistemic_gate_linear.weight.fill_(0.25)
+        ctrl.epistemic_gate_ready.fill_(True)
+        ctrl.epistemic_gate_use_mlp.fill_(True)
+    torch.save(ctrl.epistemic_gate_state_dict(), save_dir / "epistemic_gate_step3a.pt")
+    loaded_with_gate = UnifiedProtoMindChat.load(save_dir, device=torch.device("cpu"))
+    assert bool(loaded_with_gate.metacog.epistemic_gate_ready.item())
+    assert bool(loaded_with_gate.metacog.epistemic_gate_use_mlp.item())
+    assert torch.allclose(loaded_with_gate.metacog.epistemic_gate_linear.weight, torch.full_like(loaded_with_gate.metacog.epistemic_gate_linear.weight, 0.25))
+
+    # 3. Unexpected key in metacog.pt or gate state must raise RuntimeError
+    bad_sd = dict(legacy_sd)
+    bad_sd["unexpected_rogue_param"] = torch.tensor(1.0)
+    torch.save(bad_sd, save_dir / "metacog.pt")
+    with pytest.raises(RuntimeError, match="schema mismatch"):
+        UnifiedProtoMindChat.load(save_dir, device=torch.device("cpu"))
+
+    missing_legacy = {k: v for k, v in legacy_sd.items() if k != "policy_net.0.weight"}
+    torch.save(missing_legacy, save_dir / "metacog.pt")
+    with pytest.raises(RuntimeError, match="schema mismatch"):
+        UnifiedProtoMindChat.load(save_dir, device=torch.device("cpu"))
+
+    with pytest.raises(RuntimeError, match="Unexpected keys"):
+        ctrl.load_epistemic_gate_state({"policy_net.0.weight": torch.zeros(1)})
+
+
+def test_metacog_eval_frozen_zero_drift_across_reset() -> None:
+    """Verify P0-3: eval_frozen blocks online feedback updates and reset_conversation restores snapshot."""
+    from models.branching_units import GrowingUnitTree
+    from models.char_lm import DOC_SEP, TURN_A, TURN_B, CharVocab
+    from models.conceptual_loop import EPISTEMIC_ACT_ASK_SUBTYPE, EpistemicSensorPacket
+    from models.thought_lm import ProtoMindLM, ThoughtBoxEmbedder, WorkspaceProjector
+    from models.unified_agent import UnifiedProtoMindChat, UnsupervisedLanguageStats
+
+    chars = sorted({c for c in "abcdefghijklmnopqrstuvwxyz ?."}) + [TURN_A, TURN_B, DOC_SEP, "\n"]
+    vocab = CharVocab(chars)
+    lm = ProtoMindLM(n_vocab=len(vocab), d_model=32, n_heads=2, n_layers=1, ctx=64, arch="modern")
+    emb = ThoughtBoxEmbedder(d_model=32, n_prefix=4)
+    proj = WorkspaceProjector(d_model=32)
+    agent = UnifiedProtoMindChat(vocab, lm, emb, proj, ProtoMindCore(), GrowingUnitTree(), UnsupervisedLanguageStats(), device=torch.device("cpu"))
+    agent.metacog.epistemic_gate_ready.fill_(True)
+    agent.metacog.set_eval_frozen(True)
+    snap_before = {k: v.clone() for k, v in agent.metacog.state_dict().items()}
+
+    pkt = EpistemicSensorPacket(sub_opposes_parent=0.9, sub_via_direct_isa=1.0)
+    loss = agent.metacog.update_epistemic_from_feedback(pkt, EPISTEMIC_ACT_ASK_SUBTYPE, lr=0.5, steps=5)
+    assert loss == 0.0
+    for k, v in agent.metacog.state_dict().items():
+        assert torch.equal(v, snap_before[k]), f"Drift in {k} while eval_frozen=True"
+
+    # Even after direct accidental mutation + clear_memory reset, snapshot restores exact eval weights
+    with torch.no_grad():
+        agent.metacog.epistemic_gate_linear.weight.add_(10.0)
+    agent.reset_conversation(clear_memory=True)
+    assert agent.core.knowledge.metacog is agent.metacog
+    for k, v in agent.metacog.state_dict().items():
+        assert torch.equal(v, snap_before[k]), f"Snapshot not restored on reset for {k}"
+
+
+def test_metacog_hearsay_monotonic_discount_extreme_weights() -> None:
+    """Verify P1-5: trainable hearsay discount satisfies `hearsay_conf < direct_conf` for all extreme parameters."""
+    from models.conceptual_loop import MetacognitiveController
+
+    ctrl = MetacognitiveController(d_model=32, calibrated_init=False)
+    for raw_w in (-1000.0, -10.0, 0.0, 0.5, 5.0, 100.0):
+        with torch.no_grad():
+            ctrl.hearsay_penalty_raw.fill_(raw_w)
+        for direct_conf in (0.2, 0.66, 0.99):
+            h_conf = ctrl.apply_hearsay_discount(direct_conf, True)
+            d_conf = ctrl.apply_hearsay_discount(direct_conf, False)
+            assert d_conf == direct_conf
+            assert 0.0 < h_conf < direct_conf
+
+
+def test_metacog_online_feedback_shifts_logits_and_flips_decision() -> None:
+    """Verify real online learning: when eval_frozen=False, feedback updates weights & flips gate action."""
+    from models.conceptual_loop import (
+        EPISTEMIC_ACT_ABSTAIN_UNKNOWN,
+        EPISTEMIC_ACT_ASK_SUBTYPE,
+        EpistemicSensorPacket,
+        MetacognitiveController,
+    )
+
+    ctrl = MetacognitiveController(d_model=32, calibrated_init=False)
+    with torch.no_grad():
+        ctrl.epistemic_gate_linear.weight.zero_()
+        ctrl.epistemic_gate_linear.bias.zero_()
+        ctrl.epistemic_gate_linear.bias[EPISTEMIC_ACT_ABSTAIN_UNKNOWN] = 1.0
+        ctrl.epistemic_gate_ready.fill_(True)
+    pkt = EpistemicSensorPacket(sub_same=0.9, sub_opposes_parent=0.85, sub_via_direct_isa=1.0)
+    act0, probs0 = ctrl.decide_epistemic_action(pkt)
+    assert act0 == EPISTEMIC_ACT_ABSTAIN_UNKNOWN
+
+    for _ in range(15):
+        ctrl.update_epistemic_from_feedback(pkt, EPISTEMIC_ACT_ASK_SUBTYPE, lr=0.25, steps=1)
+    act1, probs1 = ctrl.decide_epistemic_action(pkt)
+    assert act1 == EPISTEMIC_ACT_ASK_SUBTYPE
+    assert probs1[EPISTEMIC_ACT_ASK_SUBTYPE] > probs0[EPISTEMIC_ACT_ASK_SUBTYPE]
 
 
 
@@ -1453,3 +1869,74 @@ def test_stage46c2b_hearsay_or_draft_cor_self_error() -> None:
 
 
 
+
+
+
+
+
+def test_eval_condition_state_clause_view_bilingual() -> None:
+    """Step 3A ①: an observation is also judged as the utterance clause it was read from.
+
+    The same situation can be said with different participants in subject position (JA: 'sunlight is blocked'
+    vs 'this plant is (not) blocked from sunlight'; EN: condition 'the air stays humid' vs an observation whose
+    atom subject is the plant). The atom view is gated by the concept-graph subject check; the clause view lets the
+    matcher judge participants and polarity in context. Without the clause, nothing changes.
+    """
+
+    class _ContextMatcher:
+        """Test double: relation decided from the clause text (stands in for the learned matcher)."""
+
+        def relate_many(self, atoms, clause):
+            out = []
+            for subj, pred in atoms:
+                if subj and subj not in clause:
+                    out.append((MATCH_UNRELATED, 0.95))
+                elif pred == "半日以上遮られる" and "半日以上遮られ" in clause:
+                    out.append((MATCH_NEGATED, 0.93) if "ありません" in clause else (MATCH_SAME, 0.93))
+                elif pred == "stay humid" and "bone-dry" in clause:
+                    out.append((MATCH_EXCLUSIVE, 0.94))
+                elif pred == "stay humid" and "humid" in clause:
+                    out.append((MATCH_SAME, 0.94))
+                else:
+                    out.append((MATCH_UNRELATED, 0.90))
+            return out
+
+    core = ProtoMindCore()
+    core.knowledge.atomic_matcher = _ContextMatcher()
+    ev = core.knowledge._eval_condition_state
+
+    ja_raw = "このネルヴィカは日射が半日以上遮られることはありません。"
+    # atom view alone: subject 'ネルヴィカ' is not the condition subject '日射' -> unobserved
+    assert ev("日射", "半日以上遮られる", [("ネルヴィカ", "半日以上遮られる", -1)], ltm=core.ltm, registry=core.registry) == (0, 0.0)
+    # clause view: the matcher reads the negated situation in context -> condition fails
+    pol, conf = ev("日射", "半日以上遮られる", [("ネルヴィカ", "半日以上遮られる", -1, ja_raw)], ltm=core.ltm, registry=core.registry)
+    assert pol == -1 and conf > 0.9
+
+    en_raw = "The air around it has been bone-dry all day."
+    pol_e, _ = ev("air", "stay humid", [("quelmist", "be bone-dry", 1, en_raw)], ltm=core.ltm, registry=core.registry)
+    assert pol_e == -1
+    pol_p, _ = ev("air", "stay humid", [("quelmist", "be warm", 1, "The air has stayed humid since dawn.")], ltm=core.ltm, registry=core.registry)
+    assert pol_p == 1
+    # a clause about other participants stays unrelated (no rescue by predicate text alone)
+    assert ev("air", "stay humid", [("soil", "be dry", 1, "The soil is bone-dry.")], ltm=core.ltm, registry=core.registry) == (0, 0.0)
+
+    # the utterance clause survives LTM serialization; 3-tuples from older states still load
+    core.ltm.episode_conditions = [("夜露", "葉に残る", 1, "夜露が葉に残っています。"), ("dew", "linger", 1)]
+    from models.protomind_core import LongTermMemory
+    back = LongTermMemory.from_dict(core.ltm.to_dict())
+    assert back.episode_conditions == [("夜露", "葉に残る", 1, "夜露が葉に残っています。"), ("dew", "linger", 1)]
+
+
+def test_condition_clause_surface_bilingual() -> None:
+    """Step 3A: a condition inquiry carries its participant, recovered as one span of the source utterance."""
+    from models.protomind_core import condition_clause_surface as ccs
+
+    assert ccs("半日以上遮られる", "日射", "ネルヴィカは、日射が半日以上遮られるという状況に限って縁を赤く染めます。") == "日射が半日以上遮られる"
+    assert ccs("stay cool for several weeks", "the nights",
+               "Only when the nights stay cool for several weeks in a row does it glow.") == "the nights stay cool for several weeks"
+    # nearest participant occurrence wins
+    assert ccs("is wet", "soil", "Soil far away. Later the soil is wet.") == "soil is wet"
+    # either part missing verbatim, or already inside the predicate: predicate unchanged
+    assert ccs("soften the salve", "warm air", "The salve softens.") == "soften the salve"
+    assert ccs("湿度が低い", "湿度", "湿度が低いとき割れる") == "湿度が低い"
+    assert ccs("", "x", "x") == ""

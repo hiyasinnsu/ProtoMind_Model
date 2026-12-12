@@ -187,6 +187,8 @@ def main() -> None:
     ap.add_argument("--tau", type=float, default=-1.0, help="Override matcher min_confidence when >= 0")
     ap.add_argument("--beam-contradiction", action="store_true", help="Enable beam re-selection when greedy emits +1/-1 self-contradiction")
     ap.add_argument("--constrain-subject-span", action="store_true", help="Force col-1 subjects to be spans of sentence/prev (or @prev)")
+    ap.add_argument("--epistemic-gate", default="")
+    ap.add_argument("--use-raw-text", action="store_true")
     ap.add_argument("--ref-json", default="", help="Optional reference JSON from previous eval for paired diff")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -198,6 +200,12 @@ def main() -> None:
     t0 = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     agent = UnifiedProtoMindChat.load(ROOT / "runs/stage8_pm_v7_2_s2c", device=device)
+    if args.epistemic_gate:
+        gate_p = ROOT / args.epistemic_gate if not Path(args.epistemic_gate).is_absolute() else Path(args.epistemic_gate)
+        agent.attach_epistemic_gate(gate_p)
+    if args.use_raw_text:
+        agent.metacog.epistemic_gate_use_raw_text.fill_(True)
+    agent.metacog.set_eval_frozen(True)
     tau_arg = None if args.tau < 0 else float(args.tau)
     agent.attach_atomic_matcher(ROOT / args.matcher, min_confidence=tau_arg)
     agent.attach_morph_paradigms(ROOT / "runs/morph/morph_paradigms.json")
