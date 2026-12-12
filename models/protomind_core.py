@@ -1872,9 +1872,16 @@ class KnowledgeEngine:
                 pred = self._atom_predicate_surface(a.claim, registry)
                 if not pred:
                     continue
-                probs = self.atomic_matcher.relate_many_probs([(s_name, pred)], f"{asked_name} {pred}")
-                if probs:
-                    ident = max(ident, 1.0 - float(probs[0][MATCH_UNRELATED]))
+                id_clause = f"{asked_name} {pred}"
+                if hasattr(self.atomic_matcher, "relate_many_probs"):
+                    probs = self.atomic_matcher.relate_many_probs([(s_name, pred)], id_clause)
+                    if probs:
+                        ident = max(ident, 1.0 - float(probs[0][MATCH_UNRELATED]))
+                else:
+                    rr = _relate_with_polarities(self.atomic_matcher, [(s_name, pred)], id_clause, [a.claim.polarity])
+                    if rr:
+                        r_id, p_id = rr[0]
+                        ident = max(ident, float(p_id) if int(r_id) != MATCH_UNRELATED else 1.0 - float(p_id))
             pk = (min(int(prop.entity_id), sid), max(int(prop.entity_id), sid))
             ltm.identity_links[pk] = max(float(ltm.identity_links.get(pk, 0.0)), ident)
             if best is None or ident > best[0]:
