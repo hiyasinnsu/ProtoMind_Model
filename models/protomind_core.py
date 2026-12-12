@@ -508,35 +508,6 @@ class Proposition:
     affirmed_context: bool = False
 
 
-def condition_clause_surface(cond_text: str, cond_subject: str, source_text: str) -> str:
-    """The condition as one clause of the source utterance: the shortest source span covering both the condition's
-    participant and its predicate, as the reader extracted them.
-
-    Character offsets only (no word or script assumptions). Falls back to the predicate alone when either part is
-    not found verbatim in the source, or when the predicate already names the participant.
-    """
-    ct = (cond_text or "").strip()
-    cs = (cond_subject or "").strip()
-    src = source_text or ""
-    if not ct or not cs or not src:
-        return ct
-    low_src, low_ct, low_cs = src.casefold(), ct.casefold(), cs.casefold()
-    if low_cs in low_ct or len(low_src) != len(src):
-        return ct
-    ct_starts = [i for i in range(len(low_src)) if low_src.startswith(low_ct, i)]
-    cs_starts = [i for i in range(len(low_src)) if low_src.startswith(low_cs, i)]
-    if not ct_starts or not cs_starts:
-        return ct
-    best: tuple[int, int, int] | None = None
-    for a in ct_starts:
-        for b in cs_starts:
-            lo, hi = min(a, b), max(a + len(ct), b + len(cs))
-            if best is None or hi - lo < best[0]:
-                best = (hi - lo, lo, hi)
-    assert best is not None
-    return src[best[1] : best[2]].strip()
-
-
 @dataclass
 class ClaimRecord:
     entity_id: int
@@ -753,6 +724,9 @@ class LongTermMemory:
         self.is_a_claims: dict[tuple[int, int], ClaimRecord] = {}
         self.entity_elements: dict[int, set[int]] = defaultdict(set)
         self.tentative_identity_pairs: dict[tuple[int, int], str] = {}
+        # Step 3A (A)-2: concept pairs linked because one's memory settled a question about the other, with the
+        # matcher's situation-level probability. A hypothesis only: nothing is merged or inherited through it.
+        self.identity_links: dict[tuple[int, int], float] = {}
         # Morphological meta-cognition: productive endings learned without supervision (data, not rules) and the
         # log of hypotheses raised / rejected (`refresh_morph_hypotheses`).
         self.morph_suffixes: frozenset[str] = frozenset()
@@ -1538,6 +1512,7 @@ class LongTermMemory:
         return {
             "claims": all_claims,
             "tentative_identity_pairs": {f"{a},{b}": st for (a, b), st in self.tentative_identity_pairs.items()},
+            "identity_links": {f"{a},{b}": float(v) for (a, b), v in self.identity_links.items()},
             "recent_unknown_queries": [[a, b] for a, b in self.recent_unknown_queries],
             "lattice": self.lattice.export_state(),
             "induced_rules": [r.to_dict() for r in self.induced_rules.values()],
@@ -1560,6 +1535,9 @@ class LongTermMemory:
         for k, st in d.get("tentative_identity_pairs", {}).items():
             a_s, b_s = k.split(",", 1)
             ltm.tentative_identity_pairs[(int(a_s), int(b_s))] = str(st)
+        for k, v in d.get("identity_links", {}).items():
+            a_s, b_s = k.split(",", 1)
+            ltm.identity_links[(int(a_s), int(b_s))] = float(v)
         ltm.recent_unknown_queries = [(a, b) for a, b in d.get("recent_unknown_queries", [])]
         if "lattice" in d:
             ltm.lattice = PartitionLattice.from_state(d["lattice"], config=ltm.lattice.cfg)
@@ -2363,6 +2341,13 @@ class KnowledgeEngine:
                 depth = 0 if (winning_tb is None or winning_tb.inference_provenance == "direct") else 1
             pkt.depth_norm = min(1.0, float(depth) / 4.0)
             pkt.is_direct_hit = 1.0 if (depth == 0 and not via_morph) else 0.0
+            if (
+                sel_atom is not None
+                and eff_ent_id is not None
+                and int(sel_atom.subject_id) != int(eff_ent_id)
+                and int(sel_atom.subject_id) not in morph_adj.get(eff_ent_id, ())
+            ):
+                pkt.cross_entity_hit = 1.0
             pkt.is_hearsay = 1.0 if winning_claim.source_frame == "hearsay_or_draft" else 0.0
 
             c_subj_id = sel_atom.subject_id if sel_atom is not None else winning_claim.entity_id
@@ -2390,6 +2375,11 @@ class KnowledgeEngine:
             else:
                 pkt.neg_same, pkt.neg_ent, pkt.neg_neg_rel, pkt.neg_exc_rel = ps, pe, pn, px
             pkt.p_unr = pu
+            if pkt.cross_entity_hit > 0.0 and sel_atom is not None and eff_ent_id is not None:
+                # Identity hypothesis between the asked concept and the concept whose memory settled the clause,
+                # kept as the matcher's continuous situation-level probability (no identity is asserted).
+                pk_link = (min(int(eff_ent_id), int(sel_atom.subject_id)), max(int(eff_ent_id), int(sel_atom.subject_id)))
+                ltm.identity_links[pk_link] = max(float(ltm.identity_links.get(pk_link, 0.0)), 1.0 - float(pu))
 
         # Subtype-conflict 11 dims (P1-2: exclusion strictly via concept ID + TENTATIVE_MORPH; zero is_a matcher queries)
         if (
@@ -2750,7 +2740,7 @@ class KnowledgeEngine:
             pkt.has_condition_rule = 1.0
             pkt.condition_exclusive = 1.0 if winning_claim.condition_exclusive else 0.0
             explicit_cs = (winning_claim.condition_subject or "").strip()
-            pkt.condition_inquiry_text = condition_clause_surface(cond_txt, explicit_cs, winning_claim.raw_text)
+            pkt.condition_inquiry_text = cond_txt
             fb_cs = (registry.concept_name(winning_claim.entity_id) or "").strip() if registry is not None else ""
             if fb_cs == "?":
                 fb_cs = ""

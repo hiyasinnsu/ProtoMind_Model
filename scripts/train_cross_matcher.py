@@ -411,6 +411,66 @@ def partition_adapt_dev(
     return dev_adapt, adapt_items, dev_adapt_new
 
 
+def verdict_matrix(n_match: int, device) -> dict[int, torch.Tensor]:
+    """For atom polarity +1 / -1: the verdict each relation gives (+1 / -1 / 0), exactly as ProtoMind's core reads it."""
+    return {pol: torch.tensor([float(atomic_verdict_polarity(r, pol)) for r in range(n_match)], device=device)
+            for pol in (1, -1)}
+
+
+def load_bags(path: str, limit: int, seed: int, errors_only: bool, dev_domains: set[str]) -> tuple[list[dict], list[dict]]:
+    """Dialogue-experience bags (scripts/collect_dialogue_error_experience.py). Bags of the dev worlds are held out;
+    `limit` training bags are drawn with a fixed seed (nested: a larger limit contains every smaller one)."""
+    rows = [json.loads(ln) for ln in Path(path).read_text(encoding="utf-8").splitlines() if ln.strip()]
+    rows = [r for r in rows if r.get("instances")]
+    dev_b = [r for r in rows if r["ep"].rsplit("_", 2)[0] in dev_domains and int(r.get("k", 0)) == 0]
+    tr = [r for r in rows if r["ep"].rsplit("_", 2)[0] not in dev_domains and (r.get("error") or not errors_only)]
+    random.Random(seed).shuffle(tr)
+    return (tr[:limit] if limit > 0 else tr), dev_b
+
+
+def bag_loss(probs: torch.Tensor, bag: dict, vm: dict[int, torch.Tensor]) -> torch.Tensor:
+    """Multiple-instance loss from what the partner said (no instance is labelled by anyone).
+    truth +1/-1: at least one (atom, clause) instance should make the clause's answer `truth` (noisy-OR).
+    truth 0 (the answer is not in memory): no instance should settle the clause."""
+    pols = torch.tensor([1 if int(x[3]) > 0 else -1 for x in bag["instances"]], device=probs.device)
+    verd = torch.stack([vm[1] if int(p) > 0 else vm[-1] for p in pols.tolist()])  # (n_inst, n_match)
+    t = int(bag["truth"])
+    eps = 1e-6
+    if t != 0:
+        c = (probs * (verd == float(t)).float()).sum(-1).clamp(eps, 1 - eps)
+        p_bag = 1.0 - torch.exp(torch.log1p(-c).sum())
+        return -torch.log(p_bag.clamp_min(eps))
+    d = (probs * (verd != 0).float()).sum(-1).clamp(eps, 1 - eps)
+    return -torch.log1p(-d).mean()
+
+
+def bag_report(bags: list[dict], probs_list: list[torch.Tensor], vm: dict[int, torch.Tensor], tau: float) -> dict[str, Any]:
+    """Run-time-like reading of each dev bag: the most confident settling instance decides (no precedence rules)."""
+    n_ok = n_t = n_settle0 = n_0 = n_miss = n_wrong = 0
+    for bag, pr in zip(bags, probs_list):
+        best_p, best_v = 0.0, 0
+        for inst, row in zip(bag["instances"], pr.tolist()):
+            r = max(range(len(row)), key=lambda j: row[j])
+            if row[r] < tau:
+                continue
+            v = int(vm[1 if int(inst[3]) > 0 else -1][r].item())
+            if v != 0 and row[r] > best_p:
+                best_p, best_v = row[r], v
+        t = int(bag["truth"])
+        n_ok += int(best_v == t)
+        if t == 0:
+            n_0 += 1
+            n_settle0 += int(best_v != 0)
+        else:
+            n_t += 1
+            n_miss += int(best_v == 0)
+            n_wrong += int(best_v == -t)
+    n = len(bags)
+    return {"n": n, "acc": round(n_ok / max(1, n), 4), "n_answerable": n_t, "miss_rate": round(n_miss / max(1, n_t), 4),
+            "wrong_pol_rate": round(n_wrong / max(1, n_t), 4), "n_unsettled": n_0,
+            "false_settle_rate": round(n_settle0 / max(1, n_0), 4)}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-dir", default="runs/stage8_pm_v7_2_s2c")
@@ -457,6 +517,14 @@ def main() -> None:
     ap.add_argument("--adapt-dev-prefixes", default="", help="comma-separated item_id prefixes defining frozen dev_adapt (others go to dev_adapt_new, still held out from train)")
     ap.add_argument("--log-every", type=int, default=50, help="log Stage B progress every N steps")
     ap.add_argument("--max-wall-s", type=float, default=0.0, help="stop Stage B gracefully if elapsed wall seconds reach cap")
+    ap.add_argument("--dialogue-bags", default="", help="Step 3A (B)-1: dialogue-experience bags (jsonl)")
+    ap.add_argument("--bag-limit", type=int, default=0, help="number of training bags (0: all)")
+    ap.add_argument("--bag-errors-only", action="store_true", help="train only on bags where the agent's decision was wrong")
+    ap.add_argument("--bag-weight", type=float, default=1.0)
+    ap.add_argument("--bags-per-step", type=int, default=2)
+    ap.add_argument("--bag-dev-domains", default="data_jpn_v2/small_world_cal.jsonl",
+                    help="worlds whose bags are held out as the bag dev set")
+    ap.add_argument("--bag-max-instances", type=int, default=96, help="instances per bag scored at once (memory cap)")
     args = ap.parse_args()
 
     torch.manual_seed(args.seed)
@@ -730,6 +798,36 @@ def main() -> None:
             print("TAU_SWEEP", json.dumps(row, ensure_ascii=False), flush=True)
         return
     n_cls = int(heads.n_match)
+    vm = verdict_matrix(n_cls, dev)
+    bags_tr: list[dict] = []
+    bags_dev: list[dict] = []
+    if args.dialogue_bags:
+        dev_doms = {json.loads(ln)["id"] for ln in (ROOT / args.bag_dev_domains).read_text(encoding="utf-8").splitlines() if ln.strip()}
+        bags_tr, bags_dev = load_bags(args.dialogue_bags, args.bag_limit, args.seed + 11, args.bag_errors_only, dev_doms)
+        print(f"dialogue bags: train={len(bags_tr)} (errors {sum(1 for b in bags_tr if b.get('error'))}) dev={len(bags_dev)} "
+              f"truth mix={dict(Counter(int(b['truth']) for b in bags_tr))}", flush=True)
+    bag_rng = random.Random(args.seed + 13)
+
+    def bag_probs(bag: dict, grad: bool) -> torch.Tensor:
+        inst = bag["instances"][: args.bag_max_instances]
+        seqs = [inp.atomic(c, s_, q_) for c, s_, q_, _ in inst]
+        if grad:
+            lg, _ = run_cross_encoder(lm, adapter, heads, seqs, dev)
+        else:
+            with torch.no_grad():
+                lg, _ = run_cross_encoder(lm, adapter, heads, seqs, dev)
+        return F.softmax(lg.float(), dim=-1)
+
+    def bag_dev_eval(tau: float) -> dict[str, Any]:
+        if not bags_dev:
+            return {}
+        was = adapter.training
+        adapter.eval(); heads.eval()
+        prs = [bag_probs(b, False).cpu() for b in bags_dev]
+        if was:
+            adapter.train(); heads.train()
+        return bag_report([dict(b, instances=b["instances"][: args.bag_max_instances]) for b in bags_dev], prs, {k: v.cpu() for k, v in vm.items()}, tau)
+
     eligible_train = train if n_old_epoch else new_train
     require_atomic_classes(eligible_train, n_cls)
     if review:
@@ -802,6 +900,9 @@ def main() -> None:
             if dev_adapt:
                 ev["one_vs_many_adapt"] = one_vs_many_ce(lm, adapter, heads, inp, adapt_items, dev_adapt, forms, dev,
                                                          count, args.seed)
+        if bags_dev:
+            ev["bag_dev"] = bag_dev_eval(0.70)
+            print(f"[{tag}] bag_dev {ev['bag_dev']}", flush=True)
         run_loss.clear()
         adapter.train(); heads.train()
         o, c = ev["atomic_orig"], ev["atomic_with_contrast"]
@@ -877,6 +978,9 @@ def main() -> None:
             y = torch.tensor(labels, dtype=torch.long, device=dev)
             own = torch.tensor(own_idx, dtype=torch.long, device=dev)
             loss = atomic_contrast_loss(logits, y, own, groups, cls_w, settle_cols, col_pos)
+            if bags_tr and args.bag_weight > 0:
+                b_losses = [bag_loss(bag_probs(b, True), b, vm) for b in bag_rng.sample(bags_tr, min(args.bags_per_step, len(bags_tr)))]
+                loss = loss + args.bag_weight * torch.stack(b_losses).mean()
             step(loss)
             gstep += 1
             if args.nli_mix_b > 0 and rng.random() < args.nli_mix_b / (1 - args.nli_mix_b):
@@ -934,7 +1038,12 @@ def main() -> None:
     sel = load_cross_encoder(blob, lm, inp.vocab, dev)
     sel_ev = {"tag": "selected", "extra": blob.get("extra"), "frozen_dev_sha256": frozen["sha256"] if frozen else "",
               "min_confidence": sel.min_confidence, **full_eval(sel.adapter, sel.heads, sel.min_confidence)}
-    report = {"args": vars(args), "trainable_params": n_train, "selected": sel_ev, "elapsed_s": round(time.time() - t0, 1)}
+    if bags_dev:
+        adapter, heads = sel.adapter, sel.heads
+        sel_ev["bag_dev"] = bag_dev_eval(0.70)
+        print(f"[selected] bag_dev {sel_ev['bag_dev']}", flush=True)
+    report = {"args": vars(args), "trainable_params": n_train, "selected": sel_ev, "elapsed_s": round(time.time() - t0, 1),
+              "n_bags_train": len(bags_tr), "n_bags_dev": len(bags_dev)}
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: sel_ev[k] for k in ("extra", "nli_dev", "one_vs_many_orig")}, ensure_ascii=False)[:3000], flush=True)
 

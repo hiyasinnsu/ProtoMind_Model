@@ -578,7 +578,8 @@ def test_v4_twopass_no_opener_fallback_and_correction_promotion() -> None:
     assert props[0].source_frame == "correction"
     assert props[0].polarity == -1
 
-    # Question-sentence fallback when v4 returns [] on trailing ? sentence even if sentence 0 yielded props
+    # Step 3A: no punctuation-triggered re-reading. A sentence the v4 reader reads as content-free stays so,
+    # whatever its final character is.
     fallback_calls.clear()
     _ = agent._extract_turn_props_with_mode(
         "That note was mistaken and glimvar does not poison goats. With that known, does glimvar bloom?",
@@ -586,7 +587,7 @@ def test_v4_twopass_no_opener_fallback_and_correction_promotion() -> None:
         turn_id=8,
         doc_id="chat",
     )
-    assert fallback_calls == ["With that known, does glimvar bloom?"]
+    assert fallback_calls == []
 
 
 def test_unresolved_exception_morph_parent_and_paraphrased_matcher() -> None:
@@ -1664,7 +1665,7 @@ def test_epistemic_sensor_packet_p1_2_id_morph_only_subtype_exclusion() -> None:
 
 
 def test_epistemic_sensor_packet_p1_3_dim_lexical_negation_and_polarized_c2() -> None:
-    """Verify P1-3 46-dim packet, Path S2 lexical negation with pol=+1, and polarized C2 channels."""
+    """Verify P1-3 47-dim packet, Path S2 lexical negation with pol=+1, and polarized C2 channels."""
     import math
     from models.conceptual_loop import EpistemicSensorPacket
 
@@ -1701,7 +1702,7 @@ def test_epistemic_sensor_packet_p1_3_dim_lexical_negation_and_polarized_c2() ->
     pkt = core.knowledge.last_sensor_packet
     assert pkt is not None
     vec = pkt.to_feature_vector(use_raw_text=False)
-    assert len(vec) == EpistemicSensorPacket.TOTAL_FEAT_DIM == 46
+    assert len(vec) == EpistemicSensorPacket.TOTAL_FEAT_DIM == 47
     assert all(math.isfinite(v) for v in vec)
     assert pkt.has_direct_isa == 0.0
     assert pkt.is_episodic_entity == 1.0
@@ -1927,16 +1928,51 @@ def test_eval_condition_state_clause_view_bilingual() -> None:
     assert back.episode_conditions == [("夜露", "葉に残る", 1, "夜露が葉に残っています。"), ("dew", "linger", 1)]
 
 
-def test_condition_clause_surface_bilingual() -> None:
-    """Step 3A: a condition inquiry carries its participant, recovered as one span of the source utterance."""
-    from models.protomind_core import condition_clause_surface as ccs
+def test_cross_entity_hit_channel_and_grown_gate_bilingual() -> None:
+    """Step 3A (A)-2: a clause settled by another concept's memory raises the identity channel and records a
+    continuous identity link; the asked concept's own memory does not. A gate saved before the channel existed
+    loads with a zero column and decides exactly as before."""
+    import torch
+    from models.conceptual_loop import EpistemicSensorPacket, MetacognitiveController
 
-    assert ccs("半日以上遮られる", "日射", "ネルヴィカは、日射が半日以上遮られるという状況に限って縁を赤く染めます。") == "日射が半日以上遮られる"
-    assert ccs("stay cool for several weeks", "the nights",
-               "Only when the nights stay cool for several weeks in a row does it glow.") == "the nights stay cool for several weeks"
-    # nearest participant occurrence wins
-    assert ccs("is wet", "soil", "Soil far away. Later the soil is wet.") == "soil is wet"
-    # either part missing verbatim, or already inside the predicate: predicate unchanged
-    assert ccs("soften the salve", "warm air", "The salve softens.") == "soften the salve"
-    assert ccs("湿度が低い", "湿度", "湿度が低いとき割れる") == "湿度が低い"
-    assert ccs("", "x", "x") == ""
+    class _ClauseMatcher:
+        min_confidence = 0.66
+
+        def relate_many_probs(self, pairs, clause):
+            c_l = clause.lower()
+            return [_mock_prob_row(MATCH_SAME, 0.90) if pred.lower() in c_l else _mock_prob_row(MATCH_UNRELATED, 0.95)
+                    for _, pred in pairs]
+
+    for known, other, pred in (("パン屋", "そのパン屋", "朝に開く"), ("community pool", "the pool", "open at nine")):
+        core = ProtoMindCore()
+        core.knowledge.atomic_matcher = _ClauseMatcher()
+        _assert_prop(core, known, pred, +1, layer=LAYER_EPISODIC, silent=False, turn_id=1)
+        _ask_yn(core, other, pred, turn_id=2)
+        pkt = core.knowledge.last_sensor_packet
+        assert pkt is not None and pkt.has_winning_claim == 1.0
+        assert pkt.cross_entity_hit == 1.0
+        a = core.registry.get_or_create_concept(known)
+        b = core.registry.get_or_create_concept(other)
+        link = core.ltm.identity_links.get((min(a, b), max(a, b)))
+        assert link is not None and abs(link - (1.0 - pkt.p_unr)) < 1e-6
+        assert core.ltm.tentative_identity_pairs.get((min(a, b), max(a, b))) is None  # nothing merged or asserted
+        back = type(core.ltm).from_dict(core.ltm.to_dict())
+        assert back.identity_links == core.ltm.identity_links
+
+        core2 = ProtoMindCore()
+        core2.knowledge.atomic_matcher = _ClauseMatcher()
+        _assert_prop(core2, known, pred, +1, layer=LAYER_EPISODIC, silent=False, turn_id=1)
+        _ask_yn(core2, known, pred, turn_id=2)
+        pkt2 = core2.knowledge.last_sensor_packet
+        assert pkt2 is not None and pkt2.has_winning_claim == 1.0 and pkt2.cross_entity_hit == 0.0
+        assert core2.ltm.identity_links == {}
+
+    old = MetacognitiveController(d_model=32, calibrated_init=False)
+    sd = old.epistemic_gate_state_dict()
+    torch.manual_seed(0)
+    sd_old = {k: (torch.randn(v.shape[0], v.shape[1] - 1) if (v.dim() == 2 and v.shape[1] == EpistemicSensorPacket.TOTAL_FEAT_DIM) else v)
+              for k, v in sd.items()}
+    grown = MetacognitiveController(d_model=32, calibrated_init=False)
+    grown.load_epistemic_gate_state(sd_old)
+    w = grown.epistemic_gate_linear.weight.detach()
+    assert torch.all(w[:, -1] == 0) and torch.allclose(w[:, :-1], sd_old["epistemic_gate_linear.weight"])

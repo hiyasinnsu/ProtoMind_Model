@@ -6328,50 +6328,6 @@ class UnifiedProtoMindChat:
 
         return max(-4.0, penalty)
 
-    def _is_grounded_unknown(
-        self,
-        tb: ThoughtBox,
-        override_thought: ThoughtBox | None,
-        *,
-        current_turn_id: int | None = None,
-        explicit_entity: bool = True,
-    ) -> bool:
-        """True iff UNKNOWN corresponds to an explicit override, silent reading, or prior-turn LTM entity/element."""
-        if override_thought is not None:
-            return True
-        has_doc_facts = any(
-            not r.superseded and r.doc_id != "chat"
-            for recs in self.core.ltm.claims.values()
-            for r in recs
-        )
-        if has_doc_facts:
-            return True
-        if not explicit_entity:
-            return False
-
-        def _is_prior_active(r) -> bool:
-            return (not r.superseded) and (
-                r.doc_id != "chat" or current_turn_id is None or r.turn_id < current_turn_id
-            )
-
-        ltm_ents = {
-            sub_id
-            for (sub_id, _), r in self.core.ltm.is_a_claims.items()
-            if _is_prior_active(r)
-        } | {
-            eid
-            for (eid, _), recs in self.core.ltm.claims.items()
-            if any(_is_prior_active(r) for r in recs)
-        }
-        if tb.entity_id in ltm_ents:
-            return True
-        ltm_els = {
-            lid
-            for (_, lid), recs in self.core.ltm.claims.items()
-            if lid != REL_IS_A and any(_is_prior_active(r) for r in recs)
-        }
-        return tb.element_id in ltm_els
-
     def _resolve_causal_element_id(self, raw_surf: str) -> int:
         """Resolve a causal node surface onto existing LTM element IDs before registering a new one."""
         reg = self.core.registry
@@ -6423,35 +6379,11 @@ class UnifiedProtoMindChat:
             self._last_assistant_inquiry_text = ""
 
     def _should_use_speech_realizer(self, tb: ThoughtBox) -> bool:
-        """Gate for SpeechRealizer v1+: epistemic/grounded turns and grounded WH unknowns (chitchat stays on base LM)."""
+        """Gate for SpeechRealizer v1+: epistemic turns, including every UNKNOWN WH question (content-free turns stay on base LM)."""
         if self.speech_realizer is None:
             return False
         if tb.speech_act == ACT_ASK_WH:
-            if tb.epistemic_state != STATE_UNKNOWN or tb.entity_id is None:
-                return False
-            if (
-                tb.entity_id in self.core.ltm.entity_elements
-                or tb.entity_id in self.core.ltm.is_a
-                or tb.entity_id in self.core.ltm._morph_partners()
-            ):
-                return True
-            ent_nm = (self.core.registry.concept_name(tb.entity_id) or "").strip() if self.core.registry is not None else ""
-            if ent_nm and self.core.morph_suffixes:
-                known_cids = set(self.core.ltm.entity_elements.keys()) | set(self.core.ltm.is_a.keys())
-                for pars in self.core.ltm.is_a.values():
-                    known_cids.update(pars)
-                for recs in self.core.ltm.relations.values():
-                    for rec in recs:
-                        if not rec.superseded and rec.target_entity_id is not None:
-                            known_cids.add(rec.target_entity_id)
-                for cid in known_cids:
-                    pk = (min(tb.entity_id, cid), max(tb.entity_id, cid))
-                    if self.core.ltm.tentative_identity_pairs.get(pk) == "DIFFERENT":
-                        continue
-                    other_nm = (self.core.registry.concept_name(cid) or "").strip()
-                    if other_nm and self.core.ltm.morph_decomposition(ent_nm, other_nm, self.core.morph_suffixes):
-                        return True
-            return False
+            return tb.epistemic_state == STATE_UNKNOWN
         if tb.speech_act not in (ACT_ASK_YN, ACT_ASSERT, ACT_REVISE):
             return False
         if tb.epistemic_state not in (
@@ -6560,12 +6492,13 @@ class UnifiedProtoMindChat:
                 per_sent_props.append(sent_props)
                 prev = sent
 
-            any_v4 = any(bool(sp) for sp in per_sent_props)
             out_props: list[Proposition] = []
             for s_idx, (sent, sent_props, wh_facts) in enumerate(zip(sents, per_sent_props, per_sent_wh_facts)):
                 has_wh = bool(wh_facts)
-                is_q_sent = sent.rstrip().endswith(("?", "\uff1f"))
-                if has_wh or (not sent_props and (not any_v4 or is_q_sent)):
+                # The reader's own verdict decides whether a sentence carries content: a sentence it reads as
+                # carrying nothing (a greeting, thanks, small talk) is not re-read by the older statistical
+                # extractor. Only a WH question the reader found is completed with the statistical element.
+                if has_wh:
                     self._v4_fallback_sents += 1
                     stat_sent = self.extractor.extract_propositions(
                         sent,
@@ -7248,13 +7181,7 @@ class UnifiedProtoMindChat:
                 surface_hint = f"{user_text.strip()} {' '.join(ev_parts)}".strip() if ev_parts else user_text.strip()
             prefix = self._thought_prefix_from_tbs(active_tbs, surface_hint=surface_hint)
         else:
-            grounded_unk = (tb.epistemic_state == STATE_UNKNOWN) and self._is_grounded_unknown(
-                tb, override_thought, current_turn_id=self.turn_seq, explicit_entity=tb_explicit_entity
-            )
-            if tb.epistemic_state == STATE_UNKNOWN and not grounded_unk:
-                prefix_tb = ThoughtBox(speech_act=ACT_SOCIAL, epistemic_state=STATE_SOCIAL, meta_class=0)
-            else:
-                prefix_tb = tb
+            prefix_tb = tb
             desk_active_flag = prefix_tb.epistemic_state in (
                 STATE_KNOWN, STATE_DERIVED, STATE_UNKNOWN, STATE_CONTRADICTORY, STATE_REVISED
             )

@@ -86,7 +86,8 @@ def test_c3_should_use_speech_realizer_rules_and_free_chat_rate() -> None:
         assert agent._should_use_speech_realizer(ThoughtBox(speech_act=ACT_ASK_YN, epistemic_state=st, meta_class=0)) is True
         assert agent._should_use_speech_realizer(ThoughtBox(speech_act=ACT_REVISE, epistemic_state=st, meta_class=0)) is True
     assert agent._should_use_speech_realizer(ThoughtBox(speech_act=ACT_SOCIAL, epistemic_state=STATE_SOCIAL, meta_class=0)) is False
-    assert agent._should_use_speech_realizer(ThoughtBox(speech_act=ACT_ASK_WH, epistemic_state=STATE_UNKNOWN, meta_class=2)) is False
+    # Step 3A: every UNKNOWN WH question is voiced by the state-conditioned realizer (no rerouting to base-LM chat)
+    assert agent._should_use_speech_realizer(ThoughtBox(speech_act=ACT_ASK_WH, epistemic_state=STATE_UNKNOWN, meta_class=2)) is True
 
     # Check free-chat trigger rate on 40 JA/EN conversational sentences <= 5%
     free_chat_40 = [
@@ -109,7 +110,7 @@ def test_c3_should_use_speech_realizer_rules_and_free_chat_rate() -> None:
             triggered += 1
     assert triggered / len(free_chat_40) <= 0.05, f"free_chat trigger rate {triggered}/{len(free_chat_40)} exceeded 5%"
 
-    # Grounded WH unknown (entity in LTM or morph partner) MUST trigger SpeechRealizer; post-doc chitchat WH MUST NOT
+    # WH unknowns trigger SpeechRealizer whether or not the entity is in LTM (honest UNKNOWN, no confabulation)
     agent.reset_conversation(clear_memory=True)
     agent.core.morph_suffixes = frozenset({"", "s"})
     e_doc = agent.core.registry.get_or_create_concept("thurnwells")
@@ -130,7 +131,7 @@ def test_c3_should_use_speech_realizer_rules_and_free_chat_rate() -> None:
     ) is False
     assert agent._should_use_speech_realizer(
         ThoughtBox(speech_act=ACT_ASK_WH, epistemic_state=STATE_UNKNOWN, meta_class=2, entity_id=e_chat)
-    ) is False
+    ) is True
 
     # _extract_turn_props_with_mode strict act=='W' handling never leaks stat ASSERT/ASK_YN when WH is predicted
     class _MockV4W:
@@ -859,13 +860,13 @@ def test_stage46c2b_resolve_wh_subject_entity() -> None:
     comp_cid = agent._resolve_wh_subject_entity("vornleaf sap")
     assert comp_cid is not None and comp_cid != agent.core.registry.surface_to_concept["vornleaf"]
     tb_comp = ThoughtBox(speech_act=ACT_ASK_WH, epistemic_state=STATE_UNKNOWN, meta_class=2, entity_id=comp_cid)
-    assert agent._should_use_speech_realizer(tb_comp) is False
+    assert agent._should_use_speech_realizer(tb_comp) is True
 
-    # Ungrounded chitchat WH phrase remains non-LTM and must not trigger SpeechRealizer
+    # Step 3A: an ungrounded WH phrase stays non-LTM, and its UNKNOWN is still voiced honestly by the realizer
     chat_cid = agent._resolve_wh_subject_entity("your favorite color")
     assert chat_cid is not None
     tb_chat = ThoughtBox(speech_act=ACT_ASK_WH, epistemic_state=STATE_UNKNOWN, meta_class=2, entity_id=chat_cid)
-    assert agent._should_use_speech_realizer(tb_chat) is False
+    assert agent._should_use_speech_realizer(tb_chat) is True
 
     # Follow-up @prev after an exact WH turn keeps canonical 'quelmist'
     class _SpyWhFollowup:

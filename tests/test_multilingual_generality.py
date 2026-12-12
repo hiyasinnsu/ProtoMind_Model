@@ -359,36 +359,55 @@ def test_intra_turn_repetition_penalty_and_mmi_multilingual():
         assert isinstance(reply, str) and tb is not None
 
 
-def test_grounded_unknown_vs_casual_social_routing_multilingual():
+def test_content_free_turns_stay_social_and_unknown_is_never_rerouted_multilingual():
+    """Step 3A: whether a turn is small talk comes from the reader's own verdict (no facts read), not from a
+    grounding rule. A question the reader does read keeps its UNKNOWN state, even about a never-mentioned entity."""
     from models.char_lm import SPECIAL_TOKENS, CharVocab
-    from models.protomind_core import STATE_SOCIAL, STATE_UNKNOWN, ThoughtBox
+    from models.protomind_core import STATE_SOCIAL, STATE_UNKNOWN
     from models.thought_lm import ProtoMindLM, ThoughtBoxEmbedder, WorkspaceProjector
     from models.unified_agent import UnifiedProtoMindChat
 
+    def _fact(act, subj, rel, obj, pol):
+        return {"act": act, "subject": subj, "relation": rel, "object": obj, "polarity": pol,
+                "source_frame": "direct", "explicit_uncertain": False, "condition_exclusive": False,
+                "condition_subject": "", "condition_text": "", "is_condition_obs": False}
+
     samples = [
-        ("最近仕事忙しい？", "コアラはほにゅうるいだ。", "コアラはあまい？", ["は", "だ"]),
-        ("How was your weekend?", "A koala is a mammal.", "Is a koala sweet?", ["is", "a"]),
+        ("最近仕事忙しい？", "コアラはほにゅうるいだ。", ("コアラ", "ほにゅうるい"), "コアラはあまい？", ("コアラ", "あまい"),
+         "ウォンバットはあまい？", ("ウォンバット", "あまい")),
+        ("How was your weekend?", "A koala is a mammal.", ("koala", "mammal"), "Is a koala sweet?", ("koala", "sweet"),
+         "Is a wombat sweet?", ("wombat", "sweet")),
     ]
-    for casual_q, fact_s, unk_q, conns in samples:
-        chars = sorted(set(casual_q + fact_s + unk_q + "あいうabc\n") | set(SPECIAL_TOKENS))
+    for casual_q, fact_s, fact_so, unk_q, unk_so, new_q, new_so in samples:
+        chars = sorted(set(casual_q + fact_s + unk_q + new_q + "あいうabc\n") | set(SPECIAL_TOKENS))
         vocab = CharVocab(chars)
-        stats = UnsupervisedLanguageStats(
-            connectors=conns,
-            topic_connectors=conns[:1],
-            rel_connectors=conns[1:],
-            leading_determiners=["the", "a"],
-            copula_endings=["です", "だ"],
-        )
         lm = ProtoMindLM(len(vocab), d_model=16, n_layers=1, n_heads=2, ctx=64, dropout=0.0)
         emb = ThoughtBoxEmbedder(d_model=16, n_prefix=4)
         proj = WorkspaceProjector(d_model=16)
-        agent = UnifiedProtoMindChat(vocab, lm, emb, proj, ProtoMindCore(), GrowingUnitTree(), stats, device=torch.device("cpu"))
+        agent = UnifiedProtoMindChat(vocab, lm, emb, proj, ProtoMindCore(), GrowingUnitTree(), UnsupervisedLanguageStats(),
+                                     device=torch.device("cpu"))
+        table = {
+            casual_q: [],
+            fact_s: [_fact("A", fact_so[0], "is_a", fact_so[1], 1)],
+            unk_q: [_fact("Q", unk_so[0], "property", unk_so[1], 0)],
+            new_q: [_fact("Q", new_so[0], "property", new_so[1], 0)],
+        }
 
-        # Casual ungrounded question -> _is_grounded_unknown False (routes prefix to STATE_SOCIAL)
-        tb_casual = ThoughtBox(speech_act=1, epistemic_state=STATE_UNKNOWN, meta_class=1, entity_id=999, element_id=999)
-        assert not agent._is_grounded_unknown(tb_casual, None)
-        assert agent._is_grounded_unknown(tb_casual, tb_casual)
+        class _StubV4:
+            version = 4
 
+            def extract(self, sent, prev=""):
+                return [dict(f) for f in table.get(sent.strip(), [])]
+
+        agent.reading_extractor = _StubV4()
+        stat_calls: list[str] = []
+        orig_stat = agent.extractor.extract_propositions
+
+        def _spy_stat(text, **kw):
+            stat_calls.append(text)
+            return orig_stat(text, **kw)
+
+        agent.extractor.extract_propositions = _spy_stat  # type: ignore[method-assign]
         seen_prefix_states: list[int] = []
         orig_tp = agent._thought_prefix
 
@@ -397,20 +416,20 @@ def test_grounded_unknown_vs_casual_social_routing_multilingual():
             return orig_tp(tb_in, surface_hint=surface_hint)
 
         agent._thought_prefix = _spy_tp  # type: ignore[method-assign]
-        agent.respond(casual_q, n_candidates=1, max_new_tokens=8)
-        assert seen_prefix_states[-1] == STATE_SOCIAL
+        _, tb_c = agent.respond(casual_q, n_candidates=1, max_new_tokens=8)
+        assert tb_c.epistemic_state == STATE_SOCIAL and seen_prefix_states[-1] == STATE_SOCIAL
+        assert stat_calls == []  # a content-free question is not re-read by the statistical extractor
 
-        # After teaching a concept fact, asking about that entity routes prefix to STATE_UNKNOWN
         agent.respond(fact_s, n_candidates=1, max_new_tokens=8)
         _, tb_u = agent.respond(unk_q, n_candidates=1, max_new_tokens=8)
         assert tb_u.epistemic_state == STATE_UNKNOWN
-        assert seen_prefix_states[-1] == STATE_UNKNOWN
 
-        # After silent read_document, even a new entity question has grounded_unknown == True
+        # A never-mentioned entity: the UNKNOWN is kept (no rerouting into small talk)
         agent.reset_conversation()
-        agent.read_document(fact_s, doc_id="wiki:test")
-        agent.respond(unk_q, n_candidates=1, max_new_tokens=8)
-        assert seen_prefix_states[-1] == STATE_UNKNOWN
+        _, tb_n = agent.respond(new_q, n_candidates=1, max_new_tokens=8)
+        assert tb_n.epistemic_state == STATE_UNKNOWN
+        if seen_prefix_states:
+            assert seen_prefix_states[-1] != STATE_SOCIAL or tb_n.epistemic_state == STATE_SOCIAL
 
 
 def test_near_duplicate_containment_penalty_multilingual():
@@ -536,6 +555,14 @@ def test_turn_contrastive_cmi_prefers_latest_turn_answer_multilingual():
         proj = WorkspaceProjector(d_model=16)
         agent = UnifiedProtoMindChat(vocab, lm, emb, proj, ProtoMindCore(), GrowingUnitTree(), UnsupervisedLanguageStats(), device=torch.device("cpu"))
         agent.history_turns = list(hist)
+
+        class _ContentFreeReader:  # the reader's verdict: this chat question carries no fact to look up
+            version = 4
+
+            def extract(self, sent, prev=""):
+                return []
+
+        agent.reading_extractor = _ContentFreeReader()
 
         c_stale = vocab.encode(stale_reply + "\n")
         c_fresh = vocab.encode(fresh_reply + "\n")

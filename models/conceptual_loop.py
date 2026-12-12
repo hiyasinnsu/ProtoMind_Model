@@ -64,9 +64,9 @@ class EpistemicSensorPacket:
     indicator. Zero hardcoded probability cutoffs or max/min selectors across heterogeneous paths.
     """
 
-    BASE_FEAT_DIM = 41
+    BASE_FEAT_DIM = 42
     RAW_TEXT_FEAT_DIM = 5
-    TOTAL_FEAT_DIM = 46
+    TOTAL_FEAT_DIM = 47
 
     # Primary claim features (16 dims: signed structured matcher channels + provenance/graph)
     pos_same: float = 0.0
@@ -121,6 +121,11 @@ class EpistemicSensorPacket:
     a_eff_exc: float = 0.0
     a_unr: float = 1.0
     a_subj_compat: float = 0.0
+
+    # Identity channel (1 dim, Step 3A (A)-2): the settling atom belongs to another concept than the one asked
+    # (situation-level match across entities). How far such a match is trusted is left to the learned gate,
+    # together with the matcher's own continuous relation probabilities above.
+    cross_entity_hit: float = 0.0
 
     # Non-feature slot pointers for downstream ThoughtBox / SpeechRealizer wiring
     top_subtype_id: int | None = None
@@ -188,6 +193,7 @@ class EpistemicSensorPacket:
             float(self.a_eff_exc),
             float(self.a_unr),
             float(self.a_subj_compat),
+            float(self.cross_entity_hit),
         ]
 
 
@@ -456,7 +462,15 @@ class MetacognitiveController(nn.Module):
         cur = self.state_dict()
         p_dev = next(self.parameters()).device
         for k, v in raw.items():
-            cur[k] = v.to(device=p_dev, dtype=cur[k].dtype)
+            tgt = cur[k]
+            if v.dim() == 2 and tgt.dim() == 2 and v.shape[0] == tgt.shape[0] and v.shape[1] < tgt.shape[1]:
+                # The sensor vector grew (new channels are appended at the end): the new input columns start at zero,
+                # so a gate trained before the growth decides exactly as before until it is trained again.
+                grown = torch.zeros_like(tgt)
+                grown[:, : v.shape[1]] = v.to(device=p_dev, dtype=tgt.dtype)
+                cur[k] = grown
+            else:
+                cur[k] = v.to(device=p_dev, dtype=tgt.dtype)
         self.load_state_dict(cur, strict=True)
         if self.eval_frozen:
             self._frozen_snapshot = {k: v.detach().clone() for k, v in self.state_dict().items()}
